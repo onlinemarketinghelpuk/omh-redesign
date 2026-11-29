@@ -7,7 +7,6 @@ import { formatInsightDate } from "@/components/insights/InsightMeta";
 import { InsightContents } from "@/components/insights/InsightContents";
 import { ShareRow } from "@/components/insights/ShareRow";
 import { ArrowRight, Button, TextLink } from "@/components/ui/Button";
-import { BookDemo } from "@/components/BookDemo";
 import { FinalCta } from "@/components/ui/FinalCta";
 import { Eyebrow } from "@/components/ui/Proof";
 import { splitAtMiddle, withContents } from "@/lib/content/insight-toc";
@@ -244,11 +243,7 @@ export async function InsightArticle({ post }: { post: InsightPost }) {
       <FinalCta
         title="Turn useful ideas into a practical growth plan."
         titleAccent="a practical growth plan."
-        body="Tell us what you want to improve and what you have tried so far. We will help you identify the clearest next step."
-        primary={{ label: "Discuss Your Priorities", event: "insight_cta_click" }}
-        contactEvents={{ phone: "insight_phone_click", email: "insight_email_click" }}
       />
-      <BookDemo />
     </article>
   );
 }

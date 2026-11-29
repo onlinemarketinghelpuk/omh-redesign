@@ -457,10 +457,6 @@ export function WebsiteDesignsPage() {
       <FinalCta
         title={page.finalCta.title}
         titleAccent="your business actually needs."
-        body={page.finalCta.body}
-        primary={{ label: "Book a Free Consultation", event: "website_designs_final_consultation_click" }}
-        secondary={{ label: page.ctas.contact, event: "website_designs_final_contact_click" }}
-        contactEvents={{ phone: "website_designs_phone_click", email: "website_designs_email_click" }}
       />
     </main>
   );

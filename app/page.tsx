@@ -29,7 +29,6 @@ import { ReviewRotator } from "@/components/ReviewRotator";
 import { ShowMore } from "@/components/ui/ShowMore";
 import { Pointer } from "@/components/Pointer";
 import { ArrowRight, Button } from "@/components/ui/Button";
-import { BookDemo } from "@/components/BookDemo";
 import { FinalCta } from "@/components/ui/FinalCta";
 import { Accordion } from "@/components/ui/Accordion";
 import { withLinks } from "@/components/services/ServicePrimitives";
@@ -624,17 +623,7 @@ export default async function Home() {
       <FinalCta
         title={finalCta.headline}
         titleAccent="full-service digital marketing agency?"
-        body={finalCta.body}
-        primary={{ label: finalCta.primary.label, href: finalCta.primary.href, event: "home_final_cta_click" }}
-        secondary={{ label: finalCta.secondary.label, href: finalCta.secondary.href, event: "home_final_secondary_click" }}
-        steps={[
-          "Review your current activity",
-          "Find the clearest next step",
-          "Build a connected growth plan",
-        ]}
-        contactEvents={{ phone: "home_phone_click", email: "home_email_click" }}
       />
-      <BookDemo />
     </>
   );
 }

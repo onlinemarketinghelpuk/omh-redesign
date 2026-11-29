@@ -93,11 +93,8 @@ export function TradesPage() {
       graph={graph}
       page={path}
       thingsToTry={["Ask for a quote as a new customer.", "Say something is urgent and hear how it routes you.", "Ask something it can't know, and hear what it does."]}
-      demoHeading={
-        <>
-          Book a 30-minute demo <span className="text-amber">for your trades business</span>
-        </>
-      }
+      demoTitle="Book a 30-minute demo for your trades business"
+      demoAccent="for your trades business"
     >
       <LandingExtrasScript />
     </VoiceLanding>

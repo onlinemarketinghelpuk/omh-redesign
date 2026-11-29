@@ -8,7 +8,7 @@ import { MediaFrame } from "@/components/ServiceMedia";
 import { Reveal } from "@/components/Reveal";
 import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
 import { ServiceFitSection as SharedServiceFitSection } from "@/components/services/ServiceFitSection";
-import { ServiceNextStepsCTA } from "@/components/services/ServiceNextStepsCTA";
+import { FinalCta } from "@/components/ui/FinalCta";
 import { ServiceProcessTimeline } from "@/components/services/ServiceProcessTimeline";
 import { ServiceReasonGrid } from "@/components/services/ServiceReasonGrid";
 import {
@@ -350,23 +350,9 @@ export function FAQAccordion() {
 // ── Section 11: Final CTA ───────────────────────────────────────────────────
 export function FinalCTA() {
   return (
-    <ServiceNextStepsCTA
+    <FinalCta
       title="Ready to build a better WordPress website?"
       titleAccent="WordPress website?"
-      body="Tell us what you need your website to do, what is not working now, and what you want to improve. We will review the details and recommend the most practical next step."
-      primary={{ label: "Book a WordPress Consultation", event: "wpdev_final_cta_click" }}
-      secondary={{
-        label: "Send a Website Brief",
-        href: "/contact-us",
-        event: "wpdev_form_start",
-      }}
-      phoneEvent="wpdev_phone_click"
-      emailEvent="wpdev_email_click"
-      steps={[
-        "Your enquiry is reviewed by a real person.",
-        "We discuss your goals, website problems and practical options.",
-        "You receive a clear recommendation on the next step.",
-      ]}
     />
   );
 }

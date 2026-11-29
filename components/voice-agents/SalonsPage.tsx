@@ -86,11 +86,8 @@ export function SalonsPage() {
       graph={graph}
       page={path}
       thingsToTry={["Book a cut and colour as a new client.", "Cancel tomorrow's appointment and hear what it offers.", "Ask something it can't know, and hear what it does."]}
-      demoHeading={
-        <>
-          Book a 30-minute demo <span className="text-amber">for your salon</span>
-        </>
-      }
+      demoTitle="Book a 30-minute demo for your salon"
+      demoAccent="for your salon"
     >
       <LandingExtrasScript />
     </VoiceLanding>

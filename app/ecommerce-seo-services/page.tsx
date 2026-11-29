@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { BookDemo } from "@/components/BookDemo";
 import { RelatedServices } from "@/components/RelatedServices";
 import { SiteTestimonials } from "@/components/Testimonials";
 import {
@@ -60,7 +59,6 @@ export default function EcommerceSeoServicesPage() {
       <RelatedServices eventPrefix="ecommerce_seo" title={page.related.title} links={page.related.links} />
       <EcommerceSeoFAQ />
       <EcommerceSeoFinalCTA />
-      <BookDemo />
     </div>
   );
 }

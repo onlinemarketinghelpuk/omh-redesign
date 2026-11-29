@@ -160,7 +160,7 @@ function InstagramProcess() {
    instagram  warm → navy(goals) → mist(services) → navy(creative)* → white(why) → navy(process) → white(packages) → cases → navy → mist → navy(reviews) → mist(faq) → white(related) → ink
    (*the creative band sits between two light grounds)  */
 export function SocialLandingPage({ variant, event }: V) {
-  const { content: page, platform, heroImage, heroAlt, proofHeading, related, cta } = pages[variant];
+  const { content: page, platform, heroImage, heroAlt, proofHeading, related } = pages[variant];
   const insta = variant === "instagram";
   return (
     <div className="service-page service-page-social">
@@ -236,10 +236,6 @@ export function SocialLandingPage({ variant, event }: V) {
       <SocialFinalCTA
         title={page.consultation.title}
         titleAccent={page.consultation.accent}
-        body={cta.body}
-        primaryLabel={page.ctas.consultation}
-        secondary={{ label: cta.secondary.label, href: cta.secondary.href, event: `${event}_final_quote_click` }}
-        eventPrefix={event}
       />
     </div>
   );

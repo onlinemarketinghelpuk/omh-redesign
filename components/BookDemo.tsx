@@ -5,14 +5,14 @@ import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type
 import { flushSync } from "react-dom";
 import { Calendar, Check, Clock, MapPin, Phone, PhoneIncoming } from "lucide-react";
 import { ArrowRight } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Proof";
 import { demoTimes } from "@/lib/book-demo";
 import { Honeypot, sendEnquiry } from "@/lib/send-enquiry";
 
 /*
   The three ways to start from the AI voice agents page (ai-voice-agents-v5.html
   #book-demo): the tabs and their forms only, on the ink ground, with no heading,
-  so it can sit under any page's closing CTA. Drop <BookDemo /> into a page.
+  so it can sit under any page's closing CTA. Pages do not render it directly: they use <FinalCta />, which adds
+  the one closing heading, so every page ends the same way.
 
   Book a demo: posts to /api/enquiry (stored + emailed, with the page it came
   from) and to /api/book-demo, which adds the slot to OMH's Google Calendar.
@@ -174,8 +174,8 @@ function Radio({ checked, first, index, onPick, className, children, taken = fal
   );
 }
 
-/** `id`: an anchor for in-page "Book a demo" links (the AI voice agents page uses "book-demo-form"). `heading`: an h2 above the tabs. */
-export function BookDemo({ id, eyebrow, heading, thingsToTry = defaultThingsToTry }: { id?: string; eyebrow?: string; heading?: ReactNode; /** The "things to try" list; industry pages pass their own. */ thingsToTry?: readonly string[] } = {}) {
+/** `id`: an anchor for in-page "Book a demo" links (the AI voice agents page uses "book-demo-form"). `heading`: an h2 above the tabs, from FinalCta. */
+export function BookDemo({ id, heading, thingsToTry = defaultThingsToTry }: { id?: string; heading?: ReactNode; /** The "things to try" list; industry pages pass their own. */ thingsToTry?: readonly string[] } = {}) {
   const uid = useId();
   const [tab, setTab] = useState(0);
 
@@ -327,10 +327,7 @@ export function BookDemo({ id, eyebrow, heading, thingsToTry = defaultThingsToTr
     <section id={id} aria-label="Book a demo" className="scroll-mt-[85px] bg-inverse text-oninverse" suppressHydrationWarning>
       <div className="container-omh">
         <div className="section-sm">
-          {/* The gold part of a heading always starts its own line, so the heading reads as two even lines instead of
-              leaving one word on its own (client, 21 Oct 2026). */}
-          {eyebrow && <Eyebrow light>{eyebrow}</Eyebrow>}
-          {heading && <h2 className={`mb-10 font-sans text-h2 font-semibold text-balance [&>span]:block ${eyebrow ? "mt-6" : ""}`}>{heading}</h2>}
+          {heading && <h2 className="mb-10 font-sans text-h2 font-semibold text-balance">{heading}</h2>}
           <div role="tablist" aria-label="How would you like to start?" className="grid gap-3 md:grid-cols-2">
             {paths.map((p, i) => (
               <button

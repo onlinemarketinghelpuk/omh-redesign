@@ -311,14 +311,6 @@ export function LocalSeoFinalCTA() {
     <FinalCta
       title="Check where your local SEO needs work."
       titleAccent="local SEO needs work."
-      body="Tell us the services and locations that matter, share your website and Google Business Profile, and explain which calls, visits or enquiries you want to improve. A local SEO specialist will review your position and recommend the right package."
-      primary={{ label: "Check My Local Visibility", event: "local_seo_final_cta_click" }}
-      secondary={{
-        label: "Discuss Local SEO Services",
-        href: "/contact-us",
-        event: "local_seo_brief_start",
-      }}
-      contactEvents={{ phone: "local_seo_phone_click", email: "local_seo_email_click" }}
     />
   );
 }

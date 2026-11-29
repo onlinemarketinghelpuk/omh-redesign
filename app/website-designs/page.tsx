@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { BookDemo } from "@/components/BookDemo";
 import { WebsiteDesignsPage } from "@/components/WebsiteDesignsSections";
 import { websiteDesigns } from "@/lib/content/website-designs";
 
@@ -13,7 +12,6 @@ export default function Page() {
   return (
     <>
       <WebsiteDesignsPage />
-      <BookDemo />
     </>
   );
 }

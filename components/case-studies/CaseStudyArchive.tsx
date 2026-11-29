@@ -5,10 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, Check, Star } from "lucide-react";
 import { ArrowRight, Button } from "@/components/ui/Button";
-import { BookDemo } from "@/components/BookDemo";
 import { FinalCta } from "@/components/ui/FinalCta";
 import { Eyebrow } from "@/components/ui/Proof";
-import { company } from "@/lib/content/nav";
 import {
   hubGoals,
   hubGroups,
@@ -537,24 +535,9 @@ export function CaseStudyArchive() {
       </section>
 
       <FinalCta
-        tag="Free, no obligation"
         title="Have a similar growth challenge?"
         titleAccent="growth challenge?"
-        body="Tell us what you want to improve. We'll review your Google Ads, SEO or website and send back three practical improvements, whether you work with us or not."
-        primary={{ label: "Request my free review", href: "/book-a-consultation", event: "case_studies_hub_cta_click" }}
-        secondary={{ label: company.phoneDisplay, href: company.phoneHref, event: "case_studies_phone_click" }}
-        steps={["We review your current position", "We define the commercial objective with you", "We agree the work and how it's measured"]}
-        note={
-          <>
-            Prefer email? Send us your brief from the{" "}
-            <Link href="/book-a-consultation" className="underline underline-offset-4 hover:text-oninverse">
-              contact page
-            </Link>
-            .
-          </>
-        }
       />
-      <BookDemo />
     </div>
   );
 }

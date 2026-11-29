@@ -4,7 +4,7 @@ import { Pointer } from "@/components/Pointer";
 import { Reveal } from "@/components/Reveal";
 import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
 import { ServiceFitSection as SharedServiceFitSection } from "@/components/services/ServiceFitSection";
-import { ServiceNextStepsCTA } from "@/components/services/ServiceNextStepsCTA";
+import { FinalCta } from "@/components/ui/FinalCta";
 import { ServiceProcessTimeline } from "@/components/services/ServiceProcessTimeline";
 import { ServiceReasonGrid } from "@/components/services/ServiceReasonGrid";
 import { HighlightedText, ServiceSectionIntro as SectionIntro } from "@/components/services/ServicePrimitives";
@@ -219,23 +219,9 @@ export function ShopifyFAQAccordion() {
 
 export function ShopifyFinalCTA() {
   return (
-    <ServiceNextStepsCTA
+    <FinalCta
       title="Ready to plan a better Shopify store?"
       titleAccent="Shopify store?"
-      body="Tell us what you sell, what's currently getting in the way, and what the new store needs to do. As a Shopify development company built for UK businesses, we'll take a look and come back with a practical next step. No hard sell."
-      primary={{ label: "Discuss Your Shopify Project", event: "shopify_final_cta_click" }}
-      secondary={{
-        label: "Send a Store Brief",
-        href: "/contact-us",
-        event: "shopify_form_start",
-      }}
-      phoneEvent="shopify_phone_click"
-      emailEvent="shopify_email_click"
-      steps={[
-        "Your store brief is reviewed by a real person.",
-        "We discuss the products, platform, goals and technical requirements.",
-        "You receive a recommendation on package, scope or discovery work.",
-      ]}
     />
   );
 }

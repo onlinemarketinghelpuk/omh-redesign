@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BookDemo } from "@/components/BookDemo";
+import { FinalCta } from "@/components/ui/FinalCta";
 import { LandingV4Script } from "@/components/voice-agents/LandingV4Script";
 import { VoiceAgentsScript } from "@/components/voice-agents/VoiceAgentsScript";
 import { landingV4Markup } from "@/lib/content/ai-voice-agents-old/landing-v4";
@@ -42,14 +42,7 @@ export default function AiVoiceAgentsOldPage() {
         ))}
       </div>
       <LandingV4Script />
-      <BookDemo
-        id="book-demo-form"
-        heading={
-          <>
-            Hear a voice agent answer <span className="text-[#7d5c33]">as your business</span>
-          </>
-        }
-      />
+      <FinalCta id="book-demo-form" title="Hear a voice agent answer as your business" titleAccent="as your business" />
       <VoiceAgentsScript />
     </>
   );

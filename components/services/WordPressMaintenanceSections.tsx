@@ -5,7 +5,7 @@ import { MediaFrame } from "@/components/ServiceMedia";
 import { Reveal } from "@/components/Reveal";
 import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
 import { ServiceFitSection as SharedServiceFitSection } from "@/components/services/ServiceFitSection";
-import { ServiceNextStepsCTA } from "@/components/services/ServiceNextStepsCTA";
+import { FinalCta } from "@/components/ui/FinalCta";
 import { ServiceProcessTimeline } from "@/components/services/ServiceProcessTimeline";
 import { ServiceReasonGrid } from "@/components/services/ServiceReasonGrid";
 import { ServiceSectionIntro as SectionIntro } from "@/components/services/ServicePrimitives";
@@ -251,23 +251,9 @@ export function MaintenanceFAQAccordion() {
 
 export function MaintenanceFinalCTA() {
   return (
-    <ServiceNextStepsCTA
+    <FinalCta
       title="Need a clearer plan for WordPress maintenance and support?"
       titleAccent="maintenance and support?"
-      body="Tell us what the website does, what has been going wrong and what support you need each month. We will review the setup and recommend a practical next step."
-      primary={{ label: "Discuss WordPress Maintenance Packages", event: "maintenance_final_cta_click" }}
-      secondary={{
-        label: "Send a Website Brief",
-        href: "/contact-us",
-        event: "maintenance_form_start",
-      }}
-      phoneEvent="maintenance_phone_click"
-      emailEvent="maintenance_email_click"
-      steps={[
-        "Your website and request are reviewed by a real person.",
-        "We discuss access, current problems and the appropriate level of cover.",
-        "You receive a recommendation on audit, repair work or a maintenance package.",
-      ]}
     />
   );
 }

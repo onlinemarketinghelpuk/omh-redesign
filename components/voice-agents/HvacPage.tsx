@@ -91,11 +91,8 @@ export function HvacPage() {
       breadcrumb
       graph={graph}
       page={path}
-      demoHeading={
-        <>
-          Book a 30-minute demo <span className="text-amber">for your heating firm</span>
-        </>
-      }
+      demoTitle="Book a 30-minute demo for your heating firm"
+      demoAccent="for your heating firm"
     >
       <LandingExtrasScript />
     </VoiceLanding>

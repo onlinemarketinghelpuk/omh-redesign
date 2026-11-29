@@ -47,11 +47,8 @@ export default function AiReceptionistPage() {
       breadcrumb
       graph={receptionistGraph}
       page="/ai-voice-agents/receptionist"
-      demoHeading={
-        <>
-          Book an AI receptionist demo, <span className="text-amber">by video or phone</span>
-        </>
-      }
+      demoTitle="Book an AI receptionist demo, by video or phone"
+      demoAccent="by video or phone"
     />
   );
 }

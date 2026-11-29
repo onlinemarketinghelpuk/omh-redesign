@@ -106,8 +106,9 @@ export type SolutionPageContent = {
   faq: { q: string; a: string }[];
   faqTitle?: string;
   final: {
-    eyebrow?: string;
     title: string;
+    /** The gold phrase in the closing heading, as on every other page. */
+    accent: string;
     body: string;
     cta: string;
     formNeed: string;
@@ -232,8 +233,8 @@ export const solutions: Record<string, SolutionPageContent> = {
       { q: "How should qualified lead generation be reported?", a: "Reporting should connect traffic and spend with calls, forms, and, where possible, lead quality or CRM feedback. We agree on what counts as a useful lead before campaign decisions are made." },
     ],
     final: {
-      eyebrow: "Start with Lead Quality, Not Lead Volume",
       title: "Tell Us What a Qualified Lead Looks Like for Your Business",
+      accent: "for Your Business",
       body: "Share what you are doing now, which enquiries become real opportunities, where poor-fit leads are coming from, and what your sales team needs more of. We will review the journey and recommend the clearest next step.",
       cta: "Request My Qualified Lead Review",
       formNeed: "More qualified leads",
@@ -345,6 +346,7 @@ export const solutions: Record<string, SolutionPageContent> = {
     ],
     final: {
       title: "Find the Biggest Constraint on Ecommerce Growth",
+      accent: "Ecommerce Growth",
       body: "Tell us which products matter, where sales feel inconsistent, and what your current reporting says. We will review the route from acquisition to checkout and recommend a practical starting point based on the evidence available.",
       cta: "Request an Ecommerce Growth Review",
       formNeed: "More ecommerce sales",
@@ -464,8 +466,8 @@ export const solutions: Record<string, SolutionPageContent> = {
       { q: "Can you guarantee a higher website conversion rate?", a: "No. Traffic quality, the offer, market conditions, seasonality, and implementation all affect the outcome. We can identify credible friction, improve the journey, and measure results without presenting a hypothesis as a guarantee." },
     ],
     final: {
-      eyebrow: "Start With the Real Conversion Problem",
       title: "Find Out What Is Limiting Your Website Conversion",
+      accent: "Your Website Conversion",
       body: "Share the pages that matter, the traffic they receive, and the enquiries, bookings, or purchases you want more visitors to complete. We will review the context, identify the most credible source of friction, and recommend the most useful next step.",
       cta: "Request My Website Conversion Review",
       formNeed: "Better website conversion",
@@ -580,8 +582,8 @@ export const solutions: Record<string, SolutionPageContent> = {
       { q: "How long does it take to improve local search visibility?", a: "Timing varies with competition, proximity, the current profile, website quality, review activity, and how quickly agreed improvements can be implemented. We prioritise the clearest gaps and measure progress without promising a fixed ranking date." },
     ],
     final: {
-      eyebrow: "Start With the Real Local Visibility Problem",
       title: "Find Out What Is Limiting Your Local Visibility",
+      accent: "Your Local Visibility",
       body: "Tell us which services and UK locations matter most. We will review the local search journey, look for the clearest profile, website, relevance or measurement gaps, and explain the most useful next step – whether that is Local SEO, wider SEO, website work or another route.",
       cta: "Request My Local Visibility Check",
       formNeed: "Better local visibility",
@@ -712,8 +714,8 @@ export const solutions: Record<string, SolutionPageContent> = {
       { q: "Can you work alongside our existing marketing, sales or website teams?", a: "Yes. Outsourced marketing often works best as a hybrid model. We define responsibilities and handovers early so internal staff, OMH and any retained suppliers can work towards the same priorities." },
     ],
     final: {
-      eyebrow: "Start with the Capability Gap",
       title: "See What Outsourced Marketing Support Could Look Like for Your Business",
+      accent: "for Your Business",
       body: "Tell us what your internal team already covers, which suppliers are involved and where delivery or ownership keeps breaking down. We will review the capability gap and recommend a sensible shape for outsourced marketing support.",
       cta: "Discuss an Outsourced Marketing Team",
       formNeed: "Outsourced digital marketing",

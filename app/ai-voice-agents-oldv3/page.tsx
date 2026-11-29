@@ -38,11 +38,8 @@ export default function AiVoiceAgentsOldV3Page() {
     <VoiceLanding
       runs={runs}
       page="/ai-voice-agents-oldv3"
-      demoHeading={
-        <>
-          Book a 30-minute demo, <span className="text-[#7d5c33]">by video or phone</span>
-        </>
-      }
+      demoTitle="Book a 30-minute demo, by video or phone"
+      demoAccent="by video or phone"
     />
   );
 }

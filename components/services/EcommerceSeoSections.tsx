@@ -8,7 +8,7 @@ import { CapabilityShowcase } from "@/components/services/CapabilityShowcase";
 import { ServiceBand as Band } from "@/components/services/ServiceBand";
 import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
 import { ServiceFitSection } from "@/components/services/ServiceFitSection";
-import { ServiceNextStepsCTA } from "@/components/services/ServiceNextStepsCTA";
+import { FinalCta } from "@/components/ui/FinalCta";
 import { ServiceProcessTimeline } from "@/components/services/ServiceProcessTimeline";
 import { ServiceReasonGrid } from "@/components/services/ServiceReasonGrid";
 import {
@@ -317,15 +317,9 @@ export function EcommerceSeoFAQ() {
 export function EcommerceSeoFinalCTA() {
   const f = page.final;
   return (
-    <ServiceNextStepsCTA
+    <FinalCta
       title={f.title}
       titleAccent={f.titleAccent}
-      body={f.body}
-      primary={{ label: f.primary, href: "/book-a-consultation", event: `${event}_final_cta_click` }}
-      secondary={{ label: f.secondary, event: `${event}_final_secondary_click` }}
-      phoneEvent={`${event}_phone_click`}
-      emailEvent={`${event}_email_click`}
-      steps={f.steps}
     />
   );
 }

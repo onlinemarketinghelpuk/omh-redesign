@@ -97,11 +97,8 @@ export function ClinicsPage() {
       breadcrumb
       graph={graph}
       page={path}
-      demoHeading={
-        <>
-          Book a 30-minute demo <span className="text-amber">for your clinic</span>
-        </>
-      }
+      demoTitle="Book a 30-minute demo for your clinic"
+      demoAccent="for your clinic"
     >
       <LandingExtrasScript />
       <LeadDemoScript />

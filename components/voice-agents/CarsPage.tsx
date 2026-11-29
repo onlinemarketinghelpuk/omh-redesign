@@ -93,11 +93,8 @@ export function CarsPage() {
       graph={graph}
       page={path}
       thingsToTry={["Ask about a car in stock and book a test drive.", "Book an MOT for next week.", "Ask for a finance quote and hear where it puts you through."]}
-      demoHeading={
-        <>
-          Book a 30-minute demo <span className="text-amber">for your dealership or garage</span>
-        </>
-      }
+      demoTitle="Book a 30-minute demo for your dealership or garage"
+      demoAccent="for your dealership or garage"
     >
       <LandingExtrasScript />
     </VoiceLanding>

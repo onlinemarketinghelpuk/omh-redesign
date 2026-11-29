@@ -653,15 +653,6 @@ export default async function Home2() {
       <FinalCta
         title={finalCta.headline}
         titleAccent="full-service digital marketing agency?"
-        body={finalCta.body}
-        primary={{ label: finalCta.primary.label, href: finalCta.primary.href, event: "home_final_cta_click" }}
-        secondary={{ label: finalCta.secondary.label, href: finalCta.secondary.href, event: "home_final_secondary_click" }}
-        steps={[
-          "Review your current activity",
-          "Find the clearest next step",
-          "Build a connected growth plan",
-        ]}
-        contactEvents={{ phone: "home_phone_click", email: "home_email_click" }}
       />
       <Footer />
     </div>

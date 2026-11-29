@@ -219,11 +219,6 @@ export function SeoFinalCTA() {
       id="checklist"
       title={page.cta.title}
       titleAccent={page.cta.accent}
-      body={page.cta.body}
-      primary={{ label: page.cta.submit, href: "/book-a-consultation", event: `${event}_final_cta_click` }}
-      secondary={{ ...page.cta.secondary!, event: `${event}_consultation_click` }}
-      steps={page.process!.steps.map(([title]) => title)}
-      contactEvents={{ phone: `${event}_footer_phone_click`, email: `${event}_footer_email_click` }}
     />
   );
 }

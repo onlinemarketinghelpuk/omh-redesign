@@ -242,14 +242,6 @@ export function AmazonFinalCTA() {
     <FinalCta
       title="Ready to make Amazon ad spend easier to understand?"
       titleAccent="easier to understand?"
-      body="Tell us what you sell, where you advertise, your current spend and the account problem you want to solve. We will recommend a practical next step."
-      primary={{ label: "Discuss Amazon PPC", event: "amazon_final_cta_click" }}
-      secondary={{
-        label: "Send an Account Brief",
-        href: "/contact-us",
-        event: "amazon_brief_start",
-      }}
-      contactEvents={{ phone: "amazon_phone_click", email: "amazon_email_click" }}
     />
   );
 }

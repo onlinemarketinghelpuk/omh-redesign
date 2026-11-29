@@ -90,11 +90,8 @@ export function BuildersPage() {
       breadcrumb
       graph={graph}
       page={path}
-      demoHeading={
-        <>
-          Book a 30-minute demo <span className="text-amber">for your building firm</span>
-        </>
-      }
+      demoTitle="Book a 30-minute demo for your building firm"
+      demoAccent="for your building firm"
     >
       <LandingExtrasScript />
     </VoiceLanding>

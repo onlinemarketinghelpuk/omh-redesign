@@ -5,7 +5,6 @@ import { ArrowRight } from "@/components/ui/Button";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FinalCta } from "@/components/ui/FinalCta";
 import { Eyebrow } from "@/components/ui/Proof";
-import { company } from "@/lib/content/nav";
 import { serviceLinks, type CaseStudyPageData, type OutcomePanel } from "@/lib/content/case-study-pages";
 
 // One case study, laid out as the client's PDF ("OMH-Case-Study-sub - Pages", 2 Nov 2026) in the site's colours and
@@ -510,17 +509,7 @@ export function CaseStudyPage({ study }: { study: CaseStudyPageData }) {
 
       <FinalCta
         title="Have a similar growth challenge?"
-        body="Tell us what you want to improve. We’ll review your website, SEO or Google Ads and send back practical next steps."
-        primary={{
-          label: "Get a free marketing review",
-          href: "/book-a-consultation",
-          event: "case_study_cta_click",
-        }}
-        secondary={{
-          label: company.phoneDisplay,
-          href: company.phoneHref,
-          event: "case_study_phone_click",
-        }}
+        titleAccent="growth challenge?"
       />
     </article>
   );

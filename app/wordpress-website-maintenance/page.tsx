@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { BookDemo } from "@/components/BookDemo";
 import { ServiceJsonLd } from "@/lib/schema";
 import {
   MaintenanceCapabilityGrid,
@@ -63,7 +62,6 @@ export default function WordPressWebsiteMaintenancePage() {
       />
       <MaintenanceFAQAccordion />
       <MaintenanceFinalCTA />
-      <BookDemo />
     </div>
   );
 }

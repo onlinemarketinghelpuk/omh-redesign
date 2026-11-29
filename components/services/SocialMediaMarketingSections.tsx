@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Pointer } from "@/components/Pointer";
 import { MediaFrame } from "@/components/ServiceMedia";
 import { Reveal } from "@/components/Reveal";
-import { FinalCta, type CtaAction } from "@/components/ui/FinalCta";
+import { FinalCta } from "@/components/ui/FinalCta";
 import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
 import { ServiceBand, type ServiceBandTone } from "@/components/services/ServiceBand";
 import { HighlightedText, withLinks } from "@/components/services/ServicePrimitives";
@@ -361,33 +361,14 @@ export function SocialFAQ({
 export function SocialFinalCTA({
   title = "Want your social media handled consistently?",
   titleAccent = "handled consistently?",
-  body = "Book a call at a convenient time, or speak to the team directly. We will look at what you are posting now before recommending a plan.",
-  primaryLabel = "Discuss Social Media Support",
-  secondary = {
-    label: "Request a Paid Social Quote",
-    href: "/contact-us",
-    event: "social_quote_start",
-  },
-  stepsHeading,
-  eventPrefix = "social",
 }: {
   title?: string;
   titleAccent?: string;
-  body?: string;
-  primaryLabel?: string;
-  secondary?: CtaAction;
-  stepsHeading?: string;
-  eventPrefix?: string;
 }) {
   return (
     <FinalCta
       title={title}
       titleAccent={titleAccent}
-      body={body}
-      primary={{ label: primaryLabel, event: `${eventPrefix}_final_cta_click` }}
-      secondary={secondary}
-      stepsHeading={stepsHeading}
-      contactEvents={{ phone: `${eventPrefix}_phone_click`, email: `${eventPrefix}_email_click` }}
     />
   );
 }

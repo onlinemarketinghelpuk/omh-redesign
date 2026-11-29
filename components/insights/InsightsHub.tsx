@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { ArrowRight } from "@/components/ui/Button";
-import { BookDemo } from "@/components/BookDemo";
 import { FinalCta } from "@/components/ui/FinalCta";
 import { Eyebrow } from "@/components/ui/Proof";
 import { InsightMeta } from "@/components/insights/InsightMeta";
@@ -193,11 +192,7 @@ export async function InsightsHub({ topic = "", query = "", page = 1 }: { topic?
       <FinalCta
         title="Need help applying this to your business?"
         titleAccent="applying this to your business?"
-        body="Tell us what you are working on, what is getting in the way, and how you will measure success. We will recommend a practical next step."
-        primary={{ label: "Book a Growth Consultation", event: "insights_hub_cta_click" }}
-        contactEvents={{ phone: "insights_hub_phone_click", email: "insights_hub_email_click" }}
       />
-      <BookDemo />
     </>
   );
 }

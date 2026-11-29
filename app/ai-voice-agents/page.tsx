@@ -84,11 +84,8 @@ export default function AiVoiceAgentsPage() {
       breadcrumb
       graph={graph}
       page="/ai-voice-agents"
-      demoHeading={
-        <>
-          Book an AI voice agent demo, <span className="text-amber">by video or phone</span>
-        </>
-      }
+      demoTitle="Book an AI voice agent demo, by video or phone"
+      demoAccent="by video or phone"
     />
   );
 }

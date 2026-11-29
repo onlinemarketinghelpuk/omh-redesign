@@ -2,7 +2,7 @@ import { Pointer } from "@/components/Pointer";
 import { Reveal } from "@/components/Reveal";
 import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
 import { ServiceFitSection as SharedServiceFitSection } from "@/components/services/ServiceFitSection";
-import { ServiceNextStepsCTA } from "@/components/services/ServiceNextStepsCTA";
+import { FinalCta } from "@/components/ui/FinalCta";
 import { ServiceProcessTimeline } from "@/components/services/ServiceProcessTimeline";
 import { ServiceReasonGrid } from "@/components/services/ServiceReasonGrid";
 import { PackageComparison } from "@/components/services/PackageComparison";
@@ -182,23 +182,9 @@ export function PpcFAQAccordion() {
 
 export function PpcFinalCTA() {
   return (
-    <ServiceNextStepsCTA
+    <FinalCta
       title="Need a clearer plan for Google Ads?"
       titleAccent="Google Ads?"
-      body="Tell us what you sell, where you advertise, what you spend and what a useful conversion means. As a UK Google Ads services agency, we will review your starting point and recommend a practical next step."
-      primary={{ label: "Discuss Google Ads Management", event: "ppc_final_cta_click" }}
-      secondary={{
-        label: "Send a Campaign Brief",
-        href: "/contact-us",
-        event: "ppc_form_start",
-      }}
-      phoneEvent="ppc_phone_click"
-      emailEvent="ppc_email_click"
-      steps={[
-        "Your account, website and campaign goal are reviewed by a real person.",
-        "We discuss measurement, budget, targeting, access and the appropriate package.",
-        "You receive a scoped recommendation with exclusions and next actions.",
-      ]}
     />
   );
 }

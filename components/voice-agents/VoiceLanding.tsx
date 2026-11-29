@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { BookDemo } from "@/components/BookDemo";
+import { FinalCta } from "@/components/ui/FinalCta";
 import { LandingV4Script } from "@/components/voice-agents/LandingV4Script";
 import { VoiceAgentsScript } from "@/components/voice-agents/VoiceAgentsScript";
 import { VoiceMotion } from "@/components/voice-agents/VoiceMotion";
@@ -56,7 +56,7 @@ function breadcrumbHtml(graph: object | undefined, page: string) {
 }
 
 /** `breadcrumb`: show the graph's BreadcrumbList above the hero badge (industry pages, per the October briefs). */
-export function VoiceLanding({ runs, graph, page, demoHeading, thingsToTry, breadcrumb, children }: { runs: Runs; graph?: object; page: string; demoHeading: ReactNode; thingsToTry?: readonly string[]; breadcrumb?: boolean; children?: ReactNode }) {
+export function VoiceLanding({ runs, graph, page, demoTitle, demoAccent, thingsToTry, breadcrumb, children }: { runs: Runs; graph?: object; page: string; demoTitle: string; demoAccent: string; thingsToTry?: readonly string[]; breadcrumb?: boolean; children?: ReactNode }) {
   const placed = runs.flatMap(([, keys]) => keys);
   for (const src of new Set(runs.map(([s]) => s)))
     for (const key of src.byKey.keys()) if (!placed.includes(key)) throw new Error(`${page}: section "${key}" has no place in runs`);
@@ -84,7 +84,7 @@ export function VoiceLanding({ runs, graph, page, demoHeading, thingsToTry, brea
       </div>
       <LandingV4Script />
       {/* The booking band every "Book a 30-Minute Demo" button on the page points at. */}
-      <BookDemo id="book-demo-form" heading={demoHeading} thingsToTry={thingsToTry} />
+      <FinalCta id="book-demo-form" title={demoTitle} titleAccent={demoAccent} thingsToTry={thingsToTry} />
       <VoiceAgentsScript />
       {/* Popup for any [data-reel] video card (lib/content/sample-reels.ts); idle on pages without one. */}
       <ReelPlayer />
