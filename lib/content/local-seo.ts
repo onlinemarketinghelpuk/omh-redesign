@@ -22,10 +22,10 @@ export const localSeo = {
       "You are prepared to improve the website and review process as well as the business profile.",
     ],
     notFit: [
-      "You want guaranteed first-place map or local rankings.",
-      "The business has no genuine connection to the locations it wants to target.",
-      "You want hundreds of thin location pages or low-quality directory links.",
-      "No one can approve profile, website or business-detail changes.",
+      "You want guaranteed first-place map or local rankings, which no provider can control.",
+      "The business has no genuine connection to the locations it wants to target as a real service area.",
+      "You want hundreds of thin location pages or low-quality directory links instead of useful content.",
+      "No one can approve profile, website or business-detail changes when updates are needed.",
     ],
   },
   benefits: [
@@ -75,25 +75,25 @@ export const localSeo = {
       stage: "Local foundation",
       bestFor: "A focused three-month starting scope for one business footprint.",
       price: "£450",
-      features: { hours: "10", term: "3", audit: "Included", nap: true, categories: true, keywords: "30", manager: true, meetings: "Monthly", onboarding: "24 hours", actions: true, submissions: "3", directoryReviews: "1", analytics: true, reporting: true, tracking: "20", consultancy: "1" },
+      features: { hours: "10", term: "3 months", nap: true, categories: true, keywords: "30", manager: true, meetings: "Monthly", onboarding: "24 hours", actions: true, submissions: "3", directoryReviews: "1", analytics: true, reporting: true, tracking: "20", consultancy: "1 time" },
     },
     {
       name: "SEO Shoot",
       stage: "Growing local scope",
       bestFor: "More delivery time, keyword coverage and directory work across the same published term.",
       price: "£600",
-      features: { hours: "15", term: "3", audit: "14 days", nap: true, categories: true, keywords: "50", manager: true, meetings: "Monthly", onboarding: "24 hours", actions: true, submissions: "7", directoryReviews: "2", analytics: true, reporting: true, tracking: "30", consultancy: "2" },
+      features: { hours: "15", term: "3 months", nap: true, categories: true, keywords: "50", manager: true, meetings: "Monthly", onboarding: "24 hours", actions: true, submissions: "7", directoryReviews: "2", analytics: true, reporting: true, tracking: "30", consultancy: "2 times" },
     },
     {
       name: "SEO Sapling",
       stage: "Broader local programme",
       bestFor: "The largest published allowance, keyword set and directory-submission scope.",
       price: "£700",
-      features: { hours: "20", term: "3", audit: "14 days", nap: true, categories: true, keywords: "75", manager: true, meetings: "Monthly", onboarding: "24 hours", actions: true, submissions: "10", directoryReviews: "2", analytics: true, reporting: true, tracking: "50", consultancy: "3" },
+      features: { hours: "20", term: "3 months", nap: true, categories: true, keywords: "75", manager: true, meetings: "Monthly", onboarding: "24 hours", actions: true, submissions: "10", directoryReviews: "2", analytics: true, reporting: true, tracking: "50", consultancy: "3 times" },
     },
   ],
   packageGroups: [
-    { label: "Programme", rows: [["Included hours*", "hours"], ["Contract length (months)", "term"], ["Profile and local SEO audit", "audit"], ["Account manager", "manager"], ["Meetings", "meetings"], ["Onboarding", "onboarding"], ["Consultancy", "consultancy"]] },
+    { label: "Programme", rows: [["Included hours*", "hours"], ["Contract length", "term"], ["Account manager", "manager"], ["Meetings", "meetings"], ["Onboarding", "onboarding"], ["Consultancy", "consultancy"]] },
     { label: "Local delivery", rows: [["NAP and website consistency", "nap"], ["Business Profile category updates", "categories"], ["Local keywords researched", "keywords"], ["Audit actions", "actions"], ["Directory submissions", "submissions"], ["Existing directory reviews", "directoryReviews"], ["Analytics set-up", "analytics"], ["Reporting", "reporting"], ["Keywords tracked", "tracking"]] },
   ] as const,
   notes: [
@@ -102,12 +102,6 @@ export const localSeo = {
     "*Confirm whether included hours and prices are monthly, whether unused time carries forward and whether VAT is included before publication.",
     "Advertising spend is excluded. Location content, review management, local link work, schema, maps, mobile and voice-search work may also be outside the selected package; the proposal should state the exact scope.",
     "Local positions, calls, visits, enquiries, sales and financial returns cannot be guaranteed. Results also depend on proximity, relevance, prominence, competition, website quality and platform changes.",
-  ],
-  differentiators: [
-    ["A named point of contact", "The original service page states that each package includes an account manager, with monthly meetings and onboarding listed in the package table."],
-    ["Profile and website reviewed together", "Local visibility is not treated as a profile-only task. The website, NAP consistency, categories, directories and analytics are included in the published scope table."],
-    ["Reporting included", "Analytics set-up, reporting and keyword tracking appear in all three published packages, with the tracked keyword allowance increasing by tier."],
-    ["Scope confirmed before work starts", "Some tasks fall outside the package. The proposal confirms the exact tasks, responsibilities, billing frequency and agreement terms before work begins."],
   ],
   faqs: [
     ["What makes OMH’s Local SEO service different?", "Our local SEO services review the Google Business Profile, website, business-detail consistency, directories, local keywords and reporting together rather than treating map visibility as a single isolated task. Each client has a named local SEO consultant who manages the profile, website and directory work as one connected programme."],

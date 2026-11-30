@@ -175,7 +175,7 @@ const services: Record<string, { name: string; description: string; faqs: Faqs; 
     offers: localSeo.packages.map((p) => ({
       name: p.name,
       price: p.price,
-      description: `${p.features.hours} included hours, ${p.features.keywords} local keywords researched, ${p.features.submissions} directory submissions, ${p.features.tracking} keywords tracked, NAP and Business Profile category updates, analytics set-up and reporting over a ${p.features.term}-month term.`,
+      description: `${p.features.hours} included hours, ${p.features.keywords} local keywords researched, ${p.features.submissions} directory submissions, ${p.features.tracking} keywords tracked, NAP and Business Profile category updates, analytics set-up and reporting over a ${parseInt(p.features.term)}-month term.`,
     })),
   },
   "/social-media-marketing-services": {

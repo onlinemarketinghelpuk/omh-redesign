@@ -26,6 +26,7 @@ export function PackageComparison({
   ctaHref = "/book-a-consultation",
   tableLabel = "Compare packages",
   cardCta = "Discuss this package",
+  tableCta = cardCta,
 }: {
   /** Screen-reader caption for the table. */
   caption: string;
@@ -36,8 +37,10 @@ export function PackageComparison({
   event: string;
   ctaHref?: string;
   tableLabel?: string;
-  /** Button text on the cards (copy is verbatim per page). */
+  /** Button text on the cards and in the table, one label on every screen (client, 30 Nov 2026). */
   cardCta?: string;
+  /** Table button text, when a long card label would wrap in a table cell. */
+  tableCta?: string;
 }) {
   return (
     <>
@@ -88,7 +91,7 @@ export function PackageComparison({
               <th scope="row" className="sticky left-0 z-10 bg-surface p-6 font-semibold">Next step</th>
               {packages.map((pkg) => (
                 <td key={pkg.name} className="border-l border-line p-5">
-                  <Button href={ctaHref} data-event={event} data-package={pkg.name}>Discuss package</Button>
+                  <Button href={ctaHref} data-event={event} data-package={pkg.name}>{tableCta}</Button>
                 </td>
               ))}
             </tr>
@@ -131,7 +134,7 @@ export function PackageComparison({
       </div>
 
       {notes && notes.length > 0 && (
-        <ul className="mt-8 grid gap-2 border-l-2 border-line pl-5 text-body leading-relaxed text-muted">
+        <ul className="mt-8 grid list-disc gap-2 pl-5 text-body leading-relaxed text-muted marker:text-amber">
           {notes.map((note) => <li key={note}>{note}</li>)}
         </ul>
       )}

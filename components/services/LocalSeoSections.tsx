@@ -1,3 +1,22 @@
+import type { LucideIcon } from "lucide-react";
+import {
+  ChartColumnIncreasing,
+  CircleCheck,
+  CircleX,
+  Compass,
+  Files,
+  KeyRound,
+  Map as MapIcon,
+  MapPin,
+  MapPinCheck,
+  MapPinOff,
+  PhoneCall,
+  PhoneForwarded,
+  ShieldCheck,
+  Trophy,
+  UserX,
+  Wrench,
+} from "lucide-react";
 import { Pointer } from "@/components/Pointer";
 import { Reveal } from "@/components/Reveal";
 import { FinalCta } from "@/components/ui/FinalCta";
@@ -5,19 +24,22 @@ import { MediaFrame } from "@/components/ServiceMedia";
 import { SiteTestimonials } from "@/components/Testimonials";
 import { PackageComparison } from "@/components/services/PackageComparison";
 import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
-import { ServiceFitSection as SharedServiceFitSection } from "@/components/services/ServiceFitSection";
 import { ServiceBand, type ServiceBandTone } from "@/components/services/ServiceBand";
 import { ServiceProcessTimeline } from "@/components/services/ServiceProcessTimeline";
-import { ServiceReasonGrid } from "@/components/services/ServiceReasonGrid";
+import { withLinks } from "@/components/services/ServicePrimitives";
 import { Button } from "@/components/ui/Button";
 import { CardGrid } from "@/components/ui/CardGrid";
 import { CheckList } from "@/components/ui/CheckList";
-import { NumberedList } from "@/components/ui/NumberedList";
 import { PageHero } from "@/components/ui/PageHero";
 import { ReviewProof } from "@/components/ui/Proof";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Split } from "@/components/ui/Split";
 import { localSeo as content } from "@/lib/content/local-seo";
+
+/*
+  /local-seo after the client's "Final Local SEO Layouts" brief (30 Nov 2026): headings carry no full stops, the
+  signals, fit and footprint sections have new layouts, coverage and benefits share one band, and the "Why OMH" and
+  "What we can promise" bands are gone. The page as it was is kept at /local-seo-oldv1 (LocalSeoSectionsOldv1.tsx).
+*/
 
 function Band({
   tone = "white",
@@ -48,8 +70,8 @@ export function LocalSeoHero() {
       }
       stats={[
         ["Packages from", "£450"],
-        ["Published term", "3 months"],
-        ["Published range", "10 to 20 hours*"],
+        ["Agreement term", "3 months"],
+        ["Monthly hours", "10 to 20 hours*"],
       ]}
       statsStyle="divided"
       media={
@@ -72,45 +94,126 @@ export function LocalSeoHero() {
   );
 }
 
+// Header across the top, then the six signals as numbered cards, three to a row (client: "think about a
+// different layout"; it was a sticky side header beside a ruled list).
+export function LocalSeoSignals() {
+  return (
+    <Band label="Local visibility signals">
+      <Reveal>
+        <SectionHeader
+          title="Fix the local SEO gaps that stop nearby customers finding and trusting you"
+          body="A local SEO audit identifies whether the main issue sits in the profile, website, business data, reviews or reporting."
+        />
+        <CardGrid cols={3} as="ol" className="mt-header">
+          {content.signals.map(([title, body], index) => (
+            <li key={title} className="surface-card rounded-card border border-line bg-surface p-card">
+              <h3 className="flex items-baseline gap-3 font-sans text-h4 font-semibold">
+                <span className="text-body font-semibold tabular-nums tracking-[0.14em] text-amber-deep">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                {title}
+              </h3>
+              <p className="mt-3 text-body leading-relaxed text-ink/70">{body}</p>
+            </li>
+          ))}
+        </CardGrid>
+      </Reveal>
+    </Band>
+  );
+}
+
+// Two separate cards, like the fit block on /ai-services: cream for a good fit, grey for not the right one, a
+// circled mark on each heading and one icon per line, centred on the line's first row of text.
+const fitIcons: Record<"good" | "notFit", readonly LucideIcon[]> = {
+  good: [MapPin, PhoneCall, KeyRound, Wrench],
+  notFit: [Trophy, MapPinOff, Files, UserX],
+};
+
+function FitCard({ kind, title, items }: { kind: "good" | "notFit"; title: string; items: readonly string[] }) {
+  const good = kind === "good";
+  const Mark = good ? CircleCheck : CircleX;
+  return (
+    <div className={`rounded-card border border-line p-card-lg ${good ? "bg-soft/70" : "bg-muted/8"}`}>
+      <h3 className="flex items-center gap-3 font-sans text-h3 font-semibold">
+        <Mark className={`size-7 shrink-0 ${good ? "fill-amber text-surface" : "text-muted"}`} aria-hidden />
+        {title}
+      </h3>
+      <ul className="mt-6">
+        {items.map((item, index) => {
+          const Icon = fitIcons[kind][index];
+          return (
+            <li key={item} className="flex items-start gap-4 border-b border-line py-4 text-body leading-snug last:border-b-0 last:pb-0">
+              <span className={`flex size-9 shrink-0 items-center justify-center rounded-full bg-surface ${good ? "text-amber-deep" : "text-muted"}`}>
+                <Icon className="size-4.5" aria-hidden />
+              </span>
+              <span className={`pt-1.5 ${good ? "text-ink/85" : "text-ink/70"}`}>{item}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+export function LocalSeoFit() {
+  return (
+    <Band label="Who this is for" tone="mist">
+      <Reveal>
+        <SectionHeader
+          kicker="A useful starting point"
+          title="Local SEO services work best when the market and responsibilities are clear"
+          body="Local SEO services are designed for small businesses serving real customers in defined locations. This is not a route to invented locations or guaranteed rankings."
+        />
+        <div className="mt-header grid gap-grid md:grid-cols-2">
+          <FitCard kind="good" title="A good fit" items={content.fit.good} />
+          <FitCard kind="notFit" title="Not the right engagement" items={content.fit.notFit} />
+        </div>
+      </Reveal>
+    </Band>
+  );
+}
+
+// Header on top, the two screens side by side, then a full-width photo (client reference, 30 Nov 2026). The first
+// row's columns are the two screenshots' width/height ratios, so both end on the same line uncropped (rule 5). The
+// generic "Location" stock photo is gone; the photo is anchored to its top so the faces and laptop stay in frame.
 export function LocalSeoMap() {
   return (
-    <Band label="Local search footprint" tone="mist">
+    <Band label="Local search footprint">
       <Reveal>
-        <Split ratio="5/7" align="end">
-          <SectionHeader
-            title="Your profile, website and business details should tell the same story."
-            body="We review the surfaces customers use before calling, requesting directions or visiting your website."
-          />
+        <SectionHeader
+          title="Your profile, website and business details should tell the same story"
+          body="We review the surfaces customers use before calling, requesting directions or visiting your website. The profile, local pages, directories and review signals are checked as a connected set, not separately."
+        />
+        <div className="mt-header grid gap-grid lg:grid-cols-[1.725fr_1.322fr]">
           <MediaFrame
             kind="screen"
             theme="seo"
-            ratio="16/9"
+            ratio="1647/955"
             title="Google Business Profile and local performance"
             note="Use an approved profile or reporting screen showing the business, date range and meaningful actions."
             source="/images/Services/Images on the pages/Google Business Profile and local performance local SEO.png"
             alt="Illustrative Google Business Profile performance view showing calls, direction requests, website clicks and search queries for a dated period."
+            className="min-h-0!"
           />
-        </Split>
-        <div className="mt-7 grid grid-cols-12 gap-5">
           <MediaFrame
             kind="image"
             theme="seo"
-            ratio="5/4"
+            ratio="1442/1091"
             title="Business details and directory review"
             note="Add an approved NAP and citation audit view."
             source="/images/Services/Images on the pages/Business details and directory review.png"
             alt="Illustrative business details and directory audit showing name, address and phone consistency across listings."
-            className="col-span-5 max-md:col-span-12"
+            className="min-h-0!"
           />
           <MediaFrame
             kind="image"
             theme="seo"
-            ratio="16/9"
-            title="Local visibility review"
-            note="Replace with a short profile, website and location-page walkthrough."
-            className="col-span-7 max-md:col-span-12"
-            source="/images/Services/local seo 2.jpg"
-            alt="Local search optimisation"
+            ratio="2/1"
+            title="Local search optimisation"
+            note="Replace with a local search optimisation illustration when the client supplies one."
+            source="/images/Services/Local SEO.png"
+            alt="Two people on a sofa looking at a laptop that shows a local SEO services page, one holding a notebook and pen."
+            className="lg:col-span-2 [&_img]:object-top"
           />
         </div>
       </Reveal>
@@ -118,68 +221,22 @@ export function LocalSeoMap() {
   );
 }
 
-export function LocalSeoSignals() {
-  return (
-    <Band label="Local visibility signals">
-      <Reveal>
-        <Split ratio="4/8" gap={10} sticky>
-          <SectionHeader
-            size="md"
-            kicker="Need help?"
-            title="Fix the local SEO gaps that stop nearby customers finding and trusting you."
-            body="A local SEO audit identifies whether the main issue sits in the profile, website, business data, reviews or reporting."
-          />
-          <NumberedList variant="ruled" items={content.signals} />
-        </Split>
-      </Reveal>
-    </Band>
-  );
-}
+// Coverage and benefits in one band, split by a rule (client brief, sections 05 + 06).
+const benefitIcons: readonly LucideIcon[] = [MapPinCheck, PhoneForwarded, MapIcon, ShieldCheck, Compass, ChartColumnIncreasing];
 
-export function LocalSeoFit() {
-  return (
-    <SharedServiceFitSection
-      label="Who this is for"
-      bandAccent="bg-amber"
-      intro={
-        <SectionHeader
-          kicker="A useful starting point"
-          title="Local SEO services work best when the market and responsibilities are clear."
-          body="Local SEO services are designed for small businesses serving real customers in defined locations. This is not a route to invented locations or guaranteed rankings."
-        />
-      }
-      good={content.fit.good}
-      notFit={content.fit.notFit}
-      notFitTitle="Not the right engagement"
-      tone="warm"
-    />
-  );
-}
-
-export function LocalSeoBenefits() {
-  return (
-    <ServiceReasonGrid
-      label="Local SEO benefits"
-      bandAccent="bg-amber"
-      title="How local SEO services make your business easier to find, check and contact."
-      titleAccent="easier to find, check and contact."
-      body="Traffic, leads, maps, reputation, geography and visibility are where local SEO marketing services pay off for small businesses. Here is what each one means in practice."
-      reasons={content.benefits}
-    />
-  );
-}
-
-export function LocalSeoWorkstreams() {
+export function LocalSeoCoverage() {
   return (
     <Band label="Local SEO coverage">
       <Reveal>
         <SectionHeader
-          title="What local SEO services can include."
+          title="What local SEO services can include"
           body="Your local SEO package and written proposal confirm which profile, website, directory, review and reporting tasks are included."
         />
+        {/* Each card is five subgrid rows, so every checklist starts on the same line whatever the length of the
+            text above it (client: the lists sat at four different heights). */}
         <CardGrid cols={4} className="mt-header">
           {content.workstreams.map((stream, index) => (
-            <article key={stream.title} className="surface-card rounded-card border border-line bg-surface p-card">
+            <article key={stream.title} className="surface-card row-span-5 grid grid-rows-subgrid gap-0 rounded-card border border-line bg-surface p-card">
               <span className="text-body font-semibold tracking-[0.14em] text-amber-deep">
                 {String(index + 1).padStart(2, "0")}
               </span>
@@ -190,6 +247,28 @@ export function LocalSeoWorkstreams() {
             </article>
           ))}
         </CardGrid>
+
+        <div className="mt-header border-t border-line pt-header">
+          <SectionHeader
+            title="How local SEO services make your business easier to find, check and contact"
+            accent="easier to find, check and contact"
+            body="Traffic, leads, maps, reputation, geography and visibility are where local SEO marketing services pay off for small businesses. Here is what each one means in practice."
+          />
+          <div className="mt-header grid grid-cols-2 gap-x-12 max-md:grid-cols-1">
+            {content.benefits.map(([title, body], index) => {
+              const Icon = benefitIcons[index];
+              return (
+                <article key={title} className="flex gap-4 border-t border-line py-6">
+                  <Icon className="mt-0.5 size-6 shrink-0 text-amber-deep" strokeWidth={1.75} aria-hidden />
+                  <div>
+                    <h3 className="font-sans text-h4 font-semibold">{title}</h3>
+                    <p className="mt-2.5 text-body leading-relaxed text-ink/75">{withLinks(body)}</p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
       </Reveal>
     </Band>
   );
@@ -200,7 +279,7 @@ export function LocalSeoProcess() {
     <ServiceProcessTimeline
       label="How local SEO is delivered"
       bandAccent="bg-amber"
-      title="From local SEO audit to monthly improvement."
+      title="From local SEO audit to monthly improvement"
       body="We agree the locations, access and measurement first, then work through the profile, website and local business data in priority order. Each step is documented so you can see what your local SEO consultant has done and what comes next."
       steps={content.process}
       action={{ label: "Request a local visibility review", event: "local_seo_review_click" }}
@@ -213,8 +292,8 @@ export function LocalSeoPricing() {
     <Band label="Packages" id="packages" tone="warm">
       <Reveal>
         <SectionHeader
-          title="Compare the three published local SEO packages."
-          body="Three packages across sixteen comparison points, from included hours to keywords tracked."
+          title="Compare the three published local SEO packages"
+          body="Three packages across fifteen comparison points, from included hours to keywords tracked."
         />
         <p className="mt-5 text-body leading-relaxed text-ink/65">
           The package name is not a recommendation. Your local SEO specialist will confirm billing frequency, VAT,
@@ -235,57 +314,12 @@ export function LocalSeoPricing() {
 export function LocalSeoReviews() {
   return (
     <SiteTestimonials
-      title="What customers said about working with OMH."
-      body="These eight reviews are reproduced from the original Local SEO page. They are customer comments, not evidence of a guaranteed ranking or commercial result."
+      title="What customers said about working with OMH"
+      body="Real comments from customers we’ve worked with. Individual experiences vary, and no review is a guarantee of specific rankings or results."
       eventPrefix="local_seo"
       tone="navy"
+      autoplay
     />
-  );
-}
-
-export function LocalSeoWhyOmh() {
-  return (
-    <ServiceReasonGrid
-      label="Why work with OMH"
-      tone="white"
-      bandAccent="bg-amber"
-      title="Know who is responsible and what is included in your local SEO package."
-      titleAccent="what is included"
-      body="The strongest reasons to choose a local SEO consultant are clear access, communication, scope and reporting, not vague claims about being different."
-      reasons={content.differentiators}
-    />
-  );
-}
-
-export function LocalSeoPromise() {
-  return (
-    <Band label="What we can promise" tone="mist">
-      <Reveal>
-        <Split ratio="5/7">
-          <SectionHeader
-            kicker="An honest replacement for the guarantee"
-            title="Clear local SEO work and communication, not a guaranteed Google position."
-          />
-          <div>
-            <p className="text-body leading-relaxed text-ink/72">
-              Rankings cannot be guaranteed, so no money-back claim is included here. Any future guarantee would need
-              clear, verified terms before publication.
-            </p>
-            <CheckList
-              divided
-              cols={2}
-              className="mt-7 border-t border-line pt-5"
-              items={[
-                "The agreed local SEO audit and package tasks",
-                "A named contact and scheduled communication",
-                "Reporting against the agreed measures",
-                "Clear notice when scope or access blocks work",
-              ]}
-            />
-          </div>
-        </Split>
-      </Reveal>
-    </Band>
   );
 }
 
@@ -293,7 +327,7 @@ export function LocalSeoFAQ() {
   return (
     <ServiceFaqSection
       label="Local SEO FAQ"
-      title="Questions before choosing a local SEO package."
+      title="Questions before choosing a local SEO package"
       description="Confirm locations, profile ownership, website access, exact deliverables, review responsibilities, reporting definitions and agreement terms before signing."
       items={content.faqs.map(([q, a]) => ({ q, a }))}
       group="local-seo-faq"
@@ -309,8 +343,8 @@ export function LocalSeoFAQ() {
 export function LocalSeoFinalCTA() {
   return (
     <FinalCta
-      title="Check where your local SEO needs work."
-      titleAccent="local SEO needs work."
+      title="Check where your local SEO needs work"
+      titleAccent="local SEO needs work"
     />
   );
 }

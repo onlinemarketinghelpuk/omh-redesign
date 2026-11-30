@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { ServiceJsonLd, defaultOgImages } from "@/lib/schema";
 import { RelatedServices } from "@/components/RelatedServices";
-import { ServiceCaseStudies } from "@/components/CaseStudies";
 import {
-  LocalSeoBenefits,
+  LocalSeoCoverage,
   LocalSeoFAQ,
   LocalSeoFinalCTA,
   LocalSeoFit,
@@ -11,11 +10,8 @@ import {
   LocalSeoMap,
   LocalSeoPricing,
   LocalSeoProcess,
-  LocalSeoPromise,
   LocalSeoReviews,
   LocalSeoSignals,
-  LocalSeoWhyOmh,
-  LocalSeoWorkstreams,
 } from "@/components/services/LocalSeoSections";
 
 export const metadata: Metadata = {
@@ -26,27 +22,21 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://onlinemarketinghelp.co.uk/local-seo" },
 };
 
+// Section order from the client's "Final Local SEO Layouts" brief (30 Nov 2026). The previous page is at
+// /local-seo-oldv1 (noindex).
 export default function LocalSeoPage() {
   return (
     <div className="service-page service-page-local-seo">
       <ServiceJsonLd path="/local-seo" />
       <LocalSeoHero />
-      <LocalSeoMap />
-      <LocalSeoWorkstreams />
-      <LocalSeoFit />
       <LocalSeoSignals />
-      <LocalSeoBenefits />
+      <LocalSeoFit />
+      <LocalSeoMap />
+      <LocalSeoCoverage />
       <LocalSeoProcess />
       <LocalSeoPricing />
-      <LocalSeoWhyOmh />
-      <ServiceCaseStudies
-        serviceId="seo"
-        title="See local SEO services in action"
-        body="How local SEO services, business-profile work, website improvements and measurement came together for small businesses working in defined service areas."
-        limit={3}
-      />
       <LocalSeoReviews />
-      <LocalSeoPromise />
+      <LocalSeoFAQ />
       <RelatedServices
         eventPrefix="local_seo"
         title="Useful services connected to local SEO"
@@ -57,7 +47,6 @@ export default function LocalSeoPage() {
           { title: "Website Design", href: "/website-designs", body: "Give local landing pages and service pages a structure customers can actually act on." },
         ]}
       />
-      <LocalSeoFAQ />
       <LocalSeoFinalCTA />
     </div>
   );

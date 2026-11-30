@@ -1,6 +1,6 @@
 import Image from "@/components/ui/SiteImage";
 import Link from "next/link";
-import { BadgeCheck, Quote, Star, TrendingUp } from "lucide-react";
+import { BadgeCheck, Quote, TrendingUp } from "lucide-react";
 import type { ReactNode } from "react";
 import { caseStudies } from "@/lib/content/case-studies";
 import { siteTestimonials } from "@/lib/content/testimonials";
@@ -36,13 +36,13 @@ export const REVIEW_PROOF = "47 Reviews Across Trustpilot & Google";
 // publishing a wrong number.
 const serviceProof = {
   seo: { study: ["fine-dining", "Organic-traffic increase"], review: ["Paige Dalby", "It’s given me some great direction"] },
-  "google-ads": { study: ["car-showroom", "Conversion-value increase"], review: ["Tania Smyths", "Really grateful for the support with our ads on google"] },
+  "google-ads": { study: ["car-showroom", "Conversion-value increase"], review: ["Tania Smyths", "Really grateful for the support with our ads on Google"] },
   amazon: { fact: "36 specialists in one UK team", review: ["Gary Smart", "Good listeners and certainly in my case delivering exactly what I wanted"] },
   wordpress: { study: ["bar", "Reservation increase"], review: ["Natasha Kendle", "The process was so easy and Sarah was fantastic in presenting me with ideas"] },
-  maintenance: { fact: "Est. 2019 · Companies House no. 12328533", review: ["Ricky Catt", "didn’t try to over exaggerate the work that needed done"] },
+  maintenance: { fact: "Est. 2019 · Companies House no. 12328533", review: ["Ricky Catt", "didn’t try to exaggerate the work that needed doing"] },
   shopify: { study: ["clothing-business", "Purchase-conversion increase"], review: ["Kiera Taylor-Elton", "Great to work with a company that aren’t so pushy on the sales front"] },
   "ecommerce-seo": { study: ["clothing-business", "Organic-traffic increase"], review: ["Ricky Catt", "she was so polite and professional"] },
-  "social-media": { fact: "13 services under one roof", review: ["Karl Weller", "Now with Online Marketing Helps support I can put my feet up and relax"] },
+  "social-media": { fact: "13 services under one roof", review: ["Karl Weller", "Now with Online Marketing Help’s support I can put my feet up and relax"] },
   "paid-social": { fact: "100% UK business focus", review: ["Natasha Kendle", "FB paid ads and I am really happy with the results"] },
 } satisfies Record<string, { study?: [slug: string, resultLabel: string]; fact?: string; review: [name: string, excerpt: string] }>;
 
@@ -64,6 +64,24 @@ function resolveProof(id: ServiceProofId) {
   return { study, fact: "fact" in proof ? proof.fact : undefined, review: { name, excerpt } };
 }
 
+// The two review platforms' own marks in their brand colours (client, 30 Nov 2026: "add real logo"), in place of a
+// generic star. Brand colours are the one exception to the token-only palette.
+function ReviewLogos() {
+  return (
+    <span className="flex shrink-0 items-center gap-1" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="size-4">
+        <path fill="#00B67A" d="M12 1.5l2.56 7.88h8.28l-6.7 4.86 2.56 7.88L12 17.25l-6.7 4.87 2.56-7.88-6.7-4.86h8.28z" />
+      </svg>
+      <svg viewBox="0 0 24 24" className="size-4">
+        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" />
+        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+      </svg>
+    </span>
+  );
+}
+
 const pill = "inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-2 font-sans text-[16px] font-semibold text-ink";
 
 export function ReviewProof({ heading, serviceId, className = "" }: { heading: string; serviceId: ServiceProofId; className?: string }) {
@@ -73,7 +91,7 @@ export function ReviewProof({ heading, serviceId, className = "" }: { heading: s
       <p className="mb-3.5 text-[14px] font-semibold uppercase tracking-[0.14em] text-muted">{heading}</p>
       <ul className="flex flex-wrap items-center gap-2.5">
         <li className={pill}>
-          <Star className="size-4 shrink-0 fill-amber text-amber" aria-hidden="true" />
+          <ReviewLogos />
           {REVIEW_PROOF}
         </li>
         {study && CASE_STUDIES_LIVE && (
@@ -92,7 +110,7 @@ export function ReviewProof({ heading, serviceId, className = "" }: { heading: s
         )}
         <li className="basis-full">
           <blockquote className="flex items-start gap-2.5 text-body leading-relaxed text-ink/75">
-            <Quote className="mt-1.5 size-4 shrink-0 fill-amber/30 text-amber" aria-hidden="true" />
+            <Quote className="mt-1.5 size-4 shrink-0 rotate-180 fill-amber/30 text-amber" aria-hidden="true" />
             <span>
               “{review.excerpt}” <cite className="font-semibold not-italic text-ink">— {review.name}</cite>, published review
             </span>

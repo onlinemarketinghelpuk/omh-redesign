@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useState, type KeyboardEvent } from "react";
+import { Pause, Play } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { ServiceBand, type ServiceBandLabel, type ServiceBandTone } from "@/components/services/ServiceBand";
 import { siteTestimonials } from "@/lib/content/testimonials";
@@ -23,6 +24,7 @@ export function ServiceTestimonials({
   tone = "navy",
   accent = "bg-amber",
   labelStyle = "rule",
+  autoplay = false,
 }: {
   testimonials: readonly Testimonial[];
   title: string;
@@ -32,11 +34,24 @@ export function ServiceTestimonials({
   tone?: ServiceBandTone;
   accent?: string;
   labelStyle?: ServiceBandLabel;
+  /** Moves to the next review every few seconds (client, 30 Nov 2026, Local SEO). Pauses on hover and focus, has
+      a pause button, and never runs for reduced motion. */
+  autoplay?: boolean;
 }) {
   const [current, setCurrent] = useState(0);
+  const [playing, setPlaying] = useState(autoplay);
+  const [held, setHeld] = useState(false);
   const headingId = useId();
   const dark = tone === "navy" || tone === "dark";
   const count = testimonials.length;
+  const rotating = playing && !held;
+
+  // A timeout per slide, so a manual move restarts the wait instead of jumping again straight away.
+  useEffect(() => {
+    if (!rotating || count < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setTimeout(() => setCurrent((index) => (index + 1) % count), 6000);
+    return () => clearTimeout(timer);
+  }, [rotating, current, count]);
 
   if (count === 0) return null;
 
@@ -73,6 +88,12 @@ export function ServiceTestimonials({
           aria-label={`${label}: ${count} testimonials`}
           tabIndex={0}
           onKeyDown={onKeyDown}
+          onMouseEnter={() => setHeld(true)}
+          onMouseLeave={() => setHeld(false)}
+          onFocus={() => setHeld(true)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setHeld(false);
+          }}
           className="grid grid-cols-12 gap-x-12 gap-y-10 outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-4 max-wide:block"
         >
           {/* Band label straight into the heading, like every other band: a second eyebrow here repeated it. Site
@@ -99,7 +120,18 @@ export function ServiceTestimonials({
               >
                 <span aria-hidden>→</span>
               </button>
-              <p className={`ml-2 text-[18px] font-semibold tabular-nums ${secondary}`} aria-live="polite">
+              {autoplay && (
+                <button
+                  type="button"
+                  onClick={() => setPlaying((value) => !value)}
+                  aria-label={playing ? "Pause automatic testimonial rotation" : "Start automatic testimonial rotation"}
+                  data-event={`${eventPrefix}_testimonial_${playing ? "pause" : "play"}`}
+                  className={`flex size-11 items-center justify-center rounded-full border transition-colors ${dark ? "border-oninverse/20 text-oninverse hover:border-oninverse/55 hover:bg-oninverse/10" : "border-line text-ink hover:border-teal hover:text-amber-deep"}`}
+                >
+                  {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
+                </button>
+              )}
+              <p className={`ml-2 text-[18px] font-semibold tabular-nums ${secondary}`} aria-live={rotating ? "off" : "polite"}>
                 {String(current + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
               </p>
             </div>
@@ -165,6 +197,7 @@ export function SiteTestimonials({
   tone = "navy",
   accent,
   labelStyle,
+  autoplay,
 }: {
   label?: string;
   eventPrefix: string;
@@ -173,6 +206,7 @@ export function SiteTestimonials({
   tone?: ServiceBandTone;
   accent?: string;
   labelStyle?: ServiceBandLabel;
+  autoplay?: boolean;
 }) {
   return (
     <ServiceTestimonials
@@ -184,6 +218,7 @@ export function SiteTestimonials({
       tone={tone}
       accent={accent}
       labelStyle={labelStyle}
+      autoplay={autoplay}
     />
   );
 }

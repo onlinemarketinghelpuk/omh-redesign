@@ -155,6 +155,7 @@ export function MaintenancePricingPackages() {
           notes={content.pricingNotes}
           event="maintenance_package_select"
           cardCta="Discuss this maintenance package"
+          tableCta="Discuss package"
         />
       </div>
     </Band>

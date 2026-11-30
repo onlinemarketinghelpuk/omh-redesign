@@ -51,7 +51,8 @@ export function RelatedServices({
                   <span className="text-[18px] font-semibold tabular-nums tracking-[0.12em] text-amber">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-5 flex items-start gap-2 font-sans text-h4 font-semibold transition-colors group-hover:text-amber-deep">
+                  <h3 className="mt-5 flex items-start justify-between gap-2 font-sans text-h4 font-semibold transition-colors group-hover:text-amber-deep">
+                    {/* Arrow pinned to the card edge, so one-line and two-line titles put it in the same place. */}
                     <span>{link.title}</span>
                     <ArrowRight className="mt-1 size-4 shrink-0 transition-transform duration-500 group-hover:translate-x-1" />
                   </h3>
