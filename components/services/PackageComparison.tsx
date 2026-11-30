@@ -25,7 +25,7 @@ export function PackageComparison({
   event,
   ctaHref = "/book-a-consultation",
   tableLabel = "Compare packages",
-  cardCta = "Discuss this package",
+  cardCta = "Discuss package",
   tableCta = cardCta,
 }: {
   /** Screen-reader caption for the table. */
@@ -37,7 +37,7 @@ export function PackageComparison({
   event: string;
   ctaHref?: string;
   tableLabel?: string;
-  /** Button text on the cards and in the table, one label on every screen (client, 30 Nov 2026). */
+  /** Button text on the cards and in the table, one label on every screen: "Discuss package" (client, 30 Nov 2026). */
   cardCta?: string;
   /** Table button text, when a long card label would wrap in a table cell. */
   tableCta?: string;

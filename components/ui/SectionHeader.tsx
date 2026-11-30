@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { headingAccents } from "@/lib/content/heading-accents";
 
 /* The section header: optional small-caps kicker, the h2 with an accented phrase, and a description stacked
    underneath (design rules 4 and 22). One component for every band; `ServiceSectionIntro` in
@@ -6,10 +7,11 @@ import type { ReactNode } from "react";
 
 export function HighlightedText({
   text,
-  highlight,
+  highlight = headingAccents[text],
   highlightClassName = "text-amber-deep",
 }: {
   text: string;
+  /** The accented phrase; defaults to the site-wide list in lib/content/heading-accents.ts. */
   highlight?: string;
   highlightClassName?: string;
 }) {

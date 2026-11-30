@@ -126,7 +126,7 @@ export function SeoAffordable() {
       <Reveal>
         <Split ratio="7/5">
           <div>
-            <h2 className="font-sans text-h2 font-semibold text-balance">{a.title}</h2>
+            <h2 className="font-sans text-h2 font-semibold text-balance"><HighlightedText text={a.title} /></h2>
             {a.paragraphs.map((paragraph) => <p key={paragraph} className="mt-5 text-body leading-relaxed text-oninverse/72">{paragraph}</p>)}
           </div>
           <dl className="grid content-end gap-5 sm:max-lg:grid-cols-2">

@@ -4,6 +4,7 @@ import { GeneralContactForm } from "@/components/forms/GeneralContactForm";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Proof";
 import { company } from "@/lib/content/nav";
+import { HighlightedText } from "@/components/ui/SectionHeader";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -66,7 +67,7 @@ export default function ContactUsPage() {
       <section className="bg-surface">
         <div className="container-omh section-md grid gap-12 lg:grid-cols-12 lg:gap-x-14">
           <div className="lg:col-span-7">
-            <h2 className="font-sans text-h2 font-semibold">Send us a message</h2>
+            <h2 className="font-sans text-h2 font-semibold"><HighlightedText text="Send us a message" /></h2>
             <p className="mb-8 mt-4 text-body leading-relaxed text-ink/75">Tell us what it&apos;s about and how to reach you.</p>
             <GeneralContactForm />
           </div>
@@ -74,7 +75,7 @@ export default function ContactUsPage() {
           <aside className="grid content-start gap-6 lg:col-span-5">
             <div className="rounded-card bg-inverse p-8 text-oninverse max-sm:p-6">
               <p className="eyebrow text-oninverse/70">Planning your growth?</p>
-              <h2 className="mt-4 font-sans text-h3 font-semibold">Book a Growth Consultation instead</h2>
+              <h2 className="mt-4 font-sans text-h3 font-semibold"><HighlightedText text="Book a Growth Consultation instead" /></h2>
               <p className="mt-4 text-body leading-relaxed text-oninverse/75">
                 For advice on your website, ads or SEO, book a free 30-minute consultation and we&apos;ll come back
                 with a practical recommendation.

@@ -8,6 +8,7 @@ import { FinalCta } from "@/components/ui/FinalCta";
 import { Eyebrow } from "@/components/ui/Proof";
 import { Split } from "@/components/ui/Split";
 import { faqPage } from "@/lib/content/faq-page";
+import { HighlightedText } from "@/components/ui/SectionHeader";
 
 function slug(heading: string) {
   return heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -75,7 +76,7 @@ export function FaqGroups() {
             <Reveal>
               <Split ratio="4/8" sticky>
                 <h2 className="font-sans text-h2 font-semibold text-balance">
-                  {group.heading}
+                  <HighlightedText text={group.heading} />
                 </h2>
                 <div>
                   <Accordion
@@ -106,7 +107,7 @@ function FaqMediaBreak() {
         <Split ratio="5/7" align="center">
           <div>
             <h2 className="font-sans text-h2 font-semibold text-balance">
-              Rather see it than read it?
+              <HighlightedText text="Rather see it than read it?" />
             </h2>
             <p className="mt-6 text-body leading-relaxed text-oninverse/70">
               A walkthrough of a project from first consultation to launch, and the reporting that
@@ -133,7 +134,7 @@ export function FaqPricingLink() {
         <Split ratio="7/5" align="center">
           <div>
             <h2 className="font-sans text-h2 font-semibold">
-              Prefer to see the numbers before you ask?
+              <HighlightedText text="Prefer to see the numbers before you ask?" />
             </h2>
             <p className="mt-5 text-body leading-relaxed text-ink/75">
               Every package and price we quote is published in full, service by service.

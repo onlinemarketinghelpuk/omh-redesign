@@ -17,6 +17,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Split } from "@/components/ui/Split";
 import { amazonPpc as content } from "@/lib/content/amazon-ppc";
 import { CASE_STUDIES_LIVE } from "@/lib/flags";
+import { HighlightedText } from "@/components/ui/SectionHeader";
 
 type Package = (typeof content.packages)[number];
 
@@ -93,7 +94,7 @@ export function AmazonCampaignMap() {
     <SectionShell label="Advertising formats" dark>
       <Reveal>
         <div>
-          <h2 className="font-sans text-h2 font-semibold">The Amazon PPC campaign types we manage</h2>
+          <h2 className="font-sans text-h2 font-semibold"><HighlightedText text="The Amazon PPC campaign types we manage" /></h2>
           <p className="mt-4 text-body leading-snug text-oninverse/85">A campaign mix shaped around the shopper journey.</p>
           <p className="mt-5 text-body leading-relaxed text-oninverse/65">Four Amazon advertising formats. Availability and suitability depend on account eligibility, catalogue, brand registration, creative and budget.</p>
         </div>
@@ -125,7 +126,7 @@ export function AmazonProcess() {
       <Reveal>
         <Split ratio="4/8" gap={10}>
           <div>
-            <h2 className="font-sans text-h2 font-semibold">How our Amazon PPC management works</h2>
+            <h2 className="font-sans text-h2 font-semibold"><HighlightedText text="How our Amazon PPC management works" /></h2>
             <p className="mt-4 text-body leading-snug text-ink/85">From catalogue context to controlled optimisation.</p>
             <p className="mt-5 text-body leading-relaxed text-ink/70">Each stage should end with a decision, not another page of unexplained metrics.</p>
           </div>
@@ -171,7 +172,7 @@ function PackageCard({ pkg, index }: { pkg: Package; index: number }) {
           ))}
         </div>
       </details>
-      <div className="p-6"><Button href="/book-a-consultation" className="w-full justify-center" data-event="amazon_package_select" data-package={pkg.name}>Discuss this package</Button></div>
+      <div className="p-6"><Button href="/book-a-consultation" className="w-full justify-center" data-event="amazon_package_select" data-package={pkg.name}>Discuss package</Button></div>
     </article>
   );
 }
@@ -182,7 +183,7 @@ export function AmazonPricing() {
       <div className="container-omh section-md" data-event="amazon_pricing_view">
         <Reveal>
           <div>
-            <div><Eyebrow>Published Amazon PPC packages</Eyebrow><h2 className="mt-6 font-sans text-h2 font-semibold">Amazon PPC management packages and pricing</h2><p className="mt-4 text-body leading-snug text-ink/85">Four tiers with the detail available on demand.</p></div>
+            <div><Eyebrow>Published Amazon PPC packages</Eyebrow><h2 className="mt-6 font-sans text-h2 font-semibold"><HighlightedText text="Amazon PPC management packages and pricing" /></h2><p className="mt-4 text-body leading-snug text-ink/85">Four tiers with the detail available on demand.</p></div>
             <p className="mt-5 text-body leading-relaxed text-ink/70">Core figures stay visible; full inclusions expand inside each card, keeping the page easier to scan without dropping the original package content.</p>
           </div>
           <CardGrid cols={4} className="mt-header">
@@ -205,7 +206,7 @@ export function AmazonProofGuide() {
         <div className="grid grid-cols-12 items-center gap-x-12 gap-y-10 max-lg:block">
           <div className="col-span-5 max-lg:mb-9">
             <p className="text-[14px] font-semibold uppercase tracking-[0.15em] text-amber-deep">Before increasing spend</p>
-            <h2 className="mt-5 font-sans text-h2 font-semibold">Use a real account story, with the measurement explained.</h2>
+            <h2 className="mt-5 font-sans text-h2 font-semibold"><HighlightedText text="Use a real account story, with the measurement explained." /></h2>
             <p className="mt-5 text-body leading-relaxed text-oninverse/68">Every Amazon example we share states the products, date range, spend, attribution window and commercial context, so the result can be read in proportion.</p>
             <ul className="mt-7 grid gap-3 border-t border-oninverse/12 pt-5 text-body text-oninverse/72">
               {["Starting account and catalogue context", "Campaign and listing work completed", "Spend and comparison period", "Verified outcome with metric definitions"].map((item) => <li key={item} className="flex gap-3"><Check className="mt-0.5 size-4 shrink-0 text-amber-deep" />{item}</li>)}

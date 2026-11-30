@@ -21,6 +21,7 @@ import { Pointer } from "@/components/Pointer";
 import { Reveal } from "@/components/Reveal";
 import { FinalCta } from "@/components/ui/FinalCta";
 import { MediaFrame } from "@/components/ServiceMedia";
+import { MediaCarousel, type MediaSlide } from "@/components/ui/MediaCarousel";
 import { SiteTestimonials } from "@/components/Testimonials";
 import { PackageComparison } from "@/components/services/PackageComparison";
 import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
@@ -37,7 +38,7 @@ import { localSeo as content } from "@/lib/content/local-seo";
 
 /*
   /local-seo after the client's "Final Local SEO Layouts" brief (30 Nov 2026): headings carry no full stops, the
-  signals, fit and footprint sections have new layouts, coverage and benefits share one band, and the "Why OMH" and
+  signals and fit sections have new layouts, the footprint images are a slider, every heading has an accent phrase, coverage and benefits share one band, and the "Why OMH" and
   "What we can promise" bands are gone. The page as it was is kept at /local-seo-oldv1 (LocalSeoSectionsOldv1.tsx).
 */
 
@@ -102,6 +103,7 @@ export function LocalSeoSignals() {
       <Reveal>
         <SectionHeader
           title="Fix the local SEO gaps that stop nearby customers finding and trusting you"
+          accent="finding and trusting you"
           body="A local SEO audit identifies whether the main issue sits in the profile, website, business data, reviews or reporting."
         />
         <CardGrid cols={3} as="ol" className="mt-header">
@@ -162,6 +164,7 @@ export function LocalSeoFit() {
         <SectionHeader
           kicker="A useful starting point"
           title="Local SEO services work best when the market and responsibilities are clear"
+          accent="market and responsibilities are clear"
           body="Local SEO services are designed for small businesses serving real customers in defined locations. This is not a route to invented locations or guaranteed rankings."
         />
         <div className="mt-header grid gap-grid md:grid-cols-2">
@@ -173,48 +176,43 @@ export function LocalSeoFit() {
   );
 }
 
-// Header on top, the two screens side by side, then a full-width photo (client reference, 30 Nov 2026). The first
-// row's columns are the two screenshots' width/height ratios, so both end on the same line uncropped (rule 5). The
-// generic "Location" stock photo is gone; the photo is anchored to its top so the faces and laptop stay in frame.
+// Header on top, then the three images in a slider with a caption card each (client, 30 Nov 2026: the image grid
+// did not look professional). Screenshots are shown whole; the photo fills its frame from the top.
+const footprintSlides: readonly MediaSlide[] = [
+  {
+    src: "/images/Services/Images on the pages/Google Business Profile and local performance local SEO.png",
+    alt: "Illustrative Google Business Profile performance view showing calls, direction requests, website clicks and search queries for a dated period.",
+    title: "Google Business Profile performance",
+    caption: "Views, searches, direction requests, phone calls and website clicks from the profile.",
+    fit: "contain",
+  },
+  {
+    src: "/images/Services/Images on the pages/Business details and directory review.png",
+    alt: "Illustrative business details and directory audit showing name, address and phone consistency across listings.",
+    title: "Business details and directory audit",
+    caption: "Name, address and phone consistency across Google, Bing, Facebook, Yelp, Yellow Pages and TripAdvisor.",
+    fit: "contain",
+  },
+  {
+    src: "/images/Services/Local SEO.png",
+    alt: "Two people on a sofa looking at a laptop that shows a local SEO services page, one holding a notebook and pen.",
+    title: "Local search optimisation",
+    caption: "Profile, local pages, directories and reviews worked on as one programme.",
+    fit: "cover",
+  },
+];
+
 export function LocalSeoMap() {
   return (
     <Band label="Local search footprint">
       <Reveal>
         <SectionHeader
           title="Your profile, website and business details should tell the same story"
-          body="We review the surfaces customers use before calling, requesting directions or visiting your website. The profile, local pages, directories and review signals are checked as a connected set, not separately."
+          accent="tell the same story"
+          body="We check the places customers look before they call or visit: your profile, local pages, directories and reviews, as one connected set."
         />
-        <div className="mt-header grid gap-grid lg:grid-cols-[1.725fr_1.322fr]">
-          <MediaFrame
-            kind="screen"
-            theme="seo"
-            ratio="1647/955"
-            title="Google Business Profile and local performance"
-            note="Use an approved profile or reporting screen showing the business, date range and meaningful actions."
-            source="/images/Services/Images on the pages/Google Business Profile and local performance local SEO.png"
-            alt="Illustrative Google Business Profile performance view showing calls, direction requests, website clicks and search queries for a dated period."
-            className="min-h-0!"
-          />
-          <MediaFrame
-            kind="image"
-            theme="seo"
-            ratio="1442/1091"
-            title="Business details and directory review"
-            note="Add an approved NAP and citation audit view."
-            source="/images/Services/Images on the pages/Business details and directory review.png"
-            alt="Illustrative business details and directory audit showing name, address and phone consistency across listings."
-            className="min-h-0!"
-          />
-          <MediaFrame
-            kind="image"
-            theme="seo"
-            ratio="2/1"
-            title="Local search optimisation"
-            note="Replace with a local search optimisation illustration when the client supplies one."
-            source="/images/Services/Local SEO.png"
-            alt="Two people on a sofa looking at a laptop that shows a local SEO services page, one holding a notebook and pen."
-            className="lg:col-span-2 [&_img]:object-top"
-          />
+        <div className="mt-header">
+          <MediaCarousel slides={footprintSlides} label="Local search footprint images" eventPrefix="local_seo" />
         </div>
       </Reveal>
     </Band>
@@ -230,6 +228,7 @@ export function LocalSeoCoverage() {
       <Reveal>
         <SectionHeader
           title="What local SEO services can include"
+          accent="can include"
           body="Your local SEO package and written proposal confirm which profile, website, directory, review and reporting tasks are included."
         />
         {/* Each card is five subgrid rows, so every checklist starts on the same line whatever the length of the
@@ -280,6 +279,7 @@ export function LocalSeoProcess() {
       label="How local SEO is delivered"
       bandAccent="bg-amber"
       title="From local SEO audit to monthly improvement"
+      titleAccent="monthly improvement"
       body="We agree the locations, access and measurement first, then work through the profile, website and local business data in priority order. Each step is documented so you can see what your local SEO consultant has done and what comes next."
       steps={content.process}
       action={{ label: "Request a local visibility review", event: "local_seo_review_click" }}
@@ -293,6 +293,7 @@ export function LocalSeoPricing() {
       <Reveal>
         <SectionHeader
           title="Compare the three published local SEO packages"
+          accent="local SEO packages"
           body="Three packages across fifteen comparison points, from included hours to keywords tracked."
         />
         <p className="mt-5 text-body leading-relaxed text-ink/65">
@@ -315,6 +316,7 @@ export function LocalSeoReviews() {
   return (
     <SiteTestimonials
       title="What customers said about working with OMH"
+      titleAccent="working with OMH"
       body="Real comments from customers we’ve worked with. Individual experiences vary, and no review is a guarantee of specific rankings or results."
       eventPrefix="local_seo"
       tone="navy"
@@ -328,6 +330,7 @@ export function LocalSeoFAQ() {
     <ServiceFaqSection
       label="Local SEO FAQ"
       title="Questions before choosing a local SEO package"
+      titleAccent="local SEO package"
       description="Confirm locations, profile ownership, website access, exact deliverables, review responsibilities, reporting definitions and agreement terms before signing."
       items={content.faqs.map(([q, a]) => ({ q, a }))}
       group="local-seo-faq"

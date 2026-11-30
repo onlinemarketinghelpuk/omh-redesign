@@ -8,6 +8,7 @@ import { Eyebrow } from "@/components/ui/Proof";
 import Link from "next/link";
 import { ArchiveRow } from "@/components/insights/ArchiveRow";
 import type { InsightIndexEntry, InsightTopic } from "@/lib/content/insights-types";
+import { HighlightedText } from "@/components/ui/SectionHeader";
 
 // The archive filters as you type. The server still renders the first paint from
 // the URL, so a shared or crawled /insights?q=... is correct without JavaScript;
@@ -147,7 +148,7 @@ export function InsightsArchive({
         <div className="flex items-end justify-between gap-10 max-lg:block">
           <div>
             <Eyebrow>{activeTopic || cleanQuery ? "Filtered archive" : "All insights"}</Eyebrow>
-            <h2 className="mt-5 font-sans text-h2 font-semibold">{heading}</h2>
+            <h2 className="mt-5 font-sans text-h2 font-semibold"><HighlightedText text={heading ?? ""} /></h2>
             <p className="mt-3 text-body text-muted">
               Showing {resultStart} to {resultEnd} of {filtered.length}{" "}
               {filtered.length === 1 ? "article" : "articles"}

@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useId, useState, type KeyboardEvent } from "react";
-import { Pause, Play } from "lucide-react";
+import { Quote } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { ServiceBand, type ServiceBandLabel, type ServiceBandTone } from "@/components/services/ServiceBand";
+import { HighlightedText } from "@/components/ui/SectionHeader";
 import { siteTestimonials } from "@/lib/content/testimonials";
 
 export type Testimonial = {
@@ -18,6 +19,7 @@ export type Testimonial = {
 export function ServiceTestimonials({
   testimonials,
   title,
+  titleAccent,
   body,
   label = "Customer reviews",
   eventPrefix,
@@ -28,23 +30,25 @@ export function ServiceTestimonials({
 }: {
   testimonials: readonly Testimonial[];
   title: string;
+  /** Phrase of the title shown in the accent colour, as on every other section heading. */
+  titleAccent?: string;
   body: string;
   label?: string;
   eventPrefix: string;
   tone?: ServiceBandTone;
   accent?: string;
   labelStyle?: ServiceBandLabel;
-  /** Moves to the next review every few seconds (client, 30 Nov 2026, Local SEO). Pauses on hover and focus, has
-      a pause button, and never runs for reduced motion. */
+  /** Moves to the next review every few seconds (client, 30 Nov 2026, Local SEO). It keeps moving under the mouse
+      and has no pause button (client); it only holds while a keyboard user is inside it, and never runs for
+      reduced motion. */
   autoplay?: boolean;
 }) {
   const [current, setCurrent] = useState(0);
-  const [playing, setPlaying] = useState(autoplay);
   const [held, setHeld] = useState(false);
   const headingId = useId();
   const dark = tone === "navy" || tone === "dark";
   const count = testimonials.length;
-  const rotating = playing && !held;
+  const rotating = autoplay && !held;
 
   // A timeout per slide, so a manual move restarts the wait instead of jumping again straight away.
   useEffect(() => {
@@ -88,9 +92,10 @@ export function ServiceTestimonials({
           aria-label={`${label}: ${count} testimonials`}
           tabIndex={0}
           onKeyDown={onKeyDown}
-          onMouseEnter={() => setHeld(true)}
-          onMouseLeave={() => setHeld(false)}
-          onFocus={() => setHeld(true)}
+          onFocus={(event) => {
+            // Keyboard focus only: a mouse click on an arrow must not stop the rotation.
+            if (event.target.matches(":focus-visible")) setHeld(true);
+          }}
           onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) setHeld(false);
           }}
@@ -99,7 +104,7 @@ export function ServiceTestimonials({
           {/* Band label straight into the heading, like every other band: a second eyebrow here repeated it. Site
               accent only (client, 15 Nov 2026): the blue eyebrow, quote mark and dot were pre-monochrome leftovers. */}
           <div className="col-span-4 max-wide:mb-stack">
-            <h2 id={headingId} className="font-sans text-h2 font-semibold">{title}</h2>
+            <h2 id={headingId} className="font-sans text-h2 font-semibold"><HighlightedText text={title} highlight={titleAccent} highlightClassName="text-amber" /></h2>
             <p className={`mt-5 text-body leading-relaxed ${secondary}`}>{body}</p>
             <div className="mt-8 flex items-center gap-3">
               <button
@@ -120,17 +125,6 @@ export function ServiceTestimonials({
               >
                 <span aria-hidden>→</span>
               </button>
-              {autoplay && (
-                <button
-                  type="button"
-                  onClick={() => setPlaying((value) => !value)}
-                  aria-label={playing ? "Pause automatic testimonial rotation" : "Start automatic testimonial rotation"}
-                  data-event={`${eventPrefix}_testimonial_${playing ? "pause" : "play"}`}
-                  className={`flex size-11 items-center justify-center rounded-full border transition-colors ${dark ? "border-oninverse/20 text-oninverse hover:border-oninverse/55 hover:bg-oninverse/10" : "border-line text-ink hover:border-teal hover:text-amber-deep"}`}
-                >
-                  {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
-                </button>
-              )}
               <p className={`ml-2 text-[18px] font-semibold tabular-nums ${secondary}`} aria-live={rotating ? "off" : "polite"}>
                 {String(current + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
               </p>
@@ -149,7 +143,7 @@ export function ServiceTestimonials({
                     aria-hidden={index === current ? undefined : true}
                     className={`flex w-full shrink-0 flex-col rounded-card border p-[clamp(24px,3vw,36px)] ${dark ? "border-oninverse/12 bg-oninverse/[0.04]" : "border-line bg-surface"}`}
                   >
-                    <span className="font-body text-[40px] leading-none text-amber" aria-hidden>“</span>
+                    <Quote className="size-12 rotate-180 fill-amber text-amber" aria-hidden />
                     {/* Slides share the tallest quote's height; auto margins centre shorter quotes
                         instead of leaving a gap above the attribution. */}
                     <blockquote className={`my-auto py-3 font-body text-[clamp(19px,1.3vw,22px)] leading-[1.42] ${dark ? "text-oninverse/88" : "text-ink/88"}`}>{testimonialItem.quote}</blockquote>
@@ -193,6 +187,7 @@ export function SiteTestimonials({
   label,
   eventPrefix,
   title = "What customers said about working with OMH.",
+  titleAccent,
   body = "Eight client reviews published on the original OMH service pages. They are customer comments, not evidence of a guaranteed result.",
   tone = "navy",
   accent,
@@ -202,6 +197,7 @@ export function SiteTestimonials({
   label?: string;
   eventPrefix: string;
   title?: string;
+  titleAccent?: string;
   body?: string;
   tone?: ServiceBandTone;
   accent?: string;
@@ -213,6 +209,7 @@ export function SiteTestimonials({
       testimonials={siteTestimonials}
       label={label}
       title={title}
+      titleAccent={titleAccent}
       body={body}
       eventPrefix={eventPrefix}
       tone={tone}

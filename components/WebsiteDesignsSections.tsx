@@ -143,7 +143,7 @@ export function WebsiteDesignsPage() {
 
       <ServiceBand label={page.statEyebrow} tone="white" accent={ACCENT} labelStyle={LABEL}>
         <Split ratio="5/7" from="lg" align="center">
-          <h2 className="font-sans text-h2 font-semibold text-balance">{page.statHeading}</h2>
+          <h2 className="font-sans text-h2 font-semibold text-balance"><HighlightedText text={page.statHeading} /></h2>
           <div>
             {page.intro.map((paragraph) => (
               <p key={paragraph} className="mt-5 text-body leading-relaxed text-ink/75 first:mt-0">
@@ -162,7 +162,7 @@ export function WebsiteDesignsPage() {
         labelStyle={LABEL}
       >
         <Split ratio="6/6" from="lg" align="end">
-          <h2 className="font-sans text-h2 font-semibold text-balance">{page.help.heading}</h2>
+          <h2 className="font-sans text-h2 font-semibold text-balance"><HighlightedText text={page.help.heading} /></h2>
           <p className="text-body leading-relaxed text-ink/75">{page.help.intro}</p>
         </Split>
         <ul className="mt-10 grid grid-cols-4 gap-4 max-lg:grid-cols-2 max-sm:grid-cols-1">
@@ -215,7 +215,7 @@ export function WebsiteDesignsPage() {
 
       <ServiceBand label={page.gallery.eyebrow} tone="mist" accent={ACCENT} labelStyle={LABEL}>
         <h2 className="font-sans text-h2 font-semibold text-balance">
-          {page.gallery.heading}
+          <HighlightedText text={page.gallery.heading} />
         </h2>
         <p className="mt-4 hidden text-body text-muted pointer-fine:block">Hover over a design to scroll through the page.</p>
         <p className="mt-4 hidden text-body text-muted pointer-coarse:block">Tap a design to scroll through the page.</p>
@@ -272,7 +272,7 @@ export function WebsiteDesignsPage() {
       <ServiceBand label={page.pricing.eyebrow} tone="warm" accent={ACCENT} labelStyle={LABEL}>
         <Split ratio="5/6">
           <h2 className="font-sans text-h2 font-semibold text-balance">
-            {page.pricing.heading}
+            <HighlightedText text={page.pricing.heading} />
           </h2>
           <div>
             {page.pricing.body.map((paragraph) => (
@@ -308,7 +308,7 @@ export function WebsiteDesignsPage() {
       <ServiceBand label={page.caseStudies.eyebrow} tone="white" accent={ACCENT} labelStyle={LABEL}>
         <div className="flex items-end justify-between gap-10 max-lg:block">
           <h2 className="font-sans text-h2 font-semibold text-balance">
-            {page.caseStudies.heading}
+            <HighlightedText text={page.caseStudies.heading} />
           </h2>
           <div className="shrink-0 max-lg:mt-5">
             <TextLink href="/case-studies" data-event="website_designs_all_case_studies_click">View all case studies</TextLink>
@@ -357,7 +357,7 @@ export function WebsiteDesignsPage() {
       <ServiceBand label={page.contact.eyebrow} tone="navy" accent={ACCENT} labelStyle={LABEL}>
         <Split ratio="6/5" align="center">
           <div>
-            <h2 className="font-sans text-h2 font-semibold text-balance">{page.contact.heading}</h2>
+            <h2 className="font-sans text-h2 font-semibold text-balance"><HighlightedText text={page.contact.heading} /></h2>
             <p className="mt-5 text-body leading-relaxed text-oninverse/70">{page.contact.body}</p>
             <div className="mt-8 flex flex-wrap gap-3.5 max-sm:flex-col">
               <Button href="/book-a-consultation" data-event="website_designs_booking_click">
@@ -400,7 +400,7 @@ export function WebsiteDesignsPage() {
             <GuaranteeBadge />
           </div>
           <div className="p-10 max-sm:p-6 lg:col-span-7">
-            <h2 className="font-sans text-h2 font-semibold text-balance">{page.guarantee.heading}</h2>
+            <h2 className="font-sans text-h2 font-semibold text-balance"><HighlightedText text={page.guarantee.heading} /></h2>
             <p className="mt-5 text-body leading-relaxed text-ink/75">{page.guarantee.body[0]}</p>
             <ul className="mt-7 grid gap-3">
               {page.guarantee.points.map(([title, body]) => (

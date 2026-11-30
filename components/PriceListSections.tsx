@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Check, Minus, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { priceList, type PriceCell, type PriceTable } from "@/lib/content/price-list";
+import { HighlightedText } from "@/components/ui/SectionHeader";
 
 const groups = [
   { id: "websites", title: "Websites & maintenance", description: "Build a website, launch a store or look after the site you have.", services: ["wordpress", "Shopify", "maintenence", "website-designs"] },
@@ -121,7 +122,7 @@ export function PriceTables({ voicePricingHtml }: { voicePricingHtml: string }) 
         <div className="min-w-0 space-y-12">
           {groups.map(group => (
             <section key={group.id} id={group.id} aria-labelledby={`${group.id}-heading`} className="scroll-mt-28">
-              <h2 id={`${group.id}-heading`} className="font-sans text-h3 font-semibold text-ink">{group.title}</h2>
+              <h2 id={`${group.id}-heading`} className="font-sans text-h3 font-semibold text-ink"><HighlightedText text={group.title} /></h2>
               <p className="mt-2 text-body text-muted">{group.description}</p>
               <div className="mt-6 border-t border-line">
                 {group.services.map(id => {
@@ -176,7 +177,7 @@ export function PriceListFinalCta() {
     <section className="bg-warm">
       <div className="container-omh section-md flex items-center justify-between gap-8 max-md:flex-col max-md:items-start">
         <div>
-          <h2 className="font-sans text-h3 font-semibold">Need help choosing a service?</h2>
+          <h2 className="font-sans text-h3 font-semibold"><HighlightedText text="Need help choosing a service?" /></h2>
           <p className="mt-4 text-body leading-relaxed text-ink/75">Tell us what you want to achieve. We’ll explain the options and costs in a free 30-minute consultation.</p>
         </div>
         <Button href="/book-a-consultation" data-event="pricing_final_cta_click">Book a free consultation</Button>

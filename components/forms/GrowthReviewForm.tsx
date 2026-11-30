@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Field } from "@/components/ui/Field";
 import { whatsapp } from "@/lib/content/whatsapp";
 import { Honeypot, sendEnquiry } from "@/lib/send-enquiry";
+import { HighlightedText } from "@/components/ui/SectionHeader";
 
 const cardCls = "rounded-card border border-line bg-surface p-8 shadow-[0_36px_90px_-42px_rgb(0_0_0/0.48)] max-sm:p-6";
 
@@ -16,7 +17,7 @@ export function GrowthReviewForm() {
   if (sent) {
     return (
       <div className={cardCls} role="status">
-        <h2 className="font-sans text-h3 font-semibold">Thanks, that&apos;s with us.</h2>
+        <h2 className="font-sans text-h3 font-semibold"><HighlightedText text="Thanks, that's with us." /></h2>
         <p className="mt-3 text-body leading-relaxed text-ink/75">
           A real person will review your current activity and come back with the clearest next step. If it&apos;s
           urgent, message us on WhatsApp:{" "}
@@ -46,7 +47,7 @@ export function GrowthReviewForm() {
       className={cardCls}
     >
       <p className="text-[14px] font-semibold uppercase tracking-[0.16em] text-amber-deep">Free growth review</p>
-      <h2 className="mt-3 font-sans text-h3 font-semibold">Book your free review</h2>
+      <h2 className="mt-3 font-sans text-h3 font-semibold"><HighlightedText text="Book your free review" /></h2>
       <p className="mt-2 text-body text-ink/70">Four boxes. Takes 30 seconds.</p>
 
       <div className="mt-6 grid gap-5">

@@ -12,6 +12,7 @@ import { withLinks } from "@/components/services/ServicePrimitives";
 import { navLabels } from "@/lib/content/nav";
 import { solutionOrder, solutions, type SolutionPageContent } from "@/lib/content/solutions";
 import { CASE_STUDIES_LIVE } from "@/lib/flags";
+import { HighlightedText } from "@/components/ui/SectionHeader";
 
 function SolutionHero({ content }: { content: SolutionPageContent }) {
   return (
@@ -63,7 +64,7 @@ function DefinitionSection({ content }: { content: SolutionPageContent }) {
         <Reveal>
           <div>
             <Eyebrow>The basics</Eyebrow>
-            <h2 className="mt-6 font-sans text-h2 font-semibold text-balance">{definition.title}</h2>
+            <h2 className="mt-6 font-sans text-h2 font-semibold text-balance"><HighlightedText text={definition.title} /></h2>
             <div className="mt-5 space-y-5">
               {definition.body.split("\n\n").map((paragraph) => (
                 <p key={paragraph} className="text-body leading-relaxed text-ink/85">
@@ -119,7 +120,7 @@ function ProblemSection({ content }: { content: SolutionPageContent }) {
           <div className="grid grid-cols-12 gap-x-[clamp(40px,7vw,104px)] gap-y-10 max-wide:block">
             <div className="col-span-5 wide:sticky wide:top-28 wide:self-start max-wide:mb-10">
               <Eyebrow>{content.problem.eyebrow}</Eyebrow>
-              <h2 className="mt-6 font-sans text-h2 font-semibold text-balance">{content.problem.title}</h2>
+              <h2 className="mt-6 font-sans text-h2 font-semibold text-balance"><HighlightedText text={content.problem.title} /></h2>
               <p className="mt-6 text-body leading-relaxed text-ink/70">{content.problem.intro}</p>
             </div>
             <div className="col-span-7 border-t border-line">
@@ -149,7 +150,7 @@ function ComparisonSection({ content }: { content: SolutionPageContent }) {
       <div className="container-omh section-md">
         <Reveal>
           <Eyebrow>{comparison.eyebrow}</Eyebrow>
-          <h2 className="mt-6 font-sans text-h2 font-semibold text-balance">{comparison.title}</h2>
+          <h2 className="mt-6 font-sans text-h2 font-semibold text-balance"><HighlightedText text={comparison.title} /></h2>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 sm:max-lg:[&>:last-child:nth-child(odd)]:col-span-2">
             {comparison.options.map((option) => (
               <div key={option.label} className="rounded-card border border-line bg-surface p-8 max-sm:p-6">
@@ -175,7 +176,7 @@ function OutcomesSection({ content }: { content: SolutionPageContent }) {
         <Reveal>
           <div>
             <Eyebrow light>What better looks like</Eyebrow>
-            <h2 className="mt-6 font-sans text-h2 font-semibold text-balance">{content.outcomes.title}</h2>
+            <h2 className="mt-6 font-sans text-h2 font-semibold text-balance"><HighlightedText text={content.outcomes.title} /></h2>
             <p className="mt-5 text-body leading-relaxed text-oninverse/65">{content.outcomes.intro}</p>
           </div>
           <div
@@ -227,7 +228,7 @@ function MediaSection({ content }: { content: SolutionPageContent }) {
           <div className="grid grid-cols-12 items-end gap-x-12 gap-y-8 max-lg:block">
             <div className="col-span-5 max-lg:mb-9">
               <Eyebrow>{content.media.eyebrow}</Eyebrow>
-              <h2 className="mt-6 font-sans text-h2 font-semibold text-balance">{content.media.title}</h2>
+              <h2 className="mt-6 font-sans text-h2 font-semibold text-balance"><HighlightedText text={content.media.title} /></h2>
               <p className="mt-5 text-body leading-relaxed text-ink/68">{content.media.body}</p>
               {content.media.journey && (
                 <ol className="mt-8 flex flex-wrap items-center gap-2">
@@ -267,7 +268,7 @@ function ApproachSection({ content }: { content: SolutionPageContent }) {
           <div className="grid grid-cols-12 gap-x-12 gap-y-12 max-wide:block">
             <div className="col-span-4 max-wide:mb-10">
               <Eyebrow>A clear first move</Eyebrow>
-              <h2 className="mt-6 font-sans text-h2 font-semibold text-balance">{content.approach.title}</h2>
+              <h2 className="mt-6 font-sans text-h2 font-semibold text-balance"><HighlightedText text={content.approach.title} /></h2>
               <p className="mt-5 text-body leading-relaxed text-ink/68">{content.approach.intro}</p>
             </div>
             <ol className="col-span-8 border-t border-line">
@@ -294,7 +295,7 @@ function ServicesSection({ content }: { content: SolutionPageContent }) {
           <div>
             <div>
               <Eyebrow>Connected services</Eyebrow>
-              <h2 className="mt-6 font-sans text-h2 font-semibold text-balance">{content.services.title}</h2>
+              <h2 className="mt-6 font-sans text-h2 font-semibold text-balance"><HighlightedText text={content.services.title} /></h2>
             </div>
             <p className="mt-5 text-body leading-relaxed text-ink/68">{withLinks(content.services.intro)}</p>
           </div>
@@ -330,7 +331,7 @@ function FitSection({ content }: { content: SolutionPageContent }) {
           <div className="grid grid-cols-12 gap-x-12 gap-y-9 max-wide:block">
             <div className="col-span-4 max-wide:mb-9">
               <Eyebrow>Fit matters</Eyebrow>
-              <h2 className="mt-6 font-sans text-h2 font-semibold text-balance">{content.fit.title}</h2>
+              <h2 className="mt-6 font-sans text-h2 font-semibold text-balance"><HighlightedText text={content.fit.title} /></h2>
               <p className="mt-5 text-body leading-relaxed text-ink/68">{content.fit.intro ?? "A useful first conversation should establish this honestly, before anyone proposes a programme."}</p>
             </div>
             <div className="col-span-8 grid grid-cols-2 overflow-hidden rounded-card border border-line bg-surface max-md:grid-cols-1">
@@ -363,7 +364,7 @@ function ProofSection({ content }: { content: SolutionPageContent }) {
           <div className="grid grid-cols-[1fr_1.1fr] items-end gap-16 max-lg:grid-cols-1 max-lg:gap-8">
             <div>
               <Eyebrow>Relevant proof</Eyebrow>
-              <h2 className="mt-6 font-sans text-[clamp(34px,3.8vw,52px)] font-semibold leading-[1.08] text-balance">{content.proof.title}</h2>
+              <h2 className="mt-6 font-sans text-[clamp(34px,3.8vw,52px)] font-semibold leading-[1.08] text-balance"><HighlightedText text={content.proof.title} /></h2>
             </div>
             <div>
               <p className="text-body leading-relaxed text-ink/68">{content.proof.body}</p>
@@ -392,7 +393,7 @@ function FaqAndNext({ content }: { content: SolutionPageContent }) {
           <div className="grid grid-cols-12 gap-x-14 gap-y-12 max-wide:block">
             <div className="col-span-4 max-wide:mb-10">
               <Eyebrow>Questions before you enquire</Eyebrow>
-              <h2 className="mt-6 font-sans text-h2 font-semibold text-balance">{content.faqTitle ?? "Straight answers"}</h2>
+              <h2 className="mt-6 font-sans text-h2 font-semibold text-balance"><HighlightedText text={content.faqTitle ?? "Straight answers"} /></h2>
               <p className="mt-5 text-body leading-relaxed text-ink/68">If the right answer depends on your circumstances, we say so.</p>
             </div>
             <div className="col-span-8"><Accordion items={content.faq} group={`${content.slug}-faq`} /></div>

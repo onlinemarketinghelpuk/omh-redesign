@@ -7,6 +7,7 @@ import { Eyebrow } from "@/components/ui/Proof";
 import { CardGrid } from "@/components/ui/CardGrid";
 import { Split } from "@/components/ui/Split";
 import { warranty } from "@/lib/content/warranty";
+import { HighlightedText } from "@/components/ui/SectionHeader";
 
 export function WarrantyHero() {
   const [lead] = warranty.intro;
@@ -78,7 +79,7 @@ export function WarrantyCoverage() {
         <Split ratio="5/7" sticky>
           <div>
             <h2 className="font-sans text-h2 font-semibold text-balance">
-              The warranty covers the following aspects
+              <HighlightedText text="The warranty covers the following aspects" />
             </h2>
               <MediaFrame
                 kind="screen"
@@ -114,7 +115,7 @@ export function WarrantyPricing() {
     <ServiceBand label="Warranty pricing" tone="navy" accent="bg-amber" labelStyle="underline">
       <Reveal>
         <h2 className="font-sans text-h2 font-semibold text-balance">
-          Choose the term that fits how you use your website
+          <HighlightedText text="Choose the term that fits how you use your website" />
         </h2>
         <CardGrid cols={3} className="mt-header">
           {warranty.pricing.map((plan, index) => (
@@ -165,7 +166,7 @@ export function WarrantyGuarantee() {
             <div>
               <Eyebrow>Guarantee</Eyebrow>
               <h2 className="mt-6 font-sans text-h2 font-semibold text-balance">
-                {warranty.guarantee.heading}
+                <HighlightedText text={warranty.guarantee.heading} />
               </h2>
               <p className="mt-6 text-lead leading-relaxed text-ink/75">
                 {warranty.guarantee.body}

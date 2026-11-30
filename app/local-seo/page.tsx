@@ -40,6 +40,7 @@ export default function LocalSeoPage() {
       <RelatedServices
         eventPrefix="local_seo"
         title="Useful services connected to local SEO"
+        titleAccent="connected to local SEO"
         body="Local SEO services often depend on wider SEO work, clearer website pages and content that answers location-specific customer questions."
         links={[
           { title: "Search Engine Optimisation", href: "/seo-services", body: "Connect local SEO services with the wider technical, content and authority programme." },

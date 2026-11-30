@@ -1,6 +1,7 @@
 import Image from "@/components/ui/SiteImage";
 import { Reveal } from "@/components/Reveal";
 import { ServiceBand } from "@/components/services/ServiceBand";
+import { HighlightedText } from "@/components/ui/SectionHeader";
 
 // Global media primitives shared by service pages and future landing pages.
 
@@ -48,7 +49,7 @@ export function WordPressVisualStory() {
   return (
     <ServiceBand label="WordPress build story" tone="mist">
       <Reveal>
-        <h2 className="font-sans text-h2 font-semibold text-balance">See the thinking, the build and the editable result.</h2>
+        <h2 className="font-sans text-h2 font-semibold text-balance"><HighlightedText text="See the thinking, the build and the editable result." /></h2>
         <p className="mt-6 text-body leading-relaxed text-ink/70">From the first wireframe to a live, editable website: the same process behind every WordPress build we deliver.</p>
         <div className="mt-11 grid gap-6 md:grid-cols-[0.987fr_1.778fr]">
           <MediaFrame kind="image" theme="wordpress" ratio="1366/1384" title="WordPress dashboard" note="" source="/images/Services/wordpress development 1.jpg" alt="A WordPress dashboard open on a desktop monitor, with site stats and recent comments." className="min-h-0!" />
@@ -71,7 +72,7 @@ export function ShopifyStorefrontShowcase() {
           <div>
             <div>
               <p className="text-[14px] font-semibold uppercase tracking-[0.16em] text-amber-deep">Storefront showcase</p>
-              <h2 className="mt-5 font-sans text-h2 font-semibold">Let products and buying journeys do more of the explaining.</h2>
+              <h2 className="mt-5 font-sans text-h2 font-semibold"><HighlightedText text="Let products and buying journeys do more of the explaining." /></h2>
             </div>
             <p className="mt-5 text-body leading-relaxed text-oninverse/68">From product discovery through to a completed checkout: every step of the storefront built to convert.</p>
           </div>
@@ -97,7 +98,7 @@ export function MaintenanceControlRoom() {
           <div className="grid grid-cols-12 gap-x-10 gap-y-8 max-lg:block">
             <div className="col-span-4 max-lg:mb-9">
               <p className="text-[14px] font-semibold uppercase tracking-[0.16em] text-amber">Maintenance control room</p>
-              <h2 className="mt-5 font-sans text-h2 font-semibold">Show the WordPress maintenance and support work that normally happens quietly.</h2>
+              <h2 className="mt-5 font-sans text-h2 font-semibold"><HighlightedText text="Show the WordPress maintenance and support work that normally happens quietly." /></h2>
               <p className="mt-5 text-body leading-relaxed text-oninverse/65">Uptime monitoring, update logs and a monthly report you can actually read: the ongoing care that keeps a site reliable.</p>
               <div className="mt-8 grid gap-3 text-body">
                 {["Uptime and fault alerts", "Updates and backup checks", "Monthly work summary"].map((label) => <div key={label} className="flex items-center gap-3 rounded-lg border border-oninverse/10 bg-oninverse/[0.035] px-4 py-3"><span className="size-2 rounded-full bg-amber shadow-[0_0_14px_rgb(var(--accent-rgb)/.65)]" />{label}</div>)}
@@ -123,7 +124,7 @@ export function PpcCampaignStudio() {
           <div className="grid grid-cols-12 items-center gap-x-12 gap-y-9 max-lg:block">
             <div className="col-span-6 max-lg:mb-9">
               <p className="text-[14px] font-semibold uppercase tracking-[0.17em] text-amber-deep">Campaign studio</p>
-              <h2 className="mt-5 font-sans text-[clamp(34px,27px+2vw,52px)] font-semibold leading-[1.02]">Watch how a search becomes a measured action.</h2>
+              <h2 className="mt-5 font-sans text-[clamp(34px,27px+2vw,52px)] font-semibold leading-[1.02]"><HighlightedText text="Watch how a search becomes a measured action." /></h2>
               <p className="mt-6 text-body leading-relaxed text-oninverse/66">From the initial campaign structure through search-term review to the landing page it drives traffic to.</p>
               <div className="mt-8 flex flex-wrap gap-2.5">
                 {['Search intent', 'Ad message', 'Landing page', 'Conversion'].map((label, index) => <span key={label} className="rounded-full border border-amber/40 px-3 py-2 text-body font-semibold text-oninverse"><b className="mr-2 text-amber-deep">0{index + 1}</b>{label}</span>)}
@@ -148,7 +149,7 @@ export function AmazonMarketplaceWorkbench() {
           <div className="grid grid-cols-12 items-end gap-x-12 gap-y-9 max-lg:block">
             <div className="col-span-5 max-lg:mb-9">
               <p className="text-[14px] font-semibold uppercase tracking-[0.17em] text-amber-deep">Marketplace workbench</p>
-              <h2 className="mt-5 font-sans text-[clamp(34px,27px+2vw,52px)] font-semibold leading-[1.02]">See the listing, campaign and search term together.</h2>
+              <h2 className="mt-5 font-sans text-[clamp(34px,27px+2vw,52px)] font-semibold leading-[1.02]"><HighlightedText text="See the listing, campaign and search term together." /></h2>
               <p className="mt-6 text-body leading-relaxed text-oninverse/68">Catalogue, campaign and listing performance reviewed together, because on Amazon they can’t be managed apart.</p>
             </div>
             <MediaFrame kind="image" theme="amazon" ratio="16/10" title="Amazon campaign walkthrough" note="Add a concise, anonymised account and optimisation review." className="col-span-7" source="/images/Services/Amazon PPC.png" alt="Amazon advertising campaign planning" />
@@ -179,7 +180,7 @@ export function SeoSearchLandscape() {
           <div className="grid grid-cols-12 items-end gap-x-12 gap-y-9 max-lg:block">
             <div className="col-span-5 max-lg:mb-9">
               <p className="text-[14px] font-semibold uppercase tracking-[0.17em] text-amber-deep">Search landscape</p>
-              <h2 className="mt-5 font-sans text-[clamp(34px,27px+2vw,52px)] font-semibold leading-[1.02]">Make the route from search to useful page visible.</h2>
+              <h2 className="mt-5 font-sans text-[clamp(34px,27px+2vw,52px)] font-semibold leading-[1.02]"><HighlightedText text="Make the route from search to useful page visible." /></h2>
               <p className="mt-6 text-body leading-relaxed text-ink/68">How a site is crawled, how it performs in search, and how its content is structured: three views of the same picture.</p>
             </div>
             <MediaFrame kind="screen" theme="seo" ratio="16/10" title="Organic search performance view" note="Use an anonymised Search Console or reporting screen with dates and metric definitions." source="/images/Services/SEO 2.jpg" alt="A search results page open on a tablet, the view a customer sees before they choose a page." className="col-span-7" />

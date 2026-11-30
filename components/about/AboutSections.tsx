@@ -8,6 +8,7 @@ import { Eyebrow } from "@/components/ui/Proof";
 import { ShowMore } from "@/components/ui/ShowMore";
 import { Split } from "@/components/ui/Split";
 import { about } from "@/lib/content/about";
+import { HighlightedText } from "@/components/ui/SectionHeader";
 
 /*
   About page. Copy is verbatim from the live site; the structure alternates
@@ -138,7 +139,7 @@ export function AboutStory() {
             <div>
               <Eyebrow>Our story</Eyebrow>
               <h2 className="mt-6 font-sans text-h2 font-semibold text-balance">
-                Built after struggling to find a transparent agency.
+                <HighlightedText text="Built after struggling to find a transparent agency." />
               </h2>
               <div className="mt-7 grid gap-5">
                 {rest.map((paragraph) => (
@@ -216,7 +217,7 @@ export function AboutSustainability() {
             <div>
               <Eyebrow>{about.sustainability.label}</Eyebrow>
               <h2 className="mt-6 font-sans text-h2 font-semibold text-balance">
-                {about.sustainability.title}
+                <HighlightedText text={about.sustainability.title} />
               </h2>
             </div>
             <div>
