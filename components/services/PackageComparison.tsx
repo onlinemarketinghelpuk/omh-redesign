@@ -88,9 +88,10 @@ export function PackageComparison({
               </Fragment>
             ))}
             <tr>
-              <th scope="row" className="sticky left-0 z-10 bg-surface p-6 font-semibold">Next step</th>
+              {/* Buttons only: no visible row label and no column lines in this row (client, 1 Dec 2026). */}
+              <th scope="row" className="sticky left-0 z-10 bg-surface p-6"><span className="sr-only">Next step</span></th>
               {packages.map((pkg) => (
-                <td key={pkg.name} className="border-l border-line p-5">
+                <td key={pkg.name} className="p-5">
                   <Button href={ctaHref} data-event={event} data-package={pkg.name}>{tableCta}</Button>
                 </td>
               ))}

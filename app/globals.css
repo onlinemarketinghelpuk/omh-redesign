@@ -24,6 +24,9 @@
   sits on it — those stay dark and light in both themes.
 */
 :root {
+  /* Status green for "a good fit" marks (bg-ok / text-ok), the same one the voice and AI pages set on .va-page;
+     defined here so other pages can use it (Local SEO fit card, client 1 Dec 2026). */
+  --va-ok: #1c6446;
   /* Site accent (client, 29 Oct 2026): one brown, #7d5c33, replaces the tan (25 Oct) and the gold.
      TO REVERT, swap these five values back to the TAN or OLD gold ones noted beside each. */
   --accent: #7d5c33;        /* TAN #d2b48c, OLD #d79a37 */
@@ -147,6 +150,7 @@
    luminance; OLD ink #e9ebf0, muted #99a3b2, line #2c333e, warm #0f1319, surface #161b23,
    soft #1c222c, soft-dark #2b333f, inverse #080b10, oninverse #f4f6f8. */
 :root[data-theme="dark"] {
+  --va-ok: #8ed3ae;
   --color-ink: #ebebeb;
   --color-muted: #a2a2a2;
   --color-line: #333333;

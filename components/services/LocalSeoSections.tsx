@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import {
   ChartColumnIncreasing,
-  CircleCheck,
+  Check,
   CircleX,
   Compass,
   Files,
@@ -125,7 +125,8 @@ export function LocalSeoSignals() {
 }
 
 // Two separate cards, like the fit block on /ai-services: cream for a good fit, grey for not the right one, a
-// circled mark on each heading and one icon per line, centred on the line's first row of text.
+// circled mark on each heading (green for a good fit, as on /ai-services) and one icon per line, centred on the
+// line's first row of text.
 const fitIcons: Record<"good" | "notFit", readonly LucideIcon[]> = {
   good: [MapPin, PhoneCall, KeyRound, Wrench],
   notFit: [Trophy, MapPinOff, Files, UserX],
@@ -133,11 +134,16 @@ const fitIcons: Record<"good" | "notFit", readonly LucideIcon[]> = {
 
 function FitCard({ kind, title, items }: { kind: "good" | "notFit"; title: string; items: readonly string[] }) {
   const good = kind === "good";
-  const Mark = good ? CircleCheck : CircleX;
   return (
     <div className={`rounded-card border border-line p-card-lg ${good ? "bg-soft/70" : "bg-muted/8"}`}>
       <h3 className="flex items-center gap-3 font-sans text-h3 font-semibold">
-        <Mark className={`size-7 shrink-0 ${good ? "fill-amber text-surface" : "text-muted"}`} aria-hidden />
+        {good ? (
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ok text-surface" aria-hidden>
+            <Check className="size-5" strokeWidth={2.5} />
+          </span>
+        ) : (
+          <CircleX className="size-10 shrink-0 text-muted" strokeWidth={1.5} aria-hidden />
+        )}
         {title}
       </h3>
       <ul className="mt-6">
@@ -248,7 +254,13 @@ export function LocalSeoCoverage() {
         </CardGrid>
 
         <div className="mt-header border-t border-line pt-header">
+          {/* The sub-section's own label, centred with its heading and description (client, 1 Dec 2026). */}
+          <p className="eyebrow mb-label flex items-center justify-center gap-4 text-muted">
+            <span aria-hidden className="h-0.5 w-7 shrink-0 bg-amber" />
+            Local SEO benefits
+          </p>
           <SectionHeader
+            align="center"
             title="How local SEO services make your business easier to find, check and contact"
             accent="easier to find, check and contact"
             body="Traffic, leads, maps, reputation, geography and visibility are where local SEO marketing services pay off for small businesses. Here is what each one means in practice."
