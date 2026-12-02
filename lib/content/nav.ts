@@ -36,8 +36,8 @@ const serviceColumns: NavColumn[] = [
   {
     heading: "Organic Growth",
     links: [
-      { label: "Local SEO", href: "/local-seo", ready: true },
       { label: "SEO Services", href: "/seo-services", ready: true },
+      { label: "Local SEO", href: "/local-seo", ready: true },
       // Hidden 18 Nov 2026, back in the menus 22 Nov 2026 (client).
       { label: "Ecommerce SEO", href: "/ecommerce-seo-services", ready: true },
     ],
@@ -47,7 +47,7 @@ const serviceColumns: NavColumn[] = [
     links: [
       { label: "Facebook Marketing", href: "/facebook-marketing-agency", ready: true },
       { label: "Instagram Marketing", href: "/instagram-marketing-agency", ready: true },
-      { label: "Social Media Management", href: "/social-media-marketing-services", ready: true },
+      { label: "Social Media Marketing", href: "/social-media-marketing-services", ready: true },
     ],
   },
 ];
