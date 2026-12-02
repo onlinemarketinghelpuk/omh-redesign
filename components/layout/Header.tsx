@@ -11,8 +11,8 @@ import { Button } from "@/components/ui/Button";
 import type { SearchEntry } from "@/lib/content/search-index";
 import { primaryNav, columnLinks, type NavItem, type NavLink } from "@/lib/content/nav";
 
-// The Vercel-preview "Case Studies" link (lib/flags.ts) makes a seventh top-level item, which pushed the CTA past the
-// container at 1024, 1420 and 1440px. Tighten the spacing only then, so the six-item production header doesn't move.
+// The "Case Studies" link (2 Dec 2026) made a seventh top-level item, which pushed the CTA past the container at 1024,
+// 1420 and 1440px. Seven or more items tighten the spacing; a six-item menu keeps the original spacing.
 const crowded = primaryNav.length > 6;
 
 function Chevron({ className = "" }: { className?: string }) {

@@ -3,9 +3,6 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Self-hosted on the VPS: bundle a minimal server into .next/standalone.
   output: "standalone",
-  // Baked in at build time, so client components (the header menu) read it too: Vercel builds set VERCEL=1 and preview
-  // the anonymised case studies; the VPS build never does (lib/flags.ts).
-  env: { CASE_STUDIES_PREVIEW: process.env.VERCEL === "1" ? "1" : "" },
   // Pages revalidate hourly (the Sanity fetches). Next's default expire of a year made every HTML response say
   // "stale-while-revalidate" for a year, and Chrome honours that: it showed a saved page from before the last
   // deploy, whose CSS no longer exists, so the page loaded unstyled. Expiring with the revalidate drops it.
