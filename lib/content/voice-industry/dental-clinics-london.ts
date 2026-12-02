@@ -235,7 +235,7 @@ export const markup = String.raw`
   </g>
 </svg>
         <div class="absolute -bottom-6 left-3 w-[min(300px,80%)] rounded-[18px] border border-line bg-surface p-4 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.55)] sm:-left-6">
-          <p class="flex items-center justify-between text-[12.5px] font-semibold text-muted"><span class="flex items-center gap-1.5"><span class="live-dot" aria-hidden="true"></span>Incoming, 020 7946 0321</span><span class="tnum">Tue 19:42</span></p>
+          <p class="flex items-center justify-between text-[12.5px] font-semibold text-muted"><span class="flex items-center gap-1.5"><span class="live-dot" aria-hidden="true"></span>Incoming call</span><span class="tnum">Tue 19:42</span></p>
           <p class="mt-2 text-[15px] leading-snug">&ldquo;Hi, I&rsquo;m new to the area. Can I book a check-up this week?&rdquo;</p>
           <p class="mt-2 flex items-center gap-1.5 text-[13.5px] font-semibold text-ok"><svg class="icon !h-4 !w-4" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>New patient visit booked, Thu 09:10</p>
         </div>
@@ -474,7 +474,6 @@ export const markup = String.raw`
         <div class="relative grid items-center gap-4 lg:grid-cols-[minmax(0,.9fr)_minmax(0,.7fr)_minmax(0,1.3fr)] lg:gap-10">
           <div class="rounded-[16px] border border-line bg-surface p-4" data-rt-caller>
             <p class="flex items-center gap-2 text-[13px] font-semibold text-muted"><span class="live-dot" aria-hidden="true"></span>Incoming call</p>
-            <p class="mt-1 font-display text-[17px] font-semibold tnum">020 7946 0321</p>
             <p class="mt-2 rounded-[10px] bg-sand px-3 py-2 text-[14.5px] leading-snug" data-rt-say>&ldquo;Hi, I'd like to book an appointment.&rdquo;</p>
           </div>
           <div class="flex justify-center lg:hidden" aria-hidden="true"><svg class="icon text-hl" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></div>
@@ -608,7 +607,7 @@ export const markup = String.raw`
     <div class="rounded-[24px] border border-band-line bg-band-surface p-4 sm:p-6" data-lc-card>
       <div class="flex items-center gap-3 border-b border-band-line pb-4">
         <span class="grid h-11 w-11 place-items-center rounded-full bg-gold text-navy"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone-incoming"/></svg></span>
-        <div class="flex-1"><p class="font-display text-[17px] font-semibold">Halden Dental, Islington</p><p class="text-[14px] text-band-muted"><span class="tnum">020 7946 0321</span> · Tue 19:42</p></div>
+        <div class="flex-1"><p class="font-display text-[17px] font-semibold">Halden Dental, Islington</p><p class="text-[14px] text-band-muted">Tue 19:42</p></div>
         <span class="text-[14px] font-semibold text-band-hl tnum" data-lc-timer>00:42</span>
       </div>
       <ol class="mt-4 space-y-3" aria-label="Call transcript">

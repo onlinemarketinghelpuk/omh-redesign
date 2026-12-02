@@ -591,7 +591,7 @@ export function runIndustryScript({ setTimeout, setInterval, requestAnimationFra
       var b = Object.assign({}, biz.filter(function (x) { return x.id === state.biz; })[0]);
       var typed = own ? own.value.trim().replace(/\s+/g, ' ') : '';
       if (typed) { b.name = typed; b.initials = initials(typed); }
-      set('[data-brand-name]', b.name); set('[data-brand-num]', b.num); set('[data-brand-city]', b.city);
+      set('[data-brand-name]', b.name); set('[data-brand-city]', b.city);
       set('[data-brand-initials]', b.initials); set('[data-brand-agent]', b.agent);
       set('[data-brand-voice]', b.voice); set('[data-brand-never]', b.never); set('[data-brand-transfer]', b.transfer);
       var text = greet(b, state.tone);
@@ -828,7 +828,7 @@ export function runIndustryScript({ setTimeout, setInterval, requestAnimationFra
       business: 'Enter your ' + copy.org + ' name.',
       industry: 'Choose your industry.',
       city: 'Choose where you are based.',
-      phone: 'Enter a UK phone number, for example 0161 496 0123.',
+      phone: 'Enter a UK phone number.',
       email: 'Enter an email address, for example name@business.co.uk.',
       consent: 'Tick the box so we can contact you about the demo.',
     };
@@ -1136,9 +1136,9 @@ export function runIndustryScript({ setTimeout, setInterval, requestAnimationFra
 
     var messages = {
       name: 'Enter your name.', business: 'Enter your ' + copy.org + ' name.', industry: 'Choose your industry.',
-      city: 'Choose where you are based.', phone: 'Enter a UK phone number, for example 0161 496 0123.',
+      city: 'Choose where you are based.', phone: 'Enter a UK phone number.',
       email: 'Enter an email address, for example name@business.co.uk.', consent: 'Tick the box so we can contact you about the demo.',
-      'cb-name': 'Enter your name.', practice: 'Choose your type of ' + copy.org + '.', surgeries: 'Choose how many ' + copy.units + ' you have.', 'cb-phone': 'Enter a UK phone number, for example 0161 496 0123.',
+      'cb-name': 'Enter your name.', practice: 'Choose your type of ' + copy.org + '.', surgeries: 'Choose how many ' + copy.units + ' you have.', 'cb-phone': 'Enter a UK phone number.',
     };
     function check(el) {
       var v = el.type === 'checkbox' ? el.checked : el.value.trim();

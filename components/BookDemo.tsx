@@ -45,7 +45,7 @@ const messages: Record<string, string> = {
   "Business name": "Enter your business name.",
   Industry: "Choose your industry.",
   "Where you're based": "Choose where you are based.",
-  Phone: "Enter a UK phone number, for example 0161 496 0123.",
+  Phone: "Enter a UK phone number.",
   Email: "Enter an email address, for example name@business.co.uk.",
   Consent: "Tick the box so we can contact you about the demo.",
 };

@@ -693,7 +693,6 @@ function init(page: HTMLElement, navigate: (href: string) => void) {
     name: string;
     agent: string;
     kind: string;
-    num: string;
     city: string;
     initials: string;
     voice: string;
@@ -813,7 +812,6 @@ function init(page: HTMLElement, navigate: (href: string) => void) {
     function render(animate: boolean) {
       const b = biz.find((x) => x.id === state.biz)!;
       set("[data-brand-name]", b.name);
-      set("[data-brand-num]", b.num);
       set("[data-brand-city]", b.city);
       set("[data-brand-initials]", b.initials);
       set("[data-brand-agent]", b.agent);
@@ -1051,7 +1049,7 @@ function init(page: HTMLElement, navigate: (href: string) => void) {
       business: "Enter your business name.",
       industry: "Choose your industry.",
       city: "Choose where you are based.",
-      phone: "Enter a UK phone number, for example 0161 496 0123.",
+      phone: "Enter a UK phone number.",
       email: "Enter an email address, for example name@business.co.uk.",
       consent: "Tick the box so we can contact you about the demo.",
     };

@@ -302,7 +302,7 @@ export const markup = String.raw`
           <span class="mt-3 font-display text-[20px] font-semibold">Someone rings</span>
         </button>
         <div class="hw-card mt-4 rounded-[20px] border border-line bg-paper p-5">
-          <div class="min-h-[150px] rounded-[14px] bg-sand p-3"><div class="hw-vis flex flex-col items-center justify-center gap-2"><span class="hw-ring relative grid h-16 w-16 place-items-center rounded-full bg-gold text-navy"><svg class="icon !h-7 !w-7" aria-hidden="true" focusable="false"><use href="#i-phone-incoming"/></svg></span><span class="font-display text-[16px] font-semibold tnum">020 7946 0321</span><span class="text-[13px] text-muted">Sun 19:12, branch closed</span></div></div>
+          <div class="min-h-[150px] rounded-[14px] bg-sand p-3"><div class="hw-vis flex flex-col items-center justify-center gap-2"><span class="hw-ring relative grid h-16 w-16 place-items-center rounded-full bg-gold text-navy"><svg class="icon !h-7 !w-7" aria-hidden="true" focusable="false"><use href="#i-phone-incoming"/></svg></span><span class="font-display text-[16px] font-semibold tnum">Missed call</span><span class="text-[13px] text-muted">Sun 19:12, branch closed</span></div></div>
           <p class="mt-4 text-[16px] text-muted">A buyer, tenant, landlord or homeowner, on your usual number. Your team can answer first, or the agent can take every call.</p>
         </div>
       </li>
@@ -649,7 +649,6 @@ export const markup = String.raw`
         <div class="relative grid items-center gap-4 lg:grid-cols-[minmax(0,.9fr)_minmax(0,.7fr)_minmax(0,1.3fr)] lg:gap-10">
           <div class="rounded-[16px] border border-line bg-surface p-4" data-rt-caller>
             <p class="flex items-center gap-2 text-[13px] font-semibold text-muted"><span class="live-dot" aria-hidden="true"></span>Incoming call</p>
-            <p class="mt-1 font-display text-[17px] font-semibold tnum">020 7946 0321</p>
             <p class="mt-2 rounded-[10px] bg-sand px-3 py-2 text-[14.5px] leading-snug" data-rt-say>&ldquo;Hi, I'm calling about a property.&rdquo;</p>
           </div>
           <div class="flex justify-center lg:hidden" aria-hidden="true"><svg class="icon text-hl" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></div>

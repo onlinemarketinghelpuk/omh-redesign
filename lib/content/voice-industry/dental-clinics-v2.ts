@@ -903,7 +903,7 @@ export const markup = String.raw`
         <div class="area-panel" id="area-panel-london" data-area-panel="london" role="tabpanel" aria-labelledby="area-tab-london" tabindex="0">
           <div class="flex items-end justify-between gap-4 border-b border-line pb-5">
             <div><p class="text-[14.5px] font-semibold text-muted">Local numbers with</p><p class="font-display text-[clamp(2.6rem,2.2rem+2.4vw,4.5rem)] font-semibold leading-none tracking-tight text-hl tnum">020</p></div>
-            <div class="text-right"><h3 class="!text-[clamp(22px,20px+1vw,34px)]">London</h3><p class="text-[15px] text-muted">For example <span class="tnum">020 7946 0321</span></p></div>
+            <div class="text-right"><h3 class="!text-[clamp(22px,20px+1vw,34px)]">London</h3></div>
           </div>
           <div class="mt-5 rounded-[14px] bg-sand p-4">
             <p class="flex items-center justify-between gap-3 text-[13.5px] font-semibold text-muted"><span>Your practice, London</span><span class="tnum">Mon 07:58</span></p>
@@ -923,7 +923,7 @@ export const markup = String.raw`
         <div class="area-panel" id="area-panel-birmingham" data-area-panel="birmingham" hidden role="tabpanel" aria-labelledby="area-tab-birmingham" tabindex="0">
           <div class="flex items-end justify-between gap-4 border-b border-line pb-5">
             <div><p class="text-[14.5px] font-semibold text-muted">Local numbers with</p><p class="font-display text-[clamp(2.6rem,2.2rem+2.4vw,4.5rem)] font-semibold leading-none tracking-tight text-hl tnum">0121</p></div>
-            <div class="text-right"><h3 class="!text-[clamp(22px,20px+1vw,34px)]">Birmingham</h3><p class="text-[15px] text-muted">For example <span class="tnum">0121 496 0147</span></p></div>
+            <div class="text-right"><h3 class="!text-[clamp(22px,20px+1vw,34px)]">Birmingham</h3></div>
           </div>
           <div class="mt-5 rounded-[14px] bg-sand p-4">
             <p class="flex items-center justify-between gap-3 text-[13.5px] font-semibold text-muted"><span>Your practice, Birmingham</span><span class="tnum">Mon 07:58</span></p>
@@ -943,7 +943,7 @@ export const markup = String.raw`
         <div class="area-panel" id="area-panel-manchester" data-area-panel="manchester" hidden role="tabpanel" aria-labelledby="area-tab-manchester" tabindex="0">
           <div class="flex items-end justify-between gap-4 border-b border-line pb-5">
             <div><p class="text-[14.5px] font-semibold text-muted">Local numbers with</p><p class="font-display text-[clamp(2.6rem,2.2rem+2.4vw,4.5rem)] font-semibold leading-none tracking-tight text-hl tnum">0161</p></div>
-            <div class="text-right"><h3 class="!text-[clamp(22px,20px+1vw,34px)]">Manchester</h3><p class="text-[15px] text-muted">For example <span class="tnum">0161 496 0123</span></p></div>
+            <div class="text-right"><h3 class="!text-[clamp(22px,20px+1vw,34px)]">Manchester</h3></div>
           </div>
           <div class="mt-5 rounded-[14px] bg-sand p-4">
             <p class="flex items-center justify-between gap-3 text-[13.5px] font-semibold text-muted"><span>Your practice, Manchester</span><span class="tnum">Mon 07:58</span></p>
@@ -963,7 +963,7 @@ export const markup = String.raw`
         <div class="area-panel" id="area-panel-leeds" data-area-panel="leeds" hidden role="tabpanel" aria-labelledby="area-tab-leeds" tabindex="0">
           <div class="flex items-end justify-between gap-4 border-b border-line pb-5">
             <div><p class="text-[14.5px] font-semibold text-muted">Local numbers with</p><p class="font-display text-[clamp(2.6rem,2.2rem+2.4vw,4.5rem)] font-semibold leading-none tracking-tight text-hl tnum">0113</p></div>
-            <div class="text-right"><h3 class="!text-[clamp(22px,20px+1vw,34px)]">Leeds</h3><p class="text-[15px] text-muted">For example <span class="tnum">0113 496 0188</span></p></div>
+            <div class="text-right"><h3 class="!text-[clamp(22px,20px+1vw,34px)]">Leeds</h3></div>
           </div>
           <div class="mt-5 rounded-[14px] bg-sand p-4">
             <p class="flex items-center justify-between gap-3 text-[13.5px] font-semibold text-muted"><span>Your practice, Leeds</span><span class="tnum">Mon 07:58</span></p>
@@ -983,7 +983,7 @@ export const markup = String.raw`
         <div class="area-panel" id="area-panel-liverpool" data-area-panel="liverpool" hidden role="tabpanel" aria-labelledby="area-tab-liverpool" tabindex="0">
           <div class="flex items-end justify-between gap-4 border-b border-line pb-5">
             <div><p class="text-[14.5px] font-semibold text-muted">Local numbers with</p><p class="font-display text-[clamp(2.6rem,2.2rem+2.4vw,4.5rem)] font-semibold leading-none tracking-tight text-hl tnum">0151</p></div>
-            <div class="text-right"><h3 class="!text-[clamp(22px,20px+1vw,34px)]">Liverpool</h3><p class="text-[15px] text-muted">For example <span class="tnum">0151 496 0162</span></p></div>
+            <div class="text-right"><h3 class="!text-[clamp(22px,20px+1vw,34px)]">Liverpool</h3></div>
           </div>
           <div class="mt-5 rounded-[14px] bg-sand p-4">
             <p class="flex items-center justify-between gap-3 text-[13.5px] font-semibold text-muted"><span>Your practice, Liverpool</span><span class="tnum">Mon 07:58</span></p>
@@ -1003,7 +1003,7 @@ export const markup = String.raw`
         <div class="area-panel" id="area-panel-bristol" data-area-panel="bristol" hidden role="tabpanel" aria-labelledby="area-tab-bristol" tabindex="0">
           <div class="flex items-end justify-between gap-4 border-b border-line pb-5">
             <div><p class="text-[14.5px] font-semibold text-muted">Local numbers with</p><p class="font-display text-[clamp(2.6rem,2.2rem+2.4vw,4.5rem)] font-semibold leading-none tracking-tight text-hl tnum">0117</p></div>
-            <div class="text-right"><h3 class="!text-[clamp(22px,20px+1vw,34px)]">Bristol</h3><p class="text-[15px] text-muted">For example <span class="tnum">0117 496 0135</span></p></div>
+            <div class="text-right"><h3 class="!text-[clamp(22px,20px+1vw,34px)]">Bristol</h3></div>
           </div>
           <div class="mt-5 rounded-[14px] bg-sand p-4">
             <p class="flex items-center justify-between gap-3 text-[13.5px] font-semibold text-muted"><span>Your practice, Bristol</span><span class="tnum">Mon 07:58</span></p>
@@ -1023,7 +1023,7 @@ export const markup = String.raw`
         <div class="area-panel" id="area-panel-sheffield" data-area-panel="sheffield" hidden role="tabpanel" aria-labelledby="area-tab-sheffield" tabindex="0">
           <div class="flex items-end justify-between gap-4 border-b border-line pb-5">
             <div><p class="text-[14.5px] font-semibold text-muted">Local numbers with</p><p class="font-display text-[clamp(2.6rem,2.2rem+2.4vw,4.5rem)] font-semibold leading-none tracking-tight text-hl tnum">0114</p></div>
-            <div class="text-right"><h3 class="!text-[clamp(22px,20px+1vw,34px)]">Sheffield</h3><p class="text-[15px] text-muted">For example <span class="tnum">0114 496 0172</span></p></div>
+            <div class="text-right"><h3 class="!text-[clamp(22px,20px+1vw,34px)]">Sheffield</h3></div>
           </div>
           <div class="mt-5 rounded-[14px] bg-sand p-4">
             <p class="flex items-center justify-between gap-3 text-[13.5px] font-semibold text-muted"><span>Your practice, Sheffield</span><span class="tnum">Mon 07:58</span></p>
@@ -1043,7 +1043,7 @@ export const markup = String.raw`
         <div class="area-panel" id="area-panel-nottingham" data-area-panel="nottingham" hidden role="tabpanel" aria-labelledby="area-tab-nottingham" tabindex="0">
           <div class="flex items-end justify-between gap-4 border-b border-line pb-5">
             <div><p class="text-[14.5px] font-semibold text-muted">Local numbers with</p><p class="font-display text-[clamp(2.6rem,2.2rem+2.4vw,4.5rem)] font-semibold leading-none tracking-tight text-hl tnum">0115</p></div>
-            <div class="text-right"><h3 class="!text-[clamp(22px,20px+1vw,34px)]">Nottingham</h3><p class="text-[15px] text-muted">For example <span class="tnum">0115 496 0154</span></p></div>
+            <div class="text-right"><h3 class="!text-[clamp(22px,20px+1vw,34px)]">Nottingham</h3></div>
           </div>
           <div class="mt-5 rounded-[14px] bg-sand p-4">
             <p class="flex items-center justify-between gap-3 text-[13.5px] font-semibold text-muted"><span>Your practice, Nottingham</span><span class="tnum">Mon 07:58</span></p>
@@ -1063,7 +1063,7 @@ export const markup = String.raw`
         <div class="area-panel" id="area-panel-leicester" data-area-panel="leicester" hidden role="tabpanel" aria-labelledby="area-tab-leicester" tabindex="0">
           <div class="flex items-end justify-between gap-4 border-b border-line pb-5">
             <div><p class="text-[14.5px] font-semibold text-muted">Local numbers with</p><p class="font-display text-[clamp(2.6rem,2.2rem+2.4vw,4.5rem)] font-semibold leading-none tracking-tight text-hl tnum">0116</p></div>
-            <div class="text-right"><h3 class="!text-[clamp(22px,20px+1vw,34px)]">Leicester</h3><p class="text-[15px] text-muted">For example <span class="tnum">0116 496 0119</span></p></div>
+            <div class="text-right"><h3 class="!text-[clamp(22px,20px+1vw,34px)]">Leicester</h3></div>
           </div>
           <div class="mt-5 rounded-[14px] bg-sand p-4">
             <p class="flex items-center justify-between gap-3 text-[13.5px] font-semibold text-muted"><span>Your practice, Leicester</span><span class="tnum">Mon 07:58</span></p>
@@ -1083,7 +1083,7 @@ export const markup = String.raw`
         <div class="area-panel" id="area-panel-newcastle" data-area-panel="newcastle" hidden role="tabpanel" aria-labelledby="area-tab-newcastle" tabindex="0">
           <div class="flex items-end justify-between gap-4 border-b border-line pb-5">
             <div><p class="text-[14.5px] font-semibold text-muted">Local numbers with</p><p class="font-display text-[clamp(2.6rem,2.2rem+2.4vw,4.5rem)] font-semibold leading-none tracking-tight text-hl tnum">0191</p></div>
-            <div class="text-right"><h3 class="!text-[clamp(22px,20px+1vw,34px)]">Newcastle</h3><p class="text-[15px] text-muted">For example <span class="tnum">0191 498 0106</span></p></div>
+            <div class="text-right"><h3 class="!text-[clamp(22px,20px+1vw,34px)]">Newcastle</h3></div>
           </div>
           <div class="mt-5 rounded-[14px] bg-sand p-4">
             <p class="flex items-center justify-between gap-3 text-[13.5px] font-semibold text-muted"><span>Your practice, Newcastle</span><span class="tnum">Mon 07:58</span></p>
