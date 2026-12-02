@@ -11,10 +11,6 @@ import { Button } from "@/components/ui/Button";
 import type { SearchEntry } from "@/lib/content/search-index";
 import { primaryNav, columnLinks, type NavItem, type NavLink } from "@/lib/content/nav";
 
-// The Vercel-preview "Case Studies" link (lib/flags.ts) makes a seventh top-level item, which pushed the CTA past the
-// container at 1024, 1420 and 1440px. Tighten the spacing only then, so the six-item production header doesn't move.
-const crowded = primaryNav.length > 6;
-
 function Chevron({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
@@ -149,7 +145,7 @@ export function Header({ searchEntries }: { searchEntries: SearchEntry[] }) {
                   aria-expanded={menu === item.label}
                   aria-haspopup="true"
                   onClick={() => setMenu(menu === item.label ? null : item.label)}
-                  className={`nav-item flex cursor-pointer items-center gap-1 whitespace-nowrap px-0.5 py-1.5 text-[14px] font-medium xl:max-[1420px]:px-2 xl:max-[1420px]:text-[15px] ${crowded ? "min-[1420px]:px-2.5" : "min-[1420px]:px-3"} min-[1420px]:text-[16px] ${
+                  className={`nav-item flex cursor-pointer items-center gap-1 whitespace-nowrap px-0.5 py-1.5 text-[14px] font-medium xl:max-[1420px]:px-2 xl:max-[1420px]:text-[15px] min-[1420px]:px-3 min-[1420px]:text-[16px] ${
                     current || menu === item.label ? "is-active" : ""
                   }`}
                 >
@@ -216,7 +212,7 @@ export function Header({ searchEntries }: { searchEntries: SearchEntry[] }) {
                 key={item.href}
                 href={item.href!}
                 aria-current={current ? "page" : undefined}
-                className={`nav-item whitespace-nowrap px-0.5 py-1.5 text-[14px] font-medium xl:max-[1420px]:px-2 xl:max-[1420px]:text-[15px] ${crowded ? "min-[1420px]:px-2.5" : "min-[1420px]:px-3"} min-[1420px]:text-[16px] ${current ? "is-active" : ""}`}
+                className={`nav-item whitespace-nowrap px-0.5 py-1.5 text-[14px] font-medium xl:max-[1420px]:px-2 xl:max-[1420px]:text-[15px] min-[1420px]:px-3 min-[1420px]:text-[16px] ${current ? "is-active" : ""}`}
               >
                 {item.label}
               </Link>
@@ -224,7 +220,7 @@ export function Header({ searchEntries }: { searchEntries: SearchEntry[] }) {
           })}
         </nav>
 
-        <div className={`ml-auto flex shrink-0 items-center gap-2 ${crowded ? "xl:ml-3" : "lg:ml-3"} min-[1420px]:ml-6`}>
+        <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-3 min-[1420px]:ml-6">
           {/* No phone number in this row: at 2xl the logo, nav and buttons already
               take ~1294px of the 1344px container, so the number pushed the CTA
               past the body's right edge. It stays in the mobile menu and footer. */}

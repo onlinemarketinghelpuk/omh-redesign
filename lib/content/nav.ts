@@ -1,4 +1,4 @@
-import { CASE_STUDIES_LIVE, CASE_STUDIES_PREVIEW } from "@/lib/flags";
+import { CASE_STUDIES_LIVE } from "@/lib/flags";
 // Navigation and company facts, kept out of layout code (brief §21/§22).
 // IA matches the master brief §7. `ready: true` marks pages that are actually
 // designed in this preview; every other route falls through to the coming-soon
@@ -120,7 +120,7 @@ export const primaryNav: NavItem[] = [
     // AI-specific demo strip; the header's "Book a Growth Consultation" stays the general CTA.
     cta: { text: "Hear an AI voice agent handle a real call.", label: "Book a Free Demo", href: "/ai-voice-agents#book-demo-form" },
   },
-  ...(CASE_STUDIES_PREVIEW ? [{ label: "Case Studies", href: "/case-studies" }] : []),
+  ...(CASE_STUDIES_LIVE ? [{ label: "Case Studies", href: "/case-studies" }] : []),
   { label: "Insights", href: "/insights" },
   { label: "Pricing", href: "/pricing" },
   {
