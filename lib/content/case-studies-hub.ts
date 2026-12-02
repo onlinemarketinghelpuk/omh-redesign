@@ -1,6 +1,6 @@
 // The /case-studies hub (client brief "OMH Case Studies Page - Anonymised v7", 2 Dec 2026). Copy is verbatim from the
-// brief. Projects are shown by industry, never by client name. Each `slug` is the project's page in
-// lib/content/case-study-pages.ts. Photos are the brief's own, in public/images/case-studies/industry.
+// brief. Projects are shown by industry, never by client name. Each `slug` is the project's anonymised page in
+// lib/content/case-study-details.ts. Photos are the brief's own, in public/images/case-studies/industry.
 
 export type HubService = "Website design" | "SEO" | "Google Ads";
 export const hubServices: HubService[] = ["Website design", "SEO", "Google Ads"];
@@ -37,7 +37,7 @@ export const hubProof = [
 ];
 
 export const hubFeatured = {
-  slug: "thames-luxury-charters",
+  slug: "hospitality-and-events",
   industry: "Hospitality and Events",
   tag: "SEO and Google Ads",
   services: ["SEO", "Google Ads"] as HubService[],
@@ -61,7 +61,7 @@ export const hubFeatured = {
 
 export const hubStudies: HubStudy[] = [
   {
-    slug: "southend-care",
+    slug: "health-and-social-care",
     industry: "Health and Social Care",
     tag: "SEO",
     area: "Essex",
@@ -77,7 +77,7 @@ export const hubStudies: HubStudy[] = [
     note: "Source: Semrush, October 2026",
   },
   {
-    slug: "deeks-vat-consultancy",
+    slug: "professional-services",
     industry: "Professional Services",
     tag: "SEO",
     area: "UK",
@@ -93,7 +93,7 @@ export const hubStudies: HubStudy[] = [
     note: "Source: Semrush, September 2026; Google review",
   },
   {
-    slug: "komfort-partitioning",
+    slug: "construction-and-building-products",
     industry: "Construction and Building Products",
     tag: "Website design",
     area: "West Midlands",
@@ -106,7 +106,7 @@ export const hubStudies: HubStudy[] = [
     note: "Services: website design and build",
   },
   {
-    slug: "old-queen-street-cafe",
+    slug: "hospitality-and-events-venue",
     industry: "Hospitality and Events",
     tag: "Website design",
     area: "London",
@@ -119,7 +119,7 @@ export const hubStudies: HubStudy[] = [
     note: "Services: website design and build",
   },
   {
-    slug: "smg-surfaces",
+    slug: "home-improvement",
     industry: "Home Improvement",
     tag: "Google Ads",
     area: "South East",
@@ -132,7 +132,7 @@ export const hubStudies: HubStudy[] = [
     note: "Services: Google Ads",
   },
   {
-    slug: "the-wooden-pool-store",
+    slug: "home-and-garden",
     industry: "Home and Garden",
     tag: "Google Ads",
     area: "UK-wide",
@@ -145,7 +145,7 @@ export const hubStudies: HubStudy[] = [
     note: "Services: Google Ads",
   },
   {
-    slug: "heatpumps4pools",
+    slug: "ecommerce",
     industry: "Ecommerce",
     tag: "SEO and Google Ads",
     area: "UK-wide",

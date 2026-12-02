@@ -170,7 +170,7 @@ function Featured() {
   );
 }
 
-function StudyCard({ study }: { study: HubStudy }) {
+export function StudyCard({ study }: { study: HubStudy }) {
   return (
     <article className="relative flex flex-col overflow-hidden rounded-card border border-line bg-surface transition-colors hover:border-ink/40">
       <div className="relative aspect-[2/1] bg-warm">
