@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { readyPages } from "@/lib/content/nav";
 import { allCaseStudyPages } from "@/lib/content/case-study-pages";
+import { caseStudyDetails } from "@/lib/content/case-study-details";
 import { getInsightsIndex } from "@/lib/sanity/insights";
 import { SITE } from "@/lib/schema";
 import { CASE_STUDIES_LIVE } from "@/lib/flags";
@@ -13,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const paths = [
     ...readyPages.map((p) => p.href),
-    ...(CASE_STUDIES_LIVE ? allCaseStudyPages : []).map((c) => `/case-studies/${c.slug}`),
+    ...(CASE_STUDIES_LIVE ? [...caseStudyDetails, ...allCaseStudyPages] : []).map((c) => `/case-studies/${c.slug}`),
     "/get-more-leads", // ad landing page, outside the menu
   ];
 
