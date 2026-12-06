@@ -61,7 +61,7 @@ function buildCatalogue(): ServiceOption[] {
       (r) => r.label === "Pricing" || r.label === "Pricing**",
     );
     if (!pricing) continue;
-    const contract = table.rows.find((r) => r.label === "Contract Length (Months)");
+    const contract = table.rows.find((r) => r.label === "Contract Length");
     for (let i = 0; i < table.tiers.length; i++) {
       options.push({
         key: `${table.id}:${i}`,
