@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
       // Reel thumbnails from the Instagram API (lib/instagram.ts).
       { protocol: "https", hostname: "**.cdninstagram.com" },
       { protocol: "https", hostname: "**.fbcdn.net" },
+      // Shorts posters for the voice pages' video reels (components/voice-agents/ReelRing.tsx).
+      { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
     ],
   },
   // Portfolio demos (public/portfolio/, shown in the popup on /website-designs) are made-up shops: keep them out of
