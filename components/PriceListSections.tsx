@@ -120,7 +120,7 @@ export function PriceTables({ voicePricingHtml }: { voicePricingHtml: string }) 
   }, []);
 
   return (
-    <section className="bg-surface">
+    <section className="bg-surface" suppressHydrationWarning>
       <div className="container-omh section-md grid items-start gap-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-14">
         <nav aria-label="Pricing categories" className="lg:sticky lg:top-28">
           <p className="mb-4 font-sans text-xl font-semibold text-ink">Find your service</p>
@@ -184,7 +184,7 @@ export function PriceTables({ voicePricingHtml }: { voicePricingHtml: string }) 
 
 export function PriceListFinalCta() {
   return (
-    <section className="bg-warm">
+    <section className="bg-warm" suppressHydrationWarning>
       <div className="container-omh section-md flex items-center justify-between gap-8 max-md:flex-col max-md:items-start">
         <div>
           <h2 className="font-sans text-h3 font-semibold"><HighlightedText text="Need help choosing a service?" /></h2>
