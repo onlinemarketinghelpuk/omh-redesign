@@ -43,7 +43,7 @@ export function SeoHero() {
         </>
       }
       stats={page.heroStats}
-      statsStyle="divided"
+      statsStyle="figures"
       media={<Pointer><div className="pointer-parallax"><MediaFrame kind="image" theme="seo" ratio="16/11" title="Searching for a service" note="" source="/images/Services/seo-services-hero.png" alt="A laptop showing a search analytics dashboard with rising organic traffic beside a smartphone displaying search results with a local listing and review stars." /></div></Pointer>}
       proof={<ReviewProof serviceId="seo" heading="SEO work backed by verified client trust" />}
     />
@@ -168,10 +168,20 @@ export function SeoAffordable() {
 // Brief section 07 ("update it for now"): the four struck-out rows go and two labels are corrected, on this page
 // only; /pricing and /ecommerce-seo-services keep the price-list table until the client has reviewed it.
 const droppedRows = ["Account Manager", "Campaign Set-up", "Ad Copywriting", "Conversion Optimisation"];
-const renamedRows: Record<string, string> = { "Include Hours*": "Included Hours*", "On Boarding": "Onboarding" };
+// Units in the cells, like "14 Days" and "24 hours" (client, 7 Dec 2026), so the months label loses its "(Months)".
+const renamedRows: Record<string, readonly [label: string, unit?: string]> = {
+  "Include Hours*": ["Included Hours*", "hours"],
+  "Contract Length (Months)": ["Contract Length", "months"],
+  "On Boarding": ["Onboarding"],
+};
 const pagePackages = {
   ...seoPackages,
-  rows: seoPackages.rows.filter((row) => !droppedRows.includes(row.label)).map((row) => ({ ...row, label: renamedRows[row.label] ?? row.label })),
+  rows: seoPackages.rows
+    .filter((row) => !droppedRows.includes(row.label))
+    .map((row) => {
+      const [label, unit] = renamedRows[row.label] ?? [row.label];
+      return { label, values: unit ? row.values.map((value) => `${value} ${unit}`) : row.values };
+    }),
 };
 
 export function SeoPackages() {

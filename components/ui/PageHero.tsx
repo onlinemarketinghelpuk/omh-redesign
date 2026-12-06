@@ -32,8 +32,10 @@ export function PageHero({
   /** The button row (Button elements). */
   actions: ReactNode;
   stats?: ReadonlyArray<HeroStat>;
-  /** inline: stats wrap in a row. divided: three equal columns (one-up on phones); no lines between them since 17 Nov 2026. */
-  statsStyle?: "inline" | "divided";
+  /** inline: stats wrap in a row. divided: three equal columns (one-up on phones); no lines between them since 17 Nov 2026.
+      figures: three equal columns with the figure on top and its label under it, so labels that wrap to different
+      lengths never push the figures out of line (SEO services, client 7 Dec 2026). */
+  statsStyle?: "inline" | "divided" | "figures";
   /** Small print under the stats. */
   statsNote?: ReactNode;
   media?: ReactNode;
@@ -55,13 +57,21 @@ export function PageHero({
             <div className="mb-9 text-lead leading-relaxed text-ink/75 [&>p+p]:mt-4">{typeof body === "string" ? <p>{body}</p> : body}</div>
             <div className="flex flex-wrap items-center gap-3.5 max-sm:flex-col max-sm:items-stretch">{actions}</div>
             {stats && (
-              <dl className={`mt-10 ${statsStyle === "divided" ? "grid max-w-[690px] items-end gap-5 sm:grid-cols-3" : "flex flex-wrap gap-x-10 gap-y-5"}`}>
-                {stats.map(([label, value]) => (
-                  <div key={label}>
-                    <dt className="eyebrow text-muted">{label}</dt>
-                    <dd className="mt-1.5 font-sans text-h4 font-semibold">{value}</dd>
-                  </div>
-                ))}
+              <dl className={`mt-10 ${statsStyle === "inline" ? "flex flex-wrap gap-x-10 gap-y-5" : `grid max-w-[690px] gap-5 sm:grid-cols-3 ${statsStyle === "divided" ? "items-end" : "items-start"}`}`}>
+                {stats.map(([label, value]) =>
+                  statsStyle === "figures" ? (
+                    // dt stays first for the dl content model; flex-col-reverse shows the figure above it.
+                    <div key={label} className="flex flex-col-reverse">
+                      <dt className="eyebrow mt-2 text-muted">{label}</dt>
+                      <dd className="font-sans text-h3 font-semibold text-amber-deep">{value}</dd>
+                    </div>
+                  ) : (
+                    <div key={label}>
+                      <dt className="eyebrow text-muted">{label}</dt>
+                      <dd className="mt-1.5 font-sans text-h4 font-semibold">{value}</dd>
+                    </div>
+                  ),
+                )}
               </dl>
             )}
             {stats && statsNote && <p className="mt-3 text-bsm text-muted">{statsNote}</p>}
