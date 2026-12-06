@@ -8,6 +8,7 @@ import { Maximize, Minimize, Pause, Play, Volume2, VolumeX, X } from "lucide-rea
   #va-page opens it. Our own controls only: a local MP4 plays with no native controls, and a YouTube video plays
   through the IFrame API with controls=0 under a layer that keeps YouTube's own overlay from taking clicks.
   Keys: Space/K play or pause, ←/→ 5 seconds, M mute, F full screen, Esc closes (native dialog).
+  Cards in a [data-reel-flow] list are steps (law firms page, 6 Dec 2026): when one ends, the next step plays.
 */
 
 type Item = { src?: string; youtube?: string; title: string; poster?: string };
@@ -36,6 +37,11 @@ function loadYouTube() {
   return ytReady;
 }
 
+const itemOf = (btn: HTMLElement): Item => {
+  const d = btn.dataset;
+  return { src: d.reelSrc, youtube: d.reelYoutube, title: d.reelTitle ?? "Video", poster: d.reelPoster };
+};
+
 const clock = (s: number) => {
   const t = Math.max(0, Math.floor(s || 0));
   return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
@@ -48,6 +54,7 @@ export function ReelPlayer() {
   const ytHost = useRef<HTMLDivElement>(null);
   const ctl = useRef<Ctl | null>(null);
   const idle = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const opener = useRef<HTMLElement | null>(null);
 
   const [item, setItem] = useState<Item | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -86,16 +93,27 @@ export function ReelPlayer() {
       const btn = (e.target as Element).closest<HTMLElement>("#va-page [data-reel]");
       if (!btn) return;
       e.preventDefault();
-      const d = btn.dataset;
-      setItem({ src: d.reelSrc, youtube: d.reelYoutube, title: d.reelTitle ?? "Video", poster: d.reelPoster });
+      opener.current = btn;
+      setItem(itemOf(btn));
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
   }, []);
 
   useEffect(() => {
-    if (item) dialog.current?.showModal();
+    if (item && !dialog.current?.open) dialog.current?.showModal();
   }, [item]);
+
+  // The card after the one playing, in a [data-reel-flow] list; false when there is none and the video just ends.
+  const playNext = useCallback(() => {
+    const btn = opener.current;
+    const cards = [...(btn?.closest("[data-reel-flow]")?.querySelectorAll<HTMLElement>("[data-reel]") ?? [])];
+    const next = cards[cards.indexOf(btn!) + 1];
+    if (!next) return false;
+    opener.current = next;
+    setItem(itemOf(next));
+    return true;
+  }, []);
 
   // Local file: the <video> element is the controller.
   useEffect(() => {
@@ -150,13 +168,13 @@ export function ReelPlayer() {
           onStateChange: (e: { data: number }) => {
             markPlaying(e.data === 1);
             if (e.data === 1) setDuration(player!.getDuration());
-            if (e.data === 0) { player!.seekTo(0, true); player!.pauseVideo(); }
+            if (e.data === 0 && !playNext()) { player!.seekTo(0, true); player!.pauseVideo(); }
           },
         },
       });
     });
     return () => { gone = true; clearInterval(poll); player?.destroy(); mount.remove(); ctl.current = null; };
-  }, [item, markPlaying]);
+  }, [item, markPlaying, playNext]);
 
 
   useEffect(() => {
@@ -229,7 +247,7 @@ export function ReelPlayer() {
               onPause={() => markPlaying(false)}
               onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
               onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
-              onEnded={(e) => { e.currentTarget.currentTime = 0; markPlaying(false); }}
+              onEnded={(e) => { if (playNext()) return; e.currentTarget.currentTime = 0; markPlaying(false); }}
             />
           ) : (
             <div ref={ytHost} className="pointer-events-none absolute inset-0 [&_iframe]:h-full [&_iframe]:w-full" />

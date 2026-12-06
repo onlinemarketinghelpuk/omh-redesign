@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { type Runs, VoiceLanding, sectionsOf } from "@/components/voice-agents/VoiceLanding";
 import { LandingExtrasScript } from "@/components/voice-agents/LandingExtrasScript";
-import { ReelRing } from "@/components/voice-agents/ReelRing";
-import { lawExtrasMarkup, lawReels } from "@/lib/content/voice-law/extras";
+import { lawExtrasMarkup } from "@/lib/content/voice-law/extras";
 import { lawLandingMarkup } from "@/lib/content/voice-law/landing";
 import { lawLegacyMarkup } from "@/lib/content/voice-law/legacy";
 import { lawFaqs, lawMarkup } from "@/lib/content/voice-law/markup";
@@ -94,7 +93,6 @@ export function LawPage() {
       demoAccent="for your firm"
     >
       <LandingExtrasScript />
-      <ReelRing name="Law firm" reels={lawReels} />
     </VoiceLanding>
   );
 }
