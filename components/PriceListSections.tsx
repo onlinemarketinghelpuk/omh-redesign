@@ -67,16 +67,14 @@ export function ComparisonTable({ table, cta }: { table: PriceTable; cta?: { lab
           <section key={tier} className="border-b border-line pb-5 last:border-0">
             <h3 className="font-sans text-xl font-semibold">{tier}</h3>
             <p className="mt-2 font-sans text-[28px] font-semibold text-amber-deep">{pricing?.values[index]}</p>
-            <details className="mt-3">
-              <summary className="min-h-11 cursor-pointer py-2 text-body font-semibold focus-visible:outline-2 focus-visible:outline-amber">View package features</summary>
-              <dl className="mt-2 divide-y divide-line">
-                {table.rows.filter(row => !row.label.startsWith("Pricing")).map(row => (
-                  <div key={row.label} className="grid grid-cols-[minmax(0,1fr)_minmax(70px,auto)] gap-4 py-3 text-body leading-relaxed">
-                    <dt className="text-ink/80">{row.label}</dt><dd className="text-right font-medium"><Value value={row.values[index]} /></dd>
-                  </div>
-                ))}
-              </dl>
-            </details>
+            {/* Features always shown, no accordion (client, 7 Dec 2026). */}
+            <dl className="mt-3 divide-y divide-line">
+              {table.rows.filter(row => !row.label.startsWith("Pricing")).map(row => (
+                <div key={row.label} className="grid grid-cols-[minmax(0,1fr)_minmax(70px,auto)] gap-4 py-3 text-body leading-relaxed">
+                  <dt className="text-ink/80">{row.label}</dt><dd className="text-right font-medium"><Value value={row.values[index]} /></dd>
+                </div>
+              ))}
+            </dl>
             {cta && <Button href={cta.href} className="mt-3 min-h-11 w-full justify-center" data-event={cta.event} data-package={tier}>{cta.label}</Button>}
           </section>
         ))}
