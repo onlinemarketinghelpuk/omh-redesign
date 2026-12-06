@@ -20,7 +20,7 @@ import { Split } from "@/components/ui/Split";
 import { CheckList } from "@/components/ui/CheckList";
 import { SeoGroundworkPanels } from "@/components/services/SeoGroundworkPanels";
 import { bestSeoServices as page } from "@/lib/content/seo-landing";
-import { PackageCards } from "@/components/services/PackageCards";
+import { ComparisonTable } from "@/components/PriceListSections";
 import { seoPackages } from "@/lib/content/price-list";
 
 /* /seo-services after the client's "Final SEO Service Page Design" brief (6 Dec 2026): new hero stats, no claims row,
@@ -166,8 +166,8 @@ export function SeoAffordable() {
 }
 
 // Brief section 07 ("update it for now"): the four struck-out rows go on this page only; /pricing and
-// /ecommerce-seo-services keep the full price-list rows until the client has reviewed them. Shown as plan cards like
-// the AI voice agent plans (client, 7 Dec 2026).
+// /ecommerce-seo-services keep the full price-list rows until the client has reviewed them. Kept as the comparison
+// table: the client tried plan cards like the AI voice agents (7 Dec 2026) and asked for the table back.
 const droppedRows = ["Account Manager", "Campaign Set-up", "Ad Copywriting", "Conversion Optimisation"];
 const pagePackages = { ...seoPackages, rows: seoPackages.rows.filter((row) => !droppedRows.includes(row.label)) };
 
@@ -177,7 +177,7 @@ export function SeoPackages() {
       <div data-event={`${event}_pricing_view`}>
         <SectionIntro title="Compare our SEO packages" accent="SEO packages" body="Four monthly packages, from 15 to 75 hours of SEO work. We confirm the right one for your business on a free 30 minute consultation." bodyClassName="text-body" />
         <div className="mt-header">
-          <PackageCards table={pagePackages} event={`${event}_package_select`} priceSuffix="a month*" />
+          <ComparisonTable table={pagePackages} cta={{ label: "Discuss package", href: "/book-a-consultation", event: `${event}_package_select` }} />
         </div>
         <p className="mt-6 text-bsm text-muted">{seoPackages.notes.find((note) => note.startsWith("*"))}</p>
       </div>
