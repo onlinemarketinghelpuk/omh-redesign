@@ -45,7 +45,9 @@ export type SeoLanding = {
     body?: string;
     secondary?: { label: string; href: string };
   };
-  // Sections only the national page carries (SEO brief, 1 Oct 2026).
+  // Sections only the national page carries (SEO brief, 1 Oct 2026; final design brief, 6 Dec 2026).
+  heroStats?: readonly (readonly [label: string, value: string])[];
+  groundwork?: { title: string; accent: string; body: string; items: readonly string[] };
   // meta feeds both the page <head> and the hero's search-result card, so they cannot drift.
   meta?: { title: string; description: string; path: string };
   services?: readonly { title: string; body: string }[];
@@ -53,7 +55,7 @@ export type SeoLanding = {
     eyebrow: string;
     title: string;
     paragraphs: readonly string[];
-    stats: readonly (readonly [string, string])[];
+    stats: readonly (readonly [value: string, label: string, body?: string])[];
   };
   process?: { eyebrow: string; title: string; steps: readonly (readonly [string, string])[] };
   smallBusiness?: {
@@ -98,6 +100,24 @@ export const bestSeoServices: SeoLanding = {
       "Professional SEO services for UK businesses. We grow your organic traffic, improve rankings, and turn search visitors into paying customers. Based in Essex. Free SEO audit included.",
     path: "/seo-services",
   },
+  // Client brief, 6 Dec 2026 ("Should change the info"): replaces the £100 checklist / £200 audit values.
+  heroStats: [
+    ["Client retention rate", "97%"],
+    ["Average enquiry-to-proposal", "2 hrs"],
+    ["Helping UK businesses since", "2019"],
+  ],
+  // Section 02 of the 6 Dec 2026 brief, the client's typed text.
+  groundwork: {
+    title: "We open the data before we open the invoice",
+    accent: "before we open the invoice",
+    body: "Most agencies send a PDF with green arrows and hope nobody asks questions. We open the raw data, walk through it with the client, and build the strategy from what the numbers actually say.",
+    items: [
+      "Google Analytics: which pages bring visitors and which leak them",
+      "Search Console: real keyword positions, impressions, and click-through rates",
+      "Full crawl: every technical issue ranked by impact on rankings",
+      "Backlink audit: referring domains, link quality, and gaps worth filling",
+    ],
+  },
   eyebrow: "SEO Services",
   title: "Professional SEO Services That Grow Your Revenue",
   titleAccent: "Grow Your Revenue",
@@ -115,12 +135,14 @@ export const bestSeoServices: SeoLanding = {
     submit: "Get A Free SEO Consultation",
   },
   about: {
-    eyebrow: "About",
+    eyebrow: "Why OMH",
     title: "Why Businesses Choose Our Professional SEO Services",
     // Brief said "over a decade"; the company was incorporated in 2019 (Companies House 12328533).
     kicker:
       "Most businesses know they need SEO. The hard part is finding an agency that delivers results instead of reports. At Online Marketing Help, we have been helping UK service businesses and ecommerce brands grow their organic search traffic since 2019. Our clients stay with us because we focus on revenue, not vanity metrics.",
-    body: "We have increased organic traffic by up to 466% for clients in competitive sectors. That number matters because it represents real visitors searching for what you sell, landing on your pages, and picking up the phone or filling out a form.\n\nAs a small business SEO services provider ourselves, we understand the pressures smaller companies face. You need results you can measure against actual sales, from a team that responds quickly and explains what they are doing in plain language.",
+    // The second paragraph went with the 6 Dec 2026 brief; the "Our clients include" list takes its place.
+    body: "We have increased organic traffic by up to 466% for clients in competitive sectors. That number matters because it represents real visitors searching for what you sell, landing on your pages, and picking up the phone or filling out a form.",
+    // Hero claims row, off the page for now (client, 6 Dec 2026: "Skip this part (Right now)").
     claims: [
       "Trusted Professional SEO Agency",
       "Best Reviewed on Trustpilot",
@@ -132,7 +154,7 @@ export const bestSeoServices: SeoLanding = {
   offering: {
     eyebrow: "We Offer",
     title: "Our SEO Services",
-    body: "Combining SEO with [social media marketing services](/social-media-marketing-services) and [Facebook marketing services](/facebook-marketing-agency) creates a wider organic footprint, reaching potential customers through both search and social channels.",
+    body: "We treat SEO as a commercial investment, not a box-ticking exercise. Our organic SEO services combine technical precision, considered content and ethical link building, all reported in terms of the leads and revenue they generate for your business.",
   },
   checklist: {
     eyebrow: "SEO checklist",
@@ -185,20 +207,19 @@ export const bestSeoServices: SeoLanding = {
       body: "Every month you receive a report that ties rankings and traffic to leads and revenue. We adjust the strategy based on what the data shows, not what a template dictates. You also get direct access to your SEO consultant for questions between reports.",
     },
   ],
-  // Brief edits held back here: "No account management overhead" (other service pages
-  // publish a named account manager) and "average response time" (the published figure
-  // is enquiry-to-proposal time).
+  // Section 06 of the 6 Dec 2026 brief: the client's card design on a dark band, the paragraph moved up under the
+  // heading. paragraphs[1] is the highlighted sentence.
   affordable: {
     eyebrow: "Affordable SEO",
     title: "Affordable SEO Services for UK Businesses",
     stats: [
-      ["97%", "Client retention rate"],
-      ["2 hrs", "Average enquiry-to-proposal time"],
+      ["97%", "Client retention rate", "Businesses stay because the ROI is clear and the communication is fast."],
+      ["2 hrs", "Enquiry to proposal", "You send us a brief, we send you a plan. Most agencies take days. We take hours."],
+      ["£0", "Lock-in penalty", "Rolling monthly agreements. No 12-month contracts before you have seen results."],
     ],
     paragraphs: [
-      "We built Online Marketing Help to give smaller businesses access to the same quality of SEO that large agencies charge five figures for. Our pricing is transparent, our contracts are flexible, and we do not lock you in for 12 months before you have seen results.",
-      "You pay for work that moves the needle. Every hour goes into research, optimisation, content, or link building.",
-      "That is why our client retention rate sits at 97%. Businesses stay because the ROI is clear, the communication is fast (average enquiry-to-proposal time: 2 hours), and the results speak for themselves.",
+      "We built Online Marketing Help to give smaller businesses access to the same quality of SEO that large agencies charge five figures for.",
+      "Every hour goes into research, optimisation, content, or link building. No account management fluff.",
     ],
   },
   process: {
@@ -210,6 +231,8 @@ export const bestSeoServices: SeoLanding = {
       ["Execute and Measure", "We carry out the technical fixes, on-page optimisation, content creation, and link building. Every action is tracked. Every month, you see what moved and what it means for your bottom line."],
     ],
   },
+  // Only the clients list is on /seo-services now (merged into Why OMH, 6 Dec 2026). The rest stays for the homepage,
+  // where the client may place this section once they have permission.
   smallBusiness: {
     eyebrow: "Who we work with",
     title: "The Best SEO Company for Small Businesses in the UK",

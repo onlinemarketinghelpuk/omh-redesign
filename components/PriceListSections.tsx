@@ -22,12 +22,13 @@ function Value({ value }: { value: PriceCell }) {
   return <>{value}</>;
 }
 
-export function ComparisonTable({ table }: { table: PriceTable }) {
+/** `cta`: a button under each package (SEO page, client brief 6 Dec 2026); /pricing passes none. */
+export function ComparisonTable({ table, cta }: { table: PriceTable; cta?: { label: string; href: string; event: string } }) {
   const pricing = table.rows.find(row => row.label.startsWith("Pricing"));
   return (
     <>
       
-      <div role="region" aria-label={`${table.title} package comparison`} tabIndex={0} className="hidden w-full max-w-full overflow-x-auto rounded-xl md:block border border-line focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber">
+      <div role="region" aria-label={`${table.title} package comparison`} tabIndex={0} className="relative hidden w-full max-w-full overflow-x-auto rounded-xl md:block border border-line focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber">
         <table className="w-full min-w-[680px] border-collapse text-left">
           <caption className="sr-only">{table.title}: prices and included features</caption>
           <thead>
@@ -48,6 +49,16 @@ export function ComparisonTable({ table }: { table: PriceTable }) {
                 {row.values.map((value, index) => <td key={index} className="px-4 py-3.5 text-center text-body text-ink/80"><Value value={value} /></td>)}
               </tr>
             ))}
+            {cta && (
+              <tr>
+                <th scope="row" className="sticky left-0 z-10 bg-surface px-4 py-5 sm:px-5"><span className="sr-only">Next step</span></th>
+                {table.tiers.map(tier => (
+                  <td key={tier} className="px-4 py-5 text-center">
+                    <Button href={cta.href} className="xl:whitespace-nowrap" data-event={cta.event} data-package={tier}>{cta.label}</Button>
+                  </td>
+                ))}
+              </tr>
+            )}
           </tbody>
         </table>
       </div>
@@ -66,6 +77,7 @@ export function ComparisonTable({ table }: { table: PriceTable }) {
                 ))}
               </dl>
             </details>
+            {cta && <Button href={cta.href} className="mt-3 min-h-11 w-full justify-center" data-event={cta.event} data-package={tier}>{cta.label}</Button>}
           </section>
         ))}
       </div>

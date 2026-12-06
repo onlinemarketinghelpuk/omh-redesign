@@ -17,18 +17,20 @@ import { ReviewProof } from "@/components/ui/Proof";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Split } from "@/components/ui/Split";
+import { CheckList } from "@/components/ui/CheckList";
+import { SeoGroundworkPanels } from "@/components/services/SeoGroundworkPanels";
 import { bestSeoServices as page } from "@/lib/content/seo-landing";
 import { ComparisonTable } from "@/components/PriceListSections";
 import { seoPackages } from "@/lib/content/price-list";
 
-/* /seo-services on the same scaffold as the other service pages (hero with proof
-   badge, ruled "need help" lists, surface cards, process timeline, carousel reviews,
-   FAQ band, final CTA). Copy comes from `bestSeoServices` in lib/content/seo-landing.ts. */
+/* /seo-services after the client's "Final SEO Service Page Design" brief (6 Dec 2026): new hero stats, no claims row,
+   a dark "Our groundwork" band, About and Who we work with merged into Why OMH, a dark Affordable band with cards,
+   and a button per package. Copy comes from `bestSeoServices` in lib/content/seo-landing.ts. The page as it was is
+   kept at /seo-services-oldv1 (SeoServicesSectionsOldv1.tsx). */
 
 const event = "best_seo";
 
 export function SeoHero() {
-  const stats = [...page.checklist.items.map((item) => [item.label, item.value] as const), ["Client retention rate", "97%"] as const];
   return (
     <PageHero
       eyebrow={page.eyebrow}
@@ -40,25 +42,34 @@ export function SeoHero() {
           <Button href="/book-a-consultation" variant="secondary" data-event={`${event}_audit_click`}>{page.ctas.audit}</Button>
         </>
       }
-      stats={stats}
+      stats={page.heroStats}
+      statsStyle="divided"
       media={<Pointer><div className="pointer-parallax"><MediaFrame kind="image" theme="seo" ratio="16/11" title="Searching for a service" note="" source="/images/Services/seo-services-hero.png" alt="A laptop showing a search analytics dashboard with rising organic traffic beside a smartphone displaying search results with a local listing and review stars." /></div></Pointer>}
       proof={<ReviewProof serviceId="seo" heading="SEO work backed by verified client trust" />}
-      after={
-        <ul className="mt-10 grid grid-cols-5 gap-y-4 max-lg:grid-cols-2 max-sm:grid-cols-1">
-          {page.about.claims.map((claim) => (
-            <li key={claim} className="flex items-center gap-3 pr-4">
-              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-tint-amber text-amber-deep"><Check className="size-3.5" /></span>
-              <span className="text-[15px] font-semibold leading-snug">{claim}</span>
-            </li>
-          ))}
-        </ul>
-      }
     />
   );
 }
 
+export function SeoGroundwork() {
+  const g = page.groundwork!;
+  return (
+    <Band label="Our groundwork" tone="navy">
+      <Reveal>
+        <Split ratio="5/7" align="center">
+          <div>
+            <SectionIntro title={g.title} accent={g.accent} body={g.body} inverse bodyClassName="text-body" />
+            <CheckList items={g.items} divided inverse className="mt-8" />
+          </div>
+          <SeoGroundworkPanels />
+        </Split>
+      </Reveal>
+    </Band>
+  );
+}
+
+// About and Who we work with in one band (brief section 03): the clients list replaces the second paragraph.
 export function SeoWhy() {
-  const [proof, ...rest] = page.about.body.split("\n\n");
+  const s = page.smallBusiness!;
   return (
     <Band label={page.about.eyebrow}>
       <Reveal>
@@ -68,10 +79,15 @@ export function SeoWhy() {
             <div className="rounded-card bg-inverse p-card text-oninverse md:col-span-5 lg:p-8">
               <p className="eyebrow text-oninverse/60">Organic traffic growth</p>
               <p className="mt-4 font-sans text-[clamp(40px,30px+1.4vw,56px)] font-semibold leading-none text-amber">Up to 466%</p>
-              <p className="mt-5 text-body leading-relaxed text-oninverse/75">{proof}</p>
+              <p className="mt-5 text-body leading-relaxed text-oninverse/75">{page.about.body}</p>
             </div>
             <div className="flex flex-col justify-center md:col-span-7">
-              {rest.map((paragraph) => <p key={paragraph} className="mt-5 text-body leading-relaxed text-ink/75 first:mt-0">{paragraph}</p>)}
+              <p className="eyebrow text-amber-deep">{s.audiencesLabel}</p>
+              <ul className="mt-4">
+                {s.audiences.map((audience) => (
+                  <li key={audience} className="flex gap-3 border-b border-line py-4 font-sans text-h4 font-semibold last:border-b-0"><Check className="mt-1.5 size-4 shrink-0 text-amber-deep" />{audience}</li>
+                ))}
+              </ul>
             </div>
           </div>
         </Split>
@@ -119,38 +135,54 @@ export function SeoMedia() {
   );
 }
 
+// Brief section 06: the client's card layout on a dark band, paragraph under the heading, button to the packages.
 export function SeoAffordable() {
   const a = page.affordable!;
   return (
     <Band label={a.eyebrow} tone="navy">
       <Reveal>
-        <Split ratio="7/5">
+        <div className="flex items-end justify-between gap-8 max-md:block">
           <div>
             <h2 className="font-sans text-h2 font-semibold text-balance"><HighlightedText text={a.title} /></h2>
-            {a.paragraphs.map((paragraph) => <p key={paragraph} className="mt-5 text-body leading-relaxed text-oninverse/72">{paragraph}</p>)}
+            <p className="mt-5 text-body leading-relaxed text-oninverse/72">
+              {a.paragraphs[0]} <strong className="font-semibold text-oninverse">{a.paragraphs[1]}</strong>
+            </p>
           </div>
-          <dl className="grid content-end gap-5 sm:max-lg:grid-cols-2">
-            {a.stats.map(([value, label]) => (
-              <div key={label} className="rounded-card border border-oninverse/15 bg-oninverse/[0.05] p-card">
-                <dd className="font-sans text-[clamp(40px,30px+1.4vw,56px)] font-semibold leading-none text-amber">{value}</dd>
-                <dt className="mt-3 text-body text-oninverse/70">{label}</dt>
-              </div>
-            ))}
-          </dl>
-        </Split>
+          <Button href="#packages" className="shrink-0 max-md:mt-6" data-event={`${event}_affordable_packages_click`}>See our packages</Button>
+        </div>
+        <dl className="mt-header grid gap-grid md:grid-cols-3">
+          {a.stats.map(([value, label, body]) => (
+            <div key={label} className="flex flex-col rounded-card border border-oninverse/15 bg-oninverse/5 p-card">
+              {/* dt first for the dl content model; order puts the figure on top, as in the client's design. */}
+              <dt className="eyebrow order-2 mt-3 text-oninverse/70">{label}</dt>
+              <dd className="order-1 font-sans text-[clamp(40px,30px+1.4vw,56px)] font-semibold leading-none text-amber">{value}</dd>
+              {body && <dd className="order-3 mt-4 text-body leading-relaxed text-oninverse/72">{body}</dd>}
+            </div>
+          ))}
+        </dl>
       </Reveal>
     </Band>
   );
 }
 
+// Brief section 07 ("update it for now"): the four struck-out rows go and two labels are corrected, on this page
+// only; /pricing and /ecommerce-seo-services keep the price-list table until the client has reviewed it.
+const droppedRows = ["Account Manager", "Campaign Set-up", "Ad Copywriting", "Conversion Optimisation"];
+const renamedRows: Record<string, string> = { "Include Hours*": "Included Hours*", "On Boarding": "Onboarding" };
+const pagePackages = {
+  ...seoPackages,
+  rows: seoPackages.rows.filter((row) => !droppedRows.includes(row.label)).map((row) => ({ ...row, label: renamedRows[row.label] ?? row.label })),
+};
+
 export function SeoPackages() {
   return (
     <Band label="Packages" id="packages" tone="warm">
       <div data-event={`${event}_pricing_view`}>
-        <SectionIntro title="Compare our SEO packages." accent="SEO packages." body="Four monthly packages, from 15 to 75 hours of SEO work. We confirm the right one for your business on a free 30 minute consultation." bodyClassName="text-body" />
-        <div className="mt-header"><ComparisonTable table={seoPackages} /></div>
+        <SectionIntro title="Compare our SEO packages" accent="SEO packages" body="Four monthly packages, from 15 to 75 hours of SEO work. We confirm the right one for your business on a free 30 minute consultation." bodyClassName="text-body" />
+        <div className="mt-header">
+          <ComparisonTable table={pagePackages} cta={{ label: "Discuss package", href: "/book-a-consultation", event: `${event}_package_select` }} />
+        </div>
         <p className="mt-6 text-bsm text-muted">{seoPackages.notes.find((note) => note.startsWith("*"))}</p>
-        <Button href="/book-a-consultation" className="mt-6" data-event={`${event}_packages_cta_click`}>Discuss your package</Button>
       </div>
     </Band>
   );
@@ -167,28 +199,6 @@ export function SeoProcess() {
       steps={p.steps}
       action={{ label: page.ctas.checklist, event: `${event}_process_cta_click`, href: "#checklist" }}
     />
-  );
-}
-
-export function SeoSmallBusiness() {
-  const s = page.smallBusiness!;
-  return (
-    <Band label={s.eyebrow} tone="warm">
-      <Reveal>
-        <Split ratio="5/7">
-          <SectionHeader title={s.title} body={s.lead} />
-          <div>
-            <p className="eyebrow text-amber-deep">{s.audiencesLabel}</p>
-            <ul className="mt-4 border-t border-line">
-              {s.audiences.map((audience) => (
-                <li key={audience} className="flex gap-3 border-b border-line py-4 font-sans text-h4 font-semibold"><Check className="mt-1.5 size-4 shrink-0 text-amber-deep" />{audience}</li>
-              ))}
-            </ul>
-            <p className="mt-6 text-body leading-relaxed text-ink/75">{s.shared}</p>
-          </div>
-        </Split>
-      </Reveal>
-    </Band>
   );
 }
 
