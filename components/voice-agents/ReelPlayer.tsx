@@ -8,7 +8,8 @@ import { Maximize, Minimize, Pause, Play, Volume2, VolumeX, X } from "lucide-rea
   #va-page opens it. Our own controls only: a local MP4 plays with no native controls, and a YouTube video plays
   through the IFrame API with controls=0 under a layer that keeps YouTube's own overlay from taking clicks.
   Keys: Space/K play or pause, ←/→ 5 seconds, M mute, F full screen, Esc closes (native dialog).
-  Cards in a [data-reel-flow] list are steps (law firms page, 6 Dec 2026): when one ends, the next step plays.
+  Cards in a [data-reel-flow] list are steps (law firms page, 6 Dec 2026): when one ends, the next step plays,
+  and each card opened gets data-seen (its "Watched" badge).
 */
 
 type Item = { src?: string; youtube?: string; title: string; poster?: string };
@@ -94,6 +95,7 @@ export function ReelPlayer() {
       if (!btn) return;
       e.preventDefault();
       opener.current = btn;
+      btn.setAttribute("data-seen", "");
       setItem(itemOf(btn));
     };
     document.addEventListener("click", onClick);
@@ -111,7 +113,10 @@ export function ReelPlayer() {
     const next = cards[cards.indexOf(btn!) + 1];
     if (!next) return false;
     opener.current = next;
+    next.setAttribute("data-seen", "");
     setItem(itemOf(next));
+    // Bring it into view behind the popup, so that step is on screen when the popup closes.
+    next.scrollIntoView({ block: "nearest", inline: "nearest" });
     return true;
   }, []);
 

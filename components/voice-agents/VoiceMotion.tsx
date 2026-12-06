@@ -18,7 +18,7 @@ import { useEffect } from "react";
 const REVEAL = [
   ["section .eyebrow", "eyebrow"],
   ["section > .container-omh > p.text-muted, section > .container-omh > p.text-band-muted, section .head-c > p, #what-is p.text-band-muted, #right-fit p.text-muted, #features > .container-omh > p", "blur"],
-  ["[data-industry], #features ol > li, .tl-card", "up"],
+  ["[data-industry], #features ol > li, .tl-card, [data-reel-flow] > li", "up"],
   [".cap-tab, [data-brand-step], [data-fit-form]", "left"],
   ["#right-fit .hover-card, [data-faq-item], #faq .rounded-\\[16px\\]", "right"],
   [".va-car", "slide"],
