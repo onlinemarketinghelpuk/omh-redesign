@@ -8,7 +8,7 @@ import { extrasMarkup } from "@/lib/content/voice-extras";
 // one [data-reel] button in the [data-reel-flow] list, so the shared popup (ReelPlayer.tsx) opens it, marks it watched
 // (data-seen) and plays the next step when one ends; "Play all" opens step 1 (LandingExtrasScript.tsx). The cards
 // fade up in turn (VoiceMotion.tsx).
-const steps: [title: string, seconds: number, youtubeId: string][] = [
+export const steps: [title: string, seconds: number, youtubeId: string][] = [
   ["New Client Enquiry & Case Qualification", 65, "vNiZMTKVLvE"],
   ["Legal Consultation Booking", 67, "tB4gfO50Z6Q"],
   ["Urgent Legal Matter & Priority Routing", 74, "xYfKu4Hxae4"],
@@ -19,13 +19,13 @@ const steps: [title: string, seconds: number, youtubeId: string][] = [
 
 // oardefault is the full portrait frame (hqdefault pillarboxes a Short). Served through next/image's endpoint
 // (i.ytimg.com is allowed in next.config.ts), since this section is an HTML string: 1080x1920 down to card size.
-const poster = (id: string, w: number) =>
+export const poster = (id: string, w: number) =>
   `/_next/image?url=${encodeURIComponent(`https://i.ytimg.com/vi/${id}/oardefault.jpg`)}&amp;w=${w}&amp;q=75`;
-const svg = (name: string, cls = "") => `<svg class="icon ${cls}" aria-hidden="true" focusable="false"><use href="#i-${name}"/></svg>`;
-const play = `<svg viewBox="0 0 24 24" class="relative size-4 translate-x-px" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>`;
-const two = (i: number) => String(i + 1).padStart(2, "0");
-const amp = (t: string) => t.replace(/&/g, "&amp;");
-const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+export const svg = (name: string, cls = "") => `<svg class="icon ${cls}" aria-hidden="true" focusable="false"><use href="#i-${name}"/></svg>`;
+export const play = `<svg viewBox="0 0 24 24" class="relative size-4 translate-x-px" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>`;
+export const two = (i: number) => String(i + 1).padStart(2, "0");
+export const amp = (t: string) => t.replace(/&/g, "&amp;");
+export const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const total = clock(steps.reduce((sum, [, s]) => sum + s, 0));
 
 const card = ([title, seconds, id]: (typeof steps)[number], i: number) => {

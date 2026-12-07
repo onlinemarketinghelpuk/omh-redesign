@@ -4,6 +4,7 @@ import { LandingExtrasScript } from "@/components/voice-agents/LandingExtrasScri
 import { lawExtrasMarkup } from "@/lib/content/voice-law/extras";
 import { lawLandingMarkup } from "@/lib/content/voice-law/landing";
 import { lawLegacyMarkup } from "@/lib/content/voice-law/legacy";
+import { lawReelOptionsMarkup } from "@/lib/content/voice-law/reel-options";
 import { lawFaqs, lawMarkup } from "@/lib/content/voice-law/markup";
 import { SITE, faqSchema } from "@/lib/schema";
 
@@ -66,13 +67,16 @@ const fresh = sectionsOf(lawMarkup, "va-page");
 const legacy = sectionsOf(lawLegacyMarkup, "va-page");
 const v4 = sectionsOf(lawLandingMarkup, "v4l");
 const extras = sectionsOf(lawExtrasMarkup, "va-page"); // law firms only: a firm's day of calls
+const reelOptions = sectionsOf(lawReelOptionsMarkup, "va-page"); // design options for the videos, to compare (7 Dec 2026)
 
 // The same order as the real estate, dental and clinics pages: the /ai-voice-agents sections, with the comparison
 // table and fit checker swapped for the firm's day of calls (no industry types, "Your team" or "Getting ready").
 const runs: Runs = [
   [v4, ["top"]],
   [fresh, ["what-is"]],
-  [extras, ["reels", "day"]],
+  [extras, ["reels"]],
+  [reelOptions, ["reels-panels", "reels-arc", "reels-path"]],
+  [extras, ["day"]],
   [fresh, ["features"]],
   [v4, ["how"]],
   [fresh, ["use-cases"]],
