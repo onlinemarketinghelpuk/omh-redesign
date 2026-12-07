@@ -1,9 +1,20 @@
 // Dental sections with no counterpart on /ai-voice-agents (21 Oct 2026), from the previous dental page (git tag
-// dental-oldv1): a practice's day of calls. It takes
-// the place of the main page's comparison table and fit checker. Template: lib/content/voice-extras.ts.
+// dental-oldv1): the call scenario videos and a practice's day of calls. They take the place of the main page's
+// comparison table and fit checker. Templates: lib/content/video-steps.ts, lib/content/voice-extras.ts.
+import { videoPath, type VideoStep } from "@/lib/content/video-steps";
 import { extrasMarkup } from "@/lib/content/voice-extras";
 
-export const dentalExtrasMarkup = extrasMarkup({
+// Six portrait sample videos (YouTube Shorts, client 7 Dec 2026), in the client's order, as the path.
+const steps: VideoStep[] = [
+  ["Emergency Dental Enquiry & Urgent Appointment Routing", 51, "dRv7Chp7Wm4"],
+  ["Dental Treatment Enquiry", 41, "b2Kc7XzKXzs"],
+  ["Missed Call Callback & New Lead Qualification", 48, "nqM2O-glNik"],
+  ["Post-Treatment Follow-up", 35, "rtzofs6IMQk"],
+  ["Dental Payment & Finance Information", 49, "QXBJGSWVa8w"],
+  ["Human Handover & Complex Patient Enquiry", 49, "RLNDxEmkAYY"],
+];
+
+export const dentalExtrasMarkup = videoPath({ steps, h2: `Dental practice calls, <span class="hl">step by step</span>`, track: "Dental" }) + extrasMarkup({
   day: {
     eyebrow: "A day at your practice",
     h2: `Calls don't arrive evenly.<br class="max-sm:hidden"> <span class="hl">Neither do the misses.</span>`,

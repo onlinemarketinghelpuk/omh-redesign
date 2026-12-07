@@ -67,14 +67,14 @@ const graph = {
 const fresh = sectionsOf(dentalMarkup, "va-page");
 const legacy = sectionsOf(dentalLegacyMarkup, "va-page");
 const v4 = sectionsOf(dentalLandingMarkup, "v4l");
-const extras = sectionsOf(dentalExtrasMarkup, "va-page"); // dental only: a practice's day of calls
+const extras = sectionsOf(dentalExtrasMarkup, "va-page"); // dental only: call scenario videos, a practice's day of calls
 
 // The same order as the real estate page: the /ai-voice-agents sections, with the comparison table and fit checker
 // swapped for the practice's day of calls (practice types, "Your team" and "Getting ready" removed, client 21 Oct 2026).
 const runs: Runs = [
   [v4, ["top"]],
   [fresh, ["what-is"]],
-  [extras, ["day"]],
+  [extras, ["reels", "day"]],
   [fresh, ["features"]],
   [v4, ["how"]],
   [fresh, ["use-cases"]],

@@ -8,7 +8,7 @@ import { Maximize, Minimize, Pause, Play, Volume2, VolumeX, X } from "lucide-rea
   #va-page opens it. Our own controls only: a local MP4 plays with no native controls, and a YouTube video plays
   through the IFrame API with controls=0 under a layer that keeps YouTube's own overlay from taking clicks.
   Keys: Space/K play or pause, ←/→ 5 seconds, M mute, F full screen, Esc closes (native dialog).
-  Cards in a [data-reel-flow] list are steps (law firms page, 6 Dec 2026): when one ends, the next step plays,
+  Cards in a [data-reel-flow] list are steps (lib/content/video-steps.ts, 6 Dec 2026): when one ends, the next step plays,
   and each card opened gets data-seen (its "Watched" badge).
 */
 
