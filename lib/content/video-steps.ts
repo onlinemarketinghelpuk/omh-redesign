@@ -22,10 +22,11 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
 const reel = ([title, seconds, id]: VideoStep, i: number, n: number, track: string) =>
   `data-reel data-reel-youtube="${id}" data-reel-title="Step ${i + 1} of ${n}: ${amp(title)}" aria-label="Play step ${i + 1} of ${n}: ${amp(title)} (${clock(seconds)})" data-track="reel_play" data-track-name="${amp(track)}: ${amp(title)}"`;
 const watched = `<span class="absolute left-2 top-2 z-10 hidden items-center gap-1 rounded-full bg-paper/90 px-2 py-0.5 text-[12px] font-semibold text-ink group-data-seen:flex">${svg("check", "!size-3.5 text-amber-deep")}Watched</span>`;
-const watch = (seconds: number, size = "size-11") =>
-  `<span class="flex items-center gap-3 text-[15px] font-semibold"><span class="grid ${size} place-items-center rounded-full bg-amber text-oninverse transition-transform duration-300 group-hover:scale-110">${play}</span>Watch<span class="font-normal text-band-muted tnum">${clock(seconds)}</span></span>`;
+const watch = (seconds: number, size = "size-11", muted = "text-band-muted") =>
+  `<span class="flex items-center gap-3 text-[15px] font-semibold"><span class="grid ${size} place-items-center rounded-full bg-amber text-oninverse transition-transform duration-300 group-hover:scale-110">${play}</span>Watch<span class="font-normal ${muted} tnum">${clock(seconds)}</span></span>`;
+// A white section like its neighbours (client, 7 Dec 2026). The panels keep their own dark ground (band tokens).
 const section = (component: string, o: Section, list: string) => `
-<section id="reels" data-component="${component}" class="on-band relative overflow-hidden bg-band text-band-ink">
+<section id="reels" data-component="${component}" class="relative overflow-hidden border-y border-line bg-surface">
   <div class="container-omh py-14 lg:py-20">
     <div class="mx-auto max-w-[760px] text-center">
       <p class="eyebrow justify-center"><span class="eyebrow-mark" aria-hidden="true"><i></i><i></i><i></i></span>${o.eyebrow ?? "Call scenarios"}</p>
@@ -88,11 +89,11 @@ const elbow = (i: number) => {
 const pathCard = (n: number, track: string) => (step: VideoStep, i: number) => {
   const [title, seconds, id] = step;
   return `      <li class="relative md:w-[56%] ${i % 2 ? "md:ml-auto" : ""}">
-        <button type="button" class="group relative flex w-full items-stretch gap-5 rounded-[22px] border border-band-line bg-band-ink/[.04] p-4 text-left shadow-[0_30px_60px_-30px_rgb(0_0_0/0.9)] transition-[border-color,background-color,box-shadow] duration-300 hover:border-band-hl/70 hover:bg-band-ink/[.07] hover:shadow-[0_0_0_1px_var(--accent),0_24px_60px_-24px_var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-amber sm:gap-6 sm:p-5" ${reel(step, i, n, track)}>
-          <span class="flex min-w-0 flex-1 flex-col py-1 text-band-ink">
-            <span class="text-[12.5px] font-semibold uppercase tracking-[.14em] text-band-hl">Step ${two(i)}</span>
+        <button type="button" class="group relative flex w-full items-stretch gap-5 rounded-[22px] border border-line bg-surface p-4 text-left shadow-[0_24px_48px_-32px_rgb(0_0_0/0.35)] transition-[border-color,box-shadow] duration-300 hover:border-amber hover:shadow-[0_0_0_1px_var(--accent),0_24px_60px_-28px_var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-amber sm:gap-6 sm:p-5" ${reel(step, i, n, track)}>
+          <span class="flex min-w-0 flex-1 flex-col py-1 text-ink">
+            <span class="text-[12.5px] font-semibold uppercase tracking-[.14em] text-hl">Step ${two(i)}</span>
             <span class="mt-3 font-display text-[clamp(20px,17px+.75vw,28px)] font-semibold leading-tight">${amp(title)}</span>
-            <span class="mt-auto pt-5">${watch(seconds)}</span>
+            <span class="mt-auto pt-5">${watch(seconds, "size-11", "text-muted")}</span>
           </span>
           <span class="relative aspect-[9/16] h-[150px] shrink-0 overflow-hidden rounded-[14px] bg-band-surface sm:h-[160px]">
             <img src="${poster(id, 384)}" srcset="${srcset(id, [256, 384])}" sizes="110px" alt="" loading="lazy" decoding="async" draggable="false" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.06]">
