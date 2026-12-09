@@ -67,14 +67,14 @@ const graph = {
 const fresh = sectionsOf(accountantsMarkup, "va-page");
 const legacy = sectionsOf(accountantsLegacyMarkup, "va-page");
 const v4 = sectionsOf(accountantsLandingMarkup, "v4l");
-const extras = sectionsOf(accountantsExtrasMarkup, "va-page"); // a year at your firm, as a day of calls
+const extras = sectionsOf(accountantsExtrasMarkup, "va-page"); // call scenario videos, a year at your firm as a day of calls
 
 // The brief's order: hero, what-is, a year at your firm, firms we cover, regulated firms, what's included,
 // how it works, sample calls (client recordings, 3 Nov 2026), ROI calculator, pricing, local cover, FAQ.
 const runs: Runs = [
   [v4, ["top"]],
   [fresh, ["what-is"]],
-  [extras, ["day"]],
+  [extras, ["reels", "day"]],
   [fresh, ["firms", "regulated", "features"]],
   [v4, ["how"]],
   [legacy, ["feedback", "roi-calculator"]],

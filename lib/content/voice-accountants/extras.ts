@@ -1,9 +1,20 @@
 // Accountants section with no counterpart on /ai-voice-agents (26 Oct 2026): a year at your firm, as one weekday of
 // calls with illustrative figures (brief section 3). It takes the place of the main page's comparison table and fit
 // checker. Template: lib/content/voice-extras.ts.
+import { videoPath, type VideoStep } from "@/lib/content/video-steps";
 import { extrasMarkup } from "@/lib/content/voice-extras";
 
-export const accountantsExtrasMarkup = extrasMarkup({
+// Six portrait sample videos (YouTube Shorts, client 9 Dec 2026), in the client's order, as the path (like dentists).
+const steps: VideoStep[] = [
+  ["Appointment Booking", 118, "rPlcP-f0EK8"],
+  ["Tax Return Enquiry", 107, "fxLpJ4s0lc0"],
+  ["Service Enquiry & Pricing", 139, "jjarjvhYXaQ"],
+  ["Documents & Tax Return Status", 101, "7hsa9T6Lwwo"],
+  ["Financial Adviser Enquiry", 120, "TzQJdCnum3k"],
+  ["Missed Call Follow-Up & Callback", 121, "1-8ccPzY3ts"],
+];
+
+export const accountantsExtrasMarkup = videoPath({ steps, h2: `Accountancy firm calls, <span class="hl">step by step</span>`, track: "Accountants" }) + extrasMarkup({
   day: {
     eyebrow: "A year at your firm",
     h2: `Calls don't spread out evenly.<br class="max-sm:hidden"> <span class="hl">Neither does the tax year.</span>`,
