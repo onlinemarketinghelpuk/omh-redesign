@@ -21,7 +21,9 @@ export const metadata: Metadata = {
   title: { absolute: "Google Ads for UK Law Firms & Solicitors | Law Firm PPC | OMH" },
   description:
     "SRA-aware Google Ads and PPC management for UK law firms and solicitors. Turn high-intent legal searches into signed instructions. Free account review.",
-  alternates: { canonical: "https://onlinemarketinghelp.co.uk/law-firm-ppc" },
+  // Paid-ad landing page: kept out of Google (client, 9 Dec 2026). No canonical, and not in the sitemap.
+  robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
+  alternates: { canonical: null }, // the layout default points at the homepage
   openGraph: { title: "Google Ads for UK Law Firms & Solicitors", images: defaultOgImages },
 };
 
