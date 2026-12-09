@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/Reveal";
-import { ServiceBand, type ServiceBandTone } from "@/components/services/ServiceBand";
+import { ServiceBand, type ServiceBandLabel, type ServiceBandTone } from "@/components/services/ServiceBand";
 import { ServiceSectionIntro, withLinks } from "@/components/services/ServicePrimitives";
 import { Accordion } from "@/components/ui/Accordion";
 import { company } from "@/lib/content/nav";
@@ -16,6 +16,7 @@ export function ServiceFaqSection({
   phoneEvent,
   tone = "white",
   bandAccent = "bg-amber",
+  labelStyle,
   headingSize = "md",
   sticky = true,
   headingMaxWidthClassName,
@@ -31,6 +32,7 @@ export function ServiceFaqSection({
   phoneEvent?: string;
   tone?: ServiceBandTone;
   bandAccent?: string;
+  labelStyle?: ServiceBandLabel;
   headingSize?: "lg" | "md";
   sticky?: boolean;
   headingMaxWidthClassName?: string;
@@ -43,7 +45,7 @@ export function ServiceFaqSection({
       : "text-body text-ink/70";
 
   return (
-    <ServiceBand label={label} tone={tone} accent={bandAccent}>
+    <ServiceBand label={label} tone={tone} accent={bandAccent} labelStyle={labelStyle}>
       <Reveal>
         <div className="grid grid-cols-12 gap-x-12 gap-y-8 max-wide:block">
           <div className="col-span-4 max-wide:mb-stack">

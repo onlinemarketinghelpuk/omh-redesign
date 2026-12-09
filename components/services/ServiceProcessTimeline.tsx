@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/Reveal";
-import { ServiceBand, type ServiceBandTone } from "@/components/services/ServiceBand";
+import { ServiceBand, type ServiceBandLabel, type ServiceBandTone } from "@/components/services/ServiceBand";
 import { ServiceSectionIntro } from "@/components/services/ServicePrimitives";
 import { TextLink } from "@/components/ui/Button";
 
@@ -14,6 +14,7 @@ export function ServiceProcessTimeline({
   intro,
   tone = "white",
   bandAccent = "bg-amber",
+  labelStyle,
   headingMaxWidthClassName,
   bodyClassName,
 }: {
@@ -26,11 +27,12 @@ export function ServiceProcessTimeline({
   intro?: ReactNode;
   tone?: ServiceBandTone;
   bandAccent?: string;
+  labelStyle?: ServiceBandLabel;
   headingMaxWidthClassName?: string;
   bodyClassName?: string;
 }) {
   return (
-    <ServiceBand label={label} tone={tone} accent={bandAccent}>
+    <ServiceBand label={label} tone={tone} accent={bandAccent} labelStyle={labelStyle}>
       <Reveal>
         <div className="grid grid-cols-12 gap-x-10 gap-y-10 max-wide:block">
           <div className="col-span-4 max-wide:mb-stack">

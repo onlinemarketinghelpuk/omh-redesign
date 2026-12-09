@@ -213,6 +213,7 @@ export const navLabels: Record<string, string> = (() => {
 export const crumbLabels: Record<string, string> = {
   ...Object.fromEntries(readyPages.map((p) => [p.href, p.label])),
   ...navLabels,
+  "/law-firm-ppc": "Law Firm PPC", // ad landing page, outside the menu
   "/calendly-thank-you": "Thank you",
   "/contact-us-thank-you": "Thank you",
   "/local-seo-thank-you": "Thank you",

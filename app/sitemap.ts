@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...readyPages.map((p) => p.href),
     ...[...caseStudyDetails, ...(CASE_STUDIES_LIVE ? allCaseStudyPages : [])].map((c) => `/case-studies/${c.slug}`),
     "/get-more-leads", // ad landing page, outside the menu
+    "/law-firm-ppc",
   ];
 
   return [
