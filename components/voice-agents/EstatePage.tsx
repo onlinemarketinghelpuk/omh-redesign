@@ -72,7 +72,7 @@ const v4 = sectionsOf(estateLandingMarkup, "v4l");
 // The live demo from the page this one replaced (oldv1): a working agent the visitor talks to (29 Oct 2026).
 // The leading newline matters: sectionsOf takes whatever comes before the first <section> as the source's head.
 const demo = sectionsOf(`\n${leadDemo("real-estate")}`, "va-page");
-const extras = sectionsOf(estateExtrasMarkup, "va-page"); // real estate only: a branch's day of calls
+const extras = sectionsOf(estateExtrasMarkup, "va-page"); // real estate only: call scenario videos, a branch's day of calls
 
 // The /ai-voice-agents order, with the comparison table and fit checker swapped for real estate sections
 // (client, 21 Oct 2026): a branch's day of calls after the definition. The agency types grid, "Your team" and
@@ -80,7 +80,7 @@ const extras = sectionsOf(estateExtrasMarkup, "va-page"); // real estate only: a
 const runs: Runs = [
   [v4, ["top"]],
   [fresh, ["what-is", "receptionist"]],
-  [extras, ["day"]],
+  [extras, ["reels", "day"]],
   [demo, ["hear"]],
   [fresh, ["features"]],
   [v4, ["how"]],

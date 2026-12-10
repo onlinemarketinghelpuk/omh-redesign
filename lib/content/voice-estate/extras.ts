@@ -1,9 +1,20 @@
 // Real estate sections with no counterpart on /ai-voice-agents (21 Oct 2026), from the previous estate page
 // (git tag estate-oldv1): a branch's day of calls.
 // It replaces the main page's comparison table and fit checker on this page. Template: lib/content/voice-extras.ts.
+import { videoPath, type VideoStep } from "@/lib/content/video-steps";
 import { extrasMarkup } from "@/lib/content/voice-extras";
 
-export const estateExtrasMarkup = extrasMarkup({
+// Six portrait sample videos (YouTube Shorts, client 10 Dec 2026), in the client's order, as the path (like dentists).
+const steps: VideoStep[] = [
+  ["Real Estate Voice Agent", 75, "pn23uyS8FmY"],
+  ["Rental Property Enquiry", 62, "ufKge-SYgMA"],
+  ["Property Valuation Lead", 51, "kZ1gBYmR9_A"],
+  ["Viewing Cancellation", 46, "_OZWod4PfEs"],
+  ["General Property Information", 55, "NgNIElX9J6s"],
+  ["Offer Enquiry & Human Handover", 56, "tAXlvGllUR4"],
+];
+
+export const estateExtrasMarkup = videoPath({ steps, h2: `Estate agency calls, <span class="hl">step by step</span>`, track: "Estate agents" }) + extrasMarkup({
   day: {
     eyebrow: "A day at your branch",
     h2: `Calls don't arrive evenly.<br class="max-sm:hidden"> <span class="hl">Neither do the misses.</span>`,
