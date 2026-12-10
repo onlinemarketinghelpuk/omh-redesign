@@ -66,14 +66,14 @@ const graph = {
 const fresh = sectionsOf(plumbersMarkup, "va-page");
 const legacy = sectionsOf(plumbersLegacyMarkup, "va-page");
 const v4 = sectionsOf(plumbersLandingMarkup, "v4l");
-const extras = sectionsOf(plumbersExtrasMarkup, "va-page"); // plumbers only: a plumbing business's day of calls
+const extras = sectionsOf(plumbersExtrasMarkup, "va-page"); // plumbers only: call scenario videos, a plumbing business's day of calls
 
 // The same order as the real estate, dental and clinics pages: the /ai-voice-agents sections, with the comparison
 // table and fit checker swapped for the business's day of calls (no industry types, "Your team" or "Getting ready").
 const runs: Runs = [
   [v4, ["top"]],
   [fresh, ["what-is"]],
-  [extras, ["day"]],
+  [extras, ["reels", "day"]],
   [fresh, ["features"]],
   [v4, ["how"]],
   [fresh, ["use-cases"]],

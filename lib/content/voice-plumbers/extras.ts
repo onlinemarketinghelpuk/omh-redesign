@@ -1,8 +1,20 @@
 // Plumbers section with no counterpart on /ai-voice-agents (21 Oct 2026): a plumbing business's day of calls.
 // It takes the place of the main page's comparison table and fit checker. Template: lib/content/voice-extras.ts.
+import { videoPanels, type VideoStep } from "@/lib/content/video-steps";
 import { extrasMarkup } from "@/lib/content/voice-extras";
 
-export const plumbersExtrasMarkup = extrasMarkup({
+// Six portrait sample videos (YouTube Shorts, client 10 Dec 2026), in the client's order, as panels like the law
+// firms page. Icons come from this page's sprite (voice-plumbers/markup.ts).
+const steps: VideoStep[] = [
+  ["Emergency Plumbing Call", 55, "mQKKgb8lMIE", "timer"],
+  ["Boiler Breakdown & Heating Repair", 51, "4E0TsP4ejQA", "flame"],
+  ["Drain Blockage & Unblocking Service", 49, "K2K2HcHcNXQ", "drop"],
+  ["Plumbing Quote & New Job Enquiry", 53, "fCuV6I7p4o8", "tag"],
+  ["Existing Job Update & Engineer ETA", 46, "_eDu9l25Ti4", "clock"],
+  ["Landlord & Letting Agent Plumbing Maintenance", 57, "s0h68_jur1s", "key"],
+];
+
+export const plumbersExtrasMarkup = videoPanels({ steps, h2: `Plumbing calls, <span class="hl">step by step</span>`, track: "Plumbers" }) + extrasMarkup({
   day: {
     eyebrow: "A day at your business",
     h2: `Calls don't arrive evenly.<br class="max-sm:hidden"> <span class="hl">Neither do the misses.</span>`,
