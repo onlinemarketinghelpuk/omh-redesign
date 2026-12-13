@@ -496,7 +496,9 @@ export function LawPpcStatement() {
     el.style.setProperty("--gx", `${((x + 0.5) * 100).toFixed(1)}%`);
     el.style.setProperty("--gy", `${((y + 0.5) * 100).toFixed(1)}%`);
   };
-  const chips = ["-left-14 top-1", "-right-14 top-14", "-left-10 -bottom-3", "-right-8 -bottom-3"];
+  // Right-hand chips hang 56px/32px past the graphic only from xl: between 640 and 1279px the graphic sits near the
+  // viewport's right edge and the top-right chip pushed the page 16-24px wider than the screen (sideways scroll).
+  const chips = ["-left-14 top-1", "-right-4 top-14 xl:-right-14", "-left-10 -bottom-3", "-right-2 -bottom-3 xl:-right-8"];
   return (
     <div
       className="group/st relative mx-auto w-full max-w-[460px] py-8 [perspective:1200px]"
