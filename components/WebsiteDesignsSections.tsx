@@ -113,7 +113,7 @@ function GuaranteeBadge() {
 
 export function WebsiteDesignsPage() {
   const websiteCases = caseStudies.filter((c) => c.category === "Website").slice(0, 2);
-  const ceo = { name: "Melissa", role: "CEO, Online Marketing Help", photo: "/images/about/Melissa.jpg" };
+  const ceo = { name: "Melissa", role: "CEO, Online Marketing Help", photo: "/images/about/melissa-2026.jpg" };
 
   return (
     <main>

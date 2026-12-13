@@ -352,8 +352,8 @@ export function LawPpcForecast() {
   );
 }
 
-/* "How it works" ring (PDF page 4 effect). A dot travels the dashed ring from step to step; the step it reaches turns
-   active (accent border, filled number) and the faded centre photo changes to that step's image. Clicking a step sends
+/* "How it works" ring (PDF page 4 effect). A dot travels the dashed ring from step to step; the step whose border it
+   reaches turns active (accent border, filled number) and the faded centre photo changes to that step's image. Clicking a step sends
    the dot there and restarts the timer. Reduced motion: no auto-rotation, the dot jumps on click. */
 const STEP_MS = 3200;
 
@@ -364,19 +364,42 @@ export function LawPpcJourneyRing() {
   const [active, setActive] = useState(0);
   const [epoch, setEpoch] = useState(0); // restarts the timer after a click
   const turnRef = useRef(0);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  // Each tick the dot has just reached step `turn`: mark it active and send the dot on to the next one. Driven by the
-  // timer alone (not transitionend), so a throttled background tab cannot put the dot and the active step out of step.
+  // Share of a step's travel left when the dot touches card i's border (client, 13 Dec 2026: a step turns active
+  // when the dot reaches its edge, not its middle). Walks back along the ring from the card's centre until the dot
+  // (7px radius) leaves the card's box, using the card's real size.
+  const lead = (i: number) => {
+    const box = ringRef.current;
+    const card = cardRefs.current[i];
+    if (!box || !card) return 0;
+    const r = 0.41 * box.offsetWidth;
+    const w = card.offsetWidth / 2 + 7;
+    const h = card.offsetHeight / 2 + 7;
+    const span = (2 * Math.PI) / n;
+    const at = (-90 + (360 / n) * i) * (Math.PI / 180);
+    let d = 0;
+    while (d < span && Math.abs(r * (Math.cos(at - d) - Math.cos(at))) <= w && Math.abs(r * (Math.sin(at - d) - Math.sin(at))) <= h) d += 0.002;
+    return Math.min(d / span, 0.9);
+  };
+
+  // Each tick sends the dot on to the next step (a linear STEP_MS move) and marks that step active at the moment
+  // the dot reaches its border. Driven by timers alone (not transitionend), so a throttled background tab cannot put
+  // the dot and the active step out of step.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const pending: ReturnType<typeof setTimeout>[] = [];
     const go = () => {
-      setActive(turnRef.current % n);
       turnRef.current += 1;
       setTurn(turnRef.current);
+      const next = turnRef.current % n;
+      pending.push(setTimeout(() => setActive(next), STEP_MS * (1 - lead(next))));
     };
-    const first = epoch === 0 ? setTimeout(go, 0) : undefined; // on load, start the dot moving at once
+    if (epoch === 0) pending.push(setTimeout(go, 0)); // on load, start the dot moving at once
     const t = setInterval(go, STEP_MS);
-    return () => (clearTimeout(first), clearInterval(t));
+    return () => (pending.forEach(clearTimeout), clearInterval(t));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- lead reads refs only
   }, [epoch, n]);
 
   const pick = (i: number) => {
@@ -388,7 +411,7 @@ export function LawPpcJourneyRing() {
   };
 
   return (
-    <div className="relative mx-auto mt-12 hidden aspect-square w-full max-w-[860px] lg:block">
+    <div ref={ringRef} className="relative mx-auto mt-12 hidden aspect-square w-full max-w-[860px] lg:block">
       <svg viewBox="0 0 100 100" className="absolute inset-[9%] size-[82%] overflow-visible" aria-hidden="true">
         <circle cx="50" cy="50" r="50" fill="none" stroke="currentColor" strokeWidth="0.25" strokeDasharray="1 1.4" className="text-ink/30" />
       </svg>
@@ -421,12 +444,6 @@ export function LawPpcJourneyRing() {
             className={`object-cover transition-[opacity,scale] ease-out ${active === i ? "scale-100 opacity-100 duration-[1100ms,3200ms]" : "scale-[1.06] opacity-0 duration-[1100ms,0ms] delay-[0ms,1100ms]"}`}
           />
         ))}
-        {/* The lower half fades to the band colour so the caption reads on it, as in the reference. */}
-        <span aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(180deg,transparent,var(--color-surface)_75%)]" />
-      </div>
-      <div className="absolute inset-x-[30%] bottom-[25%] text-center">
-        <span className="block font-sans text-h3 font-semibold">{c.journey.centre[0]}</span>
-        <span className="mt-1 block text-body text-ink/75">{c.journey.centre[1]}</span>
       </div>
 
       <ol>
@@ -440,6 +457,7 @@ export function LawPpcJourneyRing() {
               style={{ left: `${50 + 41 * Math.cos(angle)}%`, top: `${50 + 41 * Math.sin(angle)}%` }}
             >
               <button
+                ref={(el) => { cardRefs.current[i] = el; }}
                 type="button"
                 aria-pressed={on}
                 onClick={() => pick(i)}
@@ -459,6 +477,59 @@ export function LawPpcJourneyRing() {
           );
         })}
       </ol>
+    </div>
+  );
+}
+
+/* The problem section's statement graphic (client's image, lettering baked in, so never cropped). Smaller, with a
+   soft shadow; it tilts toward the pointer with a light glare, straightens on hover, and the searches an unfiltered
+   account pays for float around it and get struck through while the pointer is on it (client, 13 Dec 2026).
+   Reduced motion: no tilt or drift. */
+export function LawPpcStatement() {
+  const ref = useRef<HTMLDivElement>(null);
+  const st = c.problem.statement;
+  const set = (x: number, y: number) => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.setProperty("--rx", `${(-y * 8).toFixed(2)}deg`);
+    el.style.setProperty("--ry", `${(x * 10).toFixed(2)}deg`);
+    el.style.setProperty("--gx", `${((x + 0.5) * 100).toFixed(1)}%`);
+    el.style.setProperty("--gy", `${((y + 0.5) * 100).toFixed(1)}%`);
+  };
+  const chips = ["-left-14 top-1", "-right-14 top-14", "-left-10 -bottom-3", "-right-8 -bottom-3"];
+  return (
+    <div
+      className="group/st relative mx-auto w-full max-w-[460px] py-8 [perspective:1200px]"
+      onPointerMove={(e) => {
+        if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        set((e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5);
+      }}
+      onPointerLeave={() => set(0, 0)}
+    >
+      <div
+        ref={ref}
+        className="relative overflow-hidden rounded-[16px] shadow-[0_22px_45px_-28px_rgb(0_0_0/0.35),0_2px_6px_rgb(0_0_0/0.04)] transition-[transform,box-shadow] duration-500 ease-out [transform:rotate(-2deg)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] group-hover/st:shadow-[0_30px_60px_-30px_rgb(0_0_0/0.4),0_2px_6px_rgb(0_0_0/0.05)] group-hover/st:[transform:rotate(0deg)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] motion-reduce:transition-none"
+      >
+        <Image src={st.src} alt={st.alt} width={st.width} height={st.height} sizes="460px" className="h-auto w-full" />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/st:opacity-100"
+          style={{ background: "radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgb(255 255 255 / 0.4), transparent 50%)" }}
+        />
+      </div>
+      <ul aria-hidden className="max-sm:hidden">
+        {c.problem.blocked.map((b, i) => (
+          <li
+            key={b}
+            className={`absolute ${chips[i % chips.length]} whitespace-nowrap rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink/80 shadow-[0_10px_24px_-16px_rgb(0_0_0/0.35)] transition-colors duration-300 motion-safe:animate-[cs-drift_5s_ease-in-out_infinite] group-hover/st:text-muted`}
+            style={{ animationDelay: `${i * -1.2}s` }}
+          >
+            <span className="text-amber-deep">−</span>{" "}
+            <span className="decoration-amber decoration-2 transition-[text-decoration-color] group-hover/st:line-through">{b}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

@@ -9,7 +9,6 @@
 
 export const lawFirmPpc = {
   hero: {
-    eyebrow: "Law firm PPC agency · UK",
     title: "Google Ads for law firms that bring in the right enquiries",
     accent: "right enquiries",
     body: "We set up and run Google Ads for solicitors across the UK. Your ads reach people who need a solicitor now, we keep out searches for free advice and legal aid, and you can see which ad produced every call and form.",
@@ -62,14 +61,13 @@ export const lawFirmPpc = {
     ],
   },
 
-  // Stats and trust tags under the hero. "13" and the Companies House number come from the client's draft.
+  // Stats under the hero. "13" and the Companies House number come from the client's draft.
   credentials: {
     stats: [
       ["36", "Specialists in the team"],
       ["13", "Services under one roof"],
       ["Est. 2019", "Companies House no. 12328533"],
     ],
-    tags: ["SRA Publicity Compliant", "100% Client Account Ownership", "UK-Based In-House Team", "Dedicated Legal Strategists"],
   },
 
   problem: {
@@ -87,12 +85,8 @@ export const lawFirmPpc = {
       width: 1492,
       height: 1068,
     },
-    cards: [
-      ["Expensive Legal CPCs", "In competitive UK practice areas, a single click can cost £15–£40+. Every irrelevant search term directly erodes your firm's return."],
-      ["Unqualified Enquiries", "Free-advice seekers, legal aid queries, and out-of-region callers waste your fee earners' time and clog up reception."],
-      ["Blind Platform Bidding", "Left on autopilot, Google optimises for cheap form fills—not the calls and consultations that actually become signed retainers."],
-      ["SRA & Policy Restrictions", "Legal ad copy must stay accurate, transparent, and compliant with SRA publicity rules and Google's legal services policies."],
-    ],
+    // Searches the account pays for when it isn't filtered (from the copy above), shown around the statement.
+    blocked: ["legal aid", "free advice", "DIY divorce form", "200 miles away"],
   },
 
   journey: {
@@ -100,7 +94,6 @@ export const lawFirmPpc = {
     title: "From click to signed matter, one team runs all of it",
     accent: "one team runs all of it",
     body: "Every element is connected before your first pound of ad spend goes live. Most firms use a different supplier for each step; we run the whole journey.",
-    centre: ["OMH", "One team. The whole journey."],
     // Third item: the centre photo while that step is active. Sample images until the client sends their own.
     steps: [
       ["UK Google search", "High-intent local legal query", "/images/Services/local seo 1.jpg"],
@@ -353,7 +346,7 @@ export const lawFirmPpc = {
     body: "36 in-house specialists across paid search, landing page design, tracking, and SEO—based in Essex, working directly on your account.",
     also: ["Legal SEO & GEO", "Law Firm Web Design", "Paid Social"],
     // People with a real portrait on /about-us.
-    names: ["Melissa", "Shovon", "Samantha", "Maz", "Likhon", "Ruhul", "Shohan", "Yvonne", "Leah", "Lissa"],
+    names: ["Melissa", "Samantha", "Maz", "Shohan", "Yvonne", "Leah", "Lissa"],
   },
 
   faqTitle: "Questions managing partners ask us",

@@ -24,6 +24,8 @@ function ownsCrumbs(path: string) {
        positioned so it landed on top of that rail. */
     path === "/lead-dashboard" ||
     path.startsWith("/lead-dashboard/") ||
+    /* Paid-ad landing page: no breadcrumb (client, 13 Dec 2026). */
+    path === "/law-firm-ppc" ||
     path === "/ai-voice-agents" ||
     path.startsWith("/ai-voice-agents/") ||
     (segs[0] === "case-studies" && segs.length > 1) ||

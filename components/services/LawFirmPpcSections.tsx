@@ -6,7 +6,7 @@ import { Split } from "@/components/ui/Split";
 import { ShowMore } from "@/components/ui/ShowMore";
 import { PageHero } from "@/components/ui/PageHero";
 import { HighlightedText } from "@/components/ui/SectionHeader";
-import { Star } from "lucide-react";
+import { UserRound } from "lucide-react";
 import { REVIEW_PROOF } from "@/components/ui/Proof";
 import { Button, TextLink } from "@/components/ui/Button";
 import { about } from "@/lib/content/about";
@@ -17,6 +17,7 @@ import {
   LawPpcJourneyRing,
   LawPpcPracticeExplorer,
   LawPpcServiceTabs,
+  LawPpcStatement,
 } from "@/components/services/LawFirmPpcInteractive";
 
 /* Sections of /law-firm-ppc v2 in the order of the client's second draft. One label style on the page: "dot".
@@ -28,7 +29,6 @@ const L = "dot" as const;
 export function LawPpcHero() {
   return (
     <PageHero
-      eyebrow={c.hero.eyebrow}
       title={<HighlightedText text={c.hero.title} highlight={c.hero.accent} />}
       titleSize="h1"
       body={
@@ -61,7 +61,8 @@ export function LawPpcHero() {
   );
 }
 
-/* Hero trust strip: two company facts, then stars and the company-level review count (never a per-service rating). */
+/* Hero trust strip: two company facts, then reviewer avatars and the company-level review count (never a
+   per-service rating). The avatars are placeholders until the client sends photos (client, 13 Dec 2026). */
 function LawPpcTrustStrip() {
   return (
     <div className="basis-full rounded-card border border-line bg-surface px-6 py-4 max-sm:px-5">
@@ -72,10 +73,12 @@ function LawPpcTrustStrip() {
             <span className="text-bsm text-muted">· {l}</span>
           </li>
         ))}
-        <li className="flex items-center gap-2 sm:border-l sm:border-line sm:pl-6">
-          <span className="flex gap-0.5 text-amber" aria-hidden="true">
-            {Array.from({ length: 5 }, (_, i) => (
-              <Star key={i} className="size-3.5 fill-current" />
+        <li className="flex basis-full items-center gap-3">
+          <span className="flex shrink-0 -space-x-2.5" aria-hidden="true">
+            {["bg-inverse text-oninverse", "bg-amber text-white", "bg-soft text-amber-deep"].map((tone) => (
+              <span key={tone} className={`flex size-9 items-center justify-center rounded-full border-2 border-surface ${tone}`}>
+                <UserRound className="size-4" />
+              </span>
             ))}
           </span>
           <span className="text-bsm text-ink/75">{REVIEW_PROOF}</span>
@@ -85,11 +88,12 @@ function LawPpcTrustStrip() {
   );
 }
 
-/* Stats and trust tags (draft section 2). */
+/* Stats (draft section 2; its trust tags removed, client 13 Dec 2026). */
 export function LawPpcCredentials() {
   const k = c.credentials;
   return (
-    <section className="bg-surface section-md">
+    // suppressHydrationWarning: the boot script in app/layout.tsx may mark it data-join before hydration (as ServiceBand).
+    <section className="bg-surface section-md" suppressHydrationWarning>
       <div className="container-omh">
         <Reveal>
           <dl className="grid gap-8 md:grid-cols-3">
@@ -100,21 +104,14 @@ export function LawPpcCredentials() {
               </div>
             ))}
           </dl>
-          <ul className="mt-10 flex flex-wrap gap-3">
-            {k.tags.map((t) => (
-              <li key={t} className="flex items-center gap-2.5 rounded-full border border-line bg-warm px-4 py-2 text-bsm font-semibold">
-                <span aria-hidden className="size-2 shrink-0 rounded-full bg-amber" />
-                {t}
-              </li>
-            ))}
-          </ul>
         </Reveal>
       </div>
     </section>
   );
 }
 
-/* Problem: copy beside the client's statement graphic (not cropped: it has lettering), then four numbered cards. */
+/* Problem: copy beside the client's statement graphic (LawPpcStatement). The four numbered cards were removed
+   (client, 13 Dec 2026). */
 export function LawPpcProblem() {
   const p = c.problem;
   return (
@@ -130,19 +127,8 @@ export function LawPpcProblem() {
               <TextLink href="#enquire" data-event="law_ppc_waste_audit">{p.cta}</TextLink>
             </div>
           </div>
-          <div className="mx-auto w-full max-w-[600px] -rotate-2 overflow-hidden rounded-[22px] transition-transform duration-300 hover:rotate-0 max-sm:rounded-[14px]">
-            <Image src={p.statement.src} alt={p.statement.alt} width={p.statement.width} height={p.statement.height} sizes="(min-width: 1024px) 680px, 100vw" className="h-auto w-full" />
-          </div>
+          <LawPpcStatement />
         </Split>
-        <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {p.cards.map(([t, body], i) => (
-            <li key={t} className="rounded-card border border-line bg-surface p-6">
-              <span className="flex size-10 items-center justify-center rounded-[10px] bg-soft font-sans text-base font-semibold text-amber-deep">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-5 font-sans text-h4 font-semibold">{t}</h3>
-              <p className="mt-2 text-body leading-relaxed text-ink/75">{body}</p>
-            </li>
-          ))}
-        </ol>
       </Reveal>
     </Band>
   );

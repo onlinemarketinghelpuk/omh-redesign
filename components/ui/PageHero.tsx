@@ -23,7 +23,8 @@ export function PageHero({
   after,
   className = "",
 }: {
-  eyebrow: ReactNode;
+  /** Optional: a page may open on its title alone (/law-firm-ppc, client 13 Dec 2026). */
+  eyebrow?: ReactNode;
   title: ReactNode;
   titleSize?: "display" | "h1";
   /** A second, smaller headline line under the h1 (not part of it). */
@@ -51,8 +52,8 @@ export function PageHero({
           {/* CSS-only entrance, not <Reveal>: the JS-gated reveal held the headline at opacity 0 until hydration
               and delayed the largest paint. */}
           <div className="hero-in">
-            <Eyebrow>{eyebrow}</Eyebrow>
-            <h1 className={`mt-7 font-sans font-semibold text-balance ${subtitle ? "" : "mb-6"} ${titleSize === "h1" ? "text-h1" : "text-display"}`}>{title}</h1>
+            {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+            <h1 className={`${eyebrow ? "mt-7" : ""} font-sans font-semibold text-balance ${subtitle ? "" : "mb-6"} ${titleSize === "h1" ? "text-h1" : "text-display"}`}>{title}</h1>
             {subtitle && <p className="mb-6 mt-4 font-sans text-h3 font-semibold text-balance">{subtitle}</p>}
             <div className="mb-9 text-lead leading-relaxed text-ink/75 [&>p+p]:mt-4">{typeof body === "string" ? <p>{body}</p> : body}</div>
             <div className="flex flex-wrap items-center gap-3.5 max-sm:flex-col max-sm:items-stretch">{actions}</div>
