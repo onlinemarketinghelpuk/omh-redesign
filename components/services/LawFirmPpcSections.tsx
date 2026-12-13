@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import Image from "@/components/ui/SiteImage";
 import { ServiceBand as Band } from "@/components/services/ServiceBand";
@@ -6,29 +5,31 @@ import { CheckIcon as Check, ServiceSectionIntro as Intro } from "@/components/s
 import { Split } from "@/components/ui/Split";
 import { ShowMore } from "@/components/ui/ShowMore";
 import { PageHero } from "@/components/ui/PageHero";
+import { HighlightedText } from "@/components/ui/SectionHeader";
 import { Star } from "lucide-react";
 import { REVIEW_PROOF } from "@/components/ui/Proof";
-import { siteTestimonials } from "@/lib/content/testimonials";
-import { Button } from "@/components/ui/Button";
-import { company } from "@/lib/content/nav";
+import { Button, TextLink } from "@/components/ui/Button";
 import { about } from "@/lib/content/about";
 import { lawFirmPpc as c } from "@/lib/content/law-firm-ppc";
 import {
-  LawPpcAuditForecast,
   LawPpcEnquiryForm,
+  LawPpcForecast,
   LawPpcJourneyRing,
   LawPpcPracticeExplorer,
   LawPpcServiceTabs,
 } from "@/components/services/LawFirmPpcInteractive";
 
-/* Sections of /law-firm-ppc in the brief's order (PDF page 1). One label style on the page: "dot". */
+/* Sections of /law-firm-ppc v2 in the order of the client's second draft. One label style on the page: "dot".
+   The page as it was is at /law-firm-ppc-oldv1 (LawFirmPpcSectionsOldv1.tsx). */
 const L = "dot" as const;
 
+/* Hero: no buttons in the left column (the form is the action), so the partner badges and the trust strip take
+   the actions slot. */
 export function LawPpcHero() {
   return (
     <PageHero
       eyebrow={c.hero.eyebrow}
-      title={c.hero.title}
+      title={<HighlightedText text={c.hero.title} highlight={c.hero.accent} />}
       titleSize="h1"
       body={
         <>
@@ -45,9 +46,13 @@ export function LawPpcHero() {
       }
       actions={
         <>
-          <Button href="/book-a-consultation" data-event="law_ppc_hero_book">Book a strategy call</Button>
-          <Button href={company.phoneHref} variant="secondary" data-event="law_ppc_hero_call">Call {company.phoneDisplay}</Button>
-          {/* basis-full puts the strip on its own row under the buttons, inside the hero's left column. */}
+          <ul className="flex flex-wrap items-center gap-4" aria-label="Partner status">
+            {c.hero.badges.map((b, i) => (
+              <li key={b.src} className={`rounded-card border border-line bg-surface px-5 py-3.5 ${i ? "rotate-[1.5deg]" : "-rotate-[1.5deg]"}`}>
+                <Image src={b.src} alt={b.alt} width={b.width} height={b.height} className="h-11 w-auto" />
+              </li>
+            ))}
+          </ul>
           <LawPpcTrustStrip />
         </>
       }
@@ -56,111 +61,95 @@ export function LawPpcHero() {
   );
 }
 
-/* The hero's trust strip: two company facts, then reviewer initials, stars and the company-level review count.
-   Initials come from the published reviews, and the count is REVIEW_PROOF, never a per-service rating. */
+/* Hero trust strip: two company facts, then stars and the company-level review count (never a per-service rating). */
 function LawPpcTrustStrip() {
-  const initials = siteTestimonials.slice(0, 3).map((t) => t.name.split(/[\s-]+/).map((w) => w[0]).slice(0, 2).join(""));
   return (
-    <div className="basis-full rounded-card border border-line bg-surface px-6 py-5 max-sm:px-5">
+    <div className="basis-full rounded-card border border-line bg-surface px-6 py-4 max-sm:px-5">
       <ul className="flex flex-wrap items-center gap-x-6 gap-y-3">
         {c.trust.facts.map(([v, l], i) => (
           <li key={v} className={`flex items-baseline gap-2 ${i > 0 ? "sm:border-l sm:border-line sm:pl-6" : ""}`}>
             <strong className="font-sans text-base font-semibold">{v}</strong>
-            <span className="text-bsm text-muted">{l}</span>
+            <span className="text-bsm text-muted">· {l}</span>
           </li>
         ))}
-      </ul>
-      <div className="mt-4 flex items-center gap-3.5">
-        <span className="flex shrink-0 -space-x-2.5" aria-hidden="true">
-          {initials.map((x, i) => (
-            <span key={x} className={`flex size-9 items-center justify-center rounded-full border-2 border-surface font-sans text-sm font-semibold ${["bg-inverse text-oninverse", "bg-amber text-white", "bg-soft text-amber-deep"][i]}`}>{x}</span>
-          ))}
-        </span>
-        <span>
+        <li className="flex items-center gap-2 sm:border-l sm:border-line sm:pl-6">
           <span className="flex gap-0.5 text-amber" aria-hidden="true">
             {Array.from({ length: 5 }, (_, i) => (
               <Star key={i} className="size-3.5 fill-current" />
             ))}
           </span>
-          <span className="mt-0.5 block text-bsm text-ink/75">{REVIEW_PROOF}</span>
-        </span>
-      </div>
+          <span className="text-bsm text-ink/75">{REVIEW_PROOF}</span>
+        </li>
+      </ul>
     </div>
   );
 }
 
+/* Stats and trust tags (draft section 2). */
+export function LawPpcCredentials() {
+  const k = c.credentials;
+  return (
+    <section className="bg-surface section-md">
+      <div className="container-omh">
+        <Reveal>
+          <dl className="grid gap-8 md:grid-cols-3">
+            {k.stats.map(([v, l]) => (
+              <div key={l} className="flex flex-col-reverse">
+                <dt className="mt-2 text-body font-semibold text-ink">{l}</dt>
+                <dd className="font-sans text-h2 font-semibold leading-none text-amber-deep">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <ul className="mt-10 flex flex-wrap gap-3">
+            {k.tags.map((t) => (
+              <li key={t} className="flex items-center gap-2.5 rounded-full border border-line bg-warm px-4 py-2 text-bsm font-semibold">
+                <span aria-hidden className="size-2 shrink-0 rounded-full bg-amber" />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* Problem: copy beside the client's statement graphic (not cropped: it has lettering), then four numbered cards. */
 export function LawPpcProblem() {
-  const s = c.problem.split;
-  const bars = [
-    { ...s.wasted, fill: "w-[40%] bg-oninverse/45", tone: "text-oninverse" },
-    { ...s.qualified, note: undefined, fill: "w-[60%] bg-amber", tone: "text-[var(--accent-light)]" },
-  ];
+  const p = c.problem;
   return (
-    <Band label={c.problem.label} labelStyle={L}>
+    <Band label={p.label} labelStyle={L}>
       <Reveal>
-        <Split ratio="5/7" align="center" gap={10}>
-          <Intro title={c.problem.title} accent={c.problem.accent} body={c.problem.body} />
-          <figure className="rounded-card bg-inverse p-9 text-oninverse max-sm:p-5">
-            <figcaption className="eyebrow text-oninverse/55">{s.title}</figcaption>
-            <p className="mt-3 font-sans text-h4 font-semibold">Monthly ad spend</p>
-            <dl className="mt-7 grid gap-8">
-              {bars.map((bar) => (
-                <div key={bar.label}>
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <dt className="text-body text-oninverse/80">{bar.label}</dt>
-                    <dd className={`font-sans text-h3 font-semibold tabular-nums ${bar.tone}`}>{bar.value}</dd>
-                  </div>
-                  <div className="mt-3 h-4 overflow-hidden rounded-full bg-oninverse/10" aria-hidden="true">
-                    <span className={`block h-full rounded-full ${bar.fill}`} />
-                  </div>
-                  {bar.note && <p className="mt-2.5 text-bsm text-oninverse/55">{bar.note}</p>}
-                </div>
-              ))}
-            </dl>
-            <p className="mt-8 text-body text-oninverse/70">{s.goal}</p>
-          </figure>
+        <Split ratio="6/6" align="center" gap={10}>
+          <div>
+            <Intro title={p.title} accent={p.accent} />
+            {p.body.map((t) => (
+              <p key={t} className="mt-5 text-body leading-relaxed text-ink/75">{t}</p>
+            ))}
+            <div className="mt-6">
+              <TextLink href="#enquire" data-event="law_ppc_waste_audit">{p.cta}</TextLink>
+            </div>
+          </div>
+          <div className="mx-auto w-full max-w-[600px] -rotate-2 overflow-hidden rounded-[22px] transition-transform duration-300 hover:rotate-0 max-sm:rounded-[14px]">
+            <Image src={p.statement.src} alt={p.statement.alt} width={p.statement.width} height={p.statement.height} sizes="(min-width: 1024px) 680px, 100vw" className="h-auto w-full" />
+          </div>
         </Split>
+        <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {p.cards.map(([t, body], i) => (
+            <li key={t} className="rounded-card border border-line bg-surface p-6">
+              <span className="flex size-10 items-center justify-center rounded-[10px] bg-soft font-sans text-base font-semibold text-amber-deep">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-5 font-sans text-h4 font-semibold">{t}</h3>
+              <p className="mt-2 text-body leading-relaxed text-ink/75">{body}</p>
+            </li>
+          ))}
+        </ol>
       </Reveal>
     </Band>
   );
 }
 
-export function LawPpcServices() {
-  return (
-    <Band label={c.services.label} tone="dark" labelStyle={L}>
-      <Reveal>
-        <Intro title={c.services.title} accent={c.services.accent} body={c.services.body} inverse accentClassName="text-amber" />
-        <LawPpcServiceTabs />
-      </Reveal>
-    </Band>
-  );
-}
-
-export function LawPpcPractice() {
-  return (
-    <Band label={c.practice.label} tone="white" labelStyle={L}>
-      <Reveal>
-        <Intro title={c.practice.title} accent={c.practice.accent} body={c.practice.body} />
-        <LawPpcPracticeExplorer />
-      </Reveal>
-    </Band>
-  );
-}
-
-export function LawPpcOffer() {
-  return (
-    <Band label={c.offer.label} labelStyle={L}>
-      <Reveal>
-        <Intro title={c.offer.title} accent={c.offer.accent} body={c.offer.body} />
-        <LawPpcAuditForecast />
-      </Reveal>
-    </Band>
-  );
-}
-
-/* "How it works" with the PDF page-4 effect: steps on a ring around a faded photo, auto-rotating (LawPpcJourneyRing).
-   From 1024px only; phones and tablets get the same steps as a numbered list. The band label is centred to sit over the
-   centred title, so the band draws its own label. */
+/* "How it works": steps on a ring around a faded photo from 1024px; a numbered list below that. The band label is
+   centred over the centred title, so the band draws its own label. */
 export function LawPpcJourney() {
   const steps = c.journey.steps;
   return (
@@ -188,83 +177,154 @@ export function LawPpcJourney() {
   );
 }
 
-export function LawPpcPricing() {
-  const p = c.pricing;
+export function LawPpcServices() {
   return (
-    <Band label={p.label} tone="dark" labelStyle={L}>
+    <Band label={c.services.label} tone="dark" labelStyle={L}>
       <Reveal>
-        <Split ratio="7/5">
-          <div>
-            <Intro title={p.title} accent={p.accent} body={p.body} inverse accentClassName="text-amber" />
-            <p className="eyebrow mt-10 text-oninverse/55">Starts from</p>
-            <p className="mt-2 flex items-baseline gap-3">
-              <span className="font-sans text-display font-semibold leading-none text-amber">{p.from}</span>
-              <span className="text-body text-oninverse/75">{p.per}</span>
-            </p>
-            <p className="mt-4 text-bsm leading-relaxed text-oninverse/60">{p.note}</p>
-            <div className="mt-8 flex flex-wrap gap-3 text-oninverse max-sm:flex-col">
-              <Button href="/book-a-consultation" data-event="law_ppc_pricing_book">Book a strategy call</Button>
-              <Button href="/contact-us" variant="secondary" data-event="law_ppc_pricing_quote">Request a written quote</Button>
-            </div>
-          </div>
-          <div className="rounded-card border border-oninverse/15 bg-oninverse/[0.05] p-8 max-sm:p-5">
-            <h3 className="font-sans text-h4 font-semibold">Included as standard</h3>
-            <ul className="mt-5 grid gap-3.5">
-              {p.included.map((item) => (
-                <li key={item} className="flex gap-3 text-body leading-snug text-oninverse/85">
-                  <Check className="mt-0.5 size-4 shrink-0 text-[var(--accent-light)]" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-7 flex items-center gap-4 rounded-[10px] bg-oninverse/[0.07] p-4 max-sm:flex-col max-sm:items-start">
-              <Image src="/images/about/Melissa.jpg" alt="Melissa, CEO at OMH" width={48} height={48} className="size-12 shrink-0 rounded-full object-cover" />
-              <p className="text-bsm leading-snug text-oninverse/75">
-                <strong className="block text-base text-oninverse">{p.access[0]}</strong>
-                {p.access[1]}
-              </p>
-            </div>
-          </div>
-        </Split>
+        <Intro title={c.services.title} accent={c.services.accent} body={c.services.body} inverse accentClassName="text-amber" />
+        <LawPpcServiceTabs />
       </Reveal>
     </Band>
   );
 }
 
-/* "Everything we do for law firm brands" (PDF page 3): image cards in a native scroll-snap row. */
-export function LawPpcOtherServices() {
-  const o = c.otherServices;
+export function LawPpcPractice() {
+  return (
+    <Band label={c.practice.label} labelStyle={L}>
+      <Reveal>
+        <Intro title={c.practice.title} accent={c.practice.accent} body={c.practice.body} />
+        <LawPpcPracticeExplorer />
+      </Reveal>
+    </Band>
+  );
+}
+
+/* "What you get": the audit deliverables beside a mock of the audit pack, then the lead forecast. */
+export function LawPpcOffer() {
+  const o = c.offer;
+  const k = o.pack;
   return (
     <Band label={o.label} tone="white" labelStyle={L}>
       <Reveal>
-        <Intro title={o.title} accent={o.accent} body={o.body} />
-        <ul className="-mx-1 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-1 pb-2">
-          {o.items.map((s) => (
-            <li key={s.href} className="w-[290px] shrink-0 snap-start max-sm:w-[78%]">
-              <Link href={s.href} data-event="law_ppc_other_service" className="group relative block aspect-[4/5] overflow-hidden rounded-media bg-inverse">
-                <Image src={s.image} alt="" fill sizes="290px" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-                <span className="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/0.55),transparent_35%,transparent_55%,rgb(0_0_0/0.9))]" />
-                <span className="absolute left-5 right-5 top-5 font-sans text-h4 font-semibold text-white">{s.title}</span>
-                <span className="absolute inset-x-5 bottom-5 flex flex-wrap gap-1.5">
-                  {s.tags.map((t) => (
-                    <span key={t} className="rounded-full bg-white/15 px-2.5 py-1 text-sm font-semibold text-white backdrop-blur-sm">{t}</span>
-                  ))}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <Split ratio="6/6" align="center" gap={10}>
+          <div>
+            <Intro title={o.title} accent={o.accent} body={o.body} />
+            <ul className="mt-6 grid gap-3">
+              {o.receive.map((r) => (
+                <li key={r} className="flex gap-3 text-body font-semibold leading-snug">
+                  <Check className="mt-0.5 size-4 shrink-0 text-amber-deep" />
+                  {r}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8">
+              <Button href="#enquire" data-event="law_ppc_audit_click">{o.cta}</Button>
+            </div>
+          </div>
+
+          <div data-mock className="rounded-card border border-line bg-warm p-6 max-sm:p-4" aria-hidden="true">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="font-sans text-h4 font-semibold">{k.title}</p>
+                <p className="text-bsm text-muted">{k.sub}</p>
+              </div>
+              <span className="shrink-0 rounded-full border border-line bg-surface px-3 py-1 text-sm font-semibold text-amber-deep">{k.files}</span>
+            </div>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <div className="flex flex-col justify-between rounded-[10px] border border-line bg-surface p-4">
+                <div>
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="rounded bg-soft px-2 py-0.5 font-semibold uppercase tracking-[0.08em] text-amber-deep">{k.pdf.tag}</span>
+                    <span className="text-muted">{k.pdf.pages}</span>
+                  </div>
+                  <p className="mt-3 font-sans text-h3 font-semibold leading-none">{k.pdf.stat}</p>
+                  <p className="mt-1 text-sm text-muted">{k.pdf.statLabel}</p>
+                  <div className="mt-3 flex h-12 items-end gap-1.5">
+                    {["h-4 bg-soft", "h-6 bg-amber/40", "h-9 bg-amber/70", "h-12 bg-amber"].map((x) => (
+                      <span key={x} className={`flex-1 rounded-t ${x}`} />
+                    ))}
+                  </div>
+                </div>
+                <div className="mt-3 border-t border-line pt-2.5 text-sm">
+                  <p className="font-semibold">{k.pdf.name}</p>
+                  <p className="text-muted">{k.pdf.note}</p>
+                </div>
+              </div>
+              <div className="flex flex-col justify-between rounded-[10px] bg-inverse p-4 text-oninverse">
+                <div>
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="rounded bg-oninverse/10 px-2 py-0.5 font-semibold uppercase tracking-[0.08em]">{k.video.tag}</span>
+                    <span className="font-mono text-oninverse/70">{k.video.time}</span>
+                  </div>
+                  <div className="relative mt-3 rounded-[8px] bg-oninverse/[0.08] p-3 pr-12">
+                    <p className="font-sans text-h4 font-semibold leading-none">{k.video.stat}</p>
+                    <p className="mt-1 text-sm text-oninverse/70">{k.video.statLabel}</p>
+                    <span className="absolute bottom-2.5 right-2.5 flex size-8 items-center justify-center rounded-full bg-amber text-white">
+                      <svg className="ml-0.5 size-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" /></svg>
+                    </span>
+                  </div>
+                  <div className="mt-3 h-1 overflow-hidden rounded-full bg-oninverse/15">
+                    <span className="block h-full w-2/5 bg-amber" />
+                  </div>
+                </div>
+                <div className="mt-3 border-t border-oninverse/15 pt-2.5 text-sm">
+                  <p className="font-semibold">{k.video.name}</p>
+                  <p className="text-oninverse/65">{k.video.note}</p>
+                </div>
+              </div>
+            </div>
+            <p className="mt-4 rounded-[8px] border border-line bg-surface px-4 py-2.5 text-center text-sm font-semibold text-muted">{k.footer}</p>
+          </div>
+        </Split>
+        <LawPpcForecast />
       </Reveal>
     </Band>
   );
 }
 
-/* Team row (PDF page 3): round portraits from the About page roster. */
+/* Pricing: one card, fee and ownership note on the left, what's included on the right. */
+export function LawPpcPricing() {
+  const p = c.pricing;
+  return (
+    <Band label={p.label} labelStyle={L}>
+      <Reveal>
+        <div className="rounded-card border border-line bg-surface p-10 max-sm:p-5">
+          <Split ratio="5/7" gap={10}>
+            <div>
+              <p className="flex flex-wrap items-baseline gap-2">
+                <span className="font-sans text-display font-semibold leading-none">{p.from}</span>
+                <span className="text-body text-muted">{p.per}</span>
+              </p>
+              <p className="mt-5 text-body leading-relaxed text-ink/75">{p.body}</p>
+              <p className="mt-6 rounded-[10px] border border-line bg-warm p-4 text-body font-semibold leading-relaxed">{p.ownership}</p>
+            </div>
+            <div className="lg:border-l lg:border-line lg:pl-10">
+              <h2 className="font-sans text-h3 font-semibold">{p.includedTitle}</h2>
+              <ul className="mt-6 grid gap-3.5 sm:grid-cols-2">
+                {p.included.map((item) => (
+                  <li key={item} className="flex gap-3 text-body leading-snug">
+                    <Check className="mt-0.5 size-4 shrink-0 text-amber-deep" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8">
+                <Button href="#enquire" data-event="law_ppc_pricing_quote">{p.cta}</Button>
+              </div>
+            </div>
+          </Split>
+        </div>
+      </Reveal>
+    </Band>
+  );
+}
+
+/* Team: the draft's heading and copy over the real team (round portraits from the About page roster). */
 export function LawPpcTeam() {
   const t = c.team;
   const people = t.names.map((n) => about.team.members.find((m) => m.name === n)).filter((m) => m !== undefined);
   return (
-    <Band label={t.label} labelStyle={L}>
+    <Band label={t.label} tone="white" labelStyle={L}>
       <Reveal>
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
           <Intro title={t.title} accent={t.accent} body={t.body} className="min-w-0 flex-1 basis-[36rem]" />
@@ -283,6 +343,12 @@ export function LawPpcTeam() {
             </li>
           ))}
         </ShowMore>
+        <p className="mt-10 flex flex-wrap gap-x-3 gap-y-1 rounded-card border border-line bg-warm px-5 py-3 text-body text-muted">
+          <strong className="text-ink">Also available in-house:</strong>
+          {t.also.map((x, i) => (
+            <span key={x}>{i > 0 && <span aria-hidden className="mr-3">·</span>}{x}</span>
+          ))}
+        </p>
       </Reveal>
     </Band>
   );

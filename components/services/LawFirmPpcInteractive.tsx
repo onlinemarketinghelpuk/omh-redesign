@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "@/components/ui/SiteImage";
-import { Search } from "lucide-react";
+import { Phone, Search } from "lucide-react";
 import { Split } from "@/components/ui/Split";
 import { Field } from "@/components/ui/Field";
 import { Button, TextLink } from "@/components/ui/Button";
@@ -12,7 +12,7 @@ import { Honeypot, sendEnquiry } from "@/lib/send-enquiry";
 import { company } from "@/lib/content/nav";
 import { lawFirmPpc as c } from "@/lib/content/law-firm-ppc";
 
-/* Interactive parts of /law-firm-ppc. Tab panels are rendered and hidden rather than unmounted, so every word stays
+/* Interactive parts of /law-firm-ppc (v2; the page as it was is in LawFirmPpcInteractiveOldv1.tsx). Tab panels are rendered and hidden rather than unmounted, so every word stays
    in the HTML (same as AboutTabs). */
 
 const controlCls = "min-h-12 w-full rounded-input border-[1.5px] border-line bg-surface px-3.5 text-body text-ink";
@@ -50,6 +50,12 @@ export function LawPpcEnquiryForm() {
           Thank you. Our paid search lead will review your enquiry and come back within one working day. Prefer to talk now? Call{" "}
           <a href={company.phoneHref} className="font-semibold text-ink hover:text-amber-deep">{company.phoneDisplay}</a>.
         </p>
+        <div className="mt-5 rounded-[10px] bg-warm p-4">
+          <p className="text-body font-semibold">What happens next:</p>
+          <ol className="mt-2 grid list-inside list-decimal gap-1.5 text-body text-ink/75">
+            {c.form.next.map((x) => <li key={x}>{x}</li>)}
+          </ol>
+        </div>
       </div>
     );
   }
@@ -70,7 +76,7 @@ export function LawPpcEnquiryForm() {
       }}
     >
       <p className="eyebrow text-amber-deep">{c.form.eyebrow}</p>
-      <h2 className="mt-3 font-sans text-h3 font-semibold"><HighlightedText text={c.form.title} highlight="free legal PPC review" /></h2>
+      <h2 className="mt-3 font-sans text-h3 font-semibold"><HighlightedText text={c.form.title} highlight={c.form.accent} /></h2>
       <p className="mt-2 text-body text-ink/70">{c.form.body}</p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:max-xl:grid-cols-1">
@@ -84,7 +90,7 @@ export function LawPpcEnquiryForm() {
       </div>
 
       <fieldset className="mt-5">
-        <legend className={labelCls}>Call preference</legend>
+        <legend className={labelCls}>{c.form.callLabel}</legend>
         <div className="mt-2 grid grid-cols-2 gap-2 rounded-input bg-warm p-1">
           {c.form.callOptions.map((o, i) => (
             <label key={o} className="cursor-pointer">
@@ -182,12 +188,13 @@ export function LawPpcServiceTabs() {
   );
 }
 
-/* Practice-area explorer: pick an area, see the search, the ad and how we run it. */
+/* Practice-area explorer (draft v2): pick an area, see the search and the ad, then the CPC range, the negatives we
+   block on day 1 and the landing page angle. */
 export function LawPpcPracticeExplorer() {
   const [active, setActive] = useState(0);
   return (
-    <Split ratio="4/8" gap={10} className="mt-12">
-      <div role="tablist" aria-label="Practice areas" className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-2 sm:mx-0 sm:grid sm:content-start sm:overflow-visible sm:px-0 sm:pb-0 sm:max-wide:grid-cols-2">
+    <div className="mt-12">
+      <div role="tablist" aria-label="Practice areas" className="-mx-1 flex snap-x gap-2.5 overflow-x-auto px-1 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
         {c.practice.areas.map((a, i) => (
           <button
             key={a.name}
@@ -197,61 +204,72 @@ export function LawPpcPracticeExplorer() {
             aria-selected={active === i}
             aria-controls={`lawarea-panel-${i}`}
             onClick={() => setActive(i)}
-            className={`flex min-h-12 shrink-0 cursor-pointer snap-start items-center justify-between gap-3 rounded-card border px-4 py-3 text-left transition-colors sm:w-full ${
+            className={`min-h-11 shrink-0 cursor-pointer snap-start rounded-[10px] border px-4 font-sans text-base font-semibold transition-colors ${
               active === i ? "border-inverse bg-inverse text-oninverse" : "border-line bg-surface hover:border-ink/40"
             }`}
           >
-            <span className="font-sans text-base font-semibold">{a.name}</span>
-            <span className={`text-sm font-semibold uppercase tracking-[0.1em] ${active === i ? "text-oninverse/70" : "text-muted"}`}>{a.tag}</span>
+            {a.name}
           </button>
         ))}
       </div>
 
-      <div>
-        {c.practice.areas.map((a, i) => (
-          <div
-            key={a.name}
-            role="tabpanel"
-            id={`lawarea-panel-${i}`}
-            aria-labelledby={`lawarea-tab-${i}`}
-            hidden={active !== i}
-            className="rounded-card border border-line bg-surface p-8 max-sm:p-5"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h3 className="font-sans text-h3 font-semibold">{a.name}</h3>
-              <span className="rounded-full bg-soft px-3 py-1 text-sm font-semibold uppercase tracking-[0.1em] text-amber-deep">{a.tag}</span>
-            </div>
-
-            <div data-mock className="mt-6 rounded-[10px] bg-warm p-4 sm:p-5">
-              <div className="flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm text-ink">
-                <Search className="size-3.5 shrink-0 text-muted" aria-hidden="true" />
+      {c.practice.areas.map((a, i) => (
+        <div
+          key={a.name}
+          role="tabpanel"
+          id={`lawarea-panel-${i}`}
+          aria-labelledby={`lawarea-tab-${i}`}
+          hidden={active !== i}
+          className="mt-8 rounded-card border border-line bg-surface p-8 max-sm:p-5"
+        >
+          <Split ratio="7/5" gap={10}>
+            <div data-mock className="rounded-[10px] border border-line bg-warm p-5 max-sm:p-4">
+              <div className="flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-2.5 text-body">
+                <Search className="size-4 shrink-0 text-amber-deep" aria-hidden="true" />
                 <span className="font-medium">{a.query}</span>
               </div>
-              <div className="mt-4 rounded-[8px] border border-line bg-surface p-4">
+              <div className="mt-4 rounded-[10px] border border-line bg-surface p-5 max-sm:p-4">
                 <p className="text-sm text-muted">
-                  <span className="font-semibold text-ink">Sponsored</span> · yourfirm.co.uk/{a.name.toLowerCase().replace(/[^a-z]+/g, "-")}
+                  <span className="font-semibold text-ink">Sponsored</span> · {a.url}
                 </p>
-                <p className="mt-1 font-sans text-body font-semibold leading-snug text-amber-deep">{a.headline}</p>
-                <p className="mt-1 text-sm leading-relaxed text-ink/70">{a.ad}</p>
+                <p className="mt-1.5 font-sans text-h4 font-semibold leading-snug text-amber-deep">{a.headline}</p>
+                <p className="mt-1.5 text-body leading-relaxed text-ink/70">{a.ad}</p>
+                <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 border-b border-line pb-3 text-sm font-semibold text-amber-deep">
+                  {a.sitelinks.map((x, j) => (
+                    <span key={x}>{j > 0 && <span aria-hidden className="mr-3 text-muted">·</span>}{x}</span>
+                  ))}
+                </p>
+                <p className="mt-3 flex items-center gap-1.5 text-sm font-semibold">
+                  <Phone className="size-3.5 text-amber-deep" aria-hidden="true" />
+                  Call {company.phoneDisplay} · Open today until 17:30
+                </p>
               </div>
             </div>
-
-            <p className="mt-6 text-body leading-relaxed text-ink/75"><strong className="text-ink">Search behaviour:</strong> {a.insight}</p>
-            <ul className="mt-5 grid gap-2.5">
-              {a.rules.map((r) => (
-                <li key={r} className="flex gap-3 text-body leading-snug">
-                  <Check className="mt-0.5 size-4 shrink-0 text-amber-deep" />
-                  {r}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6">
-              <TextLink href="/book-a-consultation" data-event="law_ppc_practice_click">Request a {a.name} PPC plan</TextLink>
+            <div className="grid content-start gap-6">
+              <div>
+                <p className="eyebrow text-muted">Typical UK CPC range</p>
+                <p className="mt-1.5 font-sans text-h3 font-semibold text-amber-deep">{a.cpc}</p>
+              </div>
+              <div>
+                <p className="eyebrow text-muted">Top negative keywords we block on day 1</p>
+                <ul className="mt-2.5 flex flex-wrap gap-2">
+                  {a.negatives.map((n) => (
+                    <li key={n} className="rounded-[8px] border border-line bg-warm px-3 py-1 text-bsm font-medium">− {n}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="eyebrow text-muted">Recommended landing page angle</p>
+                <p className="mt-1.5 text-body leading-relaxed">{a.angle}</p>
+              </div>
+              <div>
+                <TextLink href="#enquire" data-event="law_ppc_practice_click">Get a {a.name} PPC plan</TextLink>
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
-    </Split>
+          </Split>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -264,134 +282,72 @@ export function forecast(spend: number, cpc: readonly number[], cvr: readonly nu
   return { clicks: [clicksLow, clicksHigh], leads: [leadsLow, leadsHigh], cpl: [Math.round(spend / leadsHigh), Math.round(spend / leadsLow)] };
 }
 
-/* Free audit vs. lead forecast toggle. */
-export function LawPpcAuditForecast() {
-  const [mode, setMode] = useState(0);
-  const [area, setArea] = useState(1);
+/* Lead forecast (draft v2): practice area and budget on the left, spend / enquiries / cost per enquiry on the right. */
+export function LawPpcForecast() {
+  const f0 = c.offer.forecast;
+  const [area, setArea] = useState(0);
   const [spend, setSpend] = useState(3000);
   const areaId = useId();
   const spendId = useId();
-  const b = c.offer.forecast.benchmarks[area];
+  const b = f0.benchmarks[area];
   const f = forecast(spend, b.cpc, b.cvr);
+  const cpl = Math.round(spend / ((f.leads[0] + f.leads[1]) / 2));
   const gbp = (n: number) => `£${n.toLocaleString("en-GB")}`;
 
   return (
-    <div className="mt-12">
-      <div role="tablist" aria-label="Where is your firm today?" className="inline-grid grid-cols-2 gap-1 rounded-card border border-line bg-surface p-1 max-sm:grid max-sm:w-full">
-        {c.offer.tabs.map((t, i) => (
-          <button
-            key={t}
-            type="button"
-            role="tab"
-            id={`lawoffer-tab-${i}`}
-            aria-selected={mode === i}
-            aria-controls={`lawoffer-panel-${i}`}
-            onClick={() => setMode(i)}
-            className={`min-h-11 cursor-pointer rounded-[8px] px-5 font-sans text-base font-semibold transition-colors max-sm:px-2 max-sm:text-sm ${mode === i ? "bg-inverse text-oninverse" : "text-muted hover:text-ink"}`}
-          >
-            {t}
-          </button>
-        ))}
-      </div>
-
-      {/* Audit */}
-      <div role="tabpanel" id="lawoffer-panel-0" aria-labelledby="lawoffer-tab-0" hidden={mode !== 0} className="mt-8">
-        <Split ratio="7/5" gap={10}>
-          <div className="rounded-card border border-line bg-surface p-8 max-sm:p-5">
-            <h3 className="font-sans text-h3 font-semibold">{c.offer.audit.title}</h3>
-            <ol className="mt-6 grid gap-5">
-              {c.offer.audit.checks.map(([t, body], i) => (
-                <li key={t} className="flex gap-4">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-soft font-sans text-base font-semibold text-amber-deep">{i + 1}</span>
-                  <div>
-                    <h4 className="font-sans text-h4 font-semibold">{t}</h4>
-                    <p className="mt-1.5 text-body leading-relaxed text-ink/75">{body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <dl className="mt-8 grid gap-3 sm:grid-cols-3 sm:gap-4">
-              {c.offer.audit.stats.map(([v, l]) => (
-                // dt first for the dl content model; flex-col-reverse shows the figure on top (as in PageHero).
-                <div key={v} className="flex items-baseline justify-between gap-3 rounded-[10px] bg-warm px-4 py-3 sm:flex-col-reverse sm:items-start sm:justify-start sm:p-4">
-                  <dt className="text-bsm text-muted sm:mt-1">{l}</dt>
-                  <dd className="font-sans text-h4 font-semibold text-amber-deep">{v}</dd>
-                </div>
-              ))}
-            </dl>
+    <div className="mt-16 rounded-card border border-line bg-warm p-10 max-sm:p-5">
+      <Split ratio="5/7" align="center" gap={10}>
+        <div>
+          <p className="eyebrow flex items-center gap-2.5 text-amber-deep">
+            <span aria-hidden className="size-2 shrink-0 rounded-full bg-amber" />
+            {f0.label}
+          </p>
+          <h3 className="mt-3 font-sans text-h3 font-semibold">{f0.title}</h3>
+          <div className="mt-6 flex flex-col gap-1.5">
+            <label htmlFor={areaId} className={labelCls}>Select Practice Area</label>
+            <select id={areaId} value={area} onChange={(e) => setArea(Number(e.target.value))} className={controlCls}>
+              {f0.benchmarks.map((x, i) => <option key={x.name} value={i}>{x.name}</option>)}
+            </select>
           </div>
-          <div className="rounded-card bg-inverse p-8 text-oninverse max-sm:p-5">
-            <p className="eyebrow text-oninverse/55">What you receive</p>
-            <h3 className="mt-3 font-sans text-h3 font-semibold">{c.offer.audit.receiveTitle}</h3>
-            <p className="mt-3 text-body leading-relaxed text-oninverse/75">{c.offer.audit.receiveBody}</p>
-            <ul className="mt-6 grid gap-3">
-              {c.offer.audit.receive.map((r) => (
-                <li key={r} className="flex gap-3 text-body leading-snug text-oninverse/85">
-                  <Check className="mt-0.5 size-4 shrink-0 text-[var(--accent-light)]" />
-                  {r}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8">
-              <Button href="#enquire" data-event="law_ppc_audit_click">{c.offer.audit.cta}</Button>
+          <div className="mt-6">
+            <div className="flex items-baseline justify-between">
+              <label htmlFor={spendId} className={labelCls}>Monthly Ad Budget</label>
+              <output htmlFor={spendId} className="font-sans text-h3 font-semibold text-amber-deep">{gbp(spend)}</output>
             </div>
+            <input
+              id={spendId}
+              type="range"
+              min={1500}
+              max={10000}
+              step={500}
+              value={spend}
+              onChange={(e) => setSpend(Number(e.target.value))}
+              className="mt-3 h-11 w-full cursor-pointer accent-amber"
+            />
+            <div className="flex justify-between text-bsm text-muted"><span>£1,500</span><span>£5,000</span><span>£10,000</span></div>
           </div>
-        </Split>
-      </div>
-
-      {/* Forecast */}
-      <div role="tabpanel" id="lawoffer-panel-1" aria-labelledby="lawoffer-tab-1" hidden={mode !== 1} className="mt-8">
-        <Split ratio="6/6" from="lg" gap={10}>
-          <div className="rounded-card border border-line bg-surface p-8 max-sm:p-5">
-            <p className="eyebrow text-amber-deep">Interactive UK legal estimator</p>
-            <h3 className="mt-3 font-sans text-h3 font-semibold">{c.offer.forecast.title}</h3>
-            <p className="mt-2 text-body text-ink/75">{c.offer.forecast.body}</p>
-            <div className="mt-6 flex flex-col gap-1.5">
-              <label htmlFor={areaId} className={labelCls}>Practice area</label>
-              <select id={areaId} value={area} onChange={(e) => setArea(Number(e.target.value))} className={controlCls}>
-                {c.offer.forecast.benchmarks.map((x, i) => <option key={x.name} value={i}>{x.name}</option>)}
-              </select>
-            </div>
-            <div className="mt-6">
-              <div className="flex items-baseline justify-between">
-                <label htmlFor={spendId} className={labelCls}>Monthly Google Ads spend</label>
-                <output htmlFor={spendId} className="font-sans text-h4 font-semibold text-amber-deep">{gbp(spend)}</output>
+        </div>
+        <div className="rounded-card border border-line bg-surface p-7 max-sm:p-5" aria-live="polite">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
+            <p className="text-body font-semibold">OMH Forecast · <span className="text-amber-deep">{b.name}</span></p>
+            <p className="text-bsm text-muted">UK Indicative Model</p>
+          </div>
+          <dl className="mt-6 grid gap-4 sm:grid-cols-3">
+            {([
+              ["You spend", gbp(spend), "per month", false],
+              ["Estimated enquiries", `${f.leads[0]}–${f.leads[1]}`, "qualified calls & forms", true],
+              ["Indicative cost", `~${gbp(cpl)}`, "per enquiry", false],
+            ] as const).map(([l, v, sub, hot]) => (
+              <div key={l} className={`flex flex-col rounded-[10px] border bg-warm p-4 ${hot ? "border-amber/50" : "border-line"}`}>
+                <dt className="text-bsm text-muted">{l}</dt>
+                <dd className={`mt-1 font-sans text-h3 font-semibold tabular-nums ${hot ? "text-amber-deep" : ""}`}>{v}</dd>
+                <dd className="text-bsm text-muted">{sub}</dd>
               </div>
-              <input
-                id={spendId}
-                type="range"
-                min={1500}
-                max={10000}
-                step={500}
-                value={spend}
-                onChange={(e) => setSpend(Number(e.target.value))}
-                className="mt-3 h-11 w-full cursor-pointer accent-amber"
-              />
-              <div className="flex justify-between text-bsm text-muted"><span>£1,500</span><span>£5,000</span><span>£10,000</span></div>
-            </div>
-            <p className="mt-6 text-bsm leading-relaxed text-muted"><strong className="text-ink">Important note:</strong> {c.offer.forecast.note}</p>
-          </div>
-          <div className="flex flex-col rounded-card bg-inverse p-8 text-oninverse max-sm:p-5" aria-live="polite">
-            <p className="eyebrow text-oninverse/55">Illustrative monthly output</p>
-            <h3 className="mt-3 font-sans text-h3 font-semibold">{b.name} forecast</h3>
-            <dl className="mt-6 grid gap-3">
-              {([
-                ["Est. monthly clicks", `${f.clicks[0]} – ${f.clicks[1]}`],
-                ["Est. qualified enquiries", `${f.leads[0]} – ${f.leads[1]}`],
-                ["Est. cost per enquiry", `${gbp(f.cpl[0])} – ${gbp(f.cpl[1])}`],
-              ] as const).map(([l, v]) => (
-                <div key={l} className="flex items-baseline justify-between gap-4 rounded-[10px] bg-oninverse/[0.07] px-5 py-4">
-                  <dt className="text-body text-oninverse/75">{l}</dt>
-                  <dd className="font-sans text-h3 font-semibold tabular-nums">{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-auto pt-8">
-              <Button href="#enquire" data-event="law_ppc_forecast_click">{c.offer.forecast.cta}</Button>
-            </div>
-          </div>
-        </Split>
-      </div>
+            ))}
+          </dl>
+          <p className="mt-6 text-bsm leading-relaxed text-muted"><strong className="text-ink">Honest note:</strong> {f0.note}</p>
+        </div>
+      </Split>
     </div>
   );
 }
