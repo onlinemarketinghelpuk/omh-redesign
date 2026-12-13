@@ -9,7 +9,6 @@ import {
   LawPpcPricing,
   LawPpcProblem,
   LawPpcServices,
-  LawPpcTeam,
 } from "@/components/services/LawFirmPpcSections";
 import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
 import { SiteTestimonials } from "@/components/Testimonials";
@@ -39,7 +38,6 @@ export default function LawFirmPpcPage() {
       <LawPpcPractice />
       <LawPpcOffer />
       <LawPpcPricing />
-      <LawPpcTeam />
       <SiteTestimonials eventPrefix="law_ppc" labelStyle="dot" title="What clients say about working with OMH" titleAccent="working with OMH" />
       <ServiceFaqSection title={c.faqTitle} titleAccent="managing partners" items={c.faqs} group="law-ppc-faq" labelStyle="dot" phoneEvent="law_ppc_faq_call" />
       <FinalCta title={c.finalCta.title} titleAccent={c.finalCta.accent} />

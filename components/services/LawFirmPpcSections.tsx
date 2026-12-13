@@ -3,13 +3,11 @@ import Image from "@/components/ui/SiteImage";
 import { ServiceBand as Band } from "@/components/services/ServiceBand";
 import { CheckIcon as Check, ServiceSectionIntro as Intro } from "@/components/services/ServicePrimitives";
 import { Split } from "@/components/ui/Split";
-import { ShowMore } from "@/components/ui/ShowMore";
 import { PageHero } from "@/components/ui/PageHero";
 import { HighlightedText } from "@/components/ui/SectionHeader";
 import { UserRound } from "lucide-react";
 import { REVIEW_PROOF } from "@/components/ui/Proof";
 import { Button, TextLink } from "@/components/ui/Button";
-import { about } from "@/lib/content/about";
 import { lawFirmPpc as c } from "@/lib/content/law-firm-ppc";
 import {
   LawPpcEnquiryForm,
@@ -305,37 +303,3 @@ export function LawPpcPricing() {
   );
 }
 
-/* Team: the draft's heading and copy over the real team (round portraits from the About page roster). */
-export function LawPpcTeam() {
-  const t = c.team;
-  const people = t.names.map((n) => about.team.members.find((m) => m.name === n)).filter((m) => m !== undefined);
-  return (
-    <Band label={t.label} tone="white" labelStyle={L}>
-      <Reveal>
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-          <Intro title={t.title} accent={t.accent} body={t.body} className="min-w-0 flex-1 basis-[36rem]" />
-          <div>
-            <Button href="/about-us" variant="secondary" data-event="law_ppc_team">Meet the whole team</Button>
-          </div>
-        </div>
-        <ShowMore as="ul" limit={4} noun="team members" className="mt-12 grid grid-cols-5 gap-x-5 gap-y-8 max-lg:grid-cols-4 max-sm:grid-cols-2">
-          {people.map((m) => (
-            <li key={m.name} className="text-center">
-              <span className="relative mx-auto block aspect-square w-full max-w-[150px] overflow-hidden rounded-full border border-line bg-soft">
-                <Image src={m.photo} alt={`${m.name}, ${m.role} at Online Marketing Help`} fill sizes="150px" className="object-cover" />
-              </span>
-              <p className="mt-3 font-sans text-base font-semibold">{m.name}</p>
-              <p className="text-bsm text-muted">{m.role}</p>
-            </li>
-          ))}
-        </ShowMore>
-        <p className="mt-10 flex flex-wrap gap-x-3 gap-y-1 rounded-card border border-line bg-warm px-5 py-3 text-body text-muted">
-          <strong className="text-ink">Also available in-house:</strong>
-          {t.also.map((x, i) => (
-            <span key={x}>{i > 0 && <span aria-hidden className="mr-3">·</span>}{x}</span>
-          ))}
-        </p>
-      </Reveal>
-    </Band>
-  );
-}

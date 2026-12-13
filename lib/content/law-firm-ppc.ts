@@ -339,16 +339,6 @@ export const lawFirmPpc = {
     cta: "Request your tailored quote",
   },
 
-  team: {
-    label: "Meet the team",
-    title: "A dedicated UK team under one roof",
-    accent: "under one roof",
-    body: "36 in-house specialists across paid search, landing page design, tracking, and SEO—based in Essex, working directly on your account.",
-    also: ["Legal SEO & GEO", "Law Firm Web Design", "Paid Social"],
-    // People with a real portrait on /about-us.
-    names: ["Melissa", "Samantha", "Mazharul Islam", "Shohanur Rahman", "Yvonne", "Leah", "Lissa"],
-  },
-
   faqTitle: "Questions managing partners ask us",
   faqs: [
     {
