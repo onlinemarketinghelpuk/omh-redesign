@@ -1676,3 +1676,75 @@ select:focus-visible {
   from { background: var(--color-tint-amber); }
   to { background: transparent; }
 }
+
+/* About page team card (components/about/AboutSections.tsx, TeamCard). Name and role sit under the photo. */
+.team-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.team-card__caption {
+  position: relative;
+  flex: 1;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+/* Accent rule along the top of the caption: hidden until hover, then drawn left to right. */
+.team-card__caption::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@media (max-width: 639px) {
+  .team-card__caption {
+    padding: 0.75rem 0.875rem 0.875rem;
+  }
+}
+
+/* Mouse only: the hovered card lifts, its photo zooms slightly and an accent rule is drawn across the caption.
+   Photos stay in full colour (client, Dec 2026: no black-and-white filter). */
+@media (hover: hover) and (pointer: fine) {
+  .team-card:hover {
+    border-color: rgb(var(--accent-rgb) / 0.45);
+  }
+
+  .team-card:hover .team-card__caption::before {
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .team-card {
+      transition:
+        transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.3s ease,
+        box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .team-card img {
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .team-card__caption::before {
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .team-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -28px rgb(0 0 0 / 0.45);
+    }
+
+    .team-card:hover img {
+      transform: scale(1.03);
+    }
+  }
+}

@@ -346,7 +346,7 @@ export const lawFirmPpc = {
     body: "36 in-house specialists across paid search, landing page design, tracking, and SEO—based in Essex, working directly on your account.",
     also: ["Legal SEO & GEO", "Law Firm Web Design", "Paid Social"],
     // People with a real portrait on /about-us.
-    names: ["Melissa", "Samantha", "Maz", "Shohan", "Yvonne", "Leah", "Lissa"],
+    names: ["Melissa", "Samantha", "Mazharul Islam", "Shohanur Rahman", "Yvonne", "Leah", "Lissa"],
   },
 
   faqTitle: "Questions managing partners ask us",

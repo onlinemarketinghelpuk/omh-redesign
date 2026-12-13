@@ -7,7 +7,7 @@ import { FinalCta } from "@/components/ui/FinalCta";
 import { Eyebrow } from "@/components/ui/Proof";
 import { ShowMore } from "@/components/ui/ShowMore";
 import { Split } from "@/components/ui/Split";
-import { about } from "@/lib/content/about";
+import { about, type TeamMember } from "@/lib/content/about";
 import { HighlightedText } from "@/components/ui/SectionHeader";
 
 /*
@@ -324,31 +324,42 @@ export function AboutTeam() {
         </Reveal>
 
         <Reveal>
-          {/* Phones show four people and a button for the whole team (19 portraits ran to 11 screens). */}
-          <ShowMore as="ul" limit={4} noun="team members" className="mt-14 grid grid-cols-4 gap-5 max-xl:grid-cols-3 max-md:grid-cols-2 max-sm:grid-cols-1">
+          {/* Phones show two rows of two and a button for the rest (24 portraits). */}
+          <ShowMore as="ul" limit={4} noun="team members" className="mt-14 grid grid-cols-4 gap-5 max-xl:grid-cols-3 max-md:grid-cols-2 max-sm:gap-3">
             {about.team.members.map((member) => (
               <li key={member.name}>
-                <figure className="group relative overflow-hidden rounded-media border border-line bg-soft">
-                  <div className="relative aspect-[4/5] overflow-hidden">
-                    <Image
-                      src={member.photo}
-                      alt={`${member.name}, ${member.role} at Online Marketing Help`}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1280px) 33vw, 25vw"
-                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]"
-                    />
-                  </div>
-                  <figcaption className="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent,rgb(0_0_0/0.94))] px-5 pb-5 pt-14">
-                    <p className="font-sans text-h4 font-semibold text-white">{member.name}</p>
-                    <p className="mt-1 text-body leading-snug text-white/85">{member.role}</p>
-                  </figcaption>
-                </figure>
+                <TeamCard member={member} />
               </li>
             ))}
           </ShowMore>
         </Reveal>
       </div>
     </section>
+  );
+}
+
+/*
+  Name and role sit under the photo, not over it, so they stay readable on every photo and in both themes.
+  Motion lives in globals.css (.team-card): on a mouse the hovered card lifts slightly, its photo zooms a
+  touch and an accent rule is drawn across the caption. Photos stay in colour; reduced motion drops the movement.
+*/
+function TeamCard({ member }: { member: TeamMember }) {
+  return (
+    <figure className="team-card">
+      <div className="team-card__photo relative aspect-[4/5] overflow-hidden bg-soft">
+        <Image
+          src={member.photo}
+          alt={`${member.name}, ${member.role} at Online Marketing Help`}
+          fill
+          sizes="(max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
+          className="object-cover object-top"
+        />
+      </div>
+      <figcaption className="team-card__caption">
+        <p className="font-sans text-h4 font-semibold text-ink">{member.name}</p>
+        <p className="mt-1 text-base leading-snug text-muted">{member.role}</p>
+      </figcaption>
+    </figure>
   );
 }
 
