@@ -1,8 +1,21 @@
 // Car dealership section with no counterpart on /ai-voice-agents (21 Oct 2026): a dealership's Saturday of calls.
 // It takes the place of the main page's comparison table and fit checker. Template: lib/content/voice-extras.ts.
+import { videoPanels, type VideoStep } from "@/lib/content/video-steps";
 import { extrasMarkup } from "@/lib/content/voice-extras";
 
-export const carsExtrasMarkup = extrasMarkup({
+// Six portrait sample videos (YouTube Shorts, client 13 Dec 2026), in the client's order, as panels like the law
+// firms and plumbers pages. They replace the legacy "Sample videos" grid. Icons come from this page's sprite
+// (voice-cars/markup.ts).
+const steps: VideoStep[] = [
+  ["New Car Enquiry & Lead Qualification", 84, "jGLhDV_TOgc", "car"],
+  ["Test Drive Booking", 53, "4tSGb_Z5tAA", "calendar"],
+  ["Used Car Enquiry & Part-Exchange", 81, "CyRaS1-L8uI", "transfer"],
+  ["Car Finance & Monthly Payment Enquiry", 75, "YkGQIvJz0sA", "pound"],
+  ["Vehicle Availability, Price & General Questions", 63, "TV2SfUrj94I", "tag"],
+  ["Missed Call Recovery & Follow-Up", 63, "4QY2-ChJ_7U", "phone-missed"],
+];
+
+export const carsExtrasMarkup = videoPanels({ steps, h2: `Dealership calls, <span class="hl">step by step</span>`, track: "Car dealerships" }) + extrasMarkup({
   day: {
     eyebrow: "A Saturday at your dealership",
     h2: `Calls don't arrive evenly.<br class="max-sm:hidden"> <span class="hl">Neither do the misses.</span>`,

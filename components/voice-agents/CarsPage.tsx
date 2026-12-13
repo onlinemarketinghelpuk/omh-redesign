@@ -66,7 +66,7 @@ const graph = {
 const fresh = sectionsOf(carsMarkup, "va-page");
 const legacy = sectionsOf(carsLegacyMarkup, "va-page");
 const v4 = sectionsOf(carsLandingMarkup, "v4l");
-const extras = sectionsOf(carsExtrasMarkup, "va-page"); // cars only: a dealership's day of calls
+const extras = sectionsOf(carsExtrasMarkup, "va-page"); // cars only: call scenario videos, a dealership's day of calls
 
 // The same order as the real estate, dental and clinics pages: the /ai-voice-agents sections, with the comparison
 // table and fit checker swapped for the dealership's day of calls (no industry types, "Your team" or "Getting ready"),
@@ -74,12 +74,12 @@ const extras = sectionsOf(carsExtrasMarkup, "va-page"); // cars only: a dealersh
 const runs: Runs = [
   [v4, ["top"]],
   [fresh, ["what-is"]],
-  [extras, ["day"]],
+  [extras, ["reels", "day"]],
   [fresh, ["dealerships"]],
   [fresh, ["features"]],
   [v4, ["how"]],
   [fresh, ["use-cases"]],
-  [legacy, ["feedback", "reels", "roi-calculator"]],
+  [legacy, ["feedback", "roi-calculator"]],
   [fresh, ["pricing"]],
   [v4, ["cities"]],
   [legacy, ["faq"]],
