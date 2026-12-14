@@ -159,7 +159,7 @@ export function LawPpcServiceTabs() {
             </span>
             <span>
               <span className="block whitespace-nowrap font-sans text-base font-semibold sm:whitespace-normal sm:text-h4">{s.title}</span>
-              <span className="mt-1 block text-bsm text-oninverse/65 max-sm:hidden">{s.short}</span>
+              <span className="mt-1 block font-body text-bsm text-oninverse/65 max-sm:hidden">{s.short}</span>
             </span>
           </button>
         ))}
@@ -640,7 +640,7 @@ export function LawPpcJourneyRing() {
                   {i + 1}
                 </span>
                 <span className="mt-2.5 block font-sans text-base font-semibold">{t}</span>
-                <span className="mt-1 block text-bsm leading-snug text-ink/70">{body}</span>
+                <span className="mt-1 block font-body text-bsm leading-snug text-ink/70">{body}</span>
               </button>
             </li>
           );

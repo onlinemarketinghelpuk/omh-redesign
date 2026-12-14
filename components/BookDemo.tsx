@@ -356,7 +356,7 @@ export function BookDemo({ id, heading, thingsToTry = defaultThingsToTry }: { id
                     </span>
                   )}
                   <span className="block font-sans text-[20px] font-semibold leading-tight">{p.title}</span>
-                  <span className="mt-1 block text-body leading-snug text-oninverse/65">{p.body}</span>
+                  <span className="mt-1 block font-body text-body leading-snug text-oninverse/65">{p.body}</span>
                 </span>
               </button>
             ))}
