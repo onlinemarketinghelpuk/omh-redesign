@@ -295,7 +295,7 @@ export function LawPpcOffer() {
   );
 }
 
-/* Pricing: one card, fee, ownership note and strategist row on the left, what's included on the right. */
+/* Pricing: one card, fee and ownership row on the left, what's included on the right. */
 export function LawPpcPricing() {
   const p = c.pricing;
   return (
@@ -309,14 +309,13 @@ export function LawPpcPricing() {
                 <span className="text-body text-muted">{p.per}</span>
               </p>
               <p className="mt-5 text-body leading-relaxed text-ink/75">{p.body}</p>
-              <p className="mt-4 text-body leading-relaxed text-ink/75">{p.ownership}</p>
-              {/* Strategist row: a round photo of Melissa (face centred, zoomed past the portrait's headroom) beside a
-                  short promise, set off by a hairline (client, 14 Dec 2026). */}
+              {/* Ownership row: a round photo of Melissa (face centred, zoomed past the portrait's headroom) beside the
+                  ownership note, set off by a hairline (client, 14 Dec 2026). */}
               <div className="mt-7 flex items-center gap-4 border-t border-line pt-6 max-sm:items-start">
                 <span className="relative size-16 shrink-0 overflow-hidden rounded-full border-2 border-amber/70 bg-warm max-sm:size-14">
                   <Image
-                    src={p.access.photo}
-                    alt={p.access.alt}
+                    src={p.ownership.photo}
+                    alt={p.ownership.alt}
                     fill
                     sizes="128px"
                     className="scale-[1.6] object-cover"
@@ -324,8 +323,8 @@ export function LawPpcPricing() {
                   />
                 </span>
                 <div>
-                  <p className="font-sans text-h4 font-semibold leading-snug">{p.access.title}</p>
-                  <p className="mt-1 text-body leading-snug text-muted">{p.access.text}</p>
+                  <p className="font-sans text-h4 font-semibold leading-snug">{p.ownership.title}</p>
+                  <p className="mt-1 text-body leading-snug text-muted">{p.ownership.text}</p>
                 </div>
               </div>
             </div>
