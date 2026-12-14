@@ -116,12 +116,19 @@ export function LawPpcEnquiryForm() {
   );
 }
 
-/* Six-tab service showcase on a dark band (PDF page 2): list on the left, a search mock-up and the detail on the right. */
+/* Six-tab service showcase on a dark band (PDF page 2): list on the left, the image and the detail on the right. Side
+   by side (from 1024px) the list stays in view while the taller panel scrolls past it (client, 14 Dec 2026). */
 export function LawPpcServiceTabs() {
   const [active, setActive] = useState(0);
   return (
-    <Split ratio="5/7" gap={10} className="mt-12">
-      <div role="tablist" aria-label="PPC services" className="-mx-1 flex snap-x gap-2.5 overflow-x-auto px-1 pb-2 lg:mx-0 lg:grid lg:content-start lg:overflow-visible lg:px-0 lg:pb-0">
+    <Split ratio="5/7" gap={10} sticky className="mt-12">
+      {/* Phones: compact number + title chips that swipe sideways (no scrollbar). Tablets: two columns. From 1024px:
+          one column, kept in view beside the panel (client, 14 Dec 2026: the big swipe cards and scrollbar read badly). */}
+      <div
+        role="tablist"
+        aria-label="PPC services"
+        className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-2.5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-1 lg:content-start [&::-webkit-scrollbar]:hidden"
+      >
         {c.services.items.map((s, i) => (
           <button
             key={s.title}
@@ -130,8 +137,19 @@ export function LawPpcServiceTabs() {
             id={`lawppc-tab-${i}`}
             aria-selected={active === i}
             aria-controls={`lawppc-panel-${i}`}
-            onClick={() => setActive(i)}
-            className={`flex w-[270px] shrink-0 cursor-pointer snap-start items-start gap-4 rounded-card border p-4 text-left transition-colors lg:w-full ${
+            onClick={(e) => {
+              setActive(i);
+              e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
+              // With the list stuck beside a panel scrolled half out of view, bring the new panel's top back in.
+              requestAnimationFrame(() => {
+                const panel = document.getElementById(`lawppc-panel-${i}`);
+                if (panel && panel.getBoundingClientRect().top < 80) {
+                  const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                  panel.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "auto" });
+                }
+              });
+            }}
+            className={`flex shrink-0 cursor-pointer snap-start items-center gap-3 rounded-card border px-3.5 py-3 text-left transition-colors sm:items-start sm:gap-4 sm:p-4 ${
               active === i ? "border-amber bg-oninverse/[0.08]" : "border-oninverse/15 hover:border-oninverse/40"
             }`}
           >
@@ -139,8 +157,8 @@ export function LawPpcServiceTabs() {
               {String(i + 1).padStart(2, "0")}
             </span>
             <span>
-              <span className="block font-sans text-h4 font-semibold">{s.title}</span>
-              <span className="mt-1 block text-bsm text-oninverse/65">{s.short}</span>
+              <span className="block whitespace-nowrap font-sans text-base font-semibold sm:whitespace-normal sm:text-h4">{s.title}</span>
+              <span className="mt-1 block text-bsm text-oninverse/65 max-sm:hidden">{s.short}</span>
             </span>
           </button>
         ))}
@@ -154,7 +172,7 @@ export function LawPpcServiceTabs() {
             id={`lawppc-panel-${i}`}
             aria-labelledby={`lawppc-tab-${i}`}
             hidden={active !== i}
-            className="rounded-card border border-amber/50 bg-oninverse/[0.04] p-8 max-sm:p-5"
+            className="scroll-mt-28 rounded-card border border-amber/50 bg-oninverse/[0.04] p-7 max-sm:p-5"
           >
             {s.media === "legal-designs" ? (
               <LawPpcDesignCarousel />
@@ -172,10 +190,11 @@ export function LawPpcServiceTabs() {
                 />
               </div>
             )}
-            <p className="eyebrow mt-7 text-oninverse/55">Service {String(i + 1).padStart(2, "0")}</p>
+            <p className="eyebrow mt-6 text-oninverse/55">Service {String(i + 1).padStart(2, "0")}</p>
             <h3 className="mt-2 font-sans text-h3 font-semibold">{s.title}</h3>
             <p className="mt-3 text-body leading-relaxed text-oninverse/75">{s.body}</p>
-            <ul className="mt-6 grid gap-3">
+            {/* Two columns on wide screens keep the panel near one screen tall. */}
+            <ul className="mt-5 grid gap-3 xl:grid-cols-2 xl:gap-x-6">
               {s.points.map((p) => (
                 <li key={p} className="flex gap-3 text-body leading-snug text-oninverse/85">
                   <Check className="mt-0.5 size-4 shrink-0 text-[var(--accent-light)]" />
@@ -183,7 +202,7 @@ export function LawPpcServiceTabs() {
                 </li>
               ))}
             </ul>
-            <div className="mt-8">
+            <div className="mt-7">
               <Button href="/book-a-consultation" data-event={`law_ppc_service_${i + 1}_click`}>Get a free proposal</Button>
             </div>
           </div>
@@ -441,19 +460,30 @@ export function LawPpcForecast() {
 }
 
 /* "How it works" ring (PDF page 4 effect). A dot travels the dashed ring from step to step; the step whose border it
-   reaches turns active (accent border, filled number) and the faded centre photo changes to that step's image. Clicking a step sends
-   the dot there and restarts the timer. Reduced motion: no auto-rotation, the dot jumps on click. */
+   reaches turns active (accent border, filled number) and the faded centre photo changes to that step's image. Clicking
+   a step sends the dot there, then it carries on. Reduced motion: the dot stays put and jumps on click.
+   Behind the dot, an accent arc marks the way from step 1: it grows with the dot all the way round, fills the ring
+   when the dot is back at step 1, then starts again.
+   One clock moves everything (client, 14 Dec 2026: the dot, a CSS transition, and the trail, a separate animation,
+   drifted apart, so the trail jumped ahead at each step and stalled). Each animation frame works out the dot's angle
+   and writes it to the dot and the arc; the step turns active when that same angle reaches the card's border. The
+   loop runs only while the ring is on screen. */
 const STEP_MS = 3200;
 
 export function LawPpcJourneyRing() {
   const steps = c.journey.steps;
   const n = steps.length;
-  const [turn, setTurn] = useState(0); // cumulative steps travelled, so the dot never runs backwards
+  const deg = 360 / n;
   const [active, setActive] = useState(0);
-  const [epoch, setEpoch] = useState(0); // restarts the timer after a click
-  const turnRef = useRef(0);
+  const activeRef = useRef(0);
   const ringRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const dotRef = useRef<SVGGElement>(null);
+  const arcRef = useRef<SVGCircleElement>(null);
+  // The dot's angle, degrees clockwise from step 1, never wrapped (so it never runs backwards): it goes from `from` to
+  // `to` over `dur` ms from `start`; the target step turns active once the angle reaches `touch`.
+  const move = useRef({ from: 0, to: 0, start: 0, dur: 0, touch: 0, pausedAt: 0 });
+  const autoRef = useRef(false);
 
   // Share of a step's travel left when the dot touches card i's border (client, 13 Dec 2026: a step turns active
   // when the dot reaches its edge, not its middle). Walks back along the ring from the card's centre until the dot
@@ -466,58 +496,110 @@ export function LawPpcJourneyRing() {
     const w = card.offsetWidth / 2 + 7;
     const h = card.offsetHeight / 2 + 7;
     const span = (2 * Math.PI) / n;
-    const at = (-90 + (360 / n) * i) * (Math.PI / 180);
+    const at = (-90 + deg * i) * (Math.PI / 180);
     let d = 0;
     while (d < span && Math.abs(r * (Math.cos(at - d) - Math.cos(at))) <= w && Math.abs(r * (Math.sin(at - d) - Math.sin(at))) <= h) d += 0.002;
     return Math.min(d / span, 0.9);
   };
 
-  // Each tick sends the dot on to the next step (a linear STEP_MS move) and marks that step active at the moment
-  // the dot reaches its border. Driven by timers alone (not transitionend), so a throttled background tab cannot put
-  // the dot and the active step out of step.
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const pending: ReturnType<typeof setTimeout>[] = [];
-    const go = () => {
-      turnRef.current += 1;
-      setTurn(turnRef.current);
-      const next = turnRef.current % n;
-      pending.push(setTimeout(() => setActive(next), STEP_MS * (1 - lead(next))));
-    };
-    if (epoch === 0) pending.push(setTimeout(go, 0)); // on load, start the dot moving at once
-    const t = setInterval(go, STEP_MS);
-    return () => (pending.forEach(clearTimeout), clearInterval(t));
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- lead reads refs only
-  }, [epoch, n]);
+  const stepAt = (angle: number) => ((Math.round(angle / deg) % n) + n) % n;
 
-  const pick = (i: number) => {
-    const k = turnRef.current;
-    turnRef.current = k + ((i - (k % n) + n) % n);
-    setTurn(turnRef.current);
+  const mark = (i: number) => {
+    if (activeRef.current === i) return;
+    activeRef.current = i;
     setActive(i);
-    setEpoch((e) => e + 1);
+  };
+
+  // Send the dot from `from` to `to` over `dur` ms (layout is read here, once per move, never per frame).
+  const plan = (from: number, to: number, dur: number, now: number) => {
+    const m = move.current;
+    m.from = from;
+    m.to = to;
+    m.dur = dur;
+    m.start = now;
+    m.touch = to - lead(stepAt(to)) * deg;
+  };
+
+  // Dot and arc for one angle. The arc is the angle within the current lap; back at step 1 after a lap it shows the
+  // full ring until the next move starts.
+  const paint = (angle: number) => {
+    dotRef.current?.setAttribute("transform", `rotate(${angle} 50 50)`);
+    let lap = angle % 360;
+    if (lap < 1e-6 && angle > 0) lap = 360;
+    arcRef.current?.setAttribute("stroke-dasharray", `${lap} 360`);
+  };
+
+  useEffect(() => {
+    autoRef.current = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (autoRef.current) plan(0, deg, STEP_MS, performance.now()); // on load the dot sets off for step 2 at once
+    let raf = 0;
+    const frame = (now: number) => {
+      const m = move.current;
+      const p = m.dur > 0 ? Math.min(1, (now - m.start) / m.dur) : 1;
+      const angle = m.from + (m.to - m.from) * p;
+      if (angle >= m.touch) mark(stepAt(m.to));
+      paint(angle);
+      if (p >= 1 && autoRef.current) plan(m.to, m.to + deg, STEP_MS, now);
+      raf = requestAnimationFrame(frame);
+    };
+    // Run only while the ring is on screen (it is display:none under 1024px, so phones never run it). A pause keeps
+    // the move's progress: the clock resumes where it stopped.
+    const io = new IntersectionObserver(([entry]) => {
+      const m = move.current;
+      if (entry.isIntersecting && !raf) {
+        if (m.pausedAt) m.start += performance.now() - m.pausedAt;
+        m.pausedAt = 0;
+        raf = requestAnimationFrame(frame);
+      } else if (!entry.isIntersecting && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        m.pausedAt = performance.now();
+      }
+    });
+    if (ringRef.current) io.observe(ringRef.current);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- plan, paint and mark read refs only
+  }, [n, deg]);
+
+  // Click: from wherever the dot is now, on to the next point on the ring that is step i (forwards only). `now` is the
+  // click's timestamp, on the same clock as performance.now() and the animation frames.
+  const pick = (i: number, now: number) => {
+    const m = move.current;
+    const p = m.dur > 0 ? Math.min(1, (now - m.start) / m.dur) : 1;
+    const angle = m.from + (m.to - m.from) * p;
+    let k = Math.ceil(angle / deg - 1e-6);
+    while (((k % n) + n) % n !== i) k += 1;
+    plan(angle, k * deg, autoRef.current ? STEP_MS : 0, now);
+    mark(i);
+    if (!autoRef.current) paint(k * deg);
   };
 
   return (
     <div ref={ringRef} className="relative mx-auto mt-12 hidden aspect-square w-full max-w-[860px] lg:block">
+      {/* The ring, the progress arc and the dot share one 100-unit box (82% of the frame, centred), so the dot sits on
+          the dashed line at every size. The arc and the dot start at 12 o'clock (step 1) and turn clockwise. */}
       <svg viewBox="0 0 100 100" className="absolute inset-[9%] size-[82%] overflow-visible" aria-hidden="true">
         <circle cx="50" cy="50" r="50" fill="none" stroke="currentColor" strokeWidth="0.25" strokeDasharray="1 1.4" className="text-ink/30" />
-      </svg>
-      <div
-        aria-hidden="true"
-        className="absolute inset-[9%] motion-reduce:transition-none!"
-        style={{ transform: `rotate(${turn * (360 / n)}deg)`, transition: `transform ${STEP_MS}ms linear` }}
-      >
-        {/* Trail: an accent arc fading in behind the dot over the last step's length, drawn on a 2px ring. */}
-        <span
-          className="absolute inset-0 rounded-full [mask:radial-gradient(farthest-side,transparent_calc(100%-2px),#000_calc(100%-2px))]"
-          style={{ background: `conic-gradient(from ${-360 / n}deg, transparent, var(--accent) ${360 / n}deg, transparent 0)` }}
+        <circle
+          ref={arcRef}
+          cx="50"
+          cy="50"
+          r="50"
+          fill="none"
+          pathLength={360}
+          stroke="var(--accent)"
+          strokeWidth="0.35"
+          strokeDasharray="0 360"
+          transform="rotate(-90 50 50)"
         />
-        <span className="absolute left-1/2 top-0 size-3.5 -translate-x-1/2 -translate-y-1/2">
-          <span className="absolute -inset-2 rounded-full bg-amber/20 motion-safe:animate-[pulse_2.4s_ease-in-out_infinite]" />
-          <span className="absolute inset-0 rounded-full bg-amber" />
-        </span>
-      </div>
+        <g ref={dotRef} transform="rotate(0 50 50)">
+          <circle cx="50" cy="0" r="2.4" fill="var(--accent)" fillOpacity={0.2} className="motion-safe:animate-[pulse_2.4s_ease-in-out_infinite]" />
+          <circle cx="50" cy="0" r="1" fill="var(--accent)" />
+        </g>
+      </svg>
 
       {/* Faded photo: a radial mask softens the edges into the band, as in the reference. The incoming photo fades in
           while settling from 106% to 100% over the step; the outgoing one fades out and resets its zoom once hidden. */}
@@ -548,7 +630,7 @@ export function LawPpcJourneyRing() {
                 ref={(el) => { cardRefs.current[i] = el; }}
                 type="button"
                 aria-pressed={on}
-                onClick={() => pick(i)}
+                onClick={(e) => pick(i, e.timeStamp)}
                 className={`w-full cursor-pointer rounded-card border-2 bg-surface p-4 text-center transition-[border-color,box-shadow] duration-700 ease-out ${
                   on
                     ? "border-amber shadow-[0_24px_60px_-30px_color-mix(in_srgb,var(--accent)_55%,transparent)]"
