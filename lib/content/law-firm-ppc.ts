@@ -19,6 +19,9 @@ export const lawFirmPpc = {
       "Conversion-focused landing pages that turn clicks into enquiries",
       "Target the cases your firm wants to win",
     ],
+    // The client's photo behind the hero (LawPpcHero backdrop), 2560x1440. Position keeps the solicitor at the desk in
+    // frame when phones crop it to a tall strip.
+    photo: { src: "/images/law-firm-ppc/hero-solicitor-office.webp", position: "45% 50%" },
     // Ticket-style partner badges (LawPpcPartnerBadge); logo picks the mark and the perforation colour.
     badges: [
       { logo: "google", name: "Google Ads", label: "Certified Partner" },

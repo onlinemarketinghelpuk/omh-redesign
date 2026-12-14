@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/Reveal";
+import Image from "@/components/ui/SiteImage";
 import { ServiceBand as Band } from "@/components/services/ServiceBand";
 import { CheckIcon as Check, ServiceSectionIntro as Intro } from "@/components/services/ServicePrimitives";
 import { Split } from "@/components/ui/Split";
@@ -26,6 +27,24 @@ const L = "dot" as const;
 export function LawPpcHero() {
   return (
     <PageHero
+      className="law-hero"
+      /* The client's photo behind the whole hero, under a dark scrim; the copy column turns light over it (.law-hero
+         in globals.css) and the form card stays as it is (client, 14 Dec 2026). Decorative, so alt is empty. */
+      backdrop={
+        <>
+          <Image
+            src={c.hero.photo.src}
+            alt=""
+            fill
+            sizes="100vw"
+            loading="eager"
+            fetchPriority="high"
+            className="object-cover"
+            style={{ objectPosition: c.hero.photo.position }}
+          />
+          <div className="law-hero__scrim" />
+        </>
+      }
       title={<HighlightedText text={c.hero.title} highlight={c.hero.accent} />}
       titleSize="h1"
       body={
@@ -60,7 +79,7 @@ export function LawPpcHero() {
    per-service rating). The avatars are placeholders until the client sends photos (client, 13 Dec 2026). */
 function LawPpcTrustStrip() {
   return (
-    <div className="basis-full rounded-card border border-line bg-surface px-6 py-4 max-sm:px-5">
+    <div className="basis-full rounded-card border border-line bg-surface px-6 py-4 backdrop-blur-md max-sm:px-5">
       {/* Three facts in one row (the stats band was folded in here, client 14 Dec 2026): value over label, divided;
           phones stack them as one line each. */}
       <ul className="grid grid-cols-3 gap-x-5 gap-y-3 max-sm:grid-cols-1">
@@ -86,13 +105,12 @@ function LawPpcTrustStrip() {
 }
 
 /* Partner badge, ticket style as in the client's HTML (14 Dec 2026): the mark, a column of perforation dots in the
-   brand colour, then the name. Notches top and bottom are cut in the hero's background colour. Tilted -1.5deg /
+   brand colour, then the name. The notches top and bottom are real cut-outs (a CSS mask), so the hero photo shows
+   through them. Tilted -1.5deg /
    +1.5deg, straightens and lifts on hover (.ticket-badge in globals.css). Text, not an image, so it stays sharp. */
 function LawPpcPartnerBadge({ logo, name, label }: (typeof c.hero.badges)[number]) {
   return (
     <li className={`ticket-badge ticket-badge--${logo}`}>
-      <span className="ticket-badge__notch ticket-badge__notch--top" aria-hidden />
-      <span className="ticket-badge__notch ticket-badge__notch--bottom" aria-hidden />
       {logo === "google" ? (
         <svg className="size-9 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden>
           <path d="M18.6 9.5L5.8 31.8C3.9 35.1 5.1 39.3 8.4 41.2C11.7 43.1 15.9 41.9 17.8 38.6L30.6 16.3C32.5 13 31.3 8.8 28 6.9C24.7 5 20.5 6.2 18.6 9.5Z" fill="#FBBC04" />

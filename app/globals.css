@@ -1750,7 +1750,8 @@ select:focus-visible {
 }
 
 /* Law firm PPC hero partner badges (components/services/LawFirmPpcSections.tsx, LawPpcPartnerBadge): ticket style
-   from the client's HTML. The notches are cut in --color-warm, the hero's background. */
+   from the client's HTML. The two notches over the perforation are real cut-outs (mask), so whatever is behind the
+   badge, the hero photo included, shows through them. */
 .ticket-badge {
   position: relative;
   display: flex;
@@ -1763,32 +1764,13 @@ select:focus-visible {
   background: var(--color-surface);
   box-shadow: 0 8px 24px -8px rgb(22 22 26 / 0.1);
   transform: rotate(-1.5deg);
+  mask:
+    radial-gradient(circle 7.5px at 65px 0, #0000 96%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 7.5px at 65px 100%, #0000 96%, #000) bottom / 100% 51% no-repeat;
 }
 
 .ticket-badge + .ticket-badge {
   transform: rotate(1.5deg);
-}
-
-.ticket-badge__notch {
-  position: absolute;
-  left: 58px;
-  z-index: 1;
-  width: 14px;
-  height: 7px;
-  border: 1px solid var(--color-line);
-  background: var(--color-warm);
-}
-
-.ticket-badge__notch--top {
-  top: -1px;
-  border-top: 0;
-  border-radius: 0 0 9999px 9999px;
-}
-
-.ticket-badge__notch--bottom {
-  bottom: -1px;
-  border-bottom: 0;
-  border-radius: 9999px 9999px 0 0;
 }
 
 /* Six perforation dots between the mark and the name, in the partner's colour. */
@@ -1823,4 +1805,48 @@ select:focus-visible {
     transform: rotate(0deg) translateY(-2px);
     box-shadow: 0 14px 30px -10px rgb(22 22 26 / 0.15);
   }
+}
+
+/* Law firm PPC hero over the client's photo (LawPpcHero, client 14 Dec 2026). The photo covers the hairline grid and
+   its glow; a scrim darkest behind the copy keeps the headline readable over the bright window. The copy column takes
+   light tokens, so every text-ink / text-muted / border-line utility inside it turns light with no per-element
+   classes; the form column keeps the page's own tokens, and the partner tickets stay light cards in both themes. */
+.law-hero::before,
+.law-hero::after {
+  display: none;
+}
+
+.law-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(8 9 12 / 0.88) 0%, rgb(8 9 12 / 0.72) 40%, rgb(8 9 12 / 0.38) 100%);
+}
+
+/* Under 1024px the copy and the form stack and the hero runs 1,700-2,300px tall; a full-cover photo would be blown up
+   about four times. The photo keeps the top 900px instead (sharp, the desk and laptop in view) and the scrim fades to
+   solid dark under it. */
+@media (max-width: 1023px) {
+  .law-hero img {
+    height: 900px !important;
+  }
+
+  .law-hero__scrim {
+    background: linear-gradient(180deg, rgb(8 9 12 / 0.74) 0, rgb(8 9 12 / 0.84) 560px, rgb(8 9 12) 900px);
+  }
+}
+
+.law-hero .hero-in:not(.hero-in-2) {
+  --color-ink: #fff;
+  --color-muted: rgb(255 255 255 / 0.72);
+  --color-line: rgb(255 255 255 / 0.2);
+  --color-surface: rgb(12 13 16 / 0.5);
+  --color-amber-deep: var(--accent-light);
+  color: var(--color-ink);
+}
+
+.law-hero .ticket-badge {
+  --color-ink: #000;
+  --color-muted: #667085;
+  --color-line: #d9ddd8;
+  --color-surface: #fff;
 }

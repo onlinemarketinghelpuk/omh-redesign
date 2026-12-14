@@ -21,6 +21,7 @@ export function PageHero({
   media,
   proof,
   after,
+  backdrop,
   className = "",
 }: {
   /** Optional: a page may open on its title alone (/law-firm-ppc, client 13 Dec 2026). */
@@ -43,10 +44,18 @@ export function PageHero({
   proof?: ReactNode;
   /** Full-width content under both columns, inside the hero (e.g. a row of claims). */
   after?: ReactNode;
+  /** A full-bleed layer behind the whole hero, e.g. a photo with its scrim (/law-firm-ppc, client 14 Dec 2026). It
+      covers the hairline grid; the page styles the copy for it (see .law-hero in globals.css). */
+  backdrop?: ReactNode;
   className?: string;
 }) {
   return (
     <section className={`hero-grid overflow-x-clip bg-warm ${className}`}>
+      {backdrop && (
+        <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+          {backdrop}
+        </div>
+      )}
       <div className="container-omh section-hero">
         <Split ratio="7/5" align="center">
           {/* CSS-only entrance, not <Reveal>: the JS-gated reveal held the headline at opacity 0 until hydration
