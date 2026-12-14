@@ -77,7 +77,8 @@ export const lawFirmPpc = {
     ],
     cta: "Request a free waste audit",
     statement: {
-      src: "/images/law-firm-ppc/legal-account-statement.jpg",
+      // WebP with transparent corners outside the drawn card border (the shadow follows the card's own shape).
+      src: "/images/law-firm-ppc/legal-account-statement.webp",
       alt: "Monthly Google Ads account statement for a legal account: £4,000 ad spend, £1,200 agency retainer, 38% of clicks wasted on free advice and DIY searches, and signed legal instructions untracked",
       width: 1492,
       height: 1068,

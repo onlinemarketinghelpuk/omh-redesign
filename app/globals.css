@@ -1873,3 +1873,18 @@ select:focus-visible {
   --color-line: #d9ddd8;
   --color-surface: #fff;
 }
+
+/* Law firm PPC statement graphic (LawPpcStatement): its corners are transparent outside the card drawn in the image,
+   so the shadow is a drop-shadow that follows that card, and the hover glare is clipped to the same corner curve
+   (39px on the 1492x1068 image, as percentages so it scales with the graphic). */
+.law-statement {
+  filter: drop-shadow(0 16px 22px rgb(0 0 0 / 0.14)) drop-shadow(0 2px 3px rgb(0 0 0 / 0.05));
+}
+
+.group\/st:hover .law-statement {
+  filter: drop-shadow(0 24px 30px rgb(0 0 0 / 0.18)) drop-shadow(0 2px 4px rgb(0 0 0 / 0.06));
+}
+
+.law-statement__glare {
+  clip-path: inset(0 round 2.61% / 3.65%);
+}

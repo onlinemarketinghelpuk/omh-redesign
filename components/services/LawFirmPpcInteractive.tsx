@@ -654,7 +654,10 @@ export function LawPpcJourneyRing() {
 /* The problem section's statement graphic (client's image, lettering baked in, so never cropped). Smaller, with a
    soft shadow; it tilts toward the pointer with a light glare, straightens on hover, and the searches an unfiltered
    account pays for float around it and get struck through while the pointer is on it (client, 13 Dec 2026).
-   Reduced motion: no tilt or drift. */
+   Reduced motion: no tilt or drift.
+   The image's corners outside its own drawn border are transparent, so the shadow (a drop-shadow, which follows that
+   shape) and the glare (clipped to the same curve) never show a second, square card on hover (client, 14 Dec 2026:
+   the old rounded overflow clip and box-shadow came apart from the drawn card while it tilted). */
 export function LawPpcStatement() {
   const ref = useRef<HTMLDivElement>(null);
   const st = c.problem.statement;
@@ -681,12 +684,12 @@ export function LawPpcStatement() {
     >
       <div
         ref={ref}
-        className="relative overflow-hidden rounded-[16px] shadow-[0_22px_45px_-28px_rgb(0_0_0/0.35),0_2px_6px_rgb(0_0_0/0.04)] transition-[transform,box-shadow] duration-500 ease-out [transform:rotate(-2deg)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] group-hover/st:shadow-[0_30px_60px_-30px_rgb(0_0_0/0.4),0_2px_6px_rgb(0_0_0/0.05)] group-hover/st:[transform:rotate(0deg)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] motion-reduce:transition-none"
+        className="law-statement relative transition-[transform,filter] duration-500 ease-out [transform:rotate(-2deg)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] group-hover/st:[transform:rotate(0deg)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] motion-reduce:transition-none"
       >
         <Image src={st.src} alt={st.alt} width={st.width} height={st.height} sizes="460px" className="h-auto w-full" />
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/st:opacity-100"
+          className="law-statement__glare pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/st:opacity-100"
           style={{ background: "radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgb(255 255 255 / 0.4), transparent 50%)" }}
         />
       </div>
