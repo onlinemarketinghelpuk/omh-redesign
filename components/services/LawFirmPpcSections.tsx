@@ -353,7 +353,11 @@ export function LawPpcPricing() {
           <Split ratio="5/7" gap={10}>
             <div>
               <p className="flex flex-wrap items-baseline gap-2">
-                <span className="font-sans text-display font-semibold leading-none text-amber">{p.from}</span>
+                {/* "From" in ink, the amount in the brand brown (client, 14 Dec 2026). */}
+                <span className="font-sans text-display font-semibold leading-none">
+                  {p.from.replace(/\s*£.*$/, "")}{" "}
+                  <span className="text-amber">{p.from.slice(p.from.indexOf("£"))}</span>
+                </span>
                 <span className="text-body text-muted">{p.per}</span>
               </p>
               <p className="mt-5 text-body leading-relaxed text-ink/75">{p.body}</p>
