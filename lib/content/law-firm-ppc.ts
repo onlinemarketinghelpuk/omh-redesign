@@ -324,6 +324,13 @@ export const lawFirmPpc = {
     per: "/ month",
     body: "Management fees scale transparently with your number of practice areas, landing page volume, and campaign complexity—agreed upfront in plain English.",
     ownership: "Your ad budget goes directly to Google. You retain 100% ownership of your Google Ads account, data, and landing pages.",
+    // Row under the fee, with Melissa's photo from the About page (client, 14 Dec 2026).
+    access: {
+      photo: "/images/about/melissa-2026.jpg",
+      alt: "Melissa, CEO of Online Marketing Help",
+      title: "Direct senior strategist access",
+      text: "Speak directly with the people managing your campaigns, with same-working-day responses.",
+    },
     includedTitle: "Everything included in monthly management",
     included: [
       "Campaign setup & restructuring",
