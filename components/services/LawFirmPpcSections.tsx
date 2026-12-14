@@ -5,7 +5,7 @@ import { ServiceBand as Band } from "@/components/services/ServiceBand";
 import { CheckIcon as Check, ServiceSectionIntro as Intro } from "@/components/services/ServicePrimitives";
 import { Split } from "@/components/ui/Split";
 import { PageHero } from "@/components/ui/PageHero";
-import { UserRound } from "lucide-react";
+import { CalendarCheck, LayoutGrid, UserRound, UsersRound } from "lucide-react";
 import { REVIEW_PROOF } from "@/components/ui/Proof";
 import { Button, TextLink } from "@/components/ui/Button";
 import { lawFirmPpc as c } from "@/lib/content/law-firm-ppc";
@@ -50,7 +50,7 @@ export function LawPpcHero() {
       titleSize="h1"
       body={
         <>
-          <p className="law-up text-ink/80" style={rise(380)}>{c.hero.body}</p>
+          <p className="law-up text-ink/90" style={rise(380)}>{c.hero.body}</p>
           <ul className="mt-5 grid gap-2.5">
             {c.hero.points.map((p, i) => (
               <li key={p} className="law-up flex items-start gap-3 text-body font-medium leading-snug text-ink/90" style={rise(480 + i * 70)}>
@@ -122,33 +122,40 @@ function LawHeroTitle({ text, accent }: { text: string; accent: string }) {
   );
 }
 
-/* Hero trust strip: two company facts, then reviewer avatars and the company-level review count (never a
-   per-service rating). The avatars are placeholders until the client sends photos (client, 13 Dec 2026). */
+/* Hero trust strip: three company facts, each with an icon, then reviewer avatars and the company-level review count
+   (never a per-service rating). On a dark panel of its own so it stays readable over the bright desk in the photo; no
+   divider lines (client, 14 Dec 2026). The avatars are placeholders until the client sends photos. */
+const FACT_ICONS = [CalendarCheck, UsersRound, LayoutGrid];
+
 function LawPpcTrustStrip() {
   return (
-    // A hairline above, no box: the glass card read as clutter on the photo (client, 14 Dec 2026).
-    <div className="law-up basis-full border-t border-line pt-4" style={rise(960)}>
-      {/* Three facts in one row (the stats band was folded in here, client 14 Dec 2026): value over label, divided;
-          phones stack them as one line each. */}
-      <ul className="grid grid-cols-3 gap-x-5 gap-y-3 max-sm:grid-cols-1">
-        {c.trust.facts.map(([v, l], i) => (
-          // Phones: one sentence that wraps as text ("Est. 2019 · UK agency, based in Essex"), not two squeezed columns.
-          <li key={v} className={`flex flex-col max-sm:block max-sm:leading-snug ${i > 0 ? "sm:border-l sm:border-line sm:pl-5" : ""}`}>
-            <strong className="whitespace-nowrap font-sans text-base font-semibold">{v}</strong>{" "}
-            <span className="text-bsm leading-snug text-muted"><span className="sm:hidden">· </span>{l}</span>
-          </li>
-        ))}
-        <li className="col-span-full flex items-center gap-3 border-t border-line pt-3">
-          <span className="flex shrink-0 -space-x-2.5" aria-hidden="true">
-            {["bg-inverse text-oninverse", "bg-amber text-white", "bg-soft text-amber-deep"].map((tone) => (
-              <span key={tone} className={`flex size-9 items-center justify-center rounded-full border-2 border-surface ${tone}`}>
-                <UserRound className="size-4" />
+    <div className="law-up law-trust basis-full rounded-card px-4 py-3.5" style={rise(960)}>
+      <ul className="grid grid-cols-3 gap-3 max-sm:grid-cols-1">
+        {c.trust.facts.map(([v, l], i) => {
+          const Icon = FACT_ICONS[i % FACT_ICONS.length];
+          return (
+            <li key={v} className="flex min-w-0 items-center gap-2.5">
+              <span className="law-trust__icon flex size-9 shrink-0 items-center justify-center rounded-[10px]" aria-hidden>
+                <Icon className="size-5" strokeWidth={1.75} />
               </span>
-            ))}
-          </span>
-          <span className="text-bsm text-ink/75">{REVIEW_PROOF}</span>
-        </li>
+              <span className="min-w-0 leading-snug">
+                <strong className="block whitespace-nowrap font-sans text-base font-semibold">{v}</strong>
+                <span className="block text-base text-muted">{l}</span>
+              </span>
+            </li>
+          );
+        })}
       </ul>
+      <p className="mt-3 flex items-center gap-3 border-t border-line pt-3">
+        <span className="flex shrink-0 -space-x-2.5" aria-hidden="true">
+          {["bg-inverse text-oninverse", "bg-amber text-white", "bg-soft text-amber-deep"].map((tone) => (
+            <span key={tone} className={`law-trust__avatar flex size-8 items-center justify-center rounded-full border-2 ${tone}`}>
+              <UserRound className="size-4" />
+            </span>
+          ))}
+        </span>
+        <span className="text-bsm font-medium text-ink/90">{REVIEW_PROOF}</span>
+      </p>
     </div>
   );
 }

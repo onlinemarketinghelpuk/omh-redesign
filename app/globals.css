@@ -1838,7 +1838,9 @@ select:focus-visible {
   background:
     linear-gradient(180deg, rgb(8 9 12 / 0.55) 0, transparent 190px),
     linear-gradient(0deg, rgb(8 9 12 / 0.5) 0, transparent 30%),
-    linear-gradient(90deg, rgb(8 9 12 / 0.74) 0%, rgb(8 9 12 / 0.55) 38%, rgb(8 9 12 / 0.22) 66%, rgb(8 9 12 / 0.1) 100%);
+    radial-gradient(42% 34% at 24% 27%, rgb(8 9 12 / 0.62), transparent 80%),
+    radial-gradient(70% 75% at 22% 55%, rgb(8 9 12 / 0.45), transparent 75%),
+    linear-gradient(90deg, rgb(8 9 12 / 0.86) 0%, rgb(8 9 12 / 0.74) 36%, rgb(8 9 12 / 0.4) 60%, rgb(8 9 12 / 0.18) 100%);
 }
 
 /* Warm brand light: low behind the copy, and a soft pool behind the form. */
@@ -1866,6 +1868,32 @@ select:focus-visible {
   color: var(--color-ink);
 }
 
+/* Copy over the photo: a soft shadow under every line so no word is lost against a bright patch. */
+.law-hero .hero-in:not(.hero-in-2) :is(p, li) {
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.55);
+}
+
+.law-hero .hero-in:not(.hero-in-2) .ticket-badge * {
+  text-shadow: none;
+}
+
+/* The trust strip: one dark panel (no blur), icons in tinted tiles. */
+.law-hero .law-trust {
+  background: linear-gradient(180deg, rgb(14 15 19 / 0.82), rgb(14 15 19 / 0.7));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09), 0 24px 50px -30px rgb(0 0 0 / 0.8);
+}
+
+/* Reviewer avatars ringed in the panel's own colour, so the overlap reads as separate discs. */
+.law-hero .law-trust__avatar {
+  border-color: rgb(20 21 25);
+}
+
+.law-hero .law-trust__icon {
+  color: color-mix(in srgb, var(--accent), #ffd9a0 58%);
+  background: rgb(125 92 51 / 0.22);
+  box-shadow: inset 0 0 0 1px rgb(201 160 106 / 0.35);
+}
+
 /* "Google Ads for law firms" stays on the first line (balance split it after "law"); the accent never splits. */
 .law-hero h1 {
   text-wrap: pretty;
@@ -1882,6 +1910,13 @@ select:focus-visible {
 .law-hero h1 .law-w > span {
   display: inline-block;
   text-shadow: 0 2px 18px rgb(0 0 0 / 0.28);
+}
+
+/* The accent in the brand colour itself, #7D5C33 (client, 14 Dec 2026: "get the colour back"), with a faint warm
+   halo so the dark brown still holds against the darkened photo. */
+.law-hero h1 .law-w > span.law-accent {
+  color: var(--accent);
+  text-shadow: 0 0 22px rgb(255 214 160 / 0.22), 0 0 2px rgb(255 214 160 / 0.25);
 }
 
 /* The form: a solid card in the page's own surface colour, lifted off the photo, with a warm glow behind it. */
@@ -1956,6 +1991,7 @@ select:focus-visible {
   /* The accent: after its words are in, a slow band of light passes across it now and then. */
   .law-hero h1 .law-w > span.law-accent {
     text-shadow: none;
+    filter: drop-shadow(0 0 14px rgb(255 214 160 / 0.28)) drop-shadow(0 0 1px rgb(255 214 160 / 0.35));
     background: linear-gradient(100deg, currentColor 0 42%, #fff4e0 50%, currentColor 58% 100%) 100% 0 / 260% 100% no-repeat;
     -webkit-background-clip: text;
     background-clip: text;
@@ -2105,9 +2141,15 @@ select:focus-visible {
 
 /* Side by side, the whole hero fits one laptop screen under the header (1440x900 and up). */
 @media (min-width: 1024px) {
+  /* The hero fills the screen (it starts under the see-through header), with its content centred in it, so no strip
+     of the next section shows below it on tall screens (client, 14 Dec 2026). */
   .law-hero {
-    --hero-pt: 3rem;
-    --hero-pb: 3.5rem;
+    --hero-pt: 2.25rem;
+    --hero-pb: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
   }
 
   .law-hero .hero-in:not(.hero-in-2) > h1 {
