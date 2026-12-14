@@ -215,7 +215,7 @@ export function LawPpcServiceTabs() {
 
 /* Tab 2 ("Practice-area landing pages"): the six legal landing pages from the web design portfolio, one per slide.
    Same browser card as /website-designs: hovering (or focusing) a slide scrolls the full-page screenshot, and
-   "View demo" opens the live page in a popup. Scroll-snap track, so it also swipes; buttons and dots are 44px. */
+   "View demo" opens the live page in a popup. Scroll-snap track, so it also swipes; the arrow buttons are 44px. Auto-advances every 5s (no dots). */
 const legalDesigns = (portfolioDemos.find((p) => p.slug === "legal")?.items ?? []).map((d) => {
   const [name, about = ""] = d.alt.split(" legal website design: ");
   return { ...d, name, about };
@@ -231,6 +231,18 @@ function LawPpcDesignCarousel() {
     const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el.scrollTo({ left: ((i + n) % n) * el.clientWidth, behavior: smooth ? "smooth" : "auto" });
   };
+  // Moves on by itself every 5 seconds, hover or not (client, 14 Dec 2026). It waits only while its tab is hidden
+  // or a live demo is open in the popup. The step reads the track's position, so arrows and swipes keep it in step.
+  useEffect(() => {
+    const t = window.setInterval(() => {
+      const el = track.current;
+      if (!el || !el.offsetParent || document.querySelector("dialog[open]")) return;
+      const cur = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
+      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollTo({ left: ((cur + 1) % n) * el.clientWidth, behavior: smooth ? "smooth" : "auto" });
+    }, 5000);
+    return () => window.clearInterval(t);
+  }, [n]);
   const arrow = "flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-oninverse/20 text-oninverse transition-colors hover:border-amber hover:text-amber";
 
   return (
@@ -277,20 +289,6 @@ function LawPpcDesignCarousel() {
         <button type="button" className={arrow} onClick={() => go(index + 1)} aria-label="Next design">
           <ChevronRight className="size-5" aria-hidden />
         </button>
-      </div>
-      <div className="-mb-3 flex justify-center" role="group" aria-label="Choose a design">
-        {legalDesigns.map((d, i) => (
-          <button
-            key={d.demo}
-            type="button"
-            onClick={() => go(i)}
-            aria-label={`Design ${i + 1}: ${d.name}`}
-            aria-current={index === i}
-            className="flex size-11 cursor-pointer items-center justify-center"
-          >
-            <span className={`block h-2 rounded-full transition-all duration-300 ${index === i ? "w-6 bg-amber" : "w-2 bg-oninverse/30"}`} />
-          </button>
-        ))}
       </div>
     </div>
   );
@@ -654,7 +652,7 @@ export function LawPpcJourneyRing() {
 
 /* The problem section's statement graphic (client's image, lettering baked in, so never cropped). Smaller, with a
    soft shadow; it tilts toward the pointer with a light glare, straightens on hover, and the searches an unfiltered
-   account pays for float around it and get struck through while the pointer is on it (client, 13 Dec 2026).
+   account pays for float around it (client, 13 Dec 2026; no strike-through on hover since 14 Dec 2026).
    Reduced motion: no tilt or drift.
    The image's corners outside its own drawn border are transparent, so the shadow (a drop-shadow, which follows that
    shape) and the glare (clipped to the same curve) never show a second, square card on hover (client, 14 Dec 2026:
@@ -698,11 +696,11 @@ export function LawPpcStatement() {
         {c.problem.blocked.map((b, i) => (
           <li
             key={b}
-            className={`absolute ${chips[i % chips.length]} whitespace-nowrap rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink/80 shadow-[0_10px_24px_-16px_rgb(0_0_0/0.35)] transition-colors duration-300 motion-safe:animate-[cs-drift_5s_ease-in-out_infinite] group-hover/st:text-muted`}
+            className={`absolute ${chips[i % chips.length]} whitespace-nowrap rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink/80 shadow-[0_10px_24px_-16px_rgb(0_0_0/0.35)] motion-safe:animate-[cs-drift_5s_ease-in-out_infinite]`}
             style={{ animationDelay: `${i * -1.2}s` }}
           >
             <span className="text-amber-deep">−</span>{" "}
-            <span className="decoration-amber decoration-2 transition-[text-decoration-color] group-hover/st:line-through">{b}</span>
+            <span>{b}</span>
           </li>
         ))}
       </ul>

@@ -322,11 +322,10 @@ export const lawFirmPpc = {
     from: "From £750",
     per: "/ month",
     body: "Management fees scale transparently with your number of practice areas, landing page volume, and campaign complexity—agreed upfront in plain English.",
-    // The ownership note, shown as a row with Melissa's photo from the About page: the first sentence bold, the second
-    // muted (client, 14 Dec 2026: same words, new design).
+    // The ownership note, word for word as it was, shown in a row with Melissa's photo from the About page (client,
+    // 14 Dec 2026: same text, new design only).
     ownership: {
-      title: "Your ad budget goes directly to Google.",
-      text: "You retain 100% ownership of your Google Ads account, data, and landing pages.",
+      text: "Your ad budget goes directly to Google. You retain 100% ownership of your Google Ads account, data, and landing pages.",
       photo: "/images/about/melissa-2026.jpg",
       alt: "Melissa, CEO of Online Marketing Help",
     },

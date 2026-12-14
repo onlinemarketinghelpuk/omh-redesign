@@ -353,7 +353,7 @@ export function LawPpcPricing() {
           <Split ratio="5/7" gap={10}>
             <div>
               <p className="flex flex-wrap items-baseline gap-2">
-                <span className="font-sans text-display font-semibold leading-none">{p.from}</span>
+                <span className="font-sans text-display font-semibold leading-none text-amber">{p.from}</span>
                 <span className="text-body text-muted">{p.per}</span>
               </p>
               <p className="mt-5 text-body leading-relaxed text-ink/75">{p.body}</p>
@@ -370,10 +370,7 @@ export function LawPpcPricing() {
                     style={{ objectPosition: "50% 33%", transformOrigin: "57% 50%" }}
                   />
                 </span>
-                <div>
-                  <p className="font-sans text-h4 font-semibold leading-snug">{p.ownership.title}</p>
-                  <p className="mt-1 text-body leading-snug text-muted">{p.ownership.text}</p>
-                </div>
+                <p className="text-body font-semibold leading-relaxed">{p.ownership.text}</p>
               </div>
             </div>
             <div className="lg:border-l lg:border-line lg:pl-10">
