@@ -1,10 +1,10 @@
+import { Fragment, type CSSProperties } from "react";
 import { Reveal } from "@/components/Reveal";
 import Image from "@/components/ui/SiteImage";
 import { ServiceBand as Band } from "@/components/services/ServiceBand";
 import { CheckIcon as Check, ServiceSectionIntro as Intro } from "@/components/services/ServicePrimitives";
 import { Split } from "@/components/ui/Split";
 import { PageHero } from "@/components/ui/PageHero";
-import { HighlightedText } from "@/components/ui/SectionHeader";
 import { UserRound } from "lucide-react";
 import { REVIEW_PROOF } from "@/components/ui/Proof";
 import { Button, TextLink } from "@/components/ui/Button";
@@ -39,21 +39,25 @@ export function LawPpcHero() {
             sizes="100vw"
             loading="eager"
             fetchPriority="high"
-            className="object-cover"
+            className="law-hero__photo object-cover"
             style={{ objectPosition: c.hero.photo.position }}
           />
           <div className="law-hero__scrim" />
+          <div className="law-hero__glow" />
         </>
       }
-      title={<HighlightedText text={c.hero.title} highlight={c.hero.accent} highlightClassName="whitespace-nowrap text-amber-deep" />}
+      title={<LawHeroTitle text={c.hero.title} accent={c.hero.accent} />}
       titleSize="h1"
       body={
         <>
-          <p>{c.hero.body}</p>
-          <ul className="mt-5 grid gap-2">
-            {c.hero.points.map((p) => (
-              <li key={p} className="flex gap-3 text-body font-medium text-ink/90">
-                <Check className="mt-1 size-4 shrink-0 text-amber-deep" />
+          <p className="law-up text-ink/80" style={rise(380)}>{c.hero.body}</p>
+          <ul className="mt-5 grid gap-2.5">
+            {c.hero.points.map((p, i) => (
+              <li key={p} className="law-up flex items-start gap-3 text-body font-medium leading-snug text-ink/90" style={rise(480 + i * 70)}>
+                {/* The tick in a small tinted ring, so the list reads as features rather than a block of text. */}
+                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-amber-deep/15 ring-1 ring-amber-deep/45">
+                  <Check className="size-3 text-amber-deep" />
+                </span>
                 {p}
               </li>
             ))}
@@ -62,7 +66,7 @@ export function LawPpcHero() {
       }
       actions={
         <>
-          <ul className="flex flex-wrap items-center gap-5" aria-label="Partner status">
+          <ul className="law-up flex flex-wrap items-center gap-5" style={rise(860)} aria-label="Partner status">
             {c.hero.badges.map((b) => (
               <LawPpcPartnerBadge key={b.name} {...b} />
             ))}
@@ -75,12 +79,55 @@ export function LawPpcHero() {
   );
 }
 
+/* Entrance delay for one hero element (.law-up in globals.css). */
+const rise = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
+
+/* The hero headline, word by word: each word rises out of its own mask, one after another, as the AI pages' headings
+   do (client, 14 Dec 2026). Server-rendered spans and a CSS animation, so the words are in the HTML from the first
+   paint and nothing waits for hydration. The accent phrase stays on one line and carries a slow light sweep. */
+function LawHeroTitle({ text, accent }: { text: string; accent: string }) {
+  const at = text.indexOf(accent);
+  if (at < 0) return <>{text}</>;
+  const groups = [
+    { words: text.slice(0, at).trim().split(/\s+/), accent: false },
+    { words: accent.split(/\s+/), accent: true },
+    { words: text.slice(at + accent.length).trim().split(/\s+/).filter(Boolean), accent: false },
+  ];
+  const starts = groups.map((_, g) => groups.slice(0, g).reduce((n, x) => n + x.words.length, 0));
+  const word = (w: string, i: number, isAccent: boolean) => (
+    <span className="law-w">
+      <span className={isAccent ? "law-accent text-amber-deep" : undefined} style={{ "--i": i } as CSSProperties}>
+        {w}
+      </span>
+    </span>
+  );
+  return (
+    <>
+      {groups.map((g, gi) =>
+        g.words.length === 0 ? null : (
+          <Fragment key={gi}>
+            {gi > 0 && " "}
+            <span className={g.accent ? "whitespace-nowrap" : undefined}>
+              {g.words.map((w, k) => (
+                <Fragment key={k}>
+                  {k > 0 && " "}
+                  {word(w, starts[gi] + k, g.accent)}
+                </Fragment>
+              ))}
+            </span>
+          </Fragment>
+        ),
+      )}
+    </>
+  );
+}
+
 /* Hero trust strip: two company facts, then reviewer avatars and the company-level review count (never a
    per-service rating). The avatars are placeholders until the client sends photos (client, 13 Dec 2026). */
 function LawPpcTrustStrip() {
   return (
     // A hairline above, no box: the glass card read as clutter on the photo (client, 14 Dec 2026).
-    <div className="basis-full border-t border-line pt-4">
+    <div className="law-up basis-full border-t border-line pt-4" style={rise(960)}>
       {/* Three facts in one row (the stats band was folded in here, client 14 Dec 2026): value over label, divided;
           phones stack them as one line each. */}
       <ul className="grid grid-cols-3 gap-x-5 gap-y-3 max-sm:grid-cols-1">

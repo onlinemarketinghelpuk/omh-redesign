@@ -1807,49 +1807,303 @@ select:focus-visible {
   }
 }
 
-/* Law firm PPC hero over the client's photo (LawPpcHero, client 14 Dec 2026). The photo covers the hairline grid and
-   its glow. No glass panels since the client's review the same day ("too messy, reduce the glass"): a scrim darkest
-   behind the copy carries the headline straight on the photo, and the form is a solid card. The copy column takes
-   light tokens, so every text-ink / text-muted / border-line utility inside it turns light with no per-element
-   classes; the form keeps the page's own tokens, and the partner tickets stay light cards in both themes. */
-.law-hero::before,
+/* Law firm PPC hero over the client's photo (LawPpcHero, client 14 Dec 2026). Same layout as before; the look follows
+   the AI pages (client review the same day: "too dark, messy, old"): a lighter scrim that only darkens behind the
+   copy, a warm brand glow, the faint hairline grid, the header see-through over the photo, and quiet motion (words
+   that rise, staggered fade-ups, a slow drift on the photo, a light sweep on the accent, a glow behind the form).
+   The copy column takes light tokens, so every text-ink / text-muted / border-line utility inside it turns light;
+   the form keeps the page's own tokens, and the partner tickets stay light cards in both themes. */
+.law-hero {
+  /* A dark base under the photo. Also keeps the section-join script (app/layout.tsx) from reading the hero as the
+     same colour as the next section, which dropped that section's top spacing. */
+  background-color: #0c0d10;
+}
+
 .law-hero::after {
   display: none;
+}
+
+/* The hairline grid of every hero, faint over the photo and clearest behind the headline. */
+.law-hero::before {
+  z-index: -5;
+  opacity: 0.55;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px);
 }
 
 .law-hero__scrim {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgb(8 9 12 / 0.25) 0%, transparent 22%, transparent 70%, rgb(8 9 12 / 0.45) 100%),
-    linear-gradient(90deg, rgb(8 9 12 / 0.86) 0%, rgb(8 9 12 / 0.74) 40%, rgb(8 9 12 / 0.42) 70%, rgb(8 9 12 / 0.3) 100%);
+    linear-gradient(180deg, rgb(8 9 12 / 0.55) 0, transparent 190px),
+    linear-gradient(0deg, rgb(8 9 12 / 0.5) 0, transparent 30%),
+    linear-gradient(90deg, rgb(8 9 12 / 0.74) 0%, rgb(8 9 12 / 0.55) 38%, rgb(8 9 12 / 0.22) 66%, rgb(8 9 12 / 0.1) 100%);
 }
 
-/* The photo is a dark, lamp-lit room: lift it a little, in both themes (the dark theme dims every image otherwise). */
-:is(:root, :root[data-theme]) .law-hero img {
-  filter: brightness(1.12) saturate(1.05);
+/* Warm brand light: low behind the copy, and a soft pool behind the form. */
+.law-hero__glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(55% 60% at 8% 100%, rgb(125 92 51 / 0.42), transparent 70%),
+    radial-gradient(38% 50% at 80% 45%, rgb(201 160 106 / 0.16), transparent 70%);
+  mix-blend-mode: screen;
+}
+
+/* The photo is a dark, lamp-lit room: lift it, in both themes (the dark theme dims every image otherwise). */
+:is(:root, :root[data-theme]) .law-hero img.law-hero__photo {
+  filter: brightness(1.22) saturate(1.08) contrast(1.02);
 }
 
 .law-hero .hero-in:not(.hero-in-2) {
   --color-ink: #fff;
-  --color-muted: rgb(255 255 255 / 0.74);
+  --color-muted: rgb(255 255 255 / 0.76);
   --color-line: rgb(255 255 255 / 0.18);
   --color-surface: rgb(255 255 255 / 0.06);
-  /* The accent, lifted for the dark photo (same brown family: the token mixed with a warm light tone), so "right
-     enquiries" and the ticks read clearly; the plain accent is too dark to see on it. */
+  /* The accent, lifted for the dark photo (same brown family: the token mixed with a warm light tone). */
   --color-amber-deep: color-mix(in srgb, var(--accent), #ffd9a0 58%);
   color: var(--color-ink);
 }
 
-/* "Google Ads for law firms" stays on the first line: balance split it into three even lines that broke after "law".
-   The accent phrase never splits (LawPpcHero). */
+/* "Google Ads for law firms" stays on the first line (balance split it after "law"); the accent never splits. */
 .law-hero h1 {
   text-wrap: pretty;
-  text-shadow: 0 2px 24px rgb(0 0 0 / 0.35);
+  letter-spacing: -0.02em;
 }
 
-/* Side by side, the whole hero fits one laptop screen under the header (1440x900 and up): tighter padding and
-   spacing than the shared hero. */
+.law-hero h1 .law-w {
+  display: inline-block;
+  vertical-align: top;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.law-hero h1 .law-w > span {
+  display: inline-block;
+  text-shadow: 0 2px 18px rgb(0 0 0 / 0.28);
+}
+
+/* The form: a solid card in the page's own surface colour, lifted off the photo, with a warm glow behind it. */
+.law-hero #enquire {
+  position: relative;
+  box-shadow: 0 40px 90px -40px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(255 255 255 / 0.06), 0 2px 8px rgb(0 0 0 / 0.12);
+}
+
+.law-hero .hero-in-2 {
+  position: relative;
+}
+
+.law-hero .hero-in-2::before {
+  content: "";
+  position: absolute;
+  inset: 8% -6% -4%;
+  z-index: -1;
+  border-radius: 40px;
+  background: radial-gradient(closest-side, rgb(201 160 106 / 0.42), transparent);
+  filter: blur(36px);
+  pointer-events: none;
+}
+
+/* A live dot before the form's label. */
+.law-hero #enquire > .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.law-hero #enquire > .eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 rgb(125 92 51 / 0.5);
+}
+
+.law-hero .ticket-badge {
+  --color-ink: #000;
+  --color-muted: #667085;
+  --color-line: #d9ddd8;
+  --color-surface: #fff;
+}
+
+/* Motion. The shared column entrance is replaced by per-element timing; all of it only when motion is welcome. */
+.law-hero .hero-in {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .law-hero img.law-hero__photo {
+    animation: law-drift 28s ease-in-out infinite alternate;
+  }
+
+  .law-hero__glow {
+    animation: law-breathe 9s ease-in-out infinite alternate;
+  }
+
+  /* Each word rises out of a mask below its line; the mask lifts once the words are in, so nothing is clipped. */
+  .law-hero h1 .law-w {
+    clip-path: inset(-40% -12% 0 -12%);
+    animation: law-unclip 0s linear 1.9s forwards;
+  }
+
+  .law-hero h1 .law-w > span {
+    animation: law-word 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(80ms + var(--i, 0) * 55ms);
+  }
+
+  /* The accent: after its words are in, a slow band of light passes across it now and then. */
+  .law-hero h1 .law-w > span.law-accent {
+    text-shadow: none;
+    background: linear-gradient(100deg, currentColor 0 42%, #fff4e0 50%, currentColor 58% 100%) 100% 0 / 260% 100% no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation:
+      law-word 0.95s cubic-bezier(0.16, 1, 0.3, 1) both calc(80ms + var(--i, 0) * 55ms),
+      law-sheen 7s ease-in-out calc(1.6s + var(--i, 0) * 90ms) infinite;
+  }
+
+  .law-hero .law-up {
+    animation: law-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  .law-hero .hero-in-2 {
+    animation: law-card 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+  }
+
+  .law-hero .hero-in-2::before {
+    animation: law-breathe 6s ease-in-out 1.2s infinite alternate;
+  }
+
+  .law-hero #enquire > .eyebrow::before {
+    animation: law-ping 2.4s ease-out infinite;
+  }
+
+  /* The partner tickets bob gently, out of step (translate, so their tilt and hover transform are untouched). */
+  .law-hero .ticket-badge {
+    animation: law-bob 5s ease-in-out 1.4s infinite;
+  }
+
+  .law-hero .ticket-badge + .ticket-badge {
+    animation-delay: 2.6s;
+  }
+}
+
+@keyframes law-word {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes law-unclip {
+  to {
+    clip-path: none;
+  }
+}
+
+@keyframes law-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+}
+
+@keyframes law-card {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+}
+
+/* The band sits off the word at both ends (100% and 0% keep the 260%-wide gradient covering every letter). */
+@keyframes law-sheen {
+  0% {
+    background-position: 100% 0;
+  }
+  35%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+@keyframes law-drift {
+  from {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.1) translate3d(-1.2%, -1%, 0);
+  }
+}
+
+@keyframes law-breathe {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes law-ping {
+  0% {
+    box-shadow: 0 0 0 0 rgb(125 92 51 / 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 9px rgb(125 92 51 / 0);
+  }
+}
+
+@keyframes law-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -4px;
+  }
+}
+
+/* The header is see-through over the photo until the page scrolls (as on the AI pages): the hero slides up under it
+   and its nav, logo and icon buttons turn light. Dropdown panels keep the page's colours. With the mobile menu
+   open it stays solid. */
+:root:has(.law-hero) header:not([data-scrolled]):not(:has(#mobile-menu)) {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+:root:has(.law-hero) header:not([data-scrolled]):not(:has(#mobile-menu)) :is(.nav-item, button.nav-item > svg) {
+  color: #fff;
+}
+
+:root:has(.law-hero) header:not([data-scrolled]):not(:has(#mobile-menu)) > div > div > button,
+:root:has(.law-hero) header:not([data-scrolled]):not(:has(#mobile-menu)) > div > button {
+  color: #fff;
+  border-color: rgb(255 255 255 / 0.28);
+  background-color: rgb(255 255 255 / 0.06);
+}
+
+:root:has(.law-hero) header:not([data-scrolled]):not(:has(#mobile-menu)) img[src*="logo-dark"] {
+  display: none;
+}
+
+:root:has(.law-hero) header:not([data-scrolled]):not(:has(#mobile-menu)) img[src*="logo-white"] {
+  display: block;
+}
+
+.law-hero {
+  margin-top: -85px;
+}
+
+.law-hero > .container-omh {
+  padding-top: calc(var(--hero-pt) + 85px);
+}
+
+/* Side by side, the whole hero fits one laptop screen under the header (1440x900 and up). */
 @media (min-width: 1024px) {
   .law-hero {
     --hero-pt: 3rem;
@@ -1865,30 +2119,18 @@ select:focus-visible {
   }
 }
 
-/* The form: a solid card in the page's own surface colour, lifted off the photo by its shadow. */
-.law-hero #enquire {
-  box-shadow: 0 40px 90px -40px rgb(0 0 0 / 0.7), 0 2px 8px rgb(0 0 0 / 0.12);
-}
-
-.law-hero .ticket-badge {
-  --color-ink: #000;
-  --color-muted: #667085;
-  --color-line: #d9ddd8;
-  --color-surface: #fff;
-}
-
 /* Under 1024px the copy and the form stack and the hero runs tall; a full-cover photo would be blown up about four
-   times. The photo keeps the top 900px (sharp, the desk and laptop in view) and the scrim fades to solid dark under
-   it. Order on phones and tablets (client, 14 Dec 2026): the headline, then the form, then the rest of the copy. The
-   copy column becomes display: contents so its children join the stacked grid beside the form and can be ordered
-   (its light tokens still inherit). */
+   times. The photo keeps the top 980px and the scrim fades to the dark base under it. Order on phones and tablets
+   (client, 14 Dec 2026): the headline, then the form, then the rest of the copy. The copy column becomes
+   display: contents so its children join the stacked grid beside the form and can be ordered (its light tokens
+   still inherit). */
 @media (max-width: 1023px) {
-  .law-hero img {
-    height: 900px !important;
+  .law-hero img.law-hero__photo {
+    height: 980px !important;
   }
 
   .law-hero__scrim {
-    background: linear-gradient(180deg, rgb(8 9 12 / 0.55) 0, rgb(8 9 12 / 0.7) 520px, rgb(8 9 12) 900px);
+    background: linear-gradient(180deg, rgb(8 9 12 / 0.6) 0, rgb(8 9 12 / 0.45) 260px, rgb(8 9 12 / 0.7) 620px, #0c0d10 980px);
   }
 
   .law-hero .hero-in:not(.hero-in-2) {
