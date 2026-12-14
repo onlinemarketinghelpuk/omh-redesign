@@ -1808,9 +1808,10 @@ select:focus-visible {
 }
 
 /* Law firm PPC hero over the client's photo (LawPpcHero, client 14 Dec 2026). The photo covers the hairline grid and
-   its glow; a scrim darkest behind the copy keeps the headline readable over the bright window. The copy column takes
+   its glow. No glass panels since the client's review the same day ("too messy, reduce the glass"): a scrim darkest
+   behind the copy carries the headline straight on the photo, and the form is a solid card. The copy column takes
    light tokens, so every text-ink / text-muted / border-line utility inside it turns light with no per-element
-   classes; the form column keeps the page's own tokens, and the partner tickets stay light cards in both themes. */
+   classes; the form keeps the page's own tokens, and the partner tickets stay light cards in both themes. */
 .law-hero::before,
 .law-hero::after {
   display: none;
@@ -1819,8 +1820,9 @@ select:focus-visible {
 .law-hero__scrim {
   position: absolute;
   inset: 0;
-  /* Light since the copy and the form sit on frosted glass (client, 14 Dec 2026: "a bit brighter", glass effect). */
-  background: linear-gradient(90deg, rgb(8 9 12 / 0.45) 0%, rgb(8 9 12 / 0.28) 50%, rgb(8 9 12 / 0.12) 100%);
+  background:
+    linear-gradient(180deg, rgb(8 9 12 / 0.25) 0%, transparent 22%, transparent 70%, rgb(8 9 12 / 0.45) 100%),
+    linear-gradient(90deg, rgb(8 9 12 / 0.86) 0%, rgb(8 9 12 / 0.74) 40%, rgb(8 9 12 / 0.42) 70%, rgb(8 9 12 / 0.3) 100%);
 }
 
 /* The photo is a dark, lamp-lit room: lift it a little, in both themes (the dark theme dims every image otherwise). */
@@ -1828,43 +1830,44 @@ select:focus-visible {
   filter: brightness(1.12) saturate(1.05);
 }
 
-/* Under 1024px the copy and the form stack and the hero runs 1,700-2,300px tall; a full-cover photo would be blown up
-   about four times. The photo keeps the top 900px instead (sharp, the desk and laptop in view) and the scrim fades to
-   solid dark under it. */
-@media (max-width: 1023px) {
-  .law-hero img {
-    height: 900px !important;
-  }
-
-  .law-hero__scrim {
-    background: linear-gradient(180deg, rgb(8 9 12 / 0.3) 0, rgb(8 9 12 / 0.55) 560px, rgb(8 9 12) 900px);
-  }
-}
-
-/* The copy on a dark frosted-glass panel, so the photo can stay bright behind it. Cards inside (the trust strip) get
-   a faint white fill rather than a second dark layer. */
 .law-hero .hero-in:not(.hero-in-2) {
   --color-ink: #fff;
-  --color-muted: rgb(255 255 255 / 0.76);
-  --color-line: rgb(255 255 255 / 0.2);
-  --color-surface: rgb(255 255 255 / 0.07);
-  --color-amber-deep: var(--accent-light);
+  --color-muted: rgb(255 255 255 / 0.74);
+  --color-line: rgb(255 255 255 / 0.18);
+  --color-surface: rgb(255 255 255 / 0.06);
+  /* The accent, lifted for the dark photo (same brown family: the token mixed with a warm light tone), so "right
+     enquiries" and the ticks read clearly; the plain accent is too dark to see on it. */
+  --color-amber-deep: color-mix(in srgb, var(--accent), #ffd9a0 58%);
   color: var(--color-ink);
-  padding: clamp(1rem, 0.25rem + 3vw, 2.5rem);
-  border: 1px solid rgb(255 255 255 / 0.16);
-  border-radius: var(--radius-media);
-  background: rgb(10 11 14 / 0.46);
-  -webkit-backdrop-filter: blur(16px) saturate(1.25);
-  backdrop-filter: blur(16px) saturate(1.25);
-  box-shadow: 0 30px 70px -35px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.08);
 }
 
-/* The form card turns to light frosted glass over the photo (the page's own surface colour, so it is light glass in
-   the light theme and dark glass in the dark one). */
+/* "Google Ads for law firms" stays on the first line: balance split it into three even lines that broke after "law".
+   The accent phrase never splits (LawPpcHero). */
+.law-hero h1 {
+  text-wrap: pretty;
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.35);
+}
+
+/* Side by side, the whole hero fits one laptop screen under the header (1440x900 and up): tighter padding and
+   spacing than the shared hero. */
+@media (min-width: 1024px) {
+  .law-hero {
+    --hero-pt: 3rem;
+    --hero-pb: 3.5rem;
+  }
+
+  .law-hero .hero-in:not(.hero-in-2) > h1 {
+    margin-bottom: 1.25rem;
+  }
+
+  .law-hero .hero-in:not(.hero-in-2) > h1 + div {
+    margin-bottom: 1.75rem;
+  }
+}
+
+/* The form: a solid card in the page's own surface colour, lifted off the photo by its shadow. */
 .law-hero #enquire {
-  background: color-mix(in srgb, var(--color-surface) 84%, transparent);
-  -webkit-backdrop-filter: blur(18px) saturate(1.3);
-  backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: 0 40px 90px -40px rgb(0 0 0 / 0.7), 0 2px 8px rgb(0 0 0 / 0.12);
 }
 
 .law-hero .ticket-badge {
@@ -1872,6 +1875,38 @@ select:focus-visible {
   --color-muted: #667085;
   --color-line: #d9ddd8;
   --color-surface: #fff;
+}
+
+/* Under 1024px the copy and the form stack and the hero runs tall; a full-cover photo would be blown up about four
+   times. The photo keeps the top 900px (sharp, the desk and laptop in view) and the scrim fades to solid dark under
+   it. Order on phones and tablets (client, 14 Dec 2026): the headline, then the form, then the rest of the copy. The
+   copy column becomes display: contents so its children join the stacked grid beside the form and can be ordered
+   (its light tokens still inherit). */
+@media (max-width: 1023px) {
+  .law-hero img {
+    height: 900px !important;
+  }
+
+  .law-hero__scrim {
+    background: linear-gradient(180deg, rgb(8 9 12 / 0.55) 0, rgb(8 9 12 / 0.7) 520px, rgb(8 9 12) 900px);
+  }
+
+  .law-hero .hero-in:not(.hero-in-2) {
+    display: contents;
+  }
+
+  .law-hero .hero-in:not(.hero-in-2) > * {
+    order: 3;
+    margin-block: 0;
+  }
+
+  .law-hero .hero-in:not(.hero-in-2) > h1 {
+    order: 1;
+  }
+
+  .law-hero .hero-in-2 {
+    order: 2;
+  }
 }
 
 /* Law firm PPC statement graphic (LawPpcStatement): its corners are transparent outside the card drawn in the image,

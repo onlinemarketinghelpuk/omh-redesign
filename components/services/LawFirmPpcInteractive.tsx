@@ -43,7 +43,7 @@ export function LawPpcEnquiryForm() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // md:max-lg:col-span-2: PageHero lays media and proof two-up on tablets and this page has no proof, so the form takes the row.
-  const card = "rounded-card border border-line bg-surface p-8 shadow-[0_36px_90px_-42px_rgb(0_0_0/0.48)] max-sm:p-6 md:max-lg:col-span-2";
+  const card = "rounded-card border border-line bg-surface p-7 shadow-[0_36px_90px_-42px_rgb(0_0_0/0.48)] max-sm:p-6 md:max-lg:col-span-2";
 
   if (sent) {
     return (
@@ -80,9 +80,8 @@ export function LawPpcEnquiryForm() {
     >
       <p className="eyebrow text-amber-deep">{c.form.eyebrow}</p>
       <h2 className="mt-3 font-sans text-h3 font-semibold"><HighlightedText text={c.form.title} highlight={c.form.accent} /></h2>
-      <p className="mt-2 text-body text-ink/70">{c.form.body}</p>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:max-xl:grid-cols-1">
+      <div className="mt-5 grid gap-x-4 gap-y-3.5 sm:grid-cols-2 lg:max-xl:grid-cols-1">
         <Field label="Full name" required autoComplete="name" placeholder="Jane Smith" />
         <Field label="Work email" type="email" required autoComplete="email" placeholder="jane@yourfirm.co.uk" />
         <div className="sm:col-span-2 lg:max-xl:col-span-1">
@@ -92,13 +91,15 @@ export function LawPpcEnquiryForm() {
         <Select label="Monthly ad budget" options={c.form.budgets} />
       </div>
 
-      <fieldset className="mt-5">
+      <fieldset className="mt-4">
         <legend className={labelCls}>{c.form.callLabel}</legend>
-        <div className="mt-2 grid grid-cols-2 gap-2 rounded-input bg-warm p-1">
+        {/* Two bordered choices; the picked one takes the accent border, a warm tint and a tick dot (client, 14 Dec 2026). */}
+        <div className="mt-2 grid grid-cols-2 gap-3">
           {c.form.callOptions.map((o, i) => (
             <label key={o} className="cursor-pointer">
               <input type="radio" name="Call preference" value={o} defaultChecked={i === 0} className="peer sr-only" />
-              <span className="flex min-h-11 items-center justify-center rounded-[8px] px-2 text-center text-bsm font-semibold text-muted transition-colors peer-checked:bg-surface peer-checked:text-ink peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:outline-amber">
+              <span className="flex min-h-12 items-center justify-center gap-2.5 rounded-input border-[1.5px] border-line bg-surface px-2 text-center text-bsm font-semibold text-ink/70 transition-colors hover:border-amber/60 peer-checked:border-amber peer-checked:bg-amber/10 peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-amber [&>i]:size-3.5 [&>i]:rounded-full [&>i]:border-[1.5px] [&>i]:border-line peer-checked:[&>i]:border-[4px] peer-checked:[&>i]:border-amber">
+                <i aria-hidden />
                 {o}
               </span>
             </label>
@@ -107,11 +108,11 @@ export function LawPpcEnquiryForm() {
       </fieldset>
 
       <Honeypot />
-      <button type="submit" disabled={sending} className="button-motion btn-primary mt-6 w-full disabled:cursor-wait disabled:opacity-70">
+      <button type="submit" disabled={sending} className="button-motion btn-primary mt-5 w-full disabled:cursor-wait disabled:opacity-70">
         {sending ? "Sending…" : c.form.submit}
       </button>
       {error && <p role="alert" className="mt-4 text-body font-medium text-error">{error}</p>}
-      <p className="mt-4 text-center text-bsm text-muted">{c.form.small}</p>
+      <p className="mt-3 text-center text-sm leading-snug text-muted">{c.form.small}</p>
     </form>
   );
 }

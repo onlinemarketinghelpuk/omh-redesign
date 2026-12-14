@@ -45,14 +45,14 @@ export function LawPpcHero() {
           <div className="law-hero__scrim" />
         </>
       }
-      title={<HighlightedText text={c.hero.title} highlight={c.hero.accent} />}
+      title={<HighlightedText text={c.hero.title} highlight={c.hero.accent} highlightClassName="whitespace-nowrap text-amber-deep" />}
       titleSize="h1"
       body={
         <>
           <p>{c.hero.body}</p>
-          <ul className="mt-6 grid gap-2.5">
+          <ul className="mt-5 grid gap-2">
             {c.hero.points.map((p) => (
-              <li key={p} className="flex gap-3 text-body font-semibold text-ink">
+              <li key={p} className="flex gap-3 text-body font-medium text-ink/90">
                 <Check className="mt-1 size-4 shrink-0 text-amber-deep" />
                 {p}
               </li>
@@ -79,7 +79,8 @@ export function LawPpcHero() {
    per-service rating). The avatars are placeholders until the client sends photos (client, 13 Dec 2026). */
 function LawPpcTrustStrip() {
   return (
-    <div className="basis-full rounded-card border border-line bg-surface px-6 py-4 backdrop-blur-md max-sm:px-5">
+    // A hairline above, no box: the glass card read as clutter on the photo (client, 14 Dec 2026).
+    <div className="basis-full border-t border-line pt-4">
       {/* Three facts in one row (the stats band was folded in here, client 14 Dec 2026): value over label, divided;
           phones stack them as one line each. */}
       <ul className="grid grid-cols-3 gap-x-5 gap-y-3 max-sm:grid-cols-1">
@@ -90,7 +91,7 @@ function LawPpcTrustStrip() {
             <span className="text-bsm leading-snug text-muted"><span className="sm:hidden">· </span>{l}</span>
           </li>
         ))}
-        <li className="col-span-full mt-1 flex items-center gap-3 border-t border-line pt-4">
+        <li className="col-span-full flex items-center gap-3 border-t border-line pt-3">
           <span className="flex shrink-0 -space-x-2.5" aria-hidden="true">
             {["bg-inverse text-oninverse", "bg-amber text-white", "bg-soft text-amber-deep"].map((tone) => (
               <span key={tone} className={`flex size-9 items-center justify-center rounded-full border-2 border-surface ${tone}`}>

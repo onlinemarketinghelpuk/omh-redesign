@@ -33,7 +33,6 @@ export const lawFirmPpc = {
     eyebrow: "Free legal PPC review",
     title: "Get a free review of your firm's Google Ads",
     accent: "Google Ads",
-    body: "Get a plain-English audit of your current account, or a realistic lead forecast if you're starting fresh.",
     practiceAreas: [
       "Family & Divorce",
       "Personal Injury",
