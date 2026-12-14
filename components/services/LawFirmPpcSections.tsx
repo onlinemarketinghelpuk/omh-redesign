@@ -84,8 +84,9 @@ function LawPpcTrustStrip() {
           phones stack them as one line each. */}
       <ul className="grid grid-cols-3 gap-x-5 gap-y-3 max-sm:grid-cols-1">
         {c.trust.facts.map(([v, l], i) => (
-          <li key={v} className={`flex flex-col max-sm:flex-row max-sm:items-baseline max-sm:gap-2 ${i > 0 ? "sm:border-l sm:border-line sm:pl-5" : ""}`}>
-            <strong className="font-sans text-base font-semibold">{v}</strong>
+          // Phones: one sentence that wraps as text ("Est. 2019 · UK agency, based in Essex"), not two squeezed columns.
+          <li key={v} className={`flex flex-col max-sm:block max-sm:leading-snug ${i > 0 ? "sm:border-l sm:border-line sm:pl-5" : ""}`}>
+            <strong className="whitespace-nowrap font-sans text-base font-semibold">{v}</strong>{" "}
             <span className="text-bsm leading-snug text-muted"><span className="sm:hidden">· </span>{l}</span>
           </li>
         ))}
