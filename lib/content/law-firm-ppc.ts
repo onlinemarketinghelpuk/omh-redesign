@@ -3,8 +3,8 @@
   (omh_legal_ppc_landing_page.html), rebuilt in the site's own components and tokens. Copy is verbatim from the draft.
   Kept from v1 on purpose (design rule 16, nothing invented): the draft's placeholder team cards and unattributed
   testimonials are replaced by the real team and the published reviews, and its "4.9 rating" line by REVIEW_PROOF.
-  The partner badges are the client's own images (public/images/law-firm-ppc). The page as it was is at
-  /law-firm-ppc-oldv1.
+  The partner badges are drawn in code, ticket style, as in the client's HTML (14 Dec 2026). The page as it was is
+  at /law-firm-ppc-oldv1.
 */
 
 export const lawFirmPpc = {
@@ -19,9 +19,10 @@ export const lawFirmPpc = {
       "Conversion-focused landing pages that turn clicks into enquiries",
       "Target the cases your firm wants to win",
     ],
+    // Ticket-style partner badges (LawPpcPartnerBadge); logo picks the mark and the perforation colour.
     badges: [
-      { src: "/images/law-firm-ppc/google-ads-certified-partner.webp", alt: "Google Ads Certified Partner", width: 1670, height: 570 },
-      { src: "/images/law-firm-ppc/meta-business-partner.png", alt: "Meta Business Partner", width: 950, height: 330 },
+      { logo: "google", name: "Google Ads", label: "Certified Partner" },
+      { logo: "meta", name: "Meta", label: "Business Partner" },
     ],
   },
 
@@ -53,20 +54,13 @@ export const lawFirmPpc = {
     ],
   },
 
-  // Hero trust strip; the review line is the company-level REVIEW_PROOF.
+  // Hero trust strip; the review line is the company-level REVIEW_PROOF. The stats band that sat under the hero was
+  // folded in here and removed (client, 14 Dec 2026): its "13 services" moved up, the other two were already here.
   trust: {
     facts: [
       ["Est. 2019", "UK agency, based in Essex"],
       ["36 specialists", "one in-house team"],
-    ],
-  },
-
-  // Stats under the hero. "13" and the Companies House number come from the client's draft.
-  credentials: {
-    stats: [
-      ["36", "Specialists in the team"],
-      ["13", "Services under one roof"],
-      ["Est. 2019", "Companies House no. 12328533"],
+      ["13 services", "under one roof"],
     ],
   },
 
@@ -112,8 +106,8 @@ export const lawFirmPpc = {
     items: [
       {
         title: "Search & Performance Max",
+        media: { src: "/images/Services/google-ads-hero.png", alt: "Google Ads campaign on a laptop and phone: conversions, cost per lead and click-through rate for search campaigns", width: 1513, height: 1039 },
         short: "Capture active legal intent across UK Google Search.",
-        chips: ["Exact & phrase match", "Local geo-fencing", "Controlled PMax"],
         body: "We structure search campaigns around high-intent legal queries, separating brand, competitor, and practice-area budgets so every pound is accountable.",
         points: [
           "Granular ad groups mapped to specific legal services",
@@ -124,8 +118,9 @@ export const lawFirmPpc = {
       },
       {
         title: "Practice-area landing pages",
+        // Carousel of the legal landing page designs from the web design portfolio (portfolio-demos.json, "legal").
+        media: "legal-designs",
         short: "Focused pages built to convert clicks into enquiries.",
-        chips: ["Ad message match", "Trust & SRA signals", "Fast mobile form"],
         body: "We design fast, distraction-free landing pages tailored to one legal department—matching the visitor’s exact search with clear trust signals and frictionless enquiry forms.",
         points: [
           "Message-matched headlines aligned to each ad group",
@@ -136,8 +131,8 @@ export const lawFirmPpc = {
       },
       {
         title: "Call & intake tracking",
+        media: { src: "/images/Services/Images on the pages/Account baseline Before.png", alt: "Illustrative Google Ads overview showing clicks, impressions, cost and conversions for a dated period", width: 1536, height: 1024 },
         short: "Know which keyword drove every phone call and form.",
-        chips: ["Dynamic number", "Call recording", "Keyword attribution"],
         body: "Most legal clients still prefer to phone. We deploy dynamic UK call tracking and form attribution so every enquiry is traced back to the exact campaign and keyword.",
         points: [
           "Dynamic UK call tracking numbers tied to click IDs",
@@ -148,8 +143,8 @@ export const lawFirmPpc = {
       },
       {
         title: "Negative keyword filtering",
+        media: { src: "/images/Services/Images on the pages/Search-term and budget view.png", alt: "Illustrative Google Ads search terms report listing the queries that triggered ads, with clicks, cost and conversions", width: 1536, height: 1024 },
         short: "Block free-advice seekers before they click.",
-        chips: ["Legal aid blocked", "DIY terms blocked", "Out-of-area blocked"],
         body: "We deploy a pre-built UK legal negative keyword firewall on day one—and review search terms every week to stop your budget funding non-fee-earning queries.",
         points: [
           "Pre-built UK legal negative keyword library from launch",
@@ -160,8 +155,8 @@ export const lawFirmPpc = {
       },
       {
         title: "SRA-compliant ad copy",
+        media: { src: "/images/Services/Google Ads management.png", alt: "Two people reviewing Google Ads formats together on a laptop and on paper", width: 1235, height: 1274, position: "50% 78%" },
         short: "Clear, accurate messaging that builds immediate trust.",
-        chips: ["Accurate claims", "Clear fee framing", "Partner sign-off"],
         body: "Legal advertising requires accuracy and restraint. We write credible, high-CTR ads aligned with SRA publicity rules and reviewed by your team before launch.",
         points: [
           "Written specifically for UK solicitors—never generic templates",
@@ -172,8 +167,8 @@ export const lawFirmPpc = {
       },
       {
         title: "Offline CRM conversions",
+        media: { src: "/images/Services/Images on the pages/Verified PPC result after.png", alt: "Illustrative verified Google Ads result: conversions, conversion value and cost per conversion against the previous period", width: 1536, height: 1024 },
         short: "Train Google Ads on signed instructions, not just leads.",
-        chips: ["GCLID captured", "Intake qualified", "Fed back to Google"],
         body: "We connect your intake outcomes back into Google Ads so Smart Bidding optimises for signed retainers and high-value matters rather than cheap form fills.",
         points: [
           "GCLID capture embedded into your enquiry forms",

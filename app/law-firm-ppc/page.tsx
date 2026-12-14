@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { JsonLd, defaultOgImages, faqSchema } from "@/lib/schema";
 import {
-  LawPpcCredentials,
   LawPpcHero,
   LawPpcJourney,
   LawPpcOffer,
@@ -31,7 +30,6 @@ export default function LawFirmPpcPage() {
     <div className="service-page">
       <JsonLd data={faqSchema(c.faqs)} />
       <LawPpcHero />
-      <LawPpcCredentials />
       <LawPpcProblem />
       <LawPpcJourney />
       <LawPpcServices />

@@ -1,5 +1,4 @@
 import { Reveal } from "@/components/Reveal";
-import Image from "@/components/ui/SiteImage";
 import { ServiceBand as Band } from "@/components/services/ServiceBand";
 import { CheckIcon as Check, ServiceSectionIntro as Intro } from "@/components/services/ServicePrimitives";
 import { Split } from "@/components/ui/Split";
@@ -44,11 +43,9 @@ export function LawPpcHero() {
       }
       actions={
         <>
-          <ul className="flex flex-wrap items-center gap-4" aria-label="Partner status">
-            {c.hero.badges.map((b, i) => (
-              <li key={b.src} className={`rounded-card border border-line bg-surface px-5 py-3.5 ${i ? "rotate-[1.5deg]" : "-rotate-[1.5deg]"}`}>
-                <Image src={b.src} alt={b.alt} width={b.width} height={b.height} className="h-11 w-auto" />
-              </li>
+          <ul className="flex flex-wrap items-center gap-5" aria-label="Partner status">
+            {c.hero.badges.map((b) => (
+              <LawPpcPartnerBadge key={b.name} {...b} />
             ))}
           </ul>
           <LawPpcTrustStrip />
@@ -64,14 +61,16 @@ export function LawPpcHero() {
 function LawPpcTrustStrip() {
   return (
     <div className="basis-full rounded-card border border-line bg-surface px-6 py-4 max-sm:px-5">
-      <ul className="flex flex-wrap items-center gap-x-6 gap-y-3">
+      {/* Three facts in one row (the stats band was folded in here, client 14 Dec 2026): value over label, divided;
+          phones stack them as one line each. */}
+      <ul className="grid grid-cols-3 gap-x-5 gap-y-3 max-sm:grid-cols-1">
         {c.trust.facts.map(([v, l], i) => (
-          <li key={v} className={`flex items-baseline gap-2 ${i > 0 ? "sm:border-l sm:border-line sm:pl-6" : ""}`}>
+          <li key={v} className={`flex flex-col max-sm:flex-row max-sm:items-baseline max-sm:gap-2 ${i > 0 ? "sm:border-l sm:border-line sm:pl-5" : ""}`}>
             <strong className="font-sans text-base font-semibold">{v}</strong>
-            <span className="text-bsm text-muted">· {l}</span>
+            <span className="text-bsm leading-snug text-muted"><span className="sm:hidden">· </span>{l}</span>
           </li>
         ))}
-        <li className="flex basis-full items-center gap-3">
+        <li className="col-span-full mt-1 flex items-center gap-3 border-t border-line pt-4">
           <span className="flex shrink-0 -space-x-2.5" aria-hidden="true">
             {["bg-inverse text-oninverse", "bg-amber text-white", "bg-soft text-amber-deep"].map((tone) => (
               <span key={tone} className={`flex size-9 items-center justify-center rounded-full border-2 border-surface ${tone}`}>
@@ -86,25 +85,36 @@ function LawPpcTrustStrip() {
   );
 }
 
-/* Stats (draft section 2; its trust tags removed, client 13 Dec 2026). */
-export function LawPpcCredentials() {
-  const k = c.credentials;
+/* Partner badge, ticket style as in the client's HTML (14 Dec 2026): the mark, a column of perforation dots in the
+   brand colour, then the name. Notches top and bottom are cut in the hero's background colour. Tilted -1.5deg /
+   +1.5deg, straightens and lifts on hover (.ticket-badge in globals.css). Text, not an image, so it stays sharp. */
+function LawPpcPartnerBadge({ logo, name, label }: (typeof c.hero.badges)[number]) {
   return (
-    // suppressHydrationWarning: the boot script in app/layout.tsx may mark it data-join before hydration (as ServiceBand).
-    <section className="bg-surface section-md" suppressHydrationWarning>
-      <div className="container-omh">
-        <Reveal>
-          <dl className="grid gap-8 md:grid-cols-3">
-            {k.stats.map(([v, l]) => (
-              <div key={l} className="flex flex-col-reverse">
-                <dt className="mt-2 text-body font-semibold text-ink">{l}</dt>
-                <dd className="font-sans text-h2 font-semibold leading-none text-amber-deep">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
-      </div>
-    </section>
+    <li className={`ticket-badge ticket-badge--${logo}`}>
+      <span className="ticket-badge__notch ticket-badge__notch--top" aria-hidden />
+      <span className="ticket-badge__notch ticket-badge__notch--bottom" aria-hidden />
+      {logo === "google" ? (
+        <svg className="size-9 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden>
+          <path d="M18.6 9.5L5.8 31.8C3.9 35.1 5.1 39.3 8.4 41.2C11.7 43.1 15.9 41.9 17.8 38.6L30.6 16.3C32.5 13 31.3 8.8 28 6.9C24.7 5 20.5 6.2 18.6 9.5Z" fill="#FBBC04" />
+          <path d="M42.2 31.8L29.4 9.5C27.5 6.2 23.3 5 20 6.9C16.7 8.8 15.5 13 17.4 16.3L30.2 38.6C32.1 41.9 36.3 43.1 39.6 41.2C42.9 39.3 44.1 35.1 42.2 31.8Z" fill="#4285F4" />
+          <circle cx="11.8" cy="35.2" r="6.8" fill="#34A853" />
+        </svg>
+      ) : (
+        <svg className="size-9 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden>
+          <path d="M13.5 16C8.5 16 5 20.5 5 25.5C5 30.2 8.2 33 11.8 33C15.8 33 18.6 29.6 21.8 24.4L24 20.8C27.2 15.8 30.2 13 34.4 13C39.8 13 43 17.5 43 22.8C43 28.4 39.4 33 34.2 33C30.3 33 27.5 30.1 24.6 25.6" stroke="#0081FB" strokeWidth="4.2" strokeLinecap="round" />
+          <path d="M13.5 16C17.4 16 20.2 18.9 23.2 23.6L25.4 27C28.4 31.3 31.1 33 34.2 33" stroke="#0064E0" strokeWidth="4.2" strokeLinecap="round" />
+        </svg>
+      )}
+      <span className="ticket-badge__dots" aria-hidden>
+        {Array.from({ length: 6 }, (_, i) => (
+          <span key={i} />
+        ))}
+      </span>
+      <span className="leading-tight">
+        <span className="block font-sans text-base font-bold tracking-tight text-ink">{name}</span>
+        <span className="block text-sm font-medium text-muted">{label}</span>
+      </span>
+    </li>
   );
 }
 

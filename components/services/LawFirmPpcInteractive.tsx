@@ -2,7 +2,10 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "@/components/ui/SiteImage";
-import { Phone, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, Phone, Search } from "lucide-react";
+import { DemoViewer } from "@/components/DemoViewer";
+import { GalleryImage } from "@/components/GalleryImage";
+import portfolioDemos from "@/lib/content/portfolio-demos.json";
 import { Split } from "@/components/ui/Split";
 import { Field } from "@/components/ui/Field";
 import { Button, TextLink } from "@/components/ui/Button";
@@ -153,20 +156,22 @@ export function LawPpcServiceTabs() {
             hidden={active !== i}
             className="rounded-card border border-amber/50 bg-oninverse/[0.04] p-8 max-sm:p-5"
           >
-            <div data-mock className="rounded-[10px] border border-oninverse/12 bg-oninverse/[0.06] p-4" aria-hidden="true">
-              <div className="flex items-center gap-2 rounded-full bg-oninverse/10 px-4 py-2 text-sm text-oninverse/80">
-                <Search className="size-3.5 shrink-0" />
-                {c.practice.areas[i % c.practice.areas.length].query}
+            {s.media === "legal-designs" ? (
+              <LawPpcDesignCarousel />
+            ) : (
+              /* Real images in place of the drawn mock-ups (client, 14 Dec 2026). 3:2 frame: the dashboards are 3:2 and
+                 are not cropped; the one square photo is anchored low so the two people stay in frame. */
+              <div className="relative aspect-[3/2] overflow-hidden rounded-[10px] border border-oninverse/12 bg-oninverse/[0.06]">
+                <Image
+                  src={s.media.src}
+                  alt={s.media.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 55vw"
+                  className="object-cover"
+                  style={"position" in s.media ? { objectPosition: s.media.position } : undefined}
+                />
               </div>
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                {s.chips.map((chip, j) => (
-                  <span key={chip} className="flex items-center gap-2">
-                    <span className="rounded-full border border-amber/60 px-3 py-1 text-sm font-semibold text-oninverse">{chip}</span>
-                    {j < s.chips.length - 1 && <span className="text-oninverse/40">→</span>}
-                  </span>
-                ))}
-              </div>
-            </div>
+            )}
             <p className="eyebrow mt-7 text-oninverse/55">Service {String(i + 1).padStart(2, "0")}</p>
             <h3 className="mt-2 font-sans text-h3 font-semibold">{s.title}</h3>
             <p className="mt-3 text-body leading-relaxed text-oninverse/75">{s.body}</p>
@@ -185,6 +190,89 @@ export function LawPpcServiceTabs() {
         ))}
       </div>
     </Split>
+  );
+}
+
+/* Tab 2 ("Practice-area landing pages"): the six legal landing pages from the web design portfolio, one per slide.
+   Same browser card as /website-designs: hovering (or focusing) a slide scrolls the full-page screenshot, and
+   "View demo" opens the live page in a popup. Scroll-snap track, so it also swipes; buttons and dots are 44px. */
+const legalDesigns = (portfolioDemos.find((p) => p.slug === "legal")?.items ?? []).map((d) => {
+  const [name, about = ""] = d.alt.split(" legal website design: ");
+  return { ...d, name, about };
+});
+
+function LawPpcDesignCarousel() {
+  const track = useRef<HTMLUListElement>(null);
+  const [index, setIndex] = useState(0);
+  const n = legalDesigns.length;
+  const go = (i: number) => {
+    const el = track.current;
+    if (!el) return;
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ left: ((i + n) % n) * el.clientWidth, behavior: smooth ? "smooth" : "auto" });
+  };
+  const arrow = "flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-oninverse/20 text-oninverse transition-colors hover:border-amber hover:text-amber";
+
+  return (
+    <div role="region" aria-roledescription="carousel" aria-label="Law firm landing page designs">
+      <ul
+        ref={track}
+        onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollLeft / Math.max(1, e.currentTarget.clientWidth)))}
+        className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {legalDesigns.map((d, i) => (
+          <li key={d.demo} aria-roledescription="slide" aria-label={`${i + 1} of ${n}: ${d.name}`} className="w-full shrink-0 snap-start">
+            <figure tabIndex={0} className="group overflow-hidden rounded-[10px] border border-oninverse/12 bg-surface text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber">
+              <div aria-hidden className="flex items-center gap-1.5 border-b border-line px-4 py-2.5">
+                <span className="size-2.5 rounded-full bg-ink/15" />
+                <span className="size-2.5 rounded-full bg-ink/15" />
+                <span className="size-2.5 rounded-full bg-ink/15" />
+                <span className="ml-3 min-w-0 flex-1 truncate rounded-full bg-ink/[0.05] px-3 py-1 text-sm text-muted">{d.name}</span>
+              </div>
+              <div className="relative aspect-[16/10] overflow-hidden bg-surface [container-type:size]">
+                {/* Whole-page screenshots: the scroll is slow, and stops when the bottom meets the frame. */}
+                <GalleryImage
+                  src={d.shot}
+                  alt={d.alt}
+                  width={d.width}
+                  height={d.height}
+                  sizes="(max-width: 1024px) 100vw, 55vw"
+                  className="absolute inset-x-0 top-0 h-auto w-full transition-transform duration-700 ease-out group-hover:duration-[14000ms] group-hover:ease-in-out group-focus:duration-[14000ms] group-focus:ease-in-out motion-safe:group-hover:translate-y-[min(0px,calc(100cqh-100%))] motion-safe:group-focus:translate-y-[min(0px,calc(100cqh-100%))]"
+                />
+                <DemoViewer url={d.demo} title={d.alt} />
+              </div>
+            </figure>
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-4 flex items-center gap-3">
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-sans text-base font-semibold text-oninverse">{legalDesigns[index]?.name}</p>
+          <p className="truncate text-sm text-oninverse/60">{legalDesigns[index]?.about}</p>
+        </div>
+        <button type="button" className={arrow} onClick={() => go(index - 1)} aria-label="Previous design">
+          <ChevronLeft className="size-5" aria-hidden />
+        </button>
+        <button type="button" className={arrow} onClick={() => go(index + 1)} aria-label="Next design">
+          <ChevronRight className="size-5" aria-hidden />
+        </button>
+      </div>
+      <div className="-mb-3 flex justify-center" role="group" aria-label="Choose a design">
+        {legalDesigns.map((d, i) => (
+          <button
+            key={d.demo}
+            type="button"
+            onClick={() => go(i)}
+            aria-label={`Design ${i + 1}: ${d.name}`}
+            aria-current={index === i}
+            className="flex size-11 cursor-pointer items-center justify-center"
+          >
+            <span className={`block h-2 rounded-full transition-all duration-300 ${index === i ? "w-6 bg-amber" : "w-2 bg-oninverse/30"}`} />
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
 

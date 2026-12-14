@@ -1748,3 +1748,79 @@ select:focus-visible {
     }
   }
 }
+
+/* Law firm PPC hero partner badges (components/services/LawFirmPpcSections.tsx, LawPpcPartnerBadge): ticket style
+   from the client's HTML. The notches are cut in --color-warm, the hero's background. */
+.ticket-badge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 235px;
+  padding: 0.875rem 1.25rem 0.875rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 8px 24px -8px rgb(22 22 26 / 0.1);
+  transform: rotate(-1.5deg);
+}
+
+.ticket-badge + .ticket-badge {
+  transform: rotate(1.5deg);
+}
+
+.ticket-badge__notch {
+  position: absolute;
+  left: 58px;
+  z-index: 1;
+  width: 14px;
+  height: 7px;
+  border: 1px solid var(--color-line);
+  background: var(--color-warm);
+}
+
+.ticket-badge__notch--top {
+  top: -1px;
+  border-top: 0;
+  border-radius: 0 0 9999px 9999px;
+}
+
+.ticket-badge__notch--bottom {
+  bottom: -1px;
+  border-bottom: 0;
+  border-radius: 9999px 9999px 0 0;
+}
+
+/* Six perforation dots between the mark and the name, in the partner's colour. */
+.ticket-badge__dots {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 2.75rem;
+  padding: 0 0.375rem;
+}
+
+.ticket-badge__dots > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #1a73e8;
+}
+
+.ticket-badge--meta .ticket-badge__dots > span {
+  background: #dc2626;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ticket-badge {
+    transition:
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.3s ease;
+  }
+
+  .ticket-badge:hover,
+  .ticket-badge + .ticket-badge:hover {
+    transform: rotate(0deg) translateY(-2px);
+    box-shadow: 0 14px 30px -10px rgb(22 22 26 / 0.15);
+  }
+}
