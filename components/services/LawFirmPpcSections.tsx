@@ -5,7 +5,8 @@ import { ServiceBand as Band } from "@/components/services/ServiceBand";
 import { CheckIcon as Check, ServiceSectionIntro as Intro } from "@/components/services/ServicePrimitives";
 import { Split } from "@/components/ui/Split";
 import { PageHero } from "@/components/ui/PageHero";
-import { CalendarCheck, LayoutGrid, UserRound, UsersRound } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BadgeCheck, Ban, CalendarCheck, FileText, LayoutGrid, LineChart, PhoneCall, Search, UsersRound } from "lucide-react";
 import { REVIEW_PROOF } from "@/components/ui/Proof";
 import { Button, TextLink } from "@/components/ui/Button";
 import { lawFirmPpc as c } from "@/lib/content/law-firm-ppc";
@@ -14,9 +15,10 @@ import {
   LawPpcForecast,
   LawPpcJourneyRing,
   LawPpcPracticeExplorer,
-  LawPpcServiceTabs,
   LawPpcStatement,
 } from "@/components/services/LawFirmPpcInteractive";
+import { getInsightsIndex } from "@/lib/sanity/insights";
+import { insightHref } from "@/lib/content/insights-types";
 
 /* Sections of /law-firm-ppc v2 in the order of the client's second draft. One label style on the page: "dot".
    The page as it was is at /law-firm-ppc-oldv1 (LawFirmPpcSectionsOldv1.tsx). */
@@ -147,12 +149,28 @@ function LawPpcTrustStrip() {
         })}
       </ul>
       <p className="mt-3 flex items-center gap-3 border-t border-line pt-3">
-        <span className="flex shrink-0 -space-x-2.5" aria-hidden="true">
-          {["bg-inverse text-oninverse", "bg-amber text-white", "bg-soft text-amber-deep"].map((tone) => (
-            <span key={tone} className={`law-trust__avatar flex size-8 items-center justify-center rounded-full border-2 ${tone}`}>
-              <UserRound className="size-4" />
-            </span>
-          ))}
+        {/* Review platform marks in place of the placeholder avatars (client PDF v2, 17 Dec 2026). Third-party logos keep
+            their own colours. Clutch links to the agency's Clutch profile. */}
+        <span className="flex shrink-0 items-center gap-1.5">
+          <span className="law-trust__logo" title="Google reviews">
+            <svg viewBox="0 0 48 48" className="size-4.5" aria-label="Google">
+              <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z" />
+              <path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17z" />
+              <path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z" />
+              <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z" />
+            </svg>
+          </span>
+          <span className="law-trust__logo" title="Trustpilot reviews">
+            <svg viewBox="0 0 24 24" className="size-4.5" aria-label="Trustpilot">
+              <path fill="#00B67A" d="M12 1.5l2.6 7.9h8.3l-6.7 4.9 2.6 7.9L12 17.3l-6.8 4.9 2.6-7.9-6.7-4.9h8.3z" />
+            </svg>
+          </span>
+          <a className="law-trust__logo" href="https://clutch.co/profile/online-marketing-help" target="_blank" rel="noopener" data-event="law_ppc_clutch_click" title="Online Marketing Help on Clutch">
+            <svg viewBox="0 0 24 24" className="size-4.5" aria-label="Clutch">
+              <path fill="#17313B" d="M15.6 15.4a4.9 4.9 0 1 1 .1-6.8l2.6-2.4A8.4 8.4 0 1 0 18.2 18z" />
+              <circle cx="12.1" cy="12" r="2.2" fill="#EF4335" />
+            </svg>
+          </a>
         </span>
         <span className="text-bsm font-medium text-ink/90">{REVIEW_PROOF}</span>
       </p>
@@ -245,16 +263,147 @@ export function LawPpcJourney() {
   );
 }
 
+/* Services as a grid of cards, each with a small drawn picture of the service on top, then the title and what we do
+   (client PDF v2, 17 Dec 2026: "present it a different way", after a Google Ads formats page). Replaces the tab list. */
 export function LawPpcServices() {
   return (
     <Band label={c.services.label} tone="dark" labelStyle={L}>
       <Reveal>
         <Intro title={c.services.title} accent={c.services.accent} body={c.services.body} inverse accentClassName="text-amber" />
-        <LawPpcServiceTabs />
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {c.services.items.map((s, i) => {
+            const { icon: Icon, mock: Mock } = SERVICE_ART[i];
+            return (
+              <li key={s.title} className="flex flex-col overflow-hidden rounded-card bg-surface text-ink">
+                <div data-mock aria-hidden="true" className="flex aspect-[16/10] items-center justify-center bg-soft p-5">
+                  <Mock />
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="flex items-center gap-3 font-sans text-h4 font-semibold">
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-soft text-amber-deep">
+                      <Icon className="size-4" aria-hidden />
+                    </span>
+                    {s.title}
+                  </h3>
+                  <p className="mt-3 text-body leading-relaxed text-ink/70">{s.body}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="mt-10 flex justify-center">
+          <Button href="/book-a-consultation" data-event="law_ppc_services_click">Get a free proposal</Button>
+        </div>
       </Reveal>
     </Band>
   );
 }
+
+/* The drawn pictures, one per service, in the order of c.services.items. Decorative (aria-hidden on the frame). */
+const mockCard = "w-full max-w-[300px] rounded-[10px] border border-line bg-surface p-3.5 text-sm shadow-[0_18px_40px_-28px_rgb(0_0_0/0.45)]";
+const bar = (w: string) => <span className={`block h-1.5 rounded-full bg-ink/10 ${w}`} />;
+
+const SERVICE_ART = [
+  {
+    icon: Search,
+    mock: () => (
+      <div className={mockCard}>
+        <p className="flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-ink/80">
+          <Search className="size-3.5 text-muted" /> divorce solicitor near me
+        </p>
+        <div className="mt-3 rounded-[8px] border border-amber/40 p-2.5">
+          <p className="font-semibold">Sponsored</p>
+          <p className="mt-1 font-semibold text-amber-deep">Family Law Solicitors | Book a Call</p>
+          <div className="mt-2 grid gap-1">{bar("w-full")}{bar("w-3/4")}</div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    icon: LayoutGrid,
+    mock: () => (
+      <div className={`${mockCard} p-0`}>
+        <div className="flex gap-1 border-b border-line px-3 py-2">
+          {[0, 1, 2].map((k) => <span key={k} className="size-1.5 rounded-full bg-ink/20" />)}
+        </div>
+        <div className="grid grid-cols-[1fr_88px] gap-3 p-3">
+          <div className="grid content-start gap-1.5">
+            <span className="block h-2.5 w-4/5 rounded-full bg-ink/70" />
+            <span className="block h-2.5 w-3/5 rounded-full bg-amber" />
+            <span className="mt-1.5">{bar("w-full")}</span>
+            {bar("w-2/3")}
+            <span className="mt-2 block h-5 w-20 rounded-[6px] bg-amber" />
+          </div>
+          <div className="grid content-start gap-1.5 rounded-[6px] border border-line p-2">
+            {[0, 1, 2].map((k) => <span key={k} className="block h-3 rounded-[3px] border border-line" />)}
+            <span className="block h-3.5 rounded-[3px] bg-inverse" />
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    icon: PhoneCall,
+    mock: () => (
+      <div className={`${mockCard} grid gap-2`}>
+        {[
+          ["Call · 4m 12s", "Family law ad"],
+          ["Form enquiry", "Conveyancing ad"],
+          ["Call · 2m 48s", "Wills ad"],
+        ].map(([what, src]) => (
+          <p key={what} className="flex items-center gap-2.5 rounded-[8px] bg-warm px-2.5 py-2">
+            <PhoneCall className="size-3.5 shrink-0 text-amber-deep" />
+            <span className="min-w-0 flex-1 truncate font-semibold">{what}</span>
+            <span className="truncate text-muted">{src}</span>
+          </p>
+        ))}
+      </div>
+    ),
+  },
+  {
+    icon: Ban,
+    mock: () => (
+      <div className={`${mockCard} flex flex-wrap gap-1.5`}>
+        {["free legal advice", "legal aid", "diy divorce form", "citizens advice", "template"].map((x) => (
+          <span key={x} className="inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-1 text-muted line-through">
+            <Ban className="size-3 text-error" /> {x}
+          </span>
+        ))}
+        <span className="inline-flex items-center gap-1 rounded-full border border-amber/50 bg-amber/10 px-2.5 py-1 font-semibold">
+          <Check className="size-3 text-amber-deep" /> divorce solicitor
+        </span>
+      </div>
+    ),
+  },
+  {
+    icon: FileText,
+    mock: () => (
+      <div className={mockCard}>
+        <p className="font-semibold text-amber-deep">Probate Solicitors | Local Support</p>
+        <div className="mt-2 grid gap-1">{bar("w-full")}{bar("w-5/6")}</div>
+        <p className="mt-3 flex items-center gap-1.5 border-t border-line pt-2.5 font-semibold">
+          <BadgeCheck className="size-4 text-success" /> Signed off by your partner
+        </p>
+      </div>
+    ),
+  },
+  {
+    icon: LineChart,
+    mock: () => (
+      <div className={`${mockCard} grid gap-2`}>
+        <div className="flex items-center gap-1.5 text-center font-semibold">
+          {["Enquiry", "Consult", "Signed"].map((x, k) => (
+            <span key={x} className={`flex-1 rounded-[6px] px-1.5 py-1.5 ${k === 2 ? "bg-amber text-white" : "bg-warm"}`}>{x}</span>
+          ))}
+        </div>
+        <p className="flex items-center justify-center gap-1.5 text-muted">
+          <ArrowRight className="size-3.5 rotate-90 text-amber-deep" /> sent back to Google Ads
+        </p>
+        <p className="rounded-[6px] border border-line px-2.5 py-1.5 text-center font-semibold">Smart Bidding: signed cases</p>
+      </div>
+    ),
+  },
+] as const;
 
 export function LawPpcPractice() {
   return (
@@ -267,83 +416,12 @@ export function LawPpcPractice() {
   );
 }
 
-/* "What you get": the audit deliverables beside a mock of the audit pack, then the lead forecast. */
-export function LawPpcOffer() {
-  const o = c.offer;
-  const k = o.pack;
+/* Forecast on a band of its own: the "What you get" audit-pack section beside it was removed (client PDF v2,
+   17 Dec 2026). The card carries its own eyebrow, so the band draws no label. */
+export function LawPpcForecastBand() {
   return (
-    <Band label={o.label} tone="white" labelStyle={L}>
+    <Band label={c.forecast.label} tone="white" labelStyle="none">
       <Reveal>
-        <Split ratio="6/6" align="center" gap={10}>
-          <div>
-            <Intro title={o.title} accent={o.accent} body={o.body} />
-            <ul className="mt-6 grid gap-3">
-              {o.receive.map((r) => (
-                <li key={r} className="flex gap-3 text-body font-semibold leading-snug">
-                  <Check className="mt-0.5 size-4 shrink-0 text-amber-deep" />
-                  {r}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8">
-              <Button href="#enquire" data-event="law_ppc_audit_click">{o.cta}</Button>
-            </div>
-          </div>
-
-          <div data-mock className="rounded-card border border-line bg-warm p-6 max-sm:p-4" aria-hidden="true">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className="font-sans text-h4 font-semibold">{k.title}</p>
-                <p className="text-bsm text-muted">{k.sub}</p>
-              </div>
-              <span className="shrink-0 rounded-full border border-line bg-surface px-3 py-1 text-sm font-semibold text-amber-deep">{k.files}</span>
-            </div>
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              <div className="flex flex-col justify-between rounded-[10px] border border-line bg-surface p-4">
-                <div>
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="rounded bg-soft px-2 py-0.5 font-semibold uppercase tracking-[0.08em] text-amber-deep">{k.pdf.tag}</span>
-                    <span className="text-muted">{k.pdf.pages}</span>
-                  </div>
-                  <p className="mt-3 font-sans text-h3 font-semibold leading-none">{k.pdf.stat}</p>
-                  <p className="mt-1 text-sm text-muted">{k.pdf.statLabel}</p>
-                  <div className="mt-3 flex h-12 items-end gap-1.5">
-                    {["h-4 bg-soft", "h-6 bg-amber/40", "h-9 bg-amber/70", "h-12 bg-amber"].map((x) => (
-                      <span key={x} className={`flex-1 rounded-t ${x}`} />
-                    ))}
-                  </div>
-                </div>
-                <div className="mt-3 border-t border-line pt-2.5 text-sm">
-                  <p className="font-semibold">{k.pdf.name}</p>
-                  <p className="text-muted">{k.pdf.note}</p>
-                </div>
-              </div>
-              <div className="flex flex-col justify-between rounded-[10px] bg-inverse p-4 text-oninverse">
-                <div>
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="rounded bg-oninverse/10 px-2 py-0.5 font-semibold uppercase tracking-[0.08em]">{k.video.tag}</span>
-                    <span className="font-mono text-oninverse/70">{k.video.time}</span>
-                  </div>
-                  <div className="relative mt-3 rounded-[8px] bg-oninverse/[0.08] p-3 pr-12">
-                    <p className="font-sans text-h4 font-semibold leading-none">{k.video.stat}</p>
-                    <p className="mt-1 text-sm text-oninverse/70">{k.video.statLabel}</p>
-                    <span className="absolute bottom-2.5 right-2.5 flex size-8 items-center justify-center rounded-full bg-amber text-white">
-                      <svg className="ml-0.5 size-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" /></svg>
-                    </span>
-                  </div>
-                  <div className="mt-3 h-1 overflow-hidden rounded-full bg-oninverse/15">
-                    <span className="block h-full w-2/5 bg-amber" />
-                  </div>
-                </div>
-                <div className="mt-3 border-t border-oninverse/15 pt-2.5 text-sm">
-                  <p className="font-semibold">{k.video.name}</p>
-                  <p className="text-oninverse/65">{k.video.note}</p>
-                </div>
-              </div>
-            </div>
-            <p className="mt-4 rounded-[8px] border border-line bg-surface px-4 py-2.5 text-center text-sm font-semibold text-muted">{k.footer}</p>
-          </div>
-        </Split>
         <LawPpcForecast />
       </Reveal>
     </Band>
@@ -405,3 +483,48 @@ export function LawPpcPricing() {
   );
 }
 
+
+/* Blog band in place of the closing CTA (client PDF v2, 17 Dec 2026). Posts about law firms come first; there are
+   none yet, so the newest Google Ads posts fill the three cards until law posts are published. Cards as in "Related
+   insights" on the article pages (object-contain covers, design rule 11). */
+const LAW_POST = /\b(law|lawyers?|solicitors?|legal)\b/i;
+
+export async function LawPpcBlog() {
+  const posts = await getInsightsIndex();
+  const law = posts.filter((p) => LAW_POST.test(p.title));
+  const ads = posts.filter((p) => !law.includes(p) && p.topic?.slug === "paid-advertising" && /google/i.test(p.title));
+  const picks = [...law, ...ads].slice(0, 3);
+  if (!picks.length) return null;
+  const b = c.blog;
+  return (
+    <Band label={b.label} tone="white" labelStyle={L}>
+      <Reveal>
+        <div className="flex items-end justify-between gap-8 max-lg:block">
+          <Intro title={b.title} accent={b.accent} />
+          <div className="max-lg:mt-5">
+            <TextLink href="/insights">Browse all articles</TextLink>
+          </div>
+        </div>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 sm:max-lg:[&>:last-child:nth-child(odd)]:col-span-2">
+          {picks.map((item) => (
+            <Link key={item.slug} href={insightHref(item)} data-event="law_ppc_blog_click" className="surface-card group flex flex-col overflow-hidden rounded-card border border-line bg-surface">
+              <span className="relative block aspect-[1200/630] overflow-hidden border-b border-line bg-soft">
+                {item.featuredImage && (
+                  <Image src={item.featuredImage.src} alt="" fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-contain transition-transform duration-700 group-hover:scale-[1.03]" />
+                )}
+              </span>
+              <div className="flex flex-1 flex-col p-7">
+                <p className="font-sans text-[14px] font-semibold uppercase tracking-[0.14em] text-amber-deep">{item.topic.name}</p>
+                <h3 className="mt-4 font-sans text-h4 font-semibold leading-snug text-balance">{item.title}</h3>
+                <span className="mt-auto inline-flex items-center gap-2 pt-7 text-body font-semibold text-amber-deep">
+                  Read article
+                  <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-1" />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </Reveal>
+    </Band>
+  );
+}

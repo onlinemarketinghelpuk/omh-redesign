@@ -2,14 +2,10 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "@/components/ui/SiteImage";
-import { ChevronLeft, ChevronRight, Phone, Search } from "lucide-react";
-import { DemoViewer } from "@/components/DemoViewer";
-import { GalleryImage } from "@/components/GalleryImage";
-import portfolioDemos from "@/lib/content/portfolio-demos.json";
+import { Phone, Search } from "lucide-react";
 import { Split } from "@/components/ui/Split";
 import { Field } from "@/components/ui/Field";
-import { Button, TextLink } from "@/components/ui/Button";
-import { CheckIcon as Check } from "@/components/services/ServicePrimitives";
+import { TextLink } from "@/components/ui/Button";
 import { HighlightedText } from "@/components/ui/SectionHeader";
 import { Honeypot, sendEnquiry } from "@/lib/send-enquiry";
 import { company } from "@/lib/content/nav";
@@ -84,215 +80,34 @@ export function LawPpcEnquiryForm() {
       <div className="mt-5 grid gap-x-4 gap-y-3.5 sm:grid-cols-2 lg:max-xl:grid-cols-1">
         <Field label="Full name" required autoComplete="name" placeholder="Jane Smith" />
         <Field label="Work email" type="email" required autoComplete="email" placeholder="jane@yourfirm.co.uk" />
-        <div className="sm:col-span-2 lg:max-xl:col-span-1">
-          <Field label="Phone number" type="tel" required autoComplete="tel" placeholder="07123 456789" />
-        </div>
+        {/* PDF v2 (17 Dec 2026): no budget field; practice area sits beside the phone number. */}
+        <Field label="Phone number" type="tel" required autoComplete="tel" placeholder="07123 456789" />
         <Select label="Practice area" options={c.form.practiceAreas} />
-        <Select label="Monthly ad budget" options={c.form.budgets} />
       </div>
-
-      <fieldset className="mt-4">
-        <legend className={labelCls}>{c.form.callLabel}</legend>
-        {/* Two bordered choices; the picked one takes the accent border, a warm tint and a tick dot (client, 14 Dec 2026). */}
-        <div className="mt-2 grid grid-cols-2 gap-3">
-          {c.form.callOptions.map((o, i) => (
-            <label key={o} className="cursor-pointer">
-              <input type="radio" name="Call preference" value={o} defaultChecked={i === 0} className="peer sr-only" />
-              <span className="flex min-h-12 items-center justify-center gap-2.5 rounded-input border-[1.5px] border-line bg-surface px-2 text-center text-bsm font-semibold text-ink/70 transition-colors hover:border-amber/60 peer-checked:border-amber peer-checked:bg-amber/10 peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-amber [&>i]:size-3.5 [&>i]:rounded-full [&>i]:border-[1.5px] [&>i]:border-line peer-checked:[&>i]:border-[4px] peer-checked:[&>i]:border-amber">
-                <i aria-hidden />
-                {o}
-              </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
 
       <Honeypot />
       <button type="submit" disabled={sending} className="button-motion btn-primary mt-5 w-full disabled:cursor-wait disabled:opacity-70">
         {sending ? "Sending…" : c.form.submit}
       </button>
       {error && <p role="alert" className="mt-4 text-body font-medium text-error">{error}</p>}
-      <p className="mt-3 text-center text-sm leading-snug text-muted">{c.form.small}</p>
+      <p className="mt-3 text-center text-bsm text-muted">{c.form.small}</p>
+      {/* The phone line under a hairline, with a green "open" dot, as in the client's reference (PDF v2). */}
+      <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-line pt-4 text-bsm text-muted">
+        <span>
+          Or call{" "}
+          <a href={company.phoneHref} data-event="law_ppc_form_call" className="font-semibold text-ink hover:text-amber-deep">{company.phoneDisplay}</a>
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span aria-hidden className="size-2.5 rounded-full bg-success ring-4 ring-success/20" />
+          {c.form.hours}
+        </span>
+      </p>
     </form>
   );
 }
 
-/* Six-tab service showcase on a dark band (PDF page 2): list on the left, the image and the detail on the right. Side
-   by side (from 1024px) the list stays in view while the taller panel scrolls past it (client, 14 Dec 2026). */
-export function LawPpcServiceTabs() {
-  const [active, setActive] = useState(0);
-  return (
-    <Split ratio="5/7" gap={10} sticky className="mt-12">
-      {/* Phones: compact number + title chips that swipe sideways (no scrollbar). Tablets: two columns. From 1024px:
-          one column, kept in view beside the panel (client, 14 Dec 2026: the big swipe cards and scrollbar read badly). */}
-      <div
-        role="tablist"
-        aria-label="PPC services"
-        className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-2.5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-1 lg:content-start [&::-webkit-scrollbar]:hidden"
-      >
-        {c.services.items.map((s, i) => (
-          <button
-            key={s.title}
-            type="button"
-            role="tab"
-            id={`lawppc-tab-${i}`}
-            aria-selected={active === i}
-            aria-controls={`lawppc-panel-${i}`}
-            onClick={(e) => {
-              setActive(i);
-              e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
-              // With the list stuck beside a panel scrolled half out of view, bring the new panel's top back in.
-              requestAnimationFrame(() => {
-                const panel = document.getElementById(`lawppc-panel-${i}`);
-                if (panel && panel.getBoundingClientRect().top < 80) {
-                  const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-                  panel.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "auto" });
-                }
-              });
-            }}
-            className={`flex shrink-0 cursor-pointer snap-start items-center gap-3 rounded-card border px-3.5 py-3 text-left transition-colors sm:items-start sm:gap-4 sm:p-4 ${
-              active === i ? "border-amber bg-oninverse/[0.08]" : "border-oninverse/15 hover:border-oninverse/40"
-            }`}
-          >
-            <span className={`flex size-8 shrink-0 items-center justify-center rounded-full font-sans text-sm font-semibold tabular-nums ${active === i ? "bg-amber text-white" : "bg-oninverse/10 text-oninverse/70"}`}>
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <span>
-              <span className="block whitespace-nowrap font-sans text-base font-semibold sm:whitespace-normal sm:text-h4">{s.title}</span>
-              <span className="mt-1 block font-body text-bsm text-oninverse/65 max-sm:hidden">{s.short}</span>
-            </span>
-          </button>
-        ))}
-      </div>
-
-      <div>
-        {c.services.items.map((s, i) => (
-          <div
-            key={s.title}
-            role="tabpanel"
-            id={`lawppc-panel-${i}`}
-            aria-labelledby={`lawppc-tab-${i}`}
-            hidden={active !== i}
-            className="scroll-mt-28 rounded-card border border-amber/50 bg-oninverse/[0.04] p-7 max-sm:p-5"
-          >
-            {s.media === "legal-designs" ? (
-              <LawPpcDesignCarousel />
-            ) : (
-              /* Real images in place of the drawn mock-ups (client, 14 Dec 2026). 3:2 frame: the dashboards are 3:2 and
-                 are not cropped; the one square photo is anchored low so the two people stay in frame. */
-              <div className="relative aspect-[3/2] overflow-hidden rounded-[10px] border border-oninverse/12 bg-oninverse/[0.06]">
-                <Image
-                  src={s.media.src}
-                  alt={s.media.alt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 55vw"
-                  className="object-cover"
-                  style={"position" in s.media ? { objectPosition: s.media.position } : undefined}
-                />
-              </div>
-            )}
-            <p className="eyebrow mt-6 text-oninverse/55">Service {String(i + 1).padStart(2, "0")}</p>
-            <h3 className="mt-2 font-sans text-h3 font-semibold">{s.title}</h3>
-            <p className="mt-3 text-body leading-relaxed text-oninverse/75">{s.body}</p>
-            {/* Two columns on wide screens keep the panel near one screen tall. */}
-            <ul className="mt-5 grid gap-3 xl:grid-cols-2 xl:gap-x-6">
-              {s.points.map((p) => (
-                <li key={p} className="flex gap-3 text-body leading-snug text-oninverse/85">
-                  <Check className="mt-0.5 size-4 shrink-0 text-[var(--accent-light)]" />
-                  {p}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-7">
-              <Button href="/book-a-consultation" data-event={`law_ppc_service_${i + 1}_click`}>Get a free proposal</Button>
-            </div>
-          </div>
-        ))}
-      </div>
-    </Split>
-  );
-}
-
-/* Tab 2 ("Practice-area landing pages"): the six legal landing pages from the web design portfolio, one per slide.
-   Same browser card as /website-designs: hovering (or focusing) a slide scrolls the full-page screenshot, and
-   "View demo" opens the live page in a popup. Scroll-snap track, so it also swipes; the arrow buttons are 44px. Auto-advances every 5s (no dots). */
-const legalDesigns = (portfolioDemos.find((p) => p.slug === "legal")?.items ?? []).map((d) => {
-  const [name, about = ""] = d.alt.split(" legal website design: ");
-  return { ...d, name, about };
-});
-
-function LawPpcDesignCarousel() {
-  const track = useRef<HTMLUListElement>(null);
-  const [index, setIndex] = useState(0);
-  const n = legalDesigns.length;
-  const go = (i: number) => {
-    const el = track.current;
-    if (!el) return;
-    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollTo({ left: ((i + n) % n) * el.clientWidth, behavior: smooth ? "smooth" : "auto" });
-  };
-  // Moves on by itself every 5 seconds, hover or not (client, 14 Dec 2026). It waits only while its tab is hidden
-  // or a live demo is open in the popup. The step reads the track's position, so arrows and swipes keep it in step.
-  useEffect(() => {
-    const t = window.setInterval(() => {
-      const el = track.current;
-      if (!el || !el.offsetParent || document.querySelector("dialog[open]")) return;
-      const cur = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
-      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      el.scrollTo({ left: ((cur + 1) % n) * el.clientWidth, behavior: smooth ? "smooth" : "auto" });
-    }, 5000);
-    return () => window.clearInterval(t);
-  }, [n]);
-  const arrow = "flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-oninverse/20 text-oninverse transition-colors hover:border-amber hover:text-amber";
-
-  return (
-    <div role="region" aria-roledescription="carousel" aria-label="Law firm landing page designs">
-      <ul
-        ref={track}
-        onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollLeft / Math.max(1, e.currentTarget.clientWidth)))}
-        className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {legalDesigns.map((d, i) => (
-          <li key={d.demo} aria-roledescription="slide" aria-label={`${i + 1} of ${n}: ${d.name}`} className="w-full shrink-0 snap-start">
-            <figure tabIndex={0} className="group overflow-hidden rounded-[10px] border border-oninverse/12 bg-surface text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber">
-              <div aria-hidden className="flex items-center gap-1.5 border-b border-line px-4 py-2.5">
-                <span className="size-2.5 rounded-full bg-ink/15" />
-                <span className="size-2.5 rounded-full bg-ink/15" />
-                <span className="size-2.5 rounded-full bg-ink/15" />
-                <span className="ml-3 min-w-0 flex-1 truncate rounded-full bg-ink/[0.05] px-3 py-1 text-sm text-muted">{d.name}</span>
-              </div>
-              <div className="relative aspect-[16/10] overflow-hidden bg-surface [container-type:size]">
-                {/* Whole-page screenshots: the scroll is slow, and stops when the bottom meets the frame. */}
-                <GalleryImage
-                  src={d.shot}
-                  alt={d.alt}
-                  width={d.width}
-                  height={d.height}
-                  sizes="(max-width: 1024px) 100vw, 55vw"
-                  className="absolute inset-x-0 top-0 h-auto w-full transition-transform duration-700 ease-out group-hover:duration-[14000ms] group-hover:ease-in-out group-focus:duration-[14000ms] group-focus:ease-in-out motion-safe:group-hover:translate-y-[min(0px,calc(100cqh-100%))] motion-safe:group-focus:translate-y-[min(0px,calc(100cqh-100%))]"
-                />
-                <DemoViewer url={d.demo} title={d.alt} />
-              </div>
-            </figure>
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-4 flex items-center gap-3">
-        <div className="min-w-0 flex-1">
-          <p className="truncate font-sans text-base font-semibold text-oninverse">{legalDesigns[index]?.name}</p>
-          <p className="truncate text-sm text-oninverse/60">{legalDesigns[index]?.about}</p>
-        </div>
-        <button type="button" className={arrow} onClick={() => go(index - 1)} aria-label="Previous design">
-          <ChevronLeft className="size-5" aria-hidden />
-        </button>
-        <button type="button" className={arrow} onClick={() => go(index + 1)} aria-label="Next design">
-          <ChevronRight className="size-5" aria-hidden />
-        </button>
-      </div>
-    </div>
-  );
-}
+/* Google's logo letters in its own colours, for the search mock below. */
+const GOOGLE = [["G", "#4285f4"], ["o", "#ea4335"], ["o", "#fbbc05"], ["g", "#4285f4"], ["l", "#34a853"], ["e", "#ea4335"]] as const;
 
 /* Practice-area explorer (draft v2): pick an area, see the search and the ad, then the CPC range, the negatives we
    block on day 1 and the landing page angle. */
@@ -329,25 +144,36 @@ export function LawPpcPracticeExplorer() {
           className="mt-8 rounded-card border border-line bg-surface p-8 max-sm:p-5"
         >
           <Split ratio="7/5" gap={10}>
-            <div data-mock className="rounded-[10px] border border-line bg-warm p-5 max-sm:p-4">
-              <div className="flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-2.5 text-body">
-                <Search className="size-4 shrink-0 text-amber-deep" aria-hidden="true" />
-                <span className="font-medium">{a.query}</span>
+            {/* Drawn to look like a real Google results page (client PDF v2, 17 Dec 2026): Google's logo, search box,
+                "Sponsored" label, favicon row, blue headline and sitelinks, Arial. Google's own colours (third-party look,
+                kept like the partner logos); always on white, in dark mode too. */}
+            <div data-mock className="overflow-hidden rounded-[10px] border border-line bg-white text-[#202124] shadow-[0_18px_40px_-30px_rgb(0_0_0/0.4)]" style={{ fontFamily: "Arial, sans-serif" }}>
+              <div className="flex items-center gap-4 border-b border-[#ebebeb] px-5 py-3.5 max-sm:flex-col max-sm:items-stretch max-sm:gap-2.5 max-sm:px-4">
+                <span className="text-[22px] font-medium tracking-tight" aria-hidden>
+                  {GOOGLE.map(([l, col], k) => <span key={k} style={{ color: col }}>{l}</span>)}
+                </span>
+                <div className="flex min-w-0 flex-1 items-center gap-2.5 rounded-full border border-[#dfe1e5] px-4 py-2 shadow-[0_1px_6px_rgb(32_33_36/0.18)]">
+                  <span className="min-w-0 flex-1 truncate text-[15px]">{a.query}</span>
+                  <Search className="size-4 shrink-0 text-[#4285f4]" aria-hidden="true" />
+                </div>
               </div>
-              <div className="mt-4 rounded-[10px] border border-line bg-surface p-5 max-sm:p-4">
-                <p className="text-sm text-muted">
-                  <span className="font-semibold text-ink">Sponsored</span> · {a.url}
+              <div className="px-5 py-4 max-sm:px-4">
+                <p className="text-[13px] font-bold">Sponsored</p>
+                <div className="mt-2 flex items-center gap-2.5">
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-[#dadce0] bg-[#f1f3f4] text-[12px] font-bold text-[#5f6368]">Y</span>
+                  <span className="min-w-0 leading-tight">
+                    <span className="block text-[14px]">Your Firm Solicitors</span>
+                    <span className="block truncate text-[12px] text-[#4d5156]">https://www.{a.url}</span>
+                  </span>
+                </div>
+                <p className="mt-2 text-[20px] leading-snug text-[#1a0dab]">{a.headline}</p>
+                <p className="mt-1 text-[14px] leading-relaxed text-[#4d5156]">{a.ad}</p>
+                <p className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[14px] text-[#1a0dab]">
+                  {a.sitelinks.map((x) => <span key={x}>{x}</span>)}
                 </p>
-                <p className="mt-1.5 font-sans text-h4 font-semibold leading-snug text-amber-deep">{a.headline}</p>
-                <p className="mt-1.5 text-body leading-relaxed text-ink/70">{a.ad}</p>
-                <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 border-b border-line pb-3 text-sm font-semibold text-amber-deep">
-                  {a.sitelinks.map((x, j) => (
-                    <span key={x}>{j > 0 && <span aria-hidden className="mr-3 text-muted">·</span>}{x}</span>
-                  ))}
-                </p>
-                <p className="mt-3 flex items-center gap-1.5 text-sm font-semibold">
-                  <Phone className="size-3.5 text-amber-deep" aria-hidden="true" />
-                  Call {company.phoneDisplay} · Open today until 17:30
+                <p className="mt-3 flex items-center gap-1.5 border-t border-[#ebebeb] pt-3 text-[14px] text-[#4d5156]">
+                  <Phone className="size-3.5 text-[#1a0dab]" aria-hidden="true" />
+                  <span className="text-[#1a0dab]">{company.phoneDisplay}</span> · <span className="text-[#188038]">Open</span> · Closes 17:30
                 </p>
               </div>
             </div>
@@ -390,7 +216,7 @@ export function forecast(spend: number, cpc: readonly number[], cvr: readonly nu
 
 /* Lead forecast (draft v2): practice area and budget on the left, spend / enquiries / cost per enquiry on the right. */
 export function LawPpcForecast() {
-  const f0 = c.offer.forecast;
+  const f0 = c.forecast;
   const [area, setArea] = useState(0);
   const [spend, setSpend] = useState(3000);
   const areaId = useId();
@@ -401,7 +227,7 @@ export function LawPpcForecast() {
   const gbp = (n: number) => `£${n.toLocaleString("en-GB")}`;
 
   return (
-    <div className="mt-16 rounded-card border border-line bg-warm p-10 max-sm:p-5">
+    <div className="rounded-card border border-line bg-warm p-10 max-sm:p-5">
       <Split ratio="5/7" align="center" gap={10}>
         <div>
           <p className="eyebrow flex items-center gap-2.5 text-amber-deep">
@@ -442,7 +268,8 @@ export function LawPpcForecast() {
             {([
               ["You spend", gbp(spend), "per month", false],
               ["Estimated enquiries", `${f.leads[0]}–${f.leads[1]}`, "qualified calls & forms", true],
-              ["Indicative cost", `~${gbp(cpl)}`, "per enquiry", false],
+              // Client asked what "~£91 per enquiry" meant (PDF v2): the label and the line under it now say it.
+              ["Cost per enquiry", `~${gbp(cpl)}`, "on average: ad spend ÷ enquiries", false],
             ] as const).map(([l, v, sub, hot]) => (
               <div key={l} className={`flex flex-col rounded-[10px] border bg-warm p-4 ${hot ? "border-amber/50" : "border-line"}`}>
                 <dt className="text-bsm text-muted">{l}</dt>

@@ -11,13 +11,13 @@ export const lawFirmPpc = {
   hero: {
     title: "Google Ads for law firms that bring in the right enquiries",
     accent: "right enquiries",
-    body: "We set up and run Google Ads for solicitors across the UK. Your ads reach people who need a solicitor now, we keep out searches for free advice and legal aid, and you can see which ad produced every call and form.",
+    // Body and points word for word from the client's "PPC landing page v2" PDF (17 Dec 2026).
+    body: "We set up and run Google Ads for solicitors across the UK. Your ads reach people who need a solicitor now. We block searches for free advice and legal aid, and you can see which ad produced every call and form enquiry.",
     points: [
-      "6 years of experience managing Google Ads campaigns — we know which strategy will work",
-      "Ads written to SRA publicity rules and signed off by you",
-      "Every call and enquiry traced back to the ad behind it",
-      "Conversion-focused landing pages that turn clicks into enquiries",
-      "Target the cases your firm wants to win",
+      "6 years of experience managing Google Ads campaigns — we know which strategy will work!",
+      "Targeting set to the cases your firm wants to win.",
+      "Ads written to SRA publicity rules, and you sign off every one before it runs.",
+      "Conversion-focused landing pages that turn clicks into enquiries.",
     ],
     // The client's photo behind the hero (LawPpcHero backdrop), 2560x1440. Position keeps the solicitor at the desk in
     // frame when phones crop it to a tall strip.
@@ -44,11 +44,11 @@ export const lawFirmPpc = {
       "Medical Negligence",
       "Multi-service firm",
     ],
-    budgets: ["Not advertising yet", "£1,500–£3,000/mo", "£3,000–£7,500/mo", "£7,500+/mo"],
-    callLabel: "How long would you like the call to be?",
-    callOptions: ["15-minute call", "30-minute call"],
-    submit: "Send me my free review",
-    small: "Free, with no obligation. If we review an existing account, we only ask for read-only access. We'll only use your details to arrange your review.",
+    // PDF v2 (17 Dec 2026): the budget field and the call-length choice are gone; one button for a 15-minute call,
+    // then "No spam, ever." and the phone line, as in the client's reference.
+    submit: "Book my 15-minute call",
+    small: "No spam, ever.",
+    hours: "Lines open until 5:30pm",
     next: [
       "A senior Essex-based legal PPC strategist reviews your firm's market.",
       "We email you within one working day to confirm your call slot.",
@@ -87,17 +87,19 @@ export const lawFirmPpc = {
   },
 
   journey: {
-    label: "How it works",
-    title: "From click to signed matter, one team runs all of it",
-    accent: "one team runs all of it",
-    body: "Every element is connected before your first pound of ad spend goes live. Most firms use a different supplier for each step; we run the whole journey.",
+    // Copy word for word from the client's PDF v2 (17 Dec 2026), six steps.
+    label: "How we work",
+    title: "From search to signed client, one team runs it all",
+    accent: "one team runs it all",
+    body: "We set everything up before your first pound is spent. Most firms juggle separate suppliers for ads, landing pages and tracking. We handle the lot.",
     // Third item: the centre photo while that step is active. Sample images until the client sends their own.
     steps: [
-      ["UK Google search", "High-intent local legal query", "/images/Services/local seo 1.jpg"],
-      ["SRA-compliant ad", "Clear, accurate legal messaging", "/images/Services/social media paid advertising 1.jpg"],
-      ["Dedicated landing page", "Focused on one practice area", "/images/Services/wordpress development 1.jpg"],
-      ["Tracked call or form", "Keyword-level attribution", "/images/home/agency-collaboration.webp"],
-      ["Your firm's CRM", "Signed matters fed back to Google", "/images/home/campaign-review.webp"],
+      ["Research your market", "We find the searches your future clients use right now.", "/images/Services/local seo 1.jpg"],
+      ["Write compliant ads", "Every ad follows SRA rules and gets your sign-off.", "/images/Services/social media paid advertising 1.jpg"],
+      ["Build landing pages", "Each practice area gets its own page built for enquiries.", "/images/Services/wordpress development 1.jpg"],
+      ["You review everything", "We show you the plan, the costs and the ads before launch.", "/images/home/agency-collaboration.webp"],
+      ["Track every enquiry", "You see which ad produced each call and form submission.", "/images/home/campaign-review.webp"],
+      ["Optimise and report", "Results feedback in so your budget works harder each month.", "/images/Services/SEO 2.jpg"],
     ],
   },
 
@@ -105,7 +107,7 @@ export const lawFirmPpc = {
     label: "Our core PPC services",
     title: "PPC services for lawyers who want signed cases",
     accent: "signed cases",
-    body: "One integrated system, from keyword intent to CRM attribution, run by one senior team. Pick a service to see how we run it.",
+    body: "One integrated system, from keyword intent to CRM attribution, run by one senior team.",
     items: [
       {
         title: "Search & Performance Max",
@@ -280,48 +282,29 @@ export const lawFirmPpc = {
     ],
   },
 
-  offer: {
-    label: "What you get",
-    title: "The findings are yours, whether you hire us or not",
-    accent: "whether you hire us or not",
-    body: "Within three working days you'll get a short report in plain English and a recorded video of one of our strategists talking you through it. Fixes are ranked by how much money they'll save. You're welcome to pass the report straight to your current agency.",
-    receive: [
-      "A plain-English report (PDF), with fixes ranked by cost",
-      "A 10-minute recorded walkthrough from a strategist",
-      "A list of searches to block, ready to use straight away",
+  // The "What you get" audit-pack section was removed (client PDF v2, 17 Dec 2026); the forecast stays, on its own band.
+  forecast: {
+    label: "Not running Google Ads yet?",
+    title: "Forecast your likely enquiries before spending a penny",
+    // Indicative UK legal PPC benchmarks from the client's draft (CPC and conversion-rate ranges).
+    benchmarks: [
+      { name: "Family & Divorce", cpc: [9.0, 14.5], cvr: [0.09, 0.14] },
+      { name: "Conveyancing", cpc: [4.5, 8.0], cvr: [0.08, 0.13] },
+      { name: "Personal Injury", cpc: [16.0, 28.0], cvr: [0.08, 0.12] },
+      { name: "Immigration", cpc: [6.5, 11.5], cvr: [0.09, 0.14] },
+      { name: "Commercial Litigation", cpc: [12.0, 22.0], cvr: [0.06, 0.1] },
+      { name: "Employment Law", cpc: [8.0, 14.0], cvr: [0.09, 0.14] },
+      { name: "Wills & Probate", cpc: [5.5, 9.5], cvr: [0.09, 0.14] },
+      { name: "Medical Negligence", cpc: [15.0, 26.0], cvr: [0.07, 0.11] },
     ],
-    cta: "Get my free review",
-    pack: {
-      title: "Your Google Ads Audit Pack",
-      sub: "Findings & walkthrough recording attached",
-      files: "2 Files",
-      pdf: { tag: "PDF Report", pages: "12 pages", stat: "1,800+", statLabel: "missed monthly local searches", name: "Audit_Findings.pdf", note: "Wasted spend ranked by priority" },
-      video: { tag: "Video", time: "10:24", stat: "1 in 3", statLabel: "pounds spent on non-converting searches", name: "Walkthrough_Recording.mp4", note: "Senior strategist review" },
-      footer: "Ready within 3 working days · No contract · Keep everything",
-    },
-    forecast: {
-      label: "Not running Google Ads yet?",
-      title: "Forecast your likely enquiries before spending a penny",
-      // Indicative UK legal PPC benchmarks from the client's draft (CPC and conversion-rate ranges).
-      benchmarks: [
-        { name: "Family & Divorce", cpc: [9.0, 14.5], cvr: [0.09, 0.14] },
-        { name: "Conveyancing", cpc: [4.5, 8.0], cvr: [0.08, 0.13] },
-        { name: "Personal Injury", cpc: [16.0, 28.0], cvr: [0.08, 0.12] },
-        { name: "Immigration", cpc: [6.5, 11.5], cvr: [0.09, 0.14] },
-        { name: "Commercial Litigation", cpc: [12.0, 22.0], cvr: [0.06, 0.1] },
-        { name: "Employment Law", cpc: [8.0, 14.0], cvr: [0.09, 0.14] },
-        { name: "Wills & Probate", cpc: [5.5, 9.5], cvr: [0.09, 0.14] },
-        { name: "Medical Negligence", cpc: [15.0, 26.0], cvr: [0.07, 0.11] },
-      ],
-      note: "These ranges are indicative UK benchmarks. Final figures are confirmed from live UK postcode keyword data and auction competition during your free written forecast.",
-    },
+    note: "These ranges are indicative UK benchmarks. Final figures are confirmed from live UK postcode keyword data and auction competition during your free written forecast.",
   },
 
   pricing: {
     label: "Transparent management fees",
     from: "From £750",
     per: "/ month",
-    body: "Management fees scale transparently with your number of practice areas, landing page volume, and campaign complexity—agreed upfront in plain English.",
+    body: "Management fees scale with your number of practice areas, landing page volume, and campaign complexity.",
     // The ownership note, word for word as it was, shown in a row with Melissa's photo from the About page (client,
     // 14 Dec 2026: same text, new design only).
     ownership: {
@@ -334,10 +317,10 @@ export const lawFirmPpc = {
       "Campaign setup & restructuring",
       "Practice-area landing page build",
       "Call & form tracking setup",
-      "Weekly negative keyword hygiene",
+      "Weekly removal of wasteful searches",
       "SRA-compliant ad drafting",
-      "Offline CRM conversion tracking",
-      "Monthly plain-English instruction reports",
+      "Signed-case data sent to Google Ads",
+      "Monthly reports with clear next steps",
       "Dedicated UK strategist",
     ],
     cta: "Request your tailored quote",
@@ -371,5 +354,7 @@ export const lawFirmPpc = {
     },
   ],
 
-  finalCta: { title: "Stop paying for legal-aid clicks and start funding signed cases.", accent: "funding signed cases" },
+  // Blog band in place of the closing CTA (client PDF v2, 17 Dec 2026). Posts whose title mentions law are listed
+  // first; until those exist the newest Google Ads posts fill the row.
+  blog: { label: "From our blog", title: "Google Ads advice for law firms", accent: "law firms" },
 } as const;

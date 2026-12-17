@@ -1917,8 +1917,19 @@ select:focus-visible {
 }
 
 /* Reviewer avatars ringed in the panel's own colour, so the overlap reads as separate discs. */
-.law-hero .law-trust__avatar {
-  border-color: rgb(40 40 42);
+/* Review platform marks (Google, Trustpilot, Clutch) on white chips, since their colours need a light ground. */
+.law-trust__logo {
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #fff;
+  transition: transform 0.2s ease;
+}
+a.law-trust__logo:hover {
+  transform: translateY(-1px);
 }
 
 .law-hero .law-trust__icon {
