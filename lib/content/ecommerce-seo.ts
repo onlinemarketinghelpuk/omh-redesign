@@ -1,6 +1,8 @@
-import { CASE_STUDIES_LIVE } from "@/lib/flags";
 /*
-  /ecommerce-seo-services. Copy is verbatim from the client's brief
+  /ecommerce-seo-services. 17 Dec 2026: section order and copy from the client's "ecommerce-seo-mockup-v2" HTML
+  (content only; the design is the site's own). Headings lose their closing full stops (client rule from the local
+  SEO brief). The page as it was is at /ecommerce-seo-services-oldv1.
+  Earlier copy is verbatim from the client's brief
   "OMH-Ecommerce-SEO-Services-Page" (Oct 2026): focus keyword "ecommerce seo services",
   co-primary "ecommerce seo agency". The brief's keyword counts depend on this wording,
   so edit the brief first, then this file.
@@ -32,7 +34,7 @@ export const ecommerceSeo = {
     eyebrow: "Ecommerce SEO agency for UK online stores",
     title: "Ecommerce SEO services UK that grow online sales",
     titleAccent: "grow online sales",
-    body: "Our ecommerce SEO services help online stores get found for the searches that lead to orders. As a UK ecommerce SEO agency, we work through your categories, product pages, site speed, structured data and content, then report on organic revenue as well as rankings.",
+    body: "Our ecommerce SEO services help online stores get found for the searches that lead to orders. As a UK ecommerce SEO agency, we work through your categories, product pages, site speed, structured data and content, then report on organic revenue, rankings and AI search visibility.",
     primary: { label: "Get My Ecommerce SEO Audit", href: "/book-a-consultation" },
     secondary: { label: "See Ecommerce SEO Packages", href: "#packages" },
     stats: [ // shown only while CASE_STUDIES_LIVE (EcommerceSeoHero)
@@ -44,90 +46,54 @@ export const ecommerceSeo = {
     visualLabel: "Ecommerce SEO services dashboard showing organic revenue and catalogue health",
   },
 
-  why: {
-    eyebrow: "Why stores choose us",
-    title: "A UK ecommerce SEO agency built around revenue.",
-    titleAccent: "built around revenue.",
-    body: "Your categories, products and technical setup should all point shoppers to the same sale. As an SEO agency for ecommerce brands, we review the parts of your store that Google crawls and shoppers compare before they buy: category structure, product detail pages, filters, internal links, page speed and reviews.",
-    cards: [
-      ["Category pages", "Category and collection pages usually carry the most commercial search demand, so we treat them as landing pages with their own keyword targets."],
-      ["Product pages", "Unique descriptions, clean titles, product schema and stock signals help each product page earn its place in search and in Google Shopping listings."],
-    ] as [string, string][],
-  },
-
-  services: {
-    eyebrow: "Ecommerce SEO service",
-    title: "What our ecommerce SEO services include.",
-    titleAccent: "ecommerce SEO services",
-    body: "These are the core SEO services for ecommerce websites that we scope at the start. Your ecommerce SEO specialist confirms which ones apply to your store before work begins.",
-    items: [
-      { title: "Ecommerce SEO Audit", body: "A full ecommerce SEO audit of crawlability, indexing, duplicate content, site architecture, speed and on-page gaps, with fixes ranked by revenue impact." },
-      { title: "Technical SEO for Online Stores", body: "Faceted navigation, canonical tags, pagination, XML sitemaps, Core Web Vitals and structured data, handled so search engines spend their crawl on pages that sell." },
-      { title: "Product and Category Page Optimisation", body: "Keyword mapping for every category and priority product, rewritten titles and meta, helpful copy, image alt text and internal links between related ranges." },
-      { title: "Content and Link Building for Ecommerce", body: "Buying guides, comparison content and digital PR that earn links to the store. This is where our ecommerce SEO marketing services support category rankings over time." },
-    ],
-  },
-
-  fit: {
-    eyebrow: "Who it suits",
-    title: "Ecommerce SEO services work best when the catalogue and goals are clear.",
-    titleAccent: "catalogue and goals are clear.",
-    good: [
-      "UK online stores on Shopify, WooCommerce, Magento or a similar platform",
-      "Brands that want organic search to carry more of their sales and reduce reliance on paid ads",
-      "Teams that can give access to the store, Google Search Console and analytics",
-      "Stores with products in stock and a clear view of their best margin ranges",
-    ],
-    notFit: [
-      "Stores looking for a guaranteed first position on Google",
-      "Sites that need a full rebuild before SEO can start (we can scope that separately)",
-      "Brands that want results in weeks rather than months",
-      "Requests for link schemes or tactics that break Google's guidelines",
-    ],
-  },
-
   problems: {
-    eyebrow: "Common ecommerce SEO problems",
-    title: "Fix the ecommerce SEO gaps that stop shoppers finding your products.",
-    titleAccent: "finding your products.",
+    eyebrow: "Sound familiar?",
+    title: "Is your online store stuck?",
+    titleAccent: "stuck?",
+    body: "Most ecommerce businesses we work with come to us with the same frustrations. If any of these sound like your store, we can help.",
+    cta: "Get a Free Store Audit",
     items: [
       ["Category pages do not rank", "Thin collection pages with only a product grid give Google little reason to rank them for commercial searches."],
       ["Filters create duplicate URLs", "Colour, size and sort parameters can produce thousands of near-identical pages that waste crawl budget."],
       ["Product copy is copied", "Manufacturer descriptions shared with other retailers make it hard for your product pages to stand out."],
       ["The store loads slowly", "Heavy apps, large images and scripts slow mobile pages, which hurts rankings and checkout rates."],
-      ["Out-of-stock pages are mishandled", "Deleting or redirecting discontinued products without a plan loses rankings and links the store has built."],
+      ["Out-of-stock pages mishandled", "Deleting or redirecting discontinued products without a plan loses rankings and links the store has built."],
       ["Reporting stops at traffic", "Without tracking organic revenue and conversions, it is hard to tell which SEO work pays for itself."],
     ] as [string, string][],
   },
 
-  benefits: {
-    eyebrow: "Ecommerce SEO benefits",
-    title: "How ecommerce SEO services turn more searches into sales.",
-    titleAccent: "more searches into sales.",
-    body: "Here is what each outcome means for an online store in practice.",
+  services: {
+    eyebrow: "Ecommerce SEO service",
+    title: "What our ecommerce SEO services include",
+    titleAccent: "SEO services",
+    body: "These are the core SEO services for ecommerce websites that we scope at the start. Your ecommerce SEO specialist confirms which ones apply to your store before work begins. We cover traditional search and AI-powered discovery.",
     items: [
-      ["More qualified organic visits", "Visitors arrive on the category or product page that matches what they searched for, instead of the homepage."],
-      ["Lower reliance on paid ads", "As organic rankings grow, fewer sales depend on rising cost-per-click in Google Shopping and social ads."],
-      ["Better product visibility", "Valid product schema can make prices, stock and review stars eligible to show in search results."],
-      ["A faster, easier store", "Speed and navigation fixes help shoppers reach checkout with fewer steps and less waiting."],
-      ["Stronger brand authority", "Useful buying guides and earned links build trust with shoppers and with search engines."],
-      ["Reporting tied to revenue", "Monthly reports show organic revenue, conversions and keyword movement for the ranges you care about."],
-    ] as [string, string][],
-  },
-
-  consultant: {
-    eyebrow: "Your ecommerce SEO consultant",
-    title: "Work with an ecommerce SEO consultant, not a call centre.",
-    titleAccent: "not a call centre.",
-    body: "Every account has a named ecommerce SEO expert who knows your catalogue, your platform and your margins. You speak to the person doing the work, and your ecommerce SEO specialist explains each recommendation in plain English with the expected effect on sales.",
-    brands: "Our team has worked with well-known UK brands such as AllSaints and Jamie Oliver, and on online stores built on Shopify and WooCommerce.",
+      { title: "Ecommerce SEO Audit", body: "We crawl your store, find what's holding it back and rank every fix by how much revenue it could unlock. Audit findings, ranked by revenue impact." },
+      { title: "Technical SEO for Online Stores", body: "Faceted navigation, canonical tags, pagination, XML sitemaps, Core Web Vitals and structured data, handled so search engines spend their crawl on pages that sell." },
+      { title: "Product and Category Page Optimisation", body: "Keyword mapping for every category and priority product, rewritten titles and meta, helpful copy, image alt text and internal links between related ranges." },
+      { title: "Content and Link Building for Ecommerce", body: "Buying guides, comparison content and digital PR that earn links to the store. This is where our ecommerce SEO marketing services support category rankings over time." },
+    ],
+    // The fifth service, full width in the mockup. Its two figures are the client's copy; no source given yet.
+    ai: {
+      title: "AI Search Visibility (AEO/GEO)",
+      body: "60% of shoppers now use AI tools like ChatGPT to find products. AI-referred orders on Shopify grew 13x in the last year. If your store isn't optimised for AI search, you're invisible to a growing number of buyers.",
+      points: [
+        "Structure your product data so AI engines can read and cite it",
+        "Optimise for Google AI Overviews, ChatGPT and Perplexity",
+        "Build the review and content signals that AI tools trust",
+        "Track your AI visibility alongside traditional rankings",
+      ],
+    },
+    primary: "Book a Free Store Consultation",
+    secondary: "See Packages",
   },
 
   platforms: {
     eyebrow: "Ecommerce platforms",
-    title: "SEO for Shopify, WooCommerce and Magento stores.",
+    title: "SEO for Shopify, WooCommerce and Magento stores",
     titleAccent: "Shopify, WooCommerce and Magento",
     body: "Each platform handles URLs, collections and plugins differently, so our SEO services for ecommerce start with how your platform works.",
+    cta: "Tell Us Your Platform",
     items: [
       ["S", "Shopify SEO", "Collection structure, duplicate /products/ paths, app bloat, theme speed and Shopify's fixed URL rules."],
       ["W", "WooCommerce SEO", "Category and tag archives, plugin conflicts, hosting speed and schema output, drawing on our [WordPress development](/wordpress-development) experience."],
@@ -135,45 +101,77 @@ export const ecommerceSeo = {
     ] as [string, string, string][],
   },
 
-  process: {
-    eyebrow: "How it works",
-    title: "From ecommerce SEO audit to monthly growth.",
-    titleAccent: "monthly growth.",
-    body: "We agree the goals, access and tracking first, then work through the store in priority order. Each step is documented so you can see what has been done and what comes next.",
-    cta: "Request an ecommerce SEO audit",
+  journey: {
+    eyebrow: "The growth path",
+    title: "From launch to £100K: what the journey looks like",
+    titleAccent: "what the journey looks like",
+    body: "Here's how we typically take a UK ecommerce store from struggling to thriving, step by step.",
+    cta: "See If We're a Fit",
+    // The mockup's growth chart. Its figures are not tied to a named client, so the page labels them as an example.
+    chart: {
+      label: "Client Results",
+      title: "Organic Revenue Growth",
+      change: "+284% over 12 months",
+      note: "Illustrative example. Not a forecast for your store.",
+      months: ["Jan", "Mar", "May", "Jun", "Aug", "Sep", "Nov", "Dec"],
+      values: [20, 23, 28, 35, 44, 55, 66, 78], // £K a month: from the stated £20K start to the £78K end (the mockup's curve began lower)
+      stats: [
+        ["Starting", "£20K/mo"],
+        ["Current", "£78K/mo"],
+        ["Keywords P1", "127"],
+      ] as [string, string][],
+    },
     steps: [
       ["Understand the store", "Confirm best-selling ranges, margins, competitors, platform and the revenue goals that matter commercially."],
       ["Audit and keyword map", "Run the ecommerce SEO audit and map target keywords to every category, subcategory and priority product."],
       ["Fix the technical foundations", "Resolve indexing, duplicate URL, speed and schema issues so the store is easy to crawl."],
       ["Optimise pages and build content", "Rewrite category and product pages, publish buying guides and earn relevant links."],
-      ["Measure and refine", "Report on organic revenue, conversions and rankings, explain what changed and choose the next priorities."],
+      ["Measure and refine", "Report on organic revenue, conversions, rankings and AI search citations. Explain what changed and choose the next priorities."],
     ] as [string, string][],
   },
 
   packages: {
     eyebrow: "Packages",
-    title: "Ecommerce SEO packages built around your catalogue.",
-    titleAccent: "built around your catalogue.",
+    title: "Ecommerce SEO packages built around your catalogue",
+    titleAccent: "built around your catalogue",
     body: "Store size drives the work, so ecommerce SEO packages are scoped by the number of categories and products in play. Your ecommerce SEO consultant confirms price, VAT, deliverables and terms in a written proposal before anything starts.",
+    // Rows as in the mockup (this page only; /pricing keeps the shared price list). Prices come from the price list.
+    rows: [
+      { label: "Included Hours*", values: ["15 hours", "30 hours", "45 hours", "75 hours"] },
+      { label: "Contract Length", values: ["6 months", "6 months", "9 months", "9 months"] },
+      { label: "Set-up Time", values: ["14 days", "14 days", "14 days", "14 days"] },
+      { label: "Keyword Research", values: [true, true, true, true] },
+      { label: "Account Manager", values: [true, true, true, true] },
+      { label: "Meetings", values: ["Monthly", "Monthly", "Monthly", "Monthly"] },
+      { label: "Onboarding", values: ["24 hours", "24 hours", "24 hours", "24 hours"] },
+      { label: "Audience Research", values: [true, true, true, true] },
+      { label: "Analytics & Reporting", values: [true, true, true, true] },
+      { label: "Ad Copywriting", values: [false, true, true, true] },
+      { label: "Conversion Optimisation", values: [false, true, true, true] },
+      { label: "Consultancy", values: [false, false, false, true] },
+    ],
+    note: "* Hours are monthly. All prices exclude VAT. Rolling monthly agreement available after the initial term. Excludes advertising spend.",
   },
 
   whyOmh: {
-    eyebrow: "Why OMH",
-    title: "Why brands choose OMH as their ecommerce SEO company.",
-    titleAccent: "ecommerce SEO company.",
-    body: "There are plenty of ecommerce SEO companies to choose from. When stores ask us what makes the best ecommerce SEO company, our answer is simple: clear ownership, honest reporting and work you can check.",
+    eyebrow: "Why Online Marketing Help",
+    title: "Why UK stores pick us over other agencies",
+    titleAccent: "over other agencies",
+    body: "Most ecommerce SEO agencies follow the same playbook. Here's what we do differently.",
     reasons: [
-      ["A named point of contact", "One ecommerce SEO expert who knows your store and answers your questions directly."],
-      ["SEO and paid search together", "We also run [Google Shopping and PPC](/google-adwords-ppc), so organic and paid keywords support each other."],
-      ["Reporting on revenue", "Organic revenue and conversions sit alongside rankings in every monthly report."],
-      ["Scope agreed first", "You know what is included, who does it and how success will be measured before work starts."],
-    ] as [string, string][],
+      ["£", "Revenue-first reporting", "We report on sales, not just traffic. Every metric ties back to your bottom line, so you know exactly what your SEO investment returns."],
+      ["1", "Named consultant", "One dedicated ecommerce SEO specialist on your account. No rotating team, no account managers who don't know your store."],
+      ["AI", "AI search ready", "We cover Google, AI Overviews, ChatGPT and Perplexity. Most agencies still only optimise for traditional search results."],
+      ["0", "No lock-in", "Rolling monthly available on every package. Our results keep you, not a contract. Leave any time with 30 days' notice."],
+      ["£", "Transparent pricing", "Our packages and prices are on this page. No hidden fees, no \"call for a quote\". You know what you're paying before you speak to us."],
+      ["50+", "Proven with UK brands", "AllSaints, Jamie Oliver, Revolution Bars and 50+ other UK businesses trust our SEO work. We've been doing this since 2019."],
+    ] as [string, string, string][],
   },
 
   results: {
     eyebrow: "Results",
-    title: "See our ecommerce SEO services in action.",
-    titleAccent: "in action.",
+    title: "See our ecommerce SEO services in action",
+    titleAccent: "in action",
     caseSlug: "clothing-business",
     label: "SEO · Fashion ecommerce",
     heading: "Organic search for an online clothing retailer",
@@ -182,21 +180,13 @@ export const ecommerceSeo = {
     note: "Figures as reported for this project. They are not a forecast for another business.",
   },
 
-  promise: {
-    eyebrow: "What we can promise",
-    title: "Clear ecommerce SEO work and reporting, not a guaranteed Google position.",
-    titleAccent: "not a guaranteed Google position.",
-    body: "No honest ecommerce SEO firm can guarantee rankings, so we do not offer a money-back claim. Here is what you can hold us to.",
-    items: [
-      "The agreed ecommerce SEO audit and package tasks",
-      "A named ecommerce SEO consultant and scheduled communication",
-      "Reporting against agreed revenue and visibility measures",
-      "Clear notice when scope, platform limits or access block the work",
-    ],
+  testimonials: {
+    title: "What our clients say",
+    titleAccent: "clients say",
   },
 
   related: {
-    title: "Useful services connected to ecommerce SEO.",
+    title: "Useful services connected to ecommerce SEO",
     links: [
       { title: "Search Engine Optimisation", href: "/seo-services", body: "Professional SEO services for service businesses and brands across the UK." },
       { title: "Google Ads and Shopping", href: "/google-adwords-ppc", body: "Google Shopping and PPC campaigns that cover keywords while organic rankings grow." },
@@ -206,33 +196,25 @@ export const ecommerceSeo = {
   },
 
   faq: {
-    eyebrow: "Ecommerce SEO FAQ",
-    title: "Ecommerce SEO services FAQs.",
-    titleAccent: "FAQs.",
-    description: "Confirm platform access, catalogue size, priority ranges, reporting measures and agreement terms before signing.",
+    eyebrow: "FAQ",
+    title: "Frequently asked questions",
+    titleAccent: "questions",
     items: [
-      { q: "How much do ecommerce SEO services cost in the UK?", a: "Cost depends on the size of your catalogue, the platform and how competitive your products are. We scope ecommerce SEO packages after a short review of your store and confirm price, VAT and deliverables in a written proposal." },
-      { q: "What is included in an ecommerce SEO audit?", a: "Our ecommerce SEO audit covers indexing, crawl errors, duplicate and faceted URLs, site speed, structured data, category and product page content, internal linking and backlinks. You get a prioritised list of fixes with the expected effect on sales." },
-      { q: "How long does ecommerce SEO take to show results?", a: "Technical fixes can show movement within a few weeks. Category rankings and organic revenue usually build over three to six months, and longer in very competitive markets." },
-      { q: "Do you work with Shopify, WooCommerce and Magento stores?", a: "Yes. We provide ecommerce SEO services for Shopify, WooCommerce and Magento, and we can review other platforms once we see how they handle URLs, collections and schema." },
-      { q: "Why hire an ecommerce SEO agency instead of a freelancer?", a: "An ecommerce SEO agency gives you technical SEO, content, development and paid search support in one team, with cover when someone is away. Whether you call it an SEO ecommerce agency or an SEO agency for ecommerce, the test is the same: ask who does the work and how results are reported." },
-      { q: "What makes you the best ecommerce SEO company for my store?", a: CASE_STUDIES_LIVE ? "We would rather show you than claim it. Look at our [ecommerce case studies](/case-studies), speak to your proposed ecommerce SEO consultant and check that the scope ties back to revenue." : "We would rather show you than claim it. Speak to your proposed ecommerce SEO consultant and check that the scope ties back to revenue." },
-      { q: "Do you only work with stores in London?", a: "No. We are an ecommerce SEO agency UK brands use from London to Edinburgh. Stores searching for an ecommerce SEO agency London teams can meet often work with us remotely, and we serve the whole UK from our Essex base." },
-      { q: "Can you guarantee first page rankings?", a: "No. Nobody controls Google's rankings. We commit to the agreed work, clear communication and reporting against agreed measures." },
+      { q: "How much do ecommerce SEO services cost in the UK?", a: "Our ecommerce SEO packages start from £950/month for 15 hours of work. Most UK stores choose our SEO Shoot package at £1,700/month, which includes 30 hours, ad copywriting and conversion optimisation. We offer rolling monthly agreements." },
+      { q: "What does an ecommerce SEO audit include?", a: "Our ecommerce SEO audit covers technical crawlability, indexing issues, duplicate content, site architecture, page speed, on-page gaps and competitor analysis. Every finding is ranked by potential revenue impact." },
+      { q: "How long before I see results?", a: "Technical fixes show improvements within weeks. Rankings and meaningful revenue growth typically take 3 to 6 months. We set clear milestones at each stage." },
+      { q: "Which ecommerce platforms do you support?", a: "We work with Shopify, WooCommerce and Magento. Each platform has different technical requirements and we have specialist experience across all three." },
+      { q: "Why choose an agency over a freelancer?", a: "An ecommerce SEO agency brings a team of specialists: technical SEO, content, link building and analytics. A freelancer may be strong in one area but stretched in others. We give you a named consultant backed by a full team." },
+      { q: "Are you the best ecommerce SEO company?", a: "We let our results speak. With 47 reviews across Trustpilot and Google, and experience with brands like AllSaints and Jamie Oliver, we're confident in the value we deliver." },
+      { q: "Do you only work with stores in Essex?", a: "No. We're based in Essex but work with ecommerce stores across the whole UK, including London. Everything is managed remotely with monthly video calls." },
+      { q: "Do you guarantee first-page rankings?", a: "No. Any agency that guarantees specific rankings is making a promise they can't keep. We guarantee agreed work, a named consultant, transparent reporting and honest communication." },
+      { q: "Who are your ecommerce SEO services designed for?", a: "UK online stores on Shopify, WooCommerce or Magento that have products in stock, clear margin ranges and revenue goals they want to hit within 6 to 12 months. We ask for platform access so we can make changes directly. We're not the right fit if you need a full website rebuild, want results in days or link schemes." },
     ],
   },
 
   final: {
-    eyebrow: "Ecommerce SEO services UK",
-    title: "Check where your store's ecommerce SEO needs work.",
-    titleAccent: "ecommerce SEO needs work.",
-    body: "Share your store URL, platform and best-selling ranges, and tell us which sales you want organic search to grow. An ecommerce SEO specialist will review your position and recommend the right package.",
-    primary: "Get My Ecommerce SEO Audit",
-    secondary: "Discuss Ecommerce SEO Services",
-    steps: [
-      "Review the current position",
-      "Define the commercial objective",
-      "Agree the work and measurement",
-    ],
+    title: "Ready to grow your online store?",
+    titleAccent: "online store?",
+    // The mockup's body line, button and phone are covered by the site's closing booking band (FinalCta).
   },
 };

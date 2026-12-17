@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
 import { RelatedServices } from "@/components/RelatedServices";
-import { SiteTestimonials } from "@/components/Testimonials";
 import {
-  EcommerceSeoBenefits,
-  EcommerceSeoConsultant,
   EcommerceSeoFAQ,
   EcommerceSeoFinalCTA,
-  EcommerceSeoFit,
   EcommerceSeoHero,
+  EcommerceSeoJourney,
   EcommerceSeoPackages,
   EcommerceSeoPlatforms,
   EcommerceSeoProblems,
-  EcommerceSeoProcess,
-  EcommerceSeoPromise,
   EcommerceSeoResults,
   EcommerceSeoServices,
-  EcommerceSeoWhy,
+  EcommerceSeoTestimonials,
   EcommerceSeoWhyOmh,
 } from "@/components/services/EcommerceSeoSections";
 import { ecommerceSeo as page } from "@/lib/content/ecommerce-seo";
@@ -37,27 +32,24 @@ const breadcrumb = {
   itemListElement: page.breadcrumb.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, item: `${SITE}${item.href === "/" ? "/" : item.href}` })),
 };
 
+// Section order from the client's "ecommerce-seo-mockup-v2" HTML (17 Dec 2026). The previous page is at
+// /ecommerce-seo-services-oldv1 (noindex).
 export default function EcommerceSeoServicesPage() {
   return (
     <div className="service-page service-page-seo">
       <ServiceJsonLd path="/ecommerce-seo-services" />
       <JsonLd data={breadcrumb} />
       <EcommerceSeoHero />
-      <EcommerceSeoWhy />
-      <EcommerceSeoServices />
-      <EcommerceSeoFit />
       <EcommerceSeoProblems />
-      <EcommerceSeoBenefits />
-      <EcommerceSeoConsultant />
+      <EcommerceSeoServices />
       <EcommerceSeoPlatforms />
-      <EcommerceSeoProcess />
+      <EcommerceSeoJourney />
+      <EcommerceSeoResults />
       <EcommerceSeoPackages />
       <EcommerceSeoWhyOmh />
-      <EcommerceSeoResults />
-      <SiteTestimonials eventPrefix="ecommerce_seo" />
-      <EcommerceSeoPromise />
-      <RelatedServices eventPrefix="ecommerce_seo" title={page.related.title} links={page.related.links} />
+      <EcommerceSeoTestimonials />
       <EcommerceSeoFAQ />
+      <RelatedServices eventPrefix="ecommerce_seo" title={page.related.title} titleAccent="connected to ecommerce SEO" links={page.related.links} />
       <EcommerceSeoFinalCTA />
     </div>
   );

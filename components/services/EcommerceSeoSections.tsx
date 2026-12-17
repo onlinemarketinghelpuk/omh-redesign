@@ -1,27 +1,20 @@
 import Link from "next/link";
-import { BarChart3, FileSearch, Link2, PackageSearch, type LucideIcon } from "lucide-react";
+import { Bot, FileSearch, Link2, PackageSearch, Settings2, type LucideIcon } from "lucide-react";
 import { Pointer } from "@/components/Pointer";
 import { MediaFrame } from "@/components/ServiceMedia";
 import { Reveal } from "@/components/Reveal";
 import { CaseStudyVisual } from "@/components/case-studies/CaseStudyVisual";
-import { CapabilityShowcase } from "@/components/services/CapabilityShowcase";
 import { ServiceBand as Band } from "@/components/services/ServiceBand";
 import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
-import { ServiceFitSection } from "@/components/services/ServiceFitSection";
-import { FinalCta } from "@/components/ui/FinalCta";
-import { ServiceProcessTimeline } from "@/components/services/ServiceProcessTimeline";
-import { ServiceReasonGrid } from "@/components/services/ServiceReasonGrid";
-import {
-  CheckIcon as Check,
-  HighlightedText,
-  ServiceSectionIntro as SectionIntro,
-  withLinks,
-} from "@/components/services/ServicePrimitives";
+import { HighlightedText, ServiceSectionIntro as SectionIntro, withLinks } from "@/components/services/ServicePrimitives";
+import { SiteTestimonials } from "@/components/Testimonials";
 import { ArrowRight, Button } from "@/components/ui/Button";
-import { ReviewProof } from "@/components/ui/Proof";
 import { CardGrid } from "@/components/ui/CardGrid";
-import { NumberedList } from "@/components/ui/NumberedList";
+import { CheckList } from "@/components/ui/CheckList";
+import { FinalCta } from "@/components/ui/FinalCta";
 import { PageHero } from "@/components/ui/PageHero";
+import { ReviewProof } from "@/components/ui/Proof";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Split } from "@/components/ui/Split";
 import { ComparisonTable } from "@/components/PriceListSections";
 import { ecommerceSeoPackages } from "@/lib/content/price-list";
@@ -29,9 +22,9 @@ import { caseStudies } from "@/lib/content/case-studies";
 import { ecommerceSeo as page } from "@/lib/content/ecommerce-seo";
 import { CASE_STUDIES_LIVE } from "@/lib/flags";
 
-/* /ecommerce-seo-services on the service-page scaffold (hero with proof badge, ruled
-   problem list, capability showcase, fit columns, process timeline, package cards,
-   reason grid, FAQ band, final CTA). Copy comes from lib/content/ecommerce-seo.ts. */
+/* /ecommerce-seo-services after the client's "ecommerce-seo-mockup-v2" HTML (17 Dec 2026). The mockup gave the copy
+   and the section order; the layouts are the site's own, in the style of /local-seo and /seo-services. The page as it
+   was is at /ecommerce-seo-services-oldv1 (EcommerceSeoSectionsOldv1.tsx). Copy: lib/content/ecommerce-seo.ts. */
 
 const event = "ecommerce_seo";
 
@@ -62,126 +55,77 @@ export function EcommerceSeoHero() {
   );
 }
 
-export function EcommerceSeoWhy() {
-  const w = page.why;
-  return (
-    <Band label={w.eyebrow}>
-      <Reveal>
-        <Split ratio="6/6" gap={10}>
-          <SectionIntro title={w.title} accent={w.titleAccent} body={w.body} bodyClassName="text-body" />
-          <div className="grid gap-5 self-center">
-            {w.cards.map(([title, body], index) => (
-              <article key={title} className="surface-card grid grid-cols-[auto_1fr] gap-x-5 rounded-card border border-line bg-surface p-card">
-                <span className="font-sans text-body font-semibold tabular-nums tracking-[0.1em] text-amber">{String(index + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3 className="font-sans text-h4 font-semibold">{title}</h3>
-                  <p className="mt-2.5 text-body leading-relaxed text-ink/75">{body}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </Split>
-      </Reveal>
-    </Band>
-  );
-}
-
-/* Illustrative audit findings for the feature card's aside. */
-function AuditMock() {
-  const rows: [string, string, boolean][] = [
-    ["Category pages missing copy", "High impact", true],
-    ["Filter URLs indexed", "High impact", true],
-    ["Product schema invalid", "Medium", false],
-    ["Images over 300 KB", "Medium", false],
-  ];
-  return (
-    <div className="rounded-[8px] border border-oninverse/12 bg-oninverse/[0.06] p-4">
-      <div className="flex items-center justify-between border-b border-oninverse/12 pb-3">
-        <span className="font-sans text-[14px] font-semibold">Audit findings, ranked by revenue impact</span>
-      </div>
-      <ul className="mt-2">
-        {rows.map(([k, v, high]) => (
-          <li key={k} className="flex items-center justify-between gap-3 border-b border-oninverse/10 py-2.5 text-[13px] last:border-b-0">
-            <span className="text-oninverse/85">{k}</span>
-            <span className={`rounded-full px-2.5 py-0.5 text-[12px] font-semibold ${high ? "bg-amber text-white" : "border border-oninverse/20 text-oninverse/65"}`}>{v}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-export function EcommerceSeoServices() {
-  const s = page.services;
-  const [featured, ...rest] = s.items;
-  const icons: LucideIcon[] = [FileSearch, PackageSearch, Link2];
-  return (
-    <CapabilityShowcase
-      label={s.eyebrow}
-      intro={{ title: s.title, accent: s.titleAccent, body: s.body }}
-      featured={{
-        eyebrow: "Every engagement starts here",
-        title: featured.title,
-        body: featured.body,
-        primary: { label: page.hero.primary.label, href: page.hero.primary.href, event: `${event}_audit_cta_click` },
-        secondary: { label: "See the packages", href: "#packages", event: `${event}_services_packages_click` },
-        aside: <AuditMock />,
-      }}
-      items={rest.map((item, i) => ({ ...item, icon: icons[i] ?? BarChart3 }))}
-    />
-  );
-}
-
-export function EcommerceSeoFit() {
-  const f = page.fit;
-  return (
-    <ServiceFitSection
-      label={f.eyebrow}
-      title={f.title}
-      titleAccent={f.titleAccent}
-      good={f.good}
-      notFit={f.notFit}
-      notFitTitle="Not the right engagement"
-    />
-  );
-}
-
+/* "Sound familiar?": heading and button on one row, then the six problems as numbered cards. */
 export function EcommerceSeoProblems() {
   const p = page.problems;
   return (
-    <Band label={p.eyebrow} tone="warm">
+    <Band label={p.eyebrow}>
       <Reveal>
-        <Split ratio="4/8" gap={10} sticky>
-          <SectionIntro size="md" title={p.title} accent={p.titleAccent} />
-          <NumberedList variant="ruled" items={p.items} />
-        </Split>
+        <div className="flex items-end justify-between gap-8 max-md:block">
+          <SectionHeader title={p.title} accent={p.titleAccent} body={p.body} />
+          <Button href={page.hero.primary.href} className="shrink-0 max-md:mt-6" data-event={`${event}_problems_audit_click`}>{p.cta}</Button>
+        </div>
+        <CardGrid cols={3} as="ol" className="mt-header">
+          {p.items.map(([title, body], index) => (
+            <li key={title} className="surface-card rounded-card border border-line bg-surface p-card">
+              <h3 className="flex items-baseline gap-3 font-sans text-h4 font-semibold">
+                <span className="text-body font-semibold tabular-nums tracking-[0.14em] text-amber-deep">{String(index + 1).padStart(2, "0")}</span>
+                {title}
+              </h3>
+              <p className="mt-3 text-body leading-relaxed text-ink/70">{body}</p>
+            </li>
+          ))}
+        </CardGrid>
       </Reveal>
     </Band>
   );
 }
 
-export function EcommerceSeoBenefits() {
-  const b = page.benefits;
-  return <ServiceReasonGrid label={b.eyebrow} tone="white" title={b.title} titleAccent={b.titleAccent} body={b.body} reasons={b.items} />;
-}
+/* Four services two by two, then AI search visibility across the full width on a dark card. */
+const serviceIcons: readonly LucideIcon[] = [FileSearch, Settings2, PackageSearch, Link2];
 
-export function EcommerceSeoConsultant() {
-  const c = page.consultant;
+export function EcommerceSeoServices() {
+  const s = page.services;
   return (
-    <Band label={c.eyebrow} tone="navy">
+    <Band label={s.eyebrow} tone="warm">
       <Reveal>
-        <Split ratio="7/5">
-          <div>
-            <h2 className="font-sans text-h2 font-semibold text-balance">
-              <HighlightedText text={c.title} highlight={c.titleAccent} highlightClassName="text-[var(--accent-light)]" />
-            </h2>
-            <p className="mt-5 text-body leading-relaxed text-oninverse/72">{c.body}</p>
-          </div>
-          <div className="self-end rounded-card border border-oninverse/15 bg-oninverse/[0.05] p-card">
-            <p className="eyebrow text-oninverse/60">Experience</p>
-            <p className="mt-4 text-body leading-relaxed text-oninverse/85">{c.brands}</p>
-          </div>
-        </Split>
+        <SectionIntro title={s.title} accent={s.titleAccent} body={s.body} bodyClassName="text-body" />
+        <div className="mt-header grid gap-grid md:grid-cols-2">
+          {s.items.map((item, index) => {
+            const Icon = serviceIcons[index];
+            return (
+              <article key={item.title} className="surface-card rounded-card border border-line bg-surface p-card">
+                <div className="flex items-center gap-3">
+                  <span className="flex size-10 items-center justify-center rounded-[10px] bg-soft text-amber-deep" aria-hidden>
+                    <Icon className="size-5" strokeWidth={1.75} />
+                  </span>
+                  <span className="text-body font-semibold tabular-nums tracking-[0.14em] text-amber-deep">{String(index + 1).padStart(2, "0")}</span>
+                </div>
+                <h3 className="mt-5 font-sans text-h4 font-semibold">{item.title}</h3>
+                <p className="mt-3 text-body leading-relaxed text-ink/75">{item.body}</p>
+              </article>
+            );
+          })}
+          <article className="rounded-card bg-inverse p-card-lg text-oninverse md:col-span-2">
+            <Split ratio="5/7" gap={10}>
+              <div>
+                <div className="flex items-center gap-3">
+                  <span className="flex size-10 items-center justify-center rounded-[10px] bg-oninverse/10 text-amber" aria-hidden>
+                    <Bot className="size-5" strokeWidth={1.75} />
+                  </span>
+                  <span className="text-body font-semibold tabular-nums tracking-[0.14em] text-amber">05</span>
+                </div>
+                <h3 className="mt-5 font-sans text-h3 font-semibold">{s.ai.title}</h3>
+                <p className="mt-3 text-body leading-relaxed text-oninverse/75">{s.ai.body}</p>
+              </div>
+              <CheckList items={s.ai.points} divided inverse className="self-center" />
+            </Split>
+          </article>
+        </div>
+        <div className="mt-10 flex flex-wrap gap-4">
+          <Button href="/book-a-consultation" data-event={`${event}_services_consult_click`}>{s.primary}</Button>
+          <Button href="#packages" variant="secondary" data-event={`${event}_services_packages_click`}>{s.secondary}</Button>
+        </div>
       </Reveal>
     </Band>
   );
@@ -192,54 +136,95 @@ export function EcommerceSeoPlatforms() {
   return (
     <Band label={p.eyebrow} tone="white">
       <Reveal>
-        <SectionIntro title={p.title} accent={p.titleAccent} body={p.body} bodyClassName="text-body" />
+        <SectionHeader align="center" title={p.title} accent={p.titleAccent} body={p.body} />
         <CardGrid cols={3} className="mt-header">
           {p.items.map(([letter, title, body]) => (
-            <article key={title} className="surface-card rounded-card border border-line bg-surface p-card">
-              <span className="flex size-11 items-center justify-center rounded-[10px] bg-soft font-sans text-[20px] font-semibold text-amber-deep" aria-hidden="true">{letter}</span>
+            <article key={title} className="surface-card rounded-card border border-line bg-surface p-card text-center">
+              <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-inverse font-sans text-[20px] font-semibold text-oninverse" aria-hidden="true">{letter}</span>
               <h3 className="mt-5 font-sans text-h4 font-semibold">{title}</h3>
               <p className="mt-3 text-body leading-relaxed text-ink/75">{withLinks(body)}</p>
             </article>
           ))}
         </CardGrid>
+        <div className="mt-10 flex justify-center">
+          <Button href="/book-a-consultation" data-event={`${event}_platform_click`}>{p.cta}</Button>
+        </div>
       </Reveal>
     </Band>
   );
 }
 
-export function EcommerceSeoProcess() {
-  const p = page.process;
+/* "The growth path": heading, the example growth chart and the button on the left; the five steps on the right. */
+export function EcommerceSeoJourney() {
+  const j = page.journey;
   return (
-    <ServiceProcessTimeline
-      label={p.eyebrow}
-      title={p.title}
-      titleAccent={p.titleAccent}
-      body={p.body}
-      steps={p.steps}
-      action={{ label: p.cta, event: `${event}_process_cta_click`, href: page.hero.primary.href }}
-    />
-  );
-}
-
-export function EcommerceSeoPackages() {
-  const p = page.packages;
-  return (
-    <Band label={p.eyebrow} id="packages" tone="warm">
-      <div data-event={`${event}_pricing_view`}>
-        <SectionIntro title={p.title} accent={p.titleAccent} body={p.body} bodyClassName="text-body" />
-        <div className="mt-header"><ComparisonTable table={ecommerceSeoPackages} /></div>
-        <p className="mt-6 text-bsm text-muted">{ecommerceSeoPackages.notes.find((note) => note.startsWith("*"))}</p>
-        <Button href="/book-a-consultation" className="mt-6" data-event={`${event}_packages_cta_click`}>Discuss your package</Button>
-      </div>
+    <Band label={j.eyebrow} tone="mist">
+      <Reveal>
+        <Split ratio="5/7" gap={10} sticky>
+          <div>
+            <SectionIntro size="md" title={j.title} accent={j.titleAccent} body={j.body} bodyClassName="text-body" />
+            <GrowthChart />
+            <div className="mt-6">
+              <Button href="/book-a-consultation" data-event={`${event}_journey_fit_click`}>{j.cta}</Button>
+            </div>
+          </div>
+          <ol className="grid gap-4">
+            {j.steps.map(([title, body], index) => (
+              <li key={title} className="flex gap-5 rounded-card border border-line bg-surface p-card">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full border-[1.5px] border-amber bg-amber/10 font-sans text-base font-semibold text-amber-deep">{index + 1}</span>
+                <span>
+                  <span className="block font-sans text-h4 font-semibold">{title}</span>
+                  <span className="mt-2 block text-body leading-relaxed text-ink/70">{body}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </Split>
+      </Reveal>
     </Band>
   );
 }
 
-export function EcommerceSeoWhyOmh() {
-  const w = page.whyOmh;
-  return <ServiceReasonGrid label={w.eyebrow} title={w.title} titleAccent={w.titleAccent} body={w.body} reasons={w.reasons} />;
+/* The mockup's organic revenue chart, drawn from the content values (£K a month) and labelled as an example. */
+function GrowthChart() {
+  const c = page.journey.chart;
+  const max = 80;
+  const x = (i: number) => 40 + (i * 340) / (c.values.length - 1);
+  const y = (v: number) => 150 - (v / max) * 130;
+  const line = c.values.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const last = c.values.length - 1;
+  return (
+    <figure className="mt-8 rounded-card border border-line bg-surface p-card">
+      <p className="eyebrow text-muted">{c.label}</p>
+      <p className="mt-2 font-sans text-h4 font-semibold">{c.title}</p>
+      <p className="mt-1 text-bsm font-semibold text-ok">{c.change}</p>
+      <svg viewBox="0 0 400 175" className="mt-4 w-full" role="img" aria-label={`${c.title}: from £${c.values[0]}K to £${c.values[last]}K a month, ${c.months[0]} to ${c.months[last]}`}>
+        {[0, 25, 50, 75].map((v) => (
+          <g key={v}>
+            <line x1="40" x2="390" y1={y(v)} y2={y(v)} className="stroke-line" strokeDasharray={v ? "4" : undefined} />
+            <text x="34" y={y(v) + 3} textAnchor="end" className="fill-muted text-[9px]">£{v ? `${v}K` : 0}</text>
+          </g>
+        ))}
+        <path d={`${line} L${x(last)},150 L40,150 Z`} fill="var(--accent)" fillOpacity={0.12} />
+        <path d={line} fill="none" stroke="var(--accent)" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
+        {c.values.map((v, i) => <circle key={i} cx={x(i)} cy={y(v)} r={i === last ? 4 : 3} fill="var(--accent)" />)}
+        <text x={x(last)} y={y(c.values[last]) - 9} textAnchor="end" className="fill-amber-deep text-[10px] font-bold">£{c.values[last]}K</text>
+        {c.months.map((m, i) => <text key={m + i} x={x(i)} y="168" textAnchor="middle" className="fill-muted text-[8px]">{m}</text>)}
+      </svg>
+      <dl className="mt-4 grid grid-cols-3 gap-4 border-t border-line pt-4">
+        {c.stats.map(([label, value], i) => (
+          <div key={label}>
+            <dt className="text-sm uppercase tracking-[0.08em] text-muted max-sm:tracking-normal">{label}</dt>
+            <dd className={`mt-1 whitespace-nowrap font-sans text-h4 font-semibold max-sm:text-body ${i === 1 ? "text-ok" : ""}`}>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <figcaption className="mt-4 text-sm text-muted">{c.note}</figcaption>
+    </figure>
+  );
 }
 
+/* Case-study proof: hidden until named case studies go live (the mockup's three result cards were placeholder data). */
 export function EcommerceSeoResults() {
   if (!CASE_STUDIES_LIVE) return null;
   const r = page.results;
@@ -254,12 +239,10 @@ export function EcommerceSeoResults() {
             <p className="text-[14px] font-semibold uppercase tracking-[0.14em] text-amber-deep">{r.label}</p>
             <h3 className="mt-4 font-sans text-h3 font-semibold text-balance">{r.heading}</h3>
             <p className="mt-4 text-body leading-relaxed text-ink/75">{r.body}</p>
-            {CASE_STUDIES_LIVE && (
             <Link href={`/case-studies/${study.slug}`} data-event={`${event}_case_study_click`} className="group mt-5 inline-flex items-center gap-2 font-semibold text-amber-deep hover:underline underline-offset-4">
               {r.cta}
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </Link>
-            )}
             <dl className="mt-8 grid grid-cols-4 gap-4 border-t border-line pt-6 max-md:grid-cols-2">
               {study.results.map((result) => (
                 <div key={result.label}>
@@ -276,25 +259,51 @@ export function EcommerceSeoResults() {
   );
 }
 
-export function EcommerceSeoPromise() {
-  const p = page.promise;
+/* Packages: the comparison table with a button per package, as on /seo-services. Rows from the mockup, prices from the
+   shared price list. */
+const pricing = ecommerceSeoPackages.rows.find((row) => row.label.startsWith("Pricing"))!;
+const pageTable = { ...ecommerceSeoPackages, rows: [...page.packages.rows, pricing] };
+
+export function EcommerceSeoPackages() {
+  const p = page.packages;
   return (
-    <Band label={p.eyebrow} tone="mist">
+    <Band label={p.eyebrow} id="packages" tone="warm">
+      <div data-event={`${event}_pricing_view`}>
+        <SectionIntro title={p.title} accent={p.titleAccent} body={p.body} bodyClassName="text-body" />
+        <div className="mt-header">
+          <ComparisonTable table={pageTable} cta={{ label: "Discuss package", href: "/book-a-consultation", event: `${event}_package_select` }} />
+        </div>
+        <p className="mt-6 text-bsm text-muted">{p.note}</p>
+      </div>
+    </Band>
+  );
+}
+
+/* Why OMH: six figure cards (the mockup's big glyph over each reason), as the Affordable band on /seo-services. */
+export function EcommerceSeoWhyOmh() {
+  const w = page.whyOmh;
+  return (
+    <Band label={w.eyebrow} tone="white">
       <Reveal>
-        <Split ratio="6/6">
-          <SectionIntro title={p.title} accent={p.titleAccent} body={p.body} bodyClassName="text-body" />
-          <ul className="self-center rounded-card border border-line bg-surface p-card">
-            {p.items.map((item) => (
-              <li key={item} className="flex gap-3.5 border-b border-line py-3.5 font-sans text-body font-semibold leading-snug last:border-b-0">
-                <Check className="mt-1 size-4 shrink-0 text-amber-deep" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </Split>
+        <SectionHeader title={w.title} accent={w.titleAccent} body={w.body} />
+        <CardGrid cols={3} className="mt-header">
+          {w.reasons.map(([glyph, title, body]) => (
+            <article key={title} className="surface-card rounded-card border border-line bg-surface p-card">
+              <p className="font-sans text-[clamp(36px,28px+1.2vw,48px)] font-semibold leading-none text-amber" aria-hidden>{glyph}</p>
+              <h3 className="mt-5 font-sans text-h4 font-semibold">{title}</h3>
+              <p className="mt-3 text-body leading-relaxed text-ink/75">{body}</p>
+            </article>
+          ))}
+        </CardGrid>
       </Reveal>
     </Band>
   );
+}
+
+/* Published reviews in place of the mockup's placeholder testimonials. */
+export function EcommerceSeoTestimonials() {
+  const t = page.testimonials;
+  return <SiteTestimonials eventPrefix={event} title={t.title} titleAccent={t.titleAccent} tone="navy" autoplay />;
 }
 
 export function EcommerceSeoFAQ() {
@@ -304,22 +313,17 @@ export function EcommerceSeoFAQ() {
       label={f.eyebrow}
       title={f.title}
       titleAccent={f.titleAccent}
-      description={f.description}
       items={f.items}
       group="ecommerce-seo-faq"
       phoneEvent={`${event}_faq_phone_click`}
       headingSize="lg"
       headingMaxWidthClassName=""
+      tone="mist"
     />
   );
 }
 
 export function EcommerceSeoFinalCTA() {
   const f = page.final;
-  return (
-    <FinalCta
-      title={f.title}
-      titleAccent={f.titleAccent}
-    />
-  );
+  return <FinalCta title={f.title} titleAccent={f.titleAccent} />;
 }
