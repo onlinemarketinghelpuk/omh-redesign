@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { JsonLd, defaultOgImages, faqSchema } from "@/lib/schema";
 import {
   LawPpcBlog,
-  LawPpcForecastBand,
   LawPpcHero,
   LawPpcJourney,
   LawPpcPractice,
@@ -25,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 /* v2 (10 Dec 2026), section order from the client's second draft, then the client's PDF notes (17 Dec 2026): audit
-   pack removed, blog band in place of the closing CTA. Before: /law-firm-ppc-oldv2; before that: /law-firm-ppc-oldv1. */
+   pack and forecast removed, blog band in place of the closing CTA. Before: /law-firm-ppc-oldv2; before that: /law-firm-ppc-oldv1. */
 export default function LawFirmPpcPage() {
   return (
     <div className="service-page">
@@ -35,7 +34,6 @@ export default function LawFirmPpcPage() {
       <LawPpcJourney />
       <LawPpcServices />
       <LawPpcPractice />
-      <LawPpcForecastBand />
       <LawPpcPricing />
       <SiteTestimonials eventPrefix="law_ppc" labelStyle="dot" title="What clients say about working with OMH" titleAccent="working with OMH" />
       <ServiceFaqSection title={c.faqTitle} titleAccent="managing partners" items={c.faqs} group="law-ppc-faq" labelStyle="dot" phoneEvent="law_ppc_faq_call" />

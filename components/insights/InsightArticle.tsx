@@ -11,7 +11,7 @@ import { FinalCta } from "@/components/ui/FinalCta";
 import { Eyebrow } from "@/components/ui/Proof";
 import { splitAtMiddle, withContents } from "@/lib/content/insight-toc";
 import { getRelatedInsights } from "@/lib/sanity/insights";
-import { insightHref, type InsightPost } from "@/lib/content/insights-types";
+import { archiveHref, insightHref, type InsightPost } from "@/lib/content/insights-types";
 import { SITE } from "@/lib/schema";
 import { AccentTitle } from "@/components/services/ServicePrimitives";
 
@@ -195,7 +195,10 @@ export async function InsightArticle({ post }: { post: InsightPost }) {
                 <h2 className="mt-5 font-sans text-h2 font-semibold">Related insights</h2>
               </div>
               <div className="max-lg:mt-5">
-                <TextLink href="/insights">Browse the full archive</TextLink>
+                {/* Opens the archive filtered to this post's topic, the topic the related posts come from first. */}
+                <TextLink href={post.topic ? `${archiveHref({ topic: post.topic.slug })}#archive` : "/insights"}>
+                  {post.topic ? `Browse all ${post.topic.name} articles` : "Browse the full archive"}
+                </TextLink>
               </div>
             </div>
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 sm:max-lg:[&>:last-child:nth-child(odd)]:col-span-2">

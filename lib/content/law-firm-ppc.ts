@@ -283,24 +283,7 @@ export const lawFirmPpc = {
     ],
   },
 
-  // The "What you get" audit-pack section was removed (client PDF v2, 17 Dec 2026); the forecast stays, on its own band.
-  forecast: {
-    label: "Not running Google Ads yet?",
-    title: "Forecast your likely enquiries before spending a penny",
-    // Indicative UK legal PPC benchmarks from the client's draft (CPC and conversion-rate ranges).
-    benchmarks: [
-      { name: "Family & Divorce", cpc: [9.0, 14.5], cvr: [0.09, 0.14] },
-      { name: "Conveyancing", cpc: [4.5, 8.0], cvr: [0.08, 0.13] },
-      { name: "Personal Injury", cpc: [16.0, 28.0], cvr: [0.08, 0.12] },
-      { name: "Immigration", cpc: [6.5, 11.5], cvr: [0.09, 0.14] },
-      { name: "Commercial Litigation", cpc: [12.0, 22.0], cvr: [0.06, 0.1] },
-      { name: "Employment Law", cpc: [8.0, 14.0], cvr: [0.09, 0.14] },
-      { name: "Wills & Probate", cpc: [5.5, 9.5], cvr: [0.09, 0.14] },
-      { name: "Medical Negligence", cpc: [15.0, 26.0], cvr: [0.07, 0.11] },
-    ],
-    note: "These ranges are indicative UK benchmarks. Final figures are confirmed from live UK postcode keyword data and auction competition during your free written forecast.",
-  },
-
+  // The audit pack (PDF v2) and then the forecast (client, 17 Dec 2026) were removed; both are on /law-firm-ppc-oldv2.
   pricing: {
     label: "Transparent management fees",
     from: "From £750",

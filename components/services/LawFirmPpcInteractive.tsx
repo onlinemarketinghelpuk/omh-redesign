@@ -92,7 +92,7 @@ export function LawPpcEnquiryForm() {
       {error && <p role="alert" className="mt-4 text-body font-medium text-error">{error}</p>}
       <p className="mt-3 text-center text-bsm text-muted">{c.form.small}</p>
       {/* The phone line under a hairline, with a green "open" dot, as in the client's reference (PDF v2). */}
-      <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-line pt-4 text-bsm text-muted">
+      <p className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-t border-line pt-4 text-bsm text-muted">
         <span>
           Or call{" "}
           <a href={company.phoneHref} data-event="law_ppc_form_call" className="font-semibold text-ink hover:text-amber-deep">{company.phoneDisplay}</a>
@@ -201,86 +201,6 @@ export function LawPpcPracticeExplorer() {
           </Split>
         </div>
       ))}
-    </div>
-  );
-}
-
-/* Forecast maths from the client's draft: clicks = spend / CPC range, enquiries = clicks × conversion range. */
-export function forecast(spend: number, cpc: readonly number[], cvr: readonly number[]) {
-  const clicksLow = Math.round(spend / cpc[1]);
-  const clicksHigh = Math.round(spend / cpc[0]);
-  const leadsLow = Math.max(4, Math.round(clicksLow * cvr[0]));
-  const leadsHigh = Math.max(leadsLow + 4, Math.round(clicksHigh * cvr[1]));
-  return { clicks: [clicksLow, clicksHigh], leads: [leadsLow, leadsHigh], cpl: [Math.round(spend / leadsHigh), Math.round(spend / leadsLow)] };
-}
-
-/* Lead forecast (draft v2): practice area and budget on the left, spend / enquiries / cost per enquiry on the right. */
-export function LawPpcForecast() {
-  const f0 = c.forecast;
-  const [area, setArea] = useState(0);
-  const [spend, setSpend] = useState(3000);
-  const areaId = useId();
-  const spendId = useId();
-  const b = f0.benchmarks[area];
-  const f = forecast(spend, b.cpc, b.cvr);
-  const cpl = Math.round(spend / ((f.leads[0] + f.leads[1]) / 2));
-  const gbp = (n: number) => `£${n.toLocaleString("en-GB")}`;
-
-  return (
-    <div className="rounded-card border border-line bg-warm p-10 max-sm:p-5">
-      <Split ratio="5/7" align="center" gap={10}>
-        <div>
-          <p className="eyebrow flex items-center gap-2.5 text-amber-deep">
-            <span aria-hidden className="size-2 shrink-0 rounded-full bg-amber" />
-            {f0.label}
-          </p>
-          <h3 className="mt-3 font-sans text-h3 font-semibold">{f0.title}</h3>
-          <div className="mt-6 flex flex-col gap-1.5">
-            <label htmlFor={areaId} className={labelCls}>Select Practice Area</label>
-            <select id={areaId} value={area} onChange={(e) => setArea(Number(e.target.value))} className={controlCls}>
-              {f0.benchmarks.map((x, i) => <option key={x.name} value={i}>{x.name}</option>)}
-            </select>
-          </div>
-          <div className="mt-6">
-            <div className="flex items-baseline justify-between">
-              <label htmlFor={spendId} className={labelCls}>Monthly Ad Budget</label>
-              <output htmlFor={spendId} className="font-sans text-h3 font-semibold text-amber-deep">{gbp(spend)}</output>
-            </div>
-            <input
-              id={spendId}
-              type="range"
-              min={1500}
-              max={10000}
-              step={500}
-              value={spend}
-              onChange={(e) => setSpend(Number(e.target.value))}
-              className="mt-3 h-11 w-full cursor-pointer accent-amber"
-            />
-            <div className="flex justify-between text-bsm text-muted"><span>£1,500</span><span>£5,000</span><span>£10,000</span></div>
-          </div>
-        </div>
-        <div className="rounded-card border border-line bg-surface p-7 max-sm:p-5" aria-live="polite">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
-            <p className="text-body font-semibold">OMH Forecast · <span className="text-amber-deep">{b.name}</span></p>
-            <p className="text-bsm text-muted">UK Indicative Model</p>
-          </div>
-          <dl className="mt-6 grid gap-4 sm:grid-cols-3">
-            {([
-              ["You spend", gbp(spend), "per month", false],
-              ["Estimated enquiries", `${f.leads[0]}–${f.leads[1]}`, "qualified calls & forms", true],
-              // Client asked what "~£91 per enquiry" meant (PDF v2): the label and the line under it now say it.
-              ["Cost per enquiry", `~${gbp(cpl)}`, "on average: ad spend ÷ enquiries", false],
-            ] as const).map(([l, v, sub, hot]) => (
-              <div key={l} className={`flex flex-col rounded-[10px] border bg-warm p-4 ${hot ? "border-amber/50" : "border-line"}`}>
-                <dt className="text-bsm text-muted">{l}</dt>
-                <dd className={`mt-1 font-sans text-h3 font-semibold tabular-nums ${hot ? "text-amber-deep" : ""}`}>{v}</dd>
-                <dd className="text-bsm text-muted">{sub}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-6 text-bsm leading-relaxed text-muted"><strong className="text-ink">Honest note:</strong> {f0.note}</p>
-        </div>
-      </Split>
     </div>
   );
 }

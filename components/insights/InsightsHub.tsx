@@ -7,18 +7,10 @@ import { InsightMeta } from "@/components/insights/InsightMeta";
 import { InsightImage } from "@/components/insights/ArchiveRow";
 import { InsightsArchive } from "@/components/insights/InsightsArchive";
 import { getFeaturedInsights, getInsightTopics, getInsightsIndex } from "@/lib/sanity/insights";
-import { imageRatio, insightHref, type InsightIndexEntry } from "@/lib/content/insights-types";
+import { archiveHref, imageRatio, insightHref, type InsightIndexEntry } from "@/lib/content/insights-types";
 
 const pageSize = 12;
 
-function archiveHref({ topic, query, page }: { topic?: string; query?: string; page?: number }) {
-  const params = new URLSearchParams();
-  if (topic) params.set("topic", topic);
-  if (query) params.set("q", query);
-  if (page && page > 1) params.set("page", String(page));
-  const search = params.toString();
-  return search ? `/insights?${search}` : "/insights";
-}
 
 
 function FeaturedStories({ posts }: { posts: InsightIndexEntry[] }) {

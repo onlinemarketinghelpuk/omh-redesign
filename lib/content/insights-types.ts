@@ -48,6 +48,17 @@ export type InsightPost = InsightIndexEntry & {
   };
 };
 
+/* An /insights archive URL with a topic, search or page filter. A related-posts section's "browse all" link passes the
+   topic of the posts it shows, so the archive opens on that topic (client, 17 Dec 2026). */
+export function archiveHref({ topic, query, page }: { topic?: string; query?: string; page?: number }) {
+  const params = new URLSearchParams();
+  if (topic) params.set("topic", topic);
+  if (query) params.set("q", query);
+  if (page && page > 1) params.set("page", String(page));
+  const search = params.toString();
+  return search ? `/insights?${search}` : "/insights";
+}
+
 export function insightHref(post: Pick<InsightIndexEntry, "slug">) {
   return `/${post.slug}`;
 }

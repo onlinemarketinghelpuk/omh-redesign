@@ -7,7 +7,7 @@ import { TextLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Proof";
 import Link from "next/link";
 import { ArchiveRow } from "@/components/insights/ArchiveRow";
-import type { InsightIndexEntry, InsightTopic } from "@/lib/content/insights-types";
+import { archiveHref, type InsightIndexEntry, type InsightTopic } from "@/lib/content/insights-types";
 import { HighlightedText } from "@/components/ui/SectionHeader";
 
 // The archive filters as you type. The server still renders the first paint from
@@ -15,15 +15,6 @@ import { HighlightedText } from "@/components/ui/SectionHeader";
 // this only takes over once it hydrates.
 
 const pageSize = 12;
-
-function archiveHref({ topic, query, page }: { topic?: string; query?: string; page?: number }) {
-  const params = new URLSearchParams();
-  if (topic) params.set("topic", topic);
-  if (query) params.set("q", query);
-  if (page && page > 1) params.set("page", String(page));
-  const search = params.toString();
-  return search ? `/insights?${search}` : "/insights";
-}
 
 function TopicNavigation({
   activeTopic,

@@ -6,19 +6,18 @@ import { CheckIcon as Check, ServiceSectionIntro as Intro } from "@/components/s
 import { Split } from "@/components/ui/Split";
 import { PageHero } from "@/components/ui/PageHero";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Ban, CalendarCheck, FileText, LayoutGrid, LineChart, PhoneCall, Search, UsersRound } from "lucide-react";
+import { ArrowRight, Award, BadgeCheck, Ban, MousePointerClick, ShieldCheck, Target, CalendarCheck, FileText, LayoutGrid, LineChart, PhoneCall, Search, UsersRound } from "lucide-react";
 import { REVIEW_PROOF } from "@/components/ui/Proof";
 import { Button, TextLink } from "@/components/ui/Button";
 import { lawFirmPpc as c } from "@/lib/content/law-firm-ppc";
 import {
   LawPpcEnquiryForm,
-  LawPpcForecast,
   LawPpcJourneyRing,
   LawPpcPracticeExplorer,
   LawPpcStatement,
 } from "@/components/services/LawFirmPpcInteractive";
 import { getInsightsIndex } from "@/lib/sanity/insights";
-import { insightHref } from "@/lib/content/insights-types";
+import { archiveHref, insightHref } from "@/lib/content/insights-types";
 
 /* Sections of /law-firm-ppc v2 in the order of the client's second draft. One label style on the page: "dot".
    The page as it was is at /law-firm-ppc-oldv1 (LawFirmPpcSectionsOldv1.tsx). */
@@ -54,15 +53,18 @@ export function LawPpcHero() {
         <>
           <p className="law-up text-ink/90" style={rise(380)}>{c.hero.body}</p>
           <ul className="mt-5 grid gap-2.5">
-            {c.hero.points.map((p, i) => (
-              <li key={p} className="law-up flex items-start gap-3 text-body font-medium leading-snug text-ink/90" style={rise(480 + i * 70)}>
-                {/* The tick in a small tinted ring, so the list reads as features rather than a block of text. */}
-                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-amber-deep/15 ring-1 ring-amber-deep/45">
-                  <Check className="size-3 text-amber-deep" />
-                </span>
-                {p}
-              </li>
-            ))}
+            {c.hero.points.map((p, i) => {
+              /* One Lucide icon per point in a small tinted ring (client, 17 Dec 2026: a different icon for each). */
+              const Icon = HERO_POINT_ICONS[i % HERO_POINT_ICONS.length];
+              return (
+                <li key={p} className="law-up flex items-start gap-3 text-body font-medium leading-snug text-ink/90" style={rise(480 + i * 70)}>
+                  <span className="-mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-amber-deep/15 ring-1 ring-amber-deep/45">
+                    <Icon className="size-3.5 text-amber-deep" strokeWidth={2} aria-hidden />
+                  </span>
+                  {p}
+                </li>
+              );
+            })}
           </ul>
         </>
       }
@@ -80,6 +82,9 @@ export function LawPpcHero() {
     />
   );
 }
+
+/* Icons for the hero points, in order: experience, targeting, SRA sign-off, landing pages. */
+const HERO_POINT_ICONS = [Award, Target, ShieldCheck, MousePointerClick];
 
 /* Entrance delay for one hero element (.law-up in globals.css). */
 const rise = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
@@ -416,18 +421,6 @@ export function LawPpcPractice() {
   );
 }
 
-/* Forecast on a band of its own: the "What you get" audit-pack section beside it was removed (client PDF v2,
-   17 Dec 2026). The card carries its own eyebrow, so the band draws no label. */
-export function LawPpcForecastBand() {
-  return (
-    <Band label={c.forecast.label} tone="white" labelStyle="none">
-      <Reveal>
-        <LawPpcForecast />
-      </Reveal>
-    </Band>
-  );
-}
-
 /* Pricing: one card, fee and ownership row on the left, what's included on the right. */
 export function LawPpcPricing() {
   const p = c.pricing;
@@ -484,25 +477,29 @@ export function LawPpcPricing() {
 }
 
 
-/* Blog band in place of the closing CTA (client PDF v2, 17 Dec 2026). Posts about law firms come first; there are
-   none yet, so the newest Google Ads posts fill the three cards until law posts are published. Cards as in "Related
+/* Blog band in place of the closing CTA (client PDF v2, 17 Dec 2026). Posts about law firms come first (law, lawyer,
+   solicitor or legal in the title or a category; summaries gave false matches); while there are fewer than three, the newest Google Ads
+   posts fill the row. "Browse all" opens /insights filtered to the topic of the posts shown. Cards as in "Related
    insights" on the article pages (object-contain covers, design rule 11). */
 const LAW_POST = /\b(law|lawyers?|solicitors?|legal)\b/i;
 
 export async function LawPpcBlog() {
   const posts = await getInsightsIndex();
-  const law = posts.filter((p) => LAW_POST.test(p.title));
+  const law = posts.filter((p) => LAW_POST.test([p.title, ...p.categories.map((x) => x.name)].join(" ")));
   const ads = posts.filter((p) => !law.includes(p) && p.topic?.slug === "paid-advertising" && /google/i.test(p.title));
   const picks = [...law, ...ads].slice(0, 3);
   if (!picks.length) return null;
   const b = c.blog;
+  const topic = picks[0].topic;
   return (
     <Band label={b.label} tone="white" labelStyle={L}>
       <Reveal>
         <div className="flex items-end justify-between gap-8 max-lg:block">
           <Intro title={b.title} accent={b.accent} />
           <div className="max-lg:mt-5">
-            <TextLink href="/insights">Browse all articles</TextLink>
+            <TextLink href={topic ? `${archiveHref({ topic: topic.slug })}#archive` : "/insights"} data-event="law_ppc_blog_browse">
+              {topic ? `Browse all ${topic.name} articles` : "Browse all articles"}
+            </TextLink>
           </div>
         </div>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 sm:max-lg:[&>:last-child:nth-child(odd)]:col-span-2">
