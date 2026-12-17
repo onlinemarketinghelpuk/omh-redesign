@@ -1,8 +1,20 @@
 // Builders section with no counterpart on /ai-voice-agents (21 Oct 2026): a building firm's day of calls. It takes
 // the place of the main page's comparison table and fit checker. Template: lib/content/voice-extras.ts.
+import { videoPanels, type VideoStep } from "@/lib/content/video-steps";
 import { extrasMarkup } from "@/lib/content/voice-extras";
 
-export const buildersExtrasMarkup = extrasMarkup({
+// Six portrait sample videos (YouTube Shorts, client 17 Dec 2026), in the client's order, as panels like the
+// plumbers page. Icons come from this page's sprite (voice-builders/markup.ts).
+const steps: VideoStep[] = [
+  ["New Building Project Enquiry & Lead Qualification", 90, "doqx65x4pz4", "hard-hat"],
+  ["Renovation & Home Improvement Enquiry", 79, "B-7kaWAWb-c", "wrench"],
+  ["Roofing, Structural Repairs & Urgent", 82, "nwpz-OHKW2g", "drop"],
+  ["Free Quote Request & Site Visit Booking", 85, "em1d0-d0sys", "clipboard"],
+  ["Existing Customer", 57, "emfOs1JkJYI", "clock"],
+  ["Missed Call Recovery & Follow-Up", 64, "XkMgaL8JsUc", "phone-missed"],
+];
+
+export const buildersExtrasMarkup = videoPanels({ steps, h2: `Builder calls, <span class="hl">step by step</span>`, track: "Builders" }) + extrasMarkup({
   day: {
     eyebrow: "A day at your firm",
     h2: `Calls don't arrive evenly.<br class="max-sm:hidden"> <span class="hl">Neither do the misses.</span>`,

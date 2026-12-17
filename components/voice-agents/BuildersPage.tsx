@@ -73,7 +73,7 @@ const extras = sectionsOf(buildersExtrasMarkup, "va-page"); // builders only: a 
 const runs: Runs = [
   [v4, ["top"]],
   [fresh, ["what-is"]],
-  [extras, ["day"]],
+  [extras, ["reels", "day"]],
   [fresh, ["features"]],
   [v4, ["how"]],
   [fresh, ["use-cases"]],
