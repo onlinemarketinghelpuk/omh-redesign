@@ -52,7 +52,8 @@ export const lawFirmPpc = {
     next: [
       "A senior Essex-based legal PPC strategist reviews your firm's market.",
       "We email you within one working day to confirm your call slot.",
-      "You receive your plain-English findings PDF + 10-minute walkthrough.",
+      // The audit pack was removed (PDF v2, 17 Dec 2026), so the last step is now the call itself.
+      "On your 15-minute call, we talk you through what we found and what we'd change.",
     ],
   },
 

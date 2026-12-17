@@ -44,9 +44,9 @@ export function LawPpcEnquiryForm() {
   if (sent) {
     return (
       <div id="enquire" className={card} role="status">
-        <h2 className="font-sans text-h3 font-semibold"><HighlightedText text="Review request received" highlight="received" /></h2>
+        <h2 className="font-sans text-h3 font-semibold"><HighlightedText text="Call request received" highlight="received" /></h2>
         <p className="mt-3 text-body leading-relaxed text-ink/75">
-          Thank you. Our paid search lead will review your enquiry and come back within one working day. Prefer to talk now? Call{" "}
+          Thank you. Our paid search lead will look at your enquiry and email you within one working day to arrange your 15-minute call. Prefer to talk now? Call{" "}
           <a href={company.phoneHref} className="font-semibold text-ink hover:text-amber-deep">{company.phoneDisplay}</a>.
         </p>
         <div className="mt-5 rounded-[10px] bg-warm p-4">
