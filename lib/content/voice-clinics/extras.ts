@@ -1,9 +1,21 @@
 // Clinic section with no counterpart on /ai-voice-agents (21 Oct 2026), from the previous clinics page (git tag
 // clinics-oldv1): a clinic's day of calls. It takes
 // the place of the main page's comparison table and fit checker. Template: lib/content/voice-extras.ts.
+import { videoPath, type VideoStep } from "@/lib/content/video-steps";
 import { extrasMarkup } from "@/lib/content/voice-extras";
 
-export const clinicExtrasMarkup = extrasMarkup({
+// Six portrait sample videos (YouTube Shorts, client 17 Dec 2026), in the client's order, as the path like the
+// dentists page.
+const steps: VideoStep[] = [
+  ["Appointment Booking", 76, "i-i6xkpVToU"],
+  ["Appointment Cancellation & Rescheduling", 54, "b26P2b_DsSI"],
+  ["General Information & FAQs", 49, "UxmqprDGQgA"],
+  ["New Patient Registration & Enquiry", 58, "0IVsKwlCaKg"],
+  ["Appointment Follow-up & Reminders", 36, "xc7gPVrix7o"],
+  ["Patient Enquiry, Triage Routing & Human Handover", 52, "upY6gkALH5M"],
+];
+
+export const clinicExtrasMarkup = videoPath({ steps, h2: `Clinic calls, <span class="hl">step by step</span>`, track: "Healthcare" }) + extrasMarkup({
   day: {
     eyebrow: "A day at your clinic",
     h2: `Calls don't arrive evenly.<br class="max-sm:hidden"> <span class="hl">Neither do the misses.</span>`,

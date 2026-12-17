@@ -79,7 +79,7 @@ const extras = sectionsOf(clinicExtrasMarkup, "va-page"); // clinics only: a cli
 const runs: Runs = [
   [v4, ["top"]],
   [fresh, ["what-is"]],
-  [extras, ["day"]],
+  [extras, ["reels", "day"]],
   [demo, ["hear"]],
   [fresh, ["features"]],
   [v4, ["how"]],
