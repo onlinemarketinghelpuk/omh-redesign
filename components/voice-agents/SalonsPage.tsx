@@ -62,14 +62,14 @@ const graph = {
 const fresh = sectionsOf(salonsMarkup, "va-page");
 const legacy = sectionsOf(salonsLegacyMarkup, "va-page");
 const v4 = sectionsOf(salonsLandingMarkup, "v4l");
-const extras = sectionsOf(salonsExtrasMarkup, "va-page"); // the salon's Saturday of calls
+const extras = sectionsOf(salonsExtrasMarkup, "va-page"); // salons only: six sample call videos and a Saturday of calls
 
-// The brief's section order: hero, what is, a day at your salon, salons we cover, what's included, how it works,
+// The brief's section order: hero, what is, sample call videos (client, 20 Dec 2026), a day at your salon, salons we cover, what's included, how it works,
 // ROI calculator, pricing, local cover, FAQ (the booking band follows from VoiceLanding).
 const runs: Runs = [
   [v4, ["top"]],
   [fresh, ["what-is"]],
-  [extras, ["day"]],
+  [extras, ["reels", "day"]],
   [fresh, ["salons", "features"]],
   [v4, ["how"]],
   [legacy, ["feedback", "roi-calculator"]],

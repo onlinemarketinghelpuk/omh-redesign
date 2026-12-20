@@ -1,9 +1,21 @@
 // The salons section with no counterpart on /ai-voice-agents: a salon's Saturday of calls (brief: "A day at
 // your salon"). Template: lib/content/voice-extras.ts; the chart title is a weekday there, so it is swapped for
 // the brief's Saturday here.
+import { videoPanels, type VideoStep } from "@/lib/content/video-steps";
 import { extrasMarkup } from "@/lib/content/voice-extras";
 
-export const salonsExtrasMarkup = extrasMarkup({
+// Six portrait sample videos (YouTube Shorts, client 20 Dec 2026), in the client's order, as panels like the
+// builders page. Icons come from this page's sprite (voice-salons/markup.ts).
+const steps: VideoStep[] = [
+  ["Appointment Booking", 87, "dAymhO_VHjU", "calendar"],
+  ["Appointment Cancellation & Rescheduling", 73, "cIEOlmVtpbE", "refresh"],
+  ["Service Enquiry & Pricing", 113, "XD56sMDXaW4", "tag"],
+  ["Last-Minute Appointment Availability", 81, "lKA3yaaufXc", "timer"],
+  ["Appointment Reminder & Confirmation", 61, "c14bqbnllrU", "message"],
+  ["Customer Complaint & Human Staff", 107, "LvVkO09tQ_0", "users"],
+];
+
+export const salonsExtrasMarkup = videoPanels({ steps, h2: `Salon calls, <span class="hl">step by step</span>`, track: "Salons" }) + extrasMarkup({
   day: {
     eyebrow: "A day at your salon",
     h2: `Calls don't wait until you've finished a blow-dry.<br class="max-sm:hidden"> <span class="hl">Neither do your clients.</span>`,
