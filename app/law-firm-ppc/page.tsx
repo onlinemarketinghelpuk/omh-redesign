@@ -35,7 +35,7 @@ export default function LawFirmPpcPage() {
       <LawPpcServices />
       <LawPpcPractice />
       <LawPpcPricing />
-      <SiteTestimonials eventPrefix="law_ppc" labelStyle="dot" title="What clients say about working with OMH" titleAccent="working with OMH" />
+      <SiteTestimonials eventPrefix="law_ppc" labelStyle="dot" />
       <ServiceFaqSection title={c.faqTitle} titleAccent="managing partners" items={c.faqs} group="law-ppc-faq" labelStyle="dot" phoneEvent="law_ppc_faq_call" />
       <LawPpcBlog />
     </div>

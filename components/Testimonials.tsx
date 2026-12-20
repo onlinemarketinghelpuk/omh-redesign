@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState, type KeyboardEvent } from "react";
-import { Quote } from "lucide-react";
+import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { ServiceBand, type ServiceBandLabel, type ServiceBandTone } from "@/components/services/ServiceBand";
 import { HighlightedText } from "@/components/ui/SectionHeader";
@@ -114,7 +114,7 @@ export function ServiceTestimonials({
                 data-event={`${eventPrefix}_testimonial_previous`}
                 className={`flex size-11 items-center justify-center rounded-full border transition-colors ${dark ? "border-oninverse/20 text-oninverse hover:border-oninverse/55 hover:bg-oninverse/10" : "border-line text-ink hover:border-teal hover:text-amber-deep"}`}
               >
-                <span aria-hidden>←</span>
+                <ArrowLeft className="size-5" aria-hidden />
               </button>
               <button
                 type="button"
@@ -123,7 +123,7 @@ export function ServiceTestimonials({
                 data-event={`${eventPrefix}_testimonial_next`}
                 className={`flex size-11 items-center justify-center rounded-full border transition-colors ${dark ? "border-oninverse/20 text-oninverse hover:border-oninverse/55 hover:bg-oninverse/10" : "border-line text-ink hover:border-teal hover:text-amber-deep"}`}
               >
-                <span aria-hidden>→</span>
+                <ArrowRight className="size-5" aria-hidden />
               </button>
               <p className={`ml-2 text-[18px] font-semibold tabular-nums ${secondary}`} aria-live={rotating ? "off" : "polite"}>
                 {String(current + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
@@ -183,16 +183,18 @@ export function ServiceTestimonials({
   );
 }
 
+/* The site's one reviews section: the Local SEO version on every page (client, 20 Dec 2026), so pages pass only their
+   event prefix and label style. /seo-services is the exception and calls ServiceTestimonials itself. */
 export function SiteTestimonials({
   label,
   eventPrefix,
-  title = "What customers said about working with OMH.",
-  titleAccent,
-  body = "Eight client reviews published on the original OMH service pages. They are customer comments, not evidence of a guaranteed result.",
+  title = "What customers said about working with OMH",
+  titleAccent = "working with OMH",
+  body = "Real comments from customers we’ve worked with. Individual experiences vary, and no review is a guarantee of specific rankings or results.",
   tone = "navy",
   accent,
   labelStyle,
-  autoplay,
+  autoplay = true,
 }: {
   label?: string;
   eventPrefix: string;

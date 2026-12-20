@@ -45,9 +45,8 @@ export const lawFirmPpc = {
       "Multi-service firm",
     ],
     // PDF v2 (17 Dec 2026): the budget field and the call-length choice are gone; one button for a 15-minute call,
-    // then "No spam, ever." and the phone line, as in the client's reference.
-    submit: "Book my 15-minute call",
-    small: "No spam, ever.",
+    // then the phone line ("No spam, ever." removed and the button reworded, client 20 Dec 2026).
+    submit: "Book 15-minute call",
     hours: "Lines open until 5:30pm",
     next: [
       "A senior Essex-based legal PPC strategist reviews your firm's market.",
@@ -62,8 +61,17 @@ export const lawFirmPpc = {
   trust: {
     facts: [
       ["Est. 2019", "UK agency, based in Essex"],
-      ["36 specialists", "one in-house team"],
-      ["13 services", "under one roof"],
+      ["36 specialists", "One in-house team"],
+      ["13 services", "Under one roof"],
+    ],
+    // Review line: portraits, text and platform logos supplied by the client (20 Dec 2026). The portraits are
+    // decorative (empty alt) and are not presented as named reviewers.
+    reviews: "47+ Reviews across",
+    avatars: ["/images/law-firm-ppc/avatar-1.webp", "/images/law-firm-ppc/avatar-2.webp", "/images/law-firm-ppc/avatar-3.webp"],
+    logos: [
+      { name: "Google", src: "/images/law-firm-ppc/logo-google.webp", width: 317, height: 96 },
+      { name: "Trustpilot", src: "/images/law-firm-ppc/logo-trustpilot.webp", width: 391, height: 96 },
+      { name: "Clutch", src: "/images/law-firm-ppc/logo-clutch.webp", width: 339, height: 96, href: "https://clutch.co/profile/online-marketing-help" },
     ],
   },
 
@@ -73,7 +81,7 @@ export const lawFirmPpc = {
     accent: "drain budget",
     body: [
       "Legal searches are some of the most expensive on Google. Paying £15 or more for one click on a family law or personal injury search is normal.",
-      "If the account isn't filtered properly, a good share of that money goes on people who were never going to instruct you: people after legal aid, free advice or a DIY divorce form, or someone 200 miles from your nearest office.",
+      "If the account isn't filtered properly, a lot of that money goes on people who will never instruct you. Searches for legal aid or free advice, DIY divorce forms, and people far outside the area your offices cover.",
     ],
     cta: "Request a free waste audit",
     statement: {
@@ -93,14 +101,15 @@ export const lawFirmPpc = {
     title: "From search to signed client, one team runs it all",
     accent: "one team runs it all",
     body: "We set everything up before your first pound is spent. Most firms juggle separate suppliers for ads, landing pages and tracking. We handle the lot.",
-    // Third item: the centre photo while that step is active. Sample images until the client sends their own.
+    // Third item: the centre photo while that step is active. The client's photos (20 Dec 2026), cropped square;
+    // step 3 is built from three legal designs in the web design portfolio.
     steps: [
-      ["Research your market", "We find the searches your future clients use right now.", "/images/Services/local seo 1.jpg"],
-      ["Write compliant ads", "Every ad follows SRA rules and gets your sign-off.", "/images/Services/social media paid advertising 1.jpg"],
-      ["Build landing pages", "Each practice area gets its own page built for enquiries.", "/images/Services/wordpress development 1.jpg"],
-      ["You review everything", "We show you the plan, the costs and the ads before launch.", "/images/home/agency-collaboration.webp"],
-      ["Track every enquiry", "You see which ad produced each call and form submission.", "/images/home/campaign-review.webp"],
-      ["Optimise and report", "Results feedback in so your budget works harder each month.", "/images/Services/SEO 2.jpg"],
+      ["Research your market", "We find the searches your future clients use right now.", "/images/law-firm-ppc/step-research.webp"],
+      ["Write compliant ads", "Every ad follows SRA rules and gets your sign-off.", "/images/law-firm-ppc/step-write-ads.webp"],
+      ["Build landing pages", "Each practice area gets its own page built for enquiries.", "/images/law-firm-ppc/step-landing-pages.webp"],
+      ["You review everything", "We show you the plan, the costs and the ads before launch.", "/images/law-firm-ppc/step-review.webp"],
+      ["Track every enquiry", "You see which ad produced each call and form submission.", "/images/law-firm-ppc/step-track.webp"],
+      ["Optimise and report", "Results feedback in so your budget works harder each month.", "/images/law-firm-ppc/step-report.webp"],
     ],
   },
 
@@ -124,8 +133,8 @@ export const lawFirmPpc = {
       },
       {
         title: "Practice-area landing pages",
-        // Carousel of the legal landing page designs from the web design portfolio (portfolio-demos.json, "legal").
-        media: "legal-designs",
+        // Three legal designs from the web design portfolio, in place of the old v2 carousel of the same designs.
+        media: { src: "/images/law-firm-ppc/legal-landing-pages.webp", alt: "Three law firm landing page designs from our web design portfolio", width: 1536, height: 1024 },
         short: "Focused pages built to convert clicks into enquiries.",
         body: "We design fast, distraction-free landing pages tailored to one legal department—matching the visitor’s exact search with clear trust signals and frictionless enquiry forms.",
         points: [

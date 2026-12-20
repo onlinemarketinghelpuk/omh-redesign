@@ -34,7 +34,6 @@ export const socialMediaMarketing = {
       "Your social media marketing services report is tailored to the goals you set, without burying you in irrelevant detail. If you want to understand a specific part of the work, use the monthly call to ask. The purpose is to make achievements, results and month-on-month progress clear for your business.",
     ],
   },
-  reviewsLabel: "Why Businesses Rate Us as the Best Social Media Marketing Services",
   faq: {
     label: "Social Media Marketing Services FAQs",
     title: "Common questions about our social media marketing services and packages.",

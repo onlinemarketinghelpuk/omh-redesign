@@ -137,7 +137,6 @@ export const websiteDesigns = {
     ["What happens after the website launches?", "You can add a [WordPress maintenance package](/wordpress-website-maintenance) for updates, backups and monitoring, and our [SEO](/seo-services) and [Google Ads](/google-adwords-ppc) services can bring the right visitors to the new site."],
   ] as [string, string][],
 
-  reviewsHeading: "What customers say about working with OMH",
 
   finalCta: {
     title: "Let's design the website your business actually needs.",

@@ -325,16 +325,7 @@ export function LocalSeoPricing() {
 }
 
 export function LocalSeoReviews() {
-  return (
-    <SiteTestimonials
-      title="What customers said about working with OMH"
-      titleAccent="working with OMH"
-      body="Real comments from customers we’ve worked with. Individual experiences vary, and no review is a guarantee of specific rankings or results."
-      eventPrefix="local_seo"
-      tone="navy"
-      autoplay
-    />
-  );
+  return <SiteTestimonials eventPrefix="local_seo" />;
 }
 
 export function LocalSeoFAQ() {

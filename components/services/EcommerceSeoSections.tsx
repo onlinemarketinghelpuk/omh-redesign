@@ -302,8 +302,7 @@ export function EcommerceSeoWhyOmh() {
 
 /* Published reviews in place of the mockup's placeholder testimonials. */
 export function EcommerceSeoTestimonials() {
-  const t = page.testimonials;
-  return <SiteTestimonials eventPrefix={event} title={t.title} titleAccent={t.titleAccent} tone="navy" autoplay />;
+  return <SiteTestimonials eventPrefix={event} />;
 }
 
 export function EcommerceSeoFAQ() {

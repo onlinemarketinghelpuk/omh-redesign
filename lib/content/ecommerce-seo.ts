@@ -180,11 +180,6 @@ export const ecommerceSeo = {
     note: "Figures as reported for this project. They are not a forecast for another business.",
   },
 
-  testimonials: {
-    title: "What our clients say",
-    titleAccent: "clients say",
-  },
-
   related: {
     title: "Useful services connected to ecommerce SEO",
     links: [

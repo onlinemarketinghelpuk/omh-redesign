@@ -308,24 +308,8 @@ export function SocialGuaranteeAndReporting({
   );
 }
 
-export function SocialReviews({
-  label,
-  title = "What customers say.",
-  eventPrefix = "social",
-}: {
-  label?: string;
-  title?: string;
-  eventPrefix?: string;
-}) {
-  return (
-    <SiteTestimonials
-      label={label}
-      eventPrefix={eventPrefix}
-      title={title}
-      body="Comments from businesses we have worked with. They describe their experience, not a guaranteed result."
-      accent="bg-amber"
-    />
-  );
+export function SocialReviews({ eventPrefix = "social" }: { eventPrefix?: string }) {
+  return <SiteTestimonials eventPrefix={eventPrefix} />;
 }
 
 export function SocialFAQ({

@@ -218,7 +218,7 @@ export function SocialLandingPage({ variant, event }: V) {
         guarantee={{ label: page.guarantee.label, title: page.guarantee.title, body: page.guarantee.body }}
         reporting={{ label: page.resources.label, eyebrow: undefined, title: page.resources.title, intro: page.resources.subtitle, items: page.resources.items }}
       />
-      <SocialReviews label={insta ? "Reviews" : page.reviews.title} title="What our customers say after working with us." eventPrefix={event} />
+      <SocialReviews eventPrefix={event} />
       <SocialFAQ
         label={page.faq.label}
         title={page.faq.title}

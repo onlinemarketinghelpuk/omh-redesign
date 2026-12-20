@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import Image from "@/components/ui/SiteImage";
-import { Phone, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, Phone, Search } from "lucide-react";
 import { Split } from "@/components/ui/Split";
 import { Field } from "@/components/ui/Field";
 import { TextLink } from "@/components/ui/Button";
@@ -86,23 +86,66 @@ export function LawPpcEnquiryForm() {
       </div>
 
       <Honeypot />
-      <button type="submit" disabled={sending} className="button-motion btn-primary mt-5 w-full disabled:cursor-wait disabled:opacity-70">
+      <button type="submit" disabled={sending} className="button-motion btn-primary btn-pulse mt-5 w-full disabled:cursor-wait disabled:opacity-70">
         {sending ? "Sending…" : c.form.submit}
       </button>
       {error && <p role="alert" className="mt-4 text-body font-medium text-error">{error}</p>}
-      <p className="mt-3 text-center text-bsm text-muted">{c.form.small}</p>
       {/* The phone line under a hairline, with a green "open" dot, as in the client's reference (PDF v2). */}
-      <p className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-t border-line pt-4 text-bsm text-muted">
+      <p className="-mb-1 mt-6 flex flex-wrap items-center justify-evenly gap-x-4 gap-y-2 border-t border-line px-4 pt-6 text-bsm text-muted">
         <span>
           Or call{" "}
           <a href={company.phoneHref} data-event="law_ppc_form_call" className="font-semibold text-ink hover:text-amber-deep">{company.phoneDisplay}</a>
         </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span aria-hidden className="size-2.5 rounded-full bg-success ring-4 ring-success/20" />
+        <span className="inline-flex items-center gap-3">
+          <span aria-hidden className="relative size-2.5 rounded-full bg-success ring-4 ring-success/20">
+            <span className="absolute inset-0 rounded-full bg-success motion-safe:animate-ping" />
+          </span>
           {c.form.hours}
         </span>
       </p>
     </form>
+  );
+}
+
+/* Services slider (client, 20 Dec 2026): a row of cards that scrolls sideways with snap points, so swipe, trackpad and
+   arrow keys work natively; the two arrows move it by one card. Two large cards from 1024px; below that one, with
+   the next one peeking in. Every card stays in the HTML. */
+export function LawPpcServicesSlider({ label, children }: { label: string; children: ReactNode }) {
+  const track = useRef<HTMLUListElement>(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
+  const sync = () => {
+    const el = track.current;
+    if (!el) return;
+    setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
+  };
+  const move = (dir: 1 | -1) => {
+    const el = track.current;
+    const [a, b] = el ? Array.from(el.children) as HTMLElement[] : [];
+    if (!el || !a || !b) return;
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollBy({ left: dir * (b.offsetLeft - a.offsetLeft), behavior: smooth ? "smooth" : "auto" });
+  };
+  const arrow =
+    "flex size-11 cursor-pointer items-center justify-center rounded-full border border-oninverse/25 text-oninverse transition-colors hover:border-oninverse/55 hover:bg-oninverse/10 aria-disabled:cursor-default aria-disabled:opacity-35";
+  return (
+    <div role="region" aria-roledescription="carousel" aria-label={label} className="mt-12">
+      <ul
+        ref={track}
+        tabIndex={0}
+        onScroll={sync}
+        className="relative flex snap-x snap-mandatory gap-5 overflow-x-auto rounded-card [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber [&::-webkit-scrollbar]:hidden [&>li]:w-[88%] [&>li]:shrink-0 [&>li]:snap-start sm:[&>li]:w-[72%] lg:[&>li]:w-[calc((100%-1.25rem)/2)]"
+      >
+        {children}
+      </ul>
+      <div className="mt-8 flex justify-center gap-3">
+        <button type="button" onClick={() => move(-1)} aria-disabled={edge.start} aria-label="Show previous services" data-event="law_ppc_services_previous" className={arrow}>
+          <ChevronLeft className="size-5" aria-hidden />
+        </button>
+        <button type="button" onClick={() => move(1)} aria-disabled={edge.end} aria-label="Show more services" data-event="law_ppc_services_next" className={arrow}>
+          <ChevronRight className="size-5" aria-hidden />
+        </button>
+      </div>
+    </div>
   );
 }
 

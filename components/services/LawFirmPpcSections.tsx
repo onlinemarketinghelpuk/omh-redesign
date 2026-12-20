@@ -2,18 +2,20 @@ import { Fragment, type CSSProperties } from "react";
 import { Reveal } from "@/components/Reveal";
 import Image from "@/components/ui/SiteImage";
 import { ServiceBand as Band } from "@/components/services/ServiceBand";
-import { CheckIcon as Check, ServiceSectionIntro as Intro } from "@/components/services/ServicePrimitives";
+import { ServiceSectionIntro as Intro } from "@/components/services/ServicePrimitives";
 import { Split } from "@/components/ui/Split";
 import { PageHero } from "@/components/ui/PageHero";
 import Link from "next/link";
-import { ArrowRight, Award, BadgeCheck, Ban, MousePointerClick, ShieldCheck, Target, CalendarCheck, FileText, LayoutGrid, LineChart, PhoneCall, Search, UsersRound } from "lucide-react";
-import { REVIEW_PROOF } from "@/components/ui/Proof";
+import {
+  ArrowRight, Award, Ban, CalendarCheck, Check, FileText, LayoutGrid, LineChart, MousePointerClick, PhoneCall, Search, ShieldCheck, Target, UsersRound,
+} from "lucide-react";
 import { Button, TextLink } from "@/components/ui/Button";
 import { lawFirmPpc as c } from "@/lib/content/law-firm-ppc";
 import {
   LawPpcEnquiryForm,
   LawPpcJourneyRing,
   LawPpcPracticeExplorer,
+  LawPpcServicesSlider,
   LawPpcStatement,
 } from "@/components/services/LawFirmPpcInteractive";
 import { getInsightsIndex } from "@/lib/sanity/insights";
@@ -70,7 +72,7 @@ export function LawPpcHero() {
       }
       actions={
         <>
-          <ul className="law-up flex flex-wrap items-center gap-5" style={rise(860)} aria-label="Partner status">
+          <ul className="law-up flex flex-wrap items-center gap-3" style={rise(860)} aria-label="Partner status">
             {c.hero.badges.map((b) => (
               <LawPpcPartnerBadge key={b.name} {...b} />
             ))}
@@ -129,9 +131,8 @@ function LawHeroTitle({ text, accent }: { text: string; accent: string }) {
   );
 }
 
-/* Hero trust strip: three company facts, each with an icon, then reviewer avatars and the company-level review count
-   (never a per-service rating). On a dark panel of its own so it stays readable over the bright desk in the photo; no
-   divider lines (client, 14 Dec 2026). The avatars are placeholders until the client sends photos. */
+/* Hero trust strip: three company facts, each with an icon, then the review line. On a
+   dark panel of its own so it stays readable over the bright desk in the photo (client, 14 Dec 2026). */
 const FACT_ICONS = [CalendarCheck, UsersRound, LayoutGrid];
 
 function LawPpcTrustStrip() {
@@ -153,63 +154,50 @@ function LawPpcTrustStrip() {
           );
         })}
       </ul>
-      <p className="mt-3 flex items-center gap-3 border-t border-line pt-3">
-        {/* Review platform marks in place of the placeholder avatars (client PDF v2, 17 Dec 2026). Third-party logos keep
-            their own colours. Clutch links to the agency's Clutch profile. */}
-        <span className="flex shrink-0 items-center gap-1.5">
-          <span className="law-trust__logo" title="Google reviews">
-            <svg viewBox="0 0 48 48" className="size-4.5" aria-label="Google">
-              <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z" />
-              <path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17z" />
-              <path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z" />
-              <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z" />
-            </svg>
-          </span>
-          <span className="law-trust__logo" title="Trustpilot reviews">
-            <svg viewBox="0 0 24 24" className="size-4.5" aria-label="Trustpilot">
-              <path fill="#00B67A" d="M12 1.5l2.6 7.9h8.3l-6.7 4.9 2.6 7.9L12 17.3l-6.8 4.9 2.6-7.9-6.7-4.9h8.3z" />
-            </svg>
-          </span>
-          <a className="law-trust__logo" href="https://clutch.co/profile/online-marketing-help" target="_blank" rel="noopener" data-event="law_ppc_clutch_click" title="Online Marketing Help on Clutch">
-            <svg viewBox="0 0 24 24" className="size-4.5" aria-label="Clutch">
-              <path fill="#17313B" d="M15.6 15.4a4.9 4.9 0 1 1 .1-6.8l2.6-2.4A8.4 8.4 0 1 0 18.2 18z" />
-              <circle cx="12.1" cy="12" r="2.2" fill="#EF4335" />
-            </svg>
-          </a>
+      {/* Overlapping portraits, the count, then the three platform logos on white pills (their lettering is dark). Clutch
+          links to the agency's profile. */}
+      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2.5 border-t border-line pt-3">
+        <span className="flex shrink-0 -space-x-2.5" aria-hidden>
+          {c.trust.avatars.map((src) => (
+            <Image key={src} src={src} alt="" width={36} height={36} className="size-9 rounded-full border-2 border-white object-cover" />
+          ))}
         </span>
-        <span className="text-bsm font-medium text-ink/90">{REVIEW_PROOF}</span>
-      </p>
+        <span className="text-bsm font-medium text-ink/90">{c.trust.reviews}</span>
+        <span className="flex flex-wrap items-center gap-1.5">
+          {c.trust.logos.map((l) => {
+            const img = <Image src={l.src} alt={l.name} width={l.width} height={l.height} className="h-4 w-auto" />;
+            return "href" in l ? (
+              <a key={l.name} className="law-trust__logo" href={l.href} target="_blank" rel="noopener" data-event="law_ppc_clutch_click" title="Online Marketing Help on Clutch">{img}</a>
+            ) : (
+              <span key={l.name} className="law-trust__logo">{img}</span>
+            );
+          })}
+        </span>
+      </div>
     </div>
   );
 }
 
-/* Partner badge, ticket style as in the client's HTML (14 Dec 2026): the mark, a column of perforation dots in the
-   brand colour, then the name. The notches top and bottom are real cut-outs (a CSS mask), so the hero photo shows
-   through them. Tilted -1.5deg /
-   +1.5deg, straightens and lifts on hover (.ticket-badge in globals.css). Text, not an image, so it stays sharp. */
+/* Partner badge: a frosted white card with the mark on its own white tile, as in the client's reference (20 Dec 2026;
+   .law-badge in globals.css). The earlier ticket style is on /law-firm-ppc-oldv2. Text, not an image, so it stays sharp. */
 function LawPpcPartnerBadge({ logo, name, label }: (typeof c.hero.badges)[number]) {
   return (
-    <li className={`ticket-badge ticket-badge--${logo}`}>
+    <li className="law-badge">
+      <span className="law-badge__mark">
       {logo === "google" ? (
-        <svg className="size-9 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden>
+        <svg className="size-7" viewBox="0 0 48 48" fill="none" aria-hidden>
           <path d="M18.6 9.5L5.8 31.8C3.9 35.1 5.1 39.3 8.4 41.2C11.7 43.1 15.9 41.9 17.8 38.6L30.6 16.3C32.5 13 31.3 8.8 28 6.9C24.7 5 20.5 6.2 18.6 9.5Z" fill="#FBBC04" />
           <path d="M42.2 31.8L29.4 9.5C27.5 6.2 23.3 5 20 6.9C16.7 8.8 15.5 13 17.4 16.3L30.2 38.6C32.1 41.9 36.3 43.1 39.6 41.2C42.9 39.3 44.1 35.1 42.2 31.8Z" fill="#4285F4" />
           <circle cx="11.8" cy="35.2" r="6.8" fill="#34A853" />
         </svg>
       ) : (
-        <svg className="size-9 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden>
-          <path d="M13.5 16C8.5 16 5 20.5 5 25.5C5 30.2 8.2 33 11.8 33C15.8 33 18.6 29.6 21.8 24.4L24 20.8C27.2 15.8 30.2 13 34.4 13C39.8 13 43 17.5 43 22.8C43 28.4 39.4 33 34.2 33C30.3 33 27.5 30.1 24.6 25.6" stroke="#0081FB" strokeWidth="4.2" strokeLinecap="round" />
-          <path d="M13.5 16C17.4 16 20.2 18.9 23.2 23.6L25.4 27C28.4 31.3 31.1 33 34.2 33" stroke="#0064E0" strokeWidth="4.2" strokeLinecap="round" />
-        </svg>
+        /* Cut from the client's Meta Business Partner artwork (20 Dec 2026). */
+        <Image src="/images/law-firm-ppc/meta-mark.webp" alt="" width={167} height={111} className="h-auto w-8" />
       )}
-      <span className="ticket-badge__dots" aria-hidden>
-        {Array.from({ length: 6 }, (_, i) => (
-          <span key={i} />
-        ))}
       </span>
       <span className="leading-tight">
-        <span className="block font-sans text-base font-bold tracking-tight text-ink">{name}</span>
-        <span className="block text-sm font-medium text-muted">{label}</span>
+        <span className="block font-sans text-h4 font-semibold tracking-tight">{name}</span>
+        <span className="block text-sm font-medium">{label}</span>
       </span>
     </li>
   );
@@ -268,22 +256,37 @@ export function LawPpcJourney() {
   );
 }
 
-/* Services as a grid of cards, each with a small drawn picture of the service on top, then the title and what we do
-   (client PDF v2, 17 Dec 2026: "present it a different way", after a Google Ads formats page). Replaces the tab list. */
+/* Services as a slider of cards: the old v2 image of the service, large on a brand gradient, then the title and what we do
+   (client, 20 Dec 2026: the drawn pictures are gone). The button sits beside the heading. */
 export function LawPpcServices() {
   return (
     <Band label={c.services.label} tone="dark" labelStyle={L}>
       <Reveal>
-        <Intro title={c.services.title} accent={c.services.accent} body={c.services.body} inverse accentClassName="text-amber" />
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="flex items-end justify-between gap-8 max-md:block">
+          <Intro title={c.services.title} accent={c.services.accent} body={c.services.body} inverse accentClassName="text-amber" />
+          <div className="shrink-0 max-md:mt-6">
+            <Button href="/book-a-consultation" data-event="law_ppc_services_click">Get a free proposal</Button>
+          </div>
+        </div>
+        <LawPpcServicesSlider label={c.services.label}>
           {c.services.items.map((s, i) => {
-            const { icon: Icon, mock: Mock } = SERVICE_ART[i];
+            const Icon = SERVICE_ICONS[i];
             return (
               <li key={s.title} className="flex flex-col overflow-hidden rounded-card bg-surface text-ink">
-                <div data-mock aria-hidden="true" className="flex aspect-[16/10] items-center justify-center bg-soft p-5">
-                  <Mock />
+                {/* The panel and the frame are both 3:2, the dashboards' own ratio, so those are never cropped. */}
+                <div className="law-art relative aspect-[3/2]">
+                  <div className="absolute inset-[5%] overflow-hidden rounded-[12px] bg-white shadow-[0_24px_48px_-20px_rgb(0_0_0/0.45)]">
+                    <Image
+                      src={s.media.src}
+                      alt={s.media.alt}
+                      fill
+                      sizes="(min-width: 1024px) 640px, (min-width: 640px) 70vw, 88vw"
+                      className="object-cover"
+                      style={{ objectPosition: "position" in s.media ? s.media.position : "50% 0" }}
+                    />
+                  </div>
                 </div>
-                <div className="flex flex-1 flex-col p-6">
+                <div className="flex flex-1 flex-col p-7 max-sm:p-6">
                   <h3 className="flex items-center gap-3 font-sans text-h4 font-semibold">
                     <span className="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-soft text-amber-deep">
                       <Icon className="size-4" aria-hidden />
@@ -295,120 +298,14 @@ export function LawPpcServices() {
               </li>
             );
           })}
-        </ul>
-        <div className="mt-10 flex justify-center">
-          <Button href="/book-a-consultation" data-event="law_ppc_services_click">Get a free proposal</Button>
-        </div>
+        </LawPpcServicesSlider>
       </Reveal>
     </Band>
   );
 }
 
-/* The drawn pictures, one per service, in the order of c.services.items. Decorative (aria-hidden on the frame). */
-const mockCard = "w-full max-w-[300px] rounded-[10px] border border-line bg-surface p-3.5 text-sm shadow-[0_18px_40px_-28px_rgb(0_0_0/0.45)]";
-const bar = (w: string) => <span className={`block h-1.5 rounded-full bg-ink/10 ${w}`} />;
-
-const SERVICE_ART = [
-  {
-    icon: Search,
-    mock: () => (
-      <div className={mockCard}>
-        <p className="flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-ink/80">
-          <Search className="size-3.5 text-muted" /> divorce solicitor near me
-        </p>
-        <div className="mt-3 rounded-[8px] border border-amber/40 p-2.5">
-          <p className="font-semibold">Sponsored</p>
-          <p className="mt-1 font-semibold text-amber-deep">Family Law Solicitors | Book a Call</p>
-          <div className="mt-2 grid gap-1">{bar("w-full")}{bar("w-3/4")}</div>
-        </div>
-      </div>
-    ),
-  },
-  {
-    icon: LayoutGrid,
-    mock: () => (
-      <div className={`${mockCard} p-0`}>
-        <div className="flex gap-1 border-b border-line px-3 py-2">
-          {[0, 1, 2].map((k) => <span key={k} className="size-1.5 rounded-full bg-ink/20" />)}
-        </div>
-        <div className="grid grid-cols-[1fr_88px] gap-3 p-3">
-          <div className="grid content-start gap-1.5">
-            <span className="block h-2.5 w-4/5 rounded-full bg-ink/70" />
-            <span className="block h-2.5 w-3/5 rounded-full bg-amber" />
-            <span className="mt-1.5">{bar("w-full")}</span>
-            {bar("w-2/3")}
-            <span className="mt-2 block h-5 w-20 rounded-[6px] bg-amber" />
-          </div>
-          <div className="grid content-start gap-1.5 rounded-[6px] border border-line p-2">
-            {[0, 1, 2].map((k) => <span key={k} className="block h-3 rounded-[3px] border border-line" />)}
-            <span className="block h-3.5 rounded-[3px] bg-inverse" />
-          </div>
-        </div>
-      </div>
-    ),
-  },
-  {
-    icon: PhoneCall,
-    mock: () => (
-      <div className={`${mockCard} grid gap-2`}>
-        {[
-          ["Call · 4m 12s", "Family law ad"],
-          ["Form enquiry", "Conveyancing ad"],
-          ["Call · 2m 48s", "Wills ad"],
-        ].map(([what, src]) => (
-          <p key={what} className="flex items-center gap-2.5 rounded-[8px] bg-warm px-2.5 py-2">
-            <PhoneCall className="size-3.5 shrink-0 text-amber-deep" />
-            <span className="min-w-0 flex-1 truncate font-semibold">{what}</span>
-            <span className="truncate text-muted">{src}</span>
-          </p>
-        ))}
-      </div>
-    ),
-  },
-  {
-    icon: Ban,
-    mock: () => (
-      <div className={`${mockCard} flex flex-wrap gap-1.5`}>
-        {["free legal advice", "legal aid", "diy divorce form", "citizens advice", "template"].map((x) => (
-          <span key={x} className="inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-1 text-muted line-through">
-            <Ban className="size-3 text-error" /> {x}
-          </span>
-        ))}
-        <span className="inline-flex items-center gap-1 rounded-full border border-amber/50 bg-amber/10 px-2.5 py-1 font-semibold">
-          <Check className="size-3 text-amber-deep" /> divorce solicitor
-        </span>
-      </div>
-    ),
-  },
-  {
-    icon: FileText,
-    mock: () => (
-      <div className={mockCard}>
-        <p className="font-semibold text-amber-deep">Probate Solicitors | Local Support</p>
-        <div className="mt-2 grid gap-1">{bar("w-full")}{bar("w-5/6")}</div>
-        <p className="mt-3 flex items-center gap-1.5 border-t border-line pt-2.5 font-semibold">
-          <BadgeCheck className="size-4 text-success" /> Signed off by your partner
-        </p>
-      </div>
-    ),
-  },
-  {
-    icon: LineChart,
-    mock: () => (
-      <div className={`${mockCard} grid gap-2`}>
-        <div className="flex items-center gap-1.5 text-center font-semibold">
-          {["Enquiry", "Consult", "Signed"].map((x, k) => (
-            <span key={x} className={`flex-1 rounded-[6px] px-1.5 py-1.5 ${k === 2 ? "bg-amber text-white" : "bg-warm"}`}>{x}</span>
-          ))}
-        </div>
-        <p className="flex items-center justify-center gap-1.5 text-muted">
-          <ArrowRight className="size-3.5 rotate-90 text-amber-deep" /> sent back to Google Ads
-        </p>
-        <p className="rounded-[6px] border border-line px-2.5 py-1.5 text-center font-semibold">Smart Bidding: signed cases</p>
-      </div>
-    ),
-  },
-] as const;
+/* One icon per service, in the order of c.services.items. */
+const SERVICE_ICONS = [Search, LayoutGrid, PhoneCall, Ban, FileText, LineChart];
 
 export function LawPpcPractice() {
   return (

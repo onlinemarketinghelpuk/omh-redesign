@@ -430,13 +430,7 @@ export function WebsiteDesignsPage() {
         </div>
       </ServiceBand>
 
-      <SiteTestimonials
-        eventPrefix="website_designs"
-        title={page.reviewsHeading}
-        tone="white"
-        accent={ACCENT}
-        labelStyle={LABEL}
-      />
+      <SiteTestimonials eventPrefix="website_designs" labelStyle={LABEL} />
 
       <RelatedServices
         eventPrefix="website_designs"
