@@ -369,7 +369,7 @@ export const legacyMarkup = String.raw`
         <h3 id="industries-cta-title" class="!text-[21px]">Not sure how your calls would fit?</h3>
         <p class="mt-2 text-[16px] leading-[1.5] text-band-muted">Tell us who rings you and why. We'll map your calls and show you what an agent would handle and what it would pass to your team.</p>
         <div class="pt-4">
-          <a href="#book-demo-form" class="btn btn-primary" data-track="industries_cta_book_demo">Book a Voice Agent Demo</a>
+          <a href="#book-demo-form" class="btn btn-primary" data-track="industries_cta_book_demo">Book a voice agent demo</a>
         </div>
         </div>
       </aside>
@@ -481,7 +481,7 @@ ${[
               <p class="mt-1.5 text-[16px] leading-snug text-muted" data-fit-text>Tap Yes or No on each question. Your fit builds here as you answer.</p>
               <div class="fit-dots mt-3" aria-hidden="true" data-fit-dots><i></i><i></i><i></i><i></i><i></i></div>
               <p class="mt-1.5 text-[15px] font-semibold text-muted tnum" data-fit-count>0 of 5 answered</p>
-              <a href="#book-demo-form" class="btn btn-primary mt-3" data-fit-cta data-track="fit_check_book_demo" hidden>Book a 30-Minute Demo</a>
+              <a href="#book-demo-form" class="btn btn-primary mt-3" data-fit-cta data-track="fit_check_book_demo" hidden>Book a 30-minute demo</a>
             </div>
             <button type="reset" class="inline-flex min-h-[44px] items-center gap-1.5 self-start text-[15px] font-semibold text-muted hover:text-ink" data-track="fit_check_reset"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-replay"/></svg>Start again</button>
           </div>
@@ -577,7 +577,7 @@ ${cmpRows.map(([k, omh, ...v]) => `        <div class="rounded-[14px] border bor
           <li><a href="tel:+442034893934" class="text-link tnum" data-track="faq_phone_click"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>020 3489 3934</a></li>
           <li><a href="mailto:support@onlinemarketinghelp.co.uk" class="text-link [overflow-wrap:anywhere] max-sm:text-[15px]" data-track="faq_email_click"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>support@onlinemarketinghelp.co.uk</a></li>
         </ul>
-        <a href="#book-demo-form" class="btn btn-primary mt-5 w-full" data-track="faq_book_demo">Book a Voice Agent Demo</a>
+        <a href="#book-demo-form" class="btn btn-primary mt-5 w-full" data-track="faq_book_demo">Book a voice agent demo</a>
       </div>
     </div>
 
@@ -613,7 +613,7 @@ ${voiceFaqs.map(faqItem).join("\n")}
 
 <div data-component="MobileStickyBar" data-sticky-bar class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper px-4 pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_30px_-18px_rgb(0_0_0/0.35)] md:hidden" inert>
   <div class="flex items-center gap-3">
-    <a href="#book-demo-form" class="btn btn-primary flex-1 whitespace-nowrap !px-3" data-track="sticky_book_demo">Book a Demo</a>
+    <a href="#book-demo-form" class="btn btn-primary flex-1 whitespace-nowrap !px-3" data-track="sticky_book_demo">Book a demo</a>
     <a href="tel:+442034893934" class="btn btn-secondary shrink-0 whitespace-nowrap !px-3 tnum" data-track="sticky_phone_click" aria-label="Call 020 3489 3934"><span class="max-[374px]:hidden">Call&nbsp;</span>020 3489 3934</a>
   </div>
 </div>

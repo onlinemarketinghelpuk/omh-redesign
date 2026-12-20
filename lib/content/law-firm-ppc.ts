@@ -68,10 +68,11 @@ export const lawFirmPpc = {
     // decorative (empty alt) and are not presented as named reviewers.
     reviews: "47+ Reviews across",
     avatars: ["/images/law-firm-ppc/avatar-1.webp", "/images/law-firm-ppc/avatar-2.webp", "/images/law-firm-ppc/avatar-3.webp"],
+    // show: drawn width in px. Trustpilot's star takes up room, so it is drawn wider to bring its lettering level.
     logos: [
-      { name: "Google", src: "/images/law-firm-ppc/logo-google.webp", width: 317, height: 96 },
-      { name: "Trustpilot", src: "/images/law-firm-ppc/logo-trustpilot.webp", width: 391, height: 96 },
-      { name: "Clutch", src: "/images/law-firm-ppc/logo-clutch.webp", width: 339, height: 96, href: "https://clutch.co/profile/online-marketing-help" },
+      { name: "Google", src: "/images/law-firm-ppc/logo-google.webp", width: 317, height: 96, show: 62 },
+      { name: "Trustpilot", src: "/images/law-firm-ppc/logo-trustpilot.webp", width: 391, height: 96, show: 80 },
+      { name: "Clutch", src: "/images/law-firm-ppc/logo-clutch.webp", width: 339, height: 96, show: 62, href: "https://clutch.co/profile/online-marketing-help" },
     ],
   },
 
@@ -317,6 +318,27 @@ export const lawFirmPpc = {
       "Dedicated UK strategist",
     ],
     cta: "Request your tailored quote",
+  },
+
+  // First version from facts already on the site (About page, hero, pricing); the client will send the final copy.
+  lead: {
+    label: "About us",
+    title: "About us and our team",
+    accent: "our team",
+    role: "Melissa, CEO of Online Marketing Help",
+    photo: "/images/about/melissa-2026.jpg",
+    alt: "Melissa, CEO of Online Marketing Help",
+    tag: "A “real talk” approach",
+    body: [
+      "Online Marketing Help is a UK digital marketing agency based in Essex, led by our CEO, Melissa. We set out to be the agency that was hard to find: open about the work, and plain about what is working and what isn't.",
+      "Our in-house team covers Google Ads, landing pages and tracking, so your firm deals with one agency instead of separate suppliers. You approve every ad before it runs, and your Google Ads account stays in your firm's name.",
+    ],
+    facts: [
+      ["2019", "Agency founded"],
+      ["36", "In-house specialists"],
+      ["100%", "Account ownership"],
+    ],
+    ctas: { about: "About us", team: "Meet our team" },
   },
 
   faqTitle: "Questions managing partners ask us",

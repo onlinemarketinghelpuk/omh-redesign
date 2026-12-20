@@ -101,12 +101,25 @@ export const about = {
       "Our team of digital marketing experts and web developers are passionate about helping businesses reach their goals. We understand the challenges that come with digital marketing and web development, and we are here to provide solutions for those challenges. Our team consists of highly trained professionals who have years of experience in their respective fields.",
       "We specialise in SEO, Social Media Marketing, PPC campaigns, website design and development, creating content for blogs or websites and much more. Our team can create a custom plan to meet the needs of your business or organisation. We are dedicated to providing our clients with quality work that will drive results. Our services also help companies reduce costs while increasing efficiency and ROI. With our expertise in digital marketing techniques we help clients stay ahead of the competition by offering creative solutions tailored to their specific needs.",
     ],
-    // One roster, UK and overseas together (client, Dec 2026): the existing team first, then the new photos.
+    // One roster, UK and overseas together (client, Dec 2026): Melissa first, then the
+    // colour photos, then the black-and-white ones (client, 21 Dec 2026).
     // Global names and roles come from the client's photo file names; "Maz" and "Shohan" were the old
     // cards for Mazharul Islam and Shohanur Rahman and were removed in their favour.
     members: [
-      // Existing team, in the original About page order
       { name: "Melissa", role: "CEO", photo: "/images/about/melissa-2026.jpg" },
+      // New colour photos (Dec 2026): Mazharul, Fahad, then development (Alamgir, Shohanur, Monzur), then the rest
+      { name: "Mazharul Islam", role: "Manager", photo: "/images/about/global/mazharul-islam.webp" },
+      { name: "Fahad Ahmed", role: "Amazon Store Manager", photo: "/images/about/global/fahad-ahmed.webp" },
+      { name: "Alamgir Hossen", role: "Web Application Developer", photo: "/images/about/global/alamgir-hossen.webp" },
+      { name: "Shohanur Rahman", role: "Web Application Developer", photo: "/images/about/global/shohanur-rahman.webp" },
+      { name: "Monzur Alam", role: "Web Application Developer", photo: "/images/about/global/monzur-alam.webp" },
+      { name: "Jakir Hossain", role: "Senior SEO Specialist", photo: "/images/about/global/jakir.webp" },
+      { name: "Minhajul Abedin", role: "SEO Expert", photo: "/images/about/global/minhajul-abedin.webp" },
+      { name: "MD Riaduzzaman", role: "SEO Expert", photo: "/images/about/global/riad.webp" },
+      { name: "Rafiul Islam", role: "Automation Expert", photo: "/images/about/global/rafiul-islam.webp" },
+      { name: "Shariful Alam", role: "Google Ads & Conversion Tracking Specialist", photo: "/images/about/global/shariful-alam.webp" },
+      { name: "Al Nahian", role: "Video Editor", photo: "/images/about/global/al-nahian.webp" },
+      // Black-and-white photos last, in the original About page order
       { name: "Yvonne", role: "Finance Director", photo: "/images/about/Yvonne.jpg" },
       { name: "Aaron", role: "Head of Creative", photo: "/images/about/Aaron.jpg" },
       { name: "Molly", role: "Head of Social", photo: "/images/about/Molly.jpg" },
@@ -119,18 +132,6 @@ export const about = {
       { name: "Leah", role: "Finance", photo: "/images/about/Leah.jpg" },
       { name: "Lissa", role: "Administration", photo: "/images/about/Lissa.jpg" },
       { name: "Fendi", role: "Head of Fun", photo: "/images/about/Fendi.jpg" },
-      // New team photos (Dec 2026): Mazharul, Fahad, then development (Alamgir, Shohanur, Monzur), then the rest
-      { name: "Mazharul Islam", role: "Manager", photo: "/images/about/global/mazharul-islam.webp" },
-      { name: "Fahad Ahmed", role: "Amazon Store Manager", photo: "/images/about/global/fahad-ahmed.webp" },
-      { name: "Alamgir Hossen", role: "Web Application Developer", photo: "/images/about/global/alamgir-hossen.webp" },
-      { name: "Shohanur Rahman", role: "Web Application Developer", photo: "/images/about/global/shohanur-rahman.webp" },
-      { name: "Monzur Alam", role: "Web Application Developer", photo: "/images/about/global/monzur-alam.webp" },
-      { name: "Jakir Hossain", role: "Senior SEO Specialist", photo: "/images/about/global/jakir.webp" },
-      { name: "Minhajul Abedin", role: "SEO Expert", photo: "/images/about/global/minhajul-abedin.webp" },
-      { name: "MD Riaduzzaman", role: "SEO Expert", photo: "/images/about/global/riad.webp" },
-      { name: "Rafiul Islam", role: "Automation Expert", photo: "/images/about/global/rafiul-islam.webp" },
-      { name: "Shariful Alam", role: "Google Ads & Conversion Tracking Specialist", photo: "/images/about/global/shariful-alam.webp" },
-      { name: "Al Nahian", role: "Video Editor", photo: "/images/about/global/al-nahian.webp" },
     ] satisfies TeamMember[],
   },
 } as const;

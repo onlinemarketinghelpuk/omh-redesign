@@ -40,7 +40,7 @@ const pages = {
     heroAlt: "A laptop showing a social media page management dashboard with rising engagement beside a smartphone displaying a business page on a social feed with posts and reviews.",
     proofHeading: "Facebook marketing backed by verified client trust",
     related: facebookLanding.solutions.links,
-    cta: { body: facebookLanding.consultation.body, secondary: { label: "Send a Campaign Brief", href: "/contact-us" } },
+    cta: { body: facebookLanding.consultation.body, secondary: { label: "Send a campaign brief", href: "/contact-us" } },
   },
   instagram: {
     content: instagramLanding,
@@ -49,7 +49,7 @@ const pages = {
     heroAlt: "A smartphone showing a business profile with a grid of lifestyle images beside a laptop displaying a content performance dashboard with reach and engagement.",
     proofHeading: "Instagram marketing backed by verified client trust",
     related: instagramLanding.solutions.links,
-    cta: { body: instagramLanding.standfirst, secondary: { label: "Request an Instagram Ads Quote", href: "/contact-us" } },
+    cta: { body: instagramLanding.standfirst, secondary: { label: "Request an Instagram Ads quote", href: "/contact-us" } },
   },
 } as const;
 

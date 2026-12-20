@@ -86,7 +86,7 @@ export function LawPpcEnquiryForm() {
       </div>
 
       <Honeypot />
-      <button type="submit" disabled={sending} className="button-motion btn-primary btn-pulse mt-5 w-full disabled:cursor-wait disabled:opacity-70">
+      <button type="submit" disabled={sending} className="button-motion btn-primary mt-5 w-full disabled:cursor-wait disabled:opacity-70">
         {sending ? "Sending…" : c.form.submit}
       </button>
       {error && <p role="alert" className="mt-4 text-body font-medium text-error">{error}</p>}
@@ -302,7 +302,7 @@ export function LawPpcPracticeExplorer() {
                 <p className="mt-1.5 text-body leading-relaxed">{a.angle}</p>
               </div>
               <div>
-                <TextLink href="#enquire" data-event="law_ppc_practice_click">Get a {a.name} PPC plan</TextLink>
+                <TextLink href="#enquire" data-event="law_ppc_practice_click">Get {/^[AEIOU]/.test(a.name) ? "an" : "a"} {a.name} PPC plan</TextLink>
               </div>
             </div>
           </Split>

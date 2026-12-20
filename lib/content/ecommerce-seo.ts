@@ -35,8 +35,8 @@ export const ecommerceSeo = {
     title: "Ecommerce SEO services UK that grow online sales",
     titleAccent: "grow online sales",
     body: "Our ecommerce SEO services help online stores get found for the searches that lead to orders. As a UK ecommerce SEO agency, we work through your categories, product pages, site speed, structured data and content, then report on organic revenue, rankings and AI search visibility.",
-    primary: { label: "Get My Ecommerce SEO Audit", href: "/book-a-consultation" },
-    secondary: { label: "See Ecommerce SEO Packages", href: "#packages" },
+    primary: { label: "Get my ecommerce SEO audit", href: "/book-a-consultation" },
+    secondary: { label: "See ecommerce SEO packages", href: "#packages" },
     stats: [ // shown only while CASE_STUDIES_LIVE (EcommerceSeoHero)
       ["Organic traffic", "+73%"],
       ["Purchase conversions", "+35%"],
@@ -51,7 +51,7 @@ export const ecommerceSeo = {
     title: "Is your online store stuck?",
     titleAccent: "stuck?",
     body: "Most ecommerce businesses we work with come to us with the same frustrations. If any of these sound like your store, we can help.",
-    cta: "Get a Free Store Audit",
+    cta: "Get a free store audit",
     items: [
       ["Category pages do not rank", "Thin collection pages with only a product grid give Google little reason to rank them for commercial searches."],
       ["Filters create duplicate URLs", "Colour, size and sort parameters can produce thousands of near-identical pages that waste crawl budget."],
@@ -84,8 +84,8 @@ export const ecommerceSeo = {
         "Track your AI visibility alongside traditional rankings",
       ],
     },
-    primary: "Book a Free Store Consultation",
-    secondary: "See Packages",
+    primary: "Book a free store consultation",
+    secondary: "See packages",
   },
 
   platforms: {
@@ -93,7 +93,7 @@ export const ecommerceSeo = {
     title: "SEO for Shopify, WooCommerce and Magento stores",
     titleAccent: "Shopify, WooCommerce and Magento",
     body: "Each platform handles URLs, collections and plugins differently, so our SEO services for ecommerce start with how your platform works.",
-    cta: "Tell Us Your Platform",
+    cta: "Tell us your platform",
     items: [
       ["S", "Shopify SEO", "Collection structure, duplicate /products/ paths, app bloat, theme speed and Shopify's fixed URL rules."],
       ["W", "WooCommerce SEO", "Category and tag archives, plugin conflicts, hosting speed and schema output, drawing on our [WordPress development](/wordpress-development) experience."],
@@ -106,7 +106,7 @@ export const ecommerceSeo = {
     title: "From launch to £100K: what the journey looks like",
     titleAccent: "what the journey looks like",
     body: "Here's how we typically take a UK ecommerce store from struggling to thriving, step by step.",
-    cta: "See If We're a Fit",
+    cta: "See if we're a fit",
     // The mockup's growth chart. Its figures are not tied to a named client, so the page labels them as an example.
     chart: {
       label: "Client Results",

@@ -61,7 +61,7 @@ export const tradesLandingMarkup = String.raw`
     <h1 class="h1-c mx-auto mt-6" id="hero-title">AI Voice Agent for Trades<span class="sr-only">:</span> <br class="max-md:hidden"><span class="hl">Every Job Call Answered</span></h1>
     <p class="lead mx-auto mt-6">Our AI voice agent answers every call on the first ring while you're up a ladder, under a floor or driving to the next job. It takes quote requests, books site visits, sends urgent jobs to whoever is on call and texts you a summary. It never gives technical advice. We build it around your trade and manage it every month.</p>
     <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" id="hero-form">
-      <a href="#book-demo-form" class="btn btn-primary w-full sm:w-auto" data-track="hero_book_demo">Book a 30-Minute Demo</a>
+      <a href="#book-demo-form" class="btn btn-primary w-full sm:w-auto" data-track="hero_book_demo">Book a 30-minute demo</a>
       <a href="#what-is" class="btn btn-secondary w-full sm:w-auto" data-track="hero_hear_call">Hear how a call goes</a>
     </div>
     <p class="t-small mt-4 text-muted">Live in as little as 3 working days · Keep your number · Billed monthly, 30 days' notice</p>
@@ -235,7 +235,7 @@ export const tradesLandingMarkup = String.raw`
     </div>
     </div>
     <div class="mt-10 flex flex-col items-center gap-3 text-center">
-      <a href="#book-demo-form" class="btn btn-primary">Book a 30-Minute Demo</a>
+      <a href="#book-demo-form" class="btn btn-primary">Book a 30-minute demo</a>
       <p class="t-small text-muted">Somewhere else? We set up trades businesses in towns and cities across the UK. <a href="#book-demo-form" class="link link-tap text-[15px]">Ask us about your area</a></p>
     </div>
   </div>

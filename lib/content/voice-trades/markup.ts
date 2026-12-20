@@ -42,7 +42,7 @@ const tick = (text: string) => `<li class="flex gap-2.5">${icon("check", "mt-[3p
 const cross = (text: string) => `<li class="flex gap-2.5">${icon("x", "mt-[3px]")}<span>${text}</span></li>`;
 const tag = (text: string) => `<span class="tag">${text}</span>`;
 const primaryCta = (track: string, cls = "") =>
-  `<a href="#book-demo-form" class="btn btn-primary${cls && " " + cls}" data-track="${track}">Book a 30-Minute Demo</a>`;
+  `<a href="#book-demo-form" class="btn btn-primary${cls && " " + cls}" data-track="${track}">Book a 30-minute demo</a>`;
 
 /* ------------------------------------------------------- Trades we cover */
 // The brief's "Trades we cover" section: one card per trade, each with the keyword H3 and the first sentence as
@@ -155,7 +155,7 @@ ${p.excluded.map(cross).join("\n")}
           </ul>
         </details>
         <div class="mt-auto"></div>
-        <a href="#book-demo-form" class="btn ${p.popular ? "btn-primary" : "btn-secondary"} mt-6 w-full" data-plan="${p.name}" data-track="pricing_book_demo" data-track-name="${p.name}" aria-label="Book a 30-minute demo for the ${p.name} plan">Book a 30-Minute Demo</a>
+        <a href="#book-demo-form" class="btn ${p.popular ? "btn-primary" : "btn-secondary"} mt-6 w-full" data-plan="${p.name}" data-track="pricing_book_demo" data-track-name="${p.name}" aria-label="Book a 30-minute demo for the ${p.name} plan">Book a 30-minute demo</a>
       </article>`;
 };
 

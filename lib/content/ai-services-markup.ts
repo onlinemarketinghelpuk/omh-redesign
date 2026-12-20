@@ -91,7 +91,7 @@ export const aiServices: readonly AiService[] = [
     ],
     suits: ["Clinics and dental practices", "Trades and home services", "Estate agents and law firms"],
     cta: "Book a voice agent demo",
-    page: { href: "/ai-voice-agents", label: "Explore AI Voice Agents" },
+    page: { href: "/ai-voice-agents", label: "Explore AI voice agents" },
   },
   {
     id: "ai-agents",
@@ -546,7 +546,7 @@ export const aiServicesMarkup = String.raw`
       <h1>Put AI to work on the jobs that <span class="hl">slow your team down</span></h1>
       <p class="mt-6 text-body leading-[1.55] text-muted">OMH plans, builds and manages practical AI for UK businesses: chatbots and voice agents that answer your customers, integrations that move data between your systems, and software built around the way you work. You deal with one UK team from the first idea to the monthly review.</p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        <a href="#book-demo" class="btn btn-primary" data-track="hero_book_consultation">Book an AI Consultation</a>
+        <a href="#book-demo" class="btn btn-primary" data-track="hero_book_consultation">Book an AI consultation</a>
         <a href="#services" class="btn btn-secondary" data-track="hero_see_services">See the seven services${icon("i-chevron-down")}</a>
       </div>
       <p class="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[16.5px] text-muted">
@@ -703,7 +703,7 @@ ${whyTable}
           <li><a href="tel:+442034893934" class="text-link tnum" data-track="faq_phone_click">${icon("i-phone")}020 3489 3934</a></li>
           <li><a href="mailto:support@onlinemarketinghelp.co.uk" class="text-link [overflow-wrap:anywhere] max-sm:text-[15px]" data-track="faq_email_click">${icon("i-mail")}support@onlinemarketinghelp.co.uk</a></li>
         </ul>
-        <a href="#book-demo" class="btn btn-primary mt-5 w-full" data-track="faq_book_consultation">Book an AI Consultation</a>
+        <a href="#book-demo" class="btn btn-primary mt-5 w-full" data-track="faq_book_consultation">Book an AI consultation</a>
       </div>
     </div>
 
@@ -801,9 +801,9 @@ ${whyTable}
             <span>I'm happy for OMH to contact me about this enquiry. See our <a href="/privacy" class="font-semibold text-ink underline decoration-gold decoration-2 underline-offset-2">privacy policy</a>.</span>
           </label>
           <p id="demo-consent-err" class="mt-1 text-[14px] font-semibold text-miss" data-demo-error hidden></p>
-          <button type="submit" class="btn btn-primary mt-6 w-full" data-track="final_book_consultation">Book an AI Consultation${icon("i-arrow-right")}</button>
+          <button type="submit" class="btn btn-primary mt-6 w-full" data-track="final_book_consultation">Book an AI consultation${icon("i-arrow-right")}</button>
           <p class="mt-3 text-center text-[14px] font-semibold text-miss" role="alert" data-demo-send-error hidden></p>
-          <p class="mt-4 text-center text-[15px] text-muted">Prefer to write it all down? <a href="/contact-us?type=brief&amp;service=ai-services" class="font-semibold text-ink underline decoration-gold decoration-2 underline-offset-4" data-track="final_send_brief">Send a Project Brief</a></p>
+          <p class="mt-4 text-center text-[15px] text-muted">Prefer to write it all down? <a href="/contact-us?type=brief&amp;service=ai-services" class="font-semibold text-ink underline decoration-gold decoration-2 underline-offset-4" data-track="final_send_brief">Send a project brief</a></p>
         </form>
         <div class="py-6 text-center" data-demo-success hidden tabindex="-1">
           <span class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-ok text-surface" aria-hidden="true">${icon("i-check", "!h-8 !w-8")}</span>
@@ -819,7 +819,7 @@ ${whyTable}
 
 <div data-component="MobileStickyBar" data-sticky-bar class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper px-4 pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_30px_-18px_rgb(0_0_0/0.35)] md:hidden" inert>
   <div class="flex items-center gap-3">
-    <a href="#book-demo" class="btn btn-primary flex-1" data-track="sticky_book_consultation">Book a Consultation</a>
+    <a href="#book-demo" class="btn btn-primary flex-1" data-track="sticky_book_consultation">Book a consultation</a>
     <a href="tel:+442034893934" class="btn btn-secondary !px-0 w-[52px]" aria-label="Call OMH on 020 3489 3934" data-track="sticky_phone_click">${icon("i-phone")}</a>
   </div>
 </div>

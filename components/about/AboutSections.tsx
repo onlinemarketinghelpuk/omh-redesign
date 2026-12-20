@@ -43,7 +43,7 @@ export function AboutHero() {
               <p className="mt-8 text-lead leading-relaxed text-ink/75">{lead}</p>
               <div className="mt-10 flex flex-wrap gap-3.5 max-sm:flex-col max-sm:items-stretch">
                 <Button href="/contact-us" data-event="about_hero_cta_click">
-                  Talk to the Team
+                  Talk to the team
                 </Button>
                 <Button href="/case-studies" variant="secondary" data-event="about_hero_work_click">
                   See Our Work
@@ -286,7 +286,7 @@ export function AboutCharity() {
               </div>
               <div className="mt-9">
                 <Button href="/contact-us" variant="secondary" data-event="about_charity_cta_click">
-                  Tell Us About a Charity
+                  Tell us about a charity
                 </Button>
               </div>
             </div>
@@ -299,7 +299,7 @@ export function AboutCharity() {
 
 export function AboutTeam() {
   return (
-    <section className="bg-surface">
+    <section id="team" className="scroll-mt-20 bg-surface">
       <div className="container-omh section-md">
         <Reveal>
           <Split ratio="5/6" align="start">

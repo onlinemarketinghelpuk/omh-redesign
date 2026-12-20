@@ -3,8 +3,8 @@ export const wordpressDevelopment = {
     eyebrow: "WordPress Development for UK Businesses",
     title: "WordPress development services that drive growth",
     body: "Fast, secure and easy to manage: websites designed around the enquiries, sales and actions you want visitors to take. New builds, redesigns and technical improvements for UK businesses.",
-    primary: { label: "Book a WordPress Consultation", href: "/book-a-consultation" },
-    secondary: { label: "View Website Packages", href: "#packages" },
+    primary: { label: "Book a WordPress consultation", href: "/book-a-consultation" },
+    secondary: { label: "View website packages", href: "#packages" },
   },
   pains: [
     "The site looks outdated compared with the quality of the business.",

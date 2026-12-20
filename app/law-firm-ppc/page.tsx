@@ -4,6 +4,7 @@ import {
   LawPpcBlog,
   LawPpcHero,
   LawPpcJourney,
+  LawPpcLead,
   LawPpcPractice,
   LawPpcPricing,
   LawPpcProblem,
@@ -36,6 +37,7 @@ export default function LawFirmPpcPage() {
       <LawPpcPractice />
       <LawPpcPricing />
       <SiteTestimonials eventPrefix="law_ppc" labelStyle="dot" />
+      <LawPpcLead />
       <ServiceFaqSection title={c.faqTitle} titleAccent="managing partners" items={c.faqs} group="law-ppc-faq" labelStyle="dot" phoneEvent="law_ppc_faq_call" />
       <LawPpcBlog />
     </div>

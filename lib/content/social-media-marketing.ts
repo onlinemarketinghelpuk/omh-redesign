@@ -43,8 +43,8 @@ export const socialMediaMarketing = {
     title: "Want your social media marketing services handled by a UK agency?",
     titleAccent: "handled by a UK agency?",
     body: "Book a call at a convenient time, or speak to the team directly. We review what you are posting now and recommend a social media marketing services plan that fits your budget and goals.",
-    primaryLabel: "Discuss Social Media Marketing Services",
-    secondary: { label: "View Social Media Packages", href: "#packages", event: "social_final_packages_click" },
+    primaryLabel: "Discuss social media marketing services",
+    secondary: { label: "View social media packages", href: "#packages", event: "social_final_packages_click" },
     stepsHeading: "What happens next with your social media marketing services",
   },
   faqs: [

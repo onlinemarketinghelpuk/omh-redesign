@@ -91,7 +91,7 @@ export const websiteDesigns = {
   },
 
   consultation: {
-    eyebrow: "Free Consultation",
+    eyebrow: "Free consultation",
     heading: "Book a free consultation at a time that works for you.",
   },
 

@@ -61,7 +61,7 @@ export const carsLandingMarkup = String.raw`
     <h1 class="h1-c mx-auto mt-6" id="hero-title">AI Voice Agent for Car Dealerships &amp; Garages<span class="sr-only">:</span> <br class="max-md:hidden"><span class="hl">Every Sales and Service Call Answered</span></h1>
     <p class="lead mx-auto mt-6">Our AI voice agent works as an AI receptionist for car dealerships and garages. It answers every sales, service and parts call on the first ring, books test drives, MOTs and workshop slots and takes part-exchange details, even on a busy Saturday. It never gives finance advice or values a car. We build it around your business and manage it every month.</p>
     <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" id="hero-form">
-      <a href="#book-demo-form" class="btn btn-primary w-full sm:w-auto" data-track="hero_book_demo">Book a 30-Minute Demo</a>
+      <a href="#book-demo-form" class="btn btn-primary w-full sm:w-auto" data-track="hero_book_demo">Book a 30-minute demo</a>
       <a href="#hero-video" class="btn btn-secondary w-full sm:w-auto" data-track="hero_watch_demo">Watch the demo</a>
     </div>
     <p class="t-small mt-4 text-muted">Live in as little as 3 working days · Keep your number · Billed monthly, 30 days' notice</p>
@@ -235,7 +235,7 @@ export const carsLandingMarkup = String.raw`
     </div>
     </div>
     <div class="mt-10 flex flex-col items-center gap-3 text-center">
-      <a href="#book-demo-form" class="btn btn-primary">Book a 30-Minute Demo</a>
+      <a href="#book-demo-form" class="btn btn-primary">Book a 30-minute demo</a>
       <p class="t-small text-muted">Somewhere else? We set up dealerships and garages in towns and cities across the UK. <a href="#book-demo-form" class="link link-tap text-[15px]">Ask us about your area</a></p>
     </div>
   </div>

@@ -235,8 +235,8 @@ export function Header({ searchEntries }: { searchEntries: SearchEntry[] }) {
               {/* With the desktop nav, the full label only fits from ~1330px: at
                   1024 it pushed the header 65px past its container and the page
                   scrolled sideways. Below 1360 the short label keeps some slack. */}
-              <span className="lg:max-[1360px]:hidden">Book a Growth Consultation</span>
-              <span className="hidden lg:max-[1360px]:inline">Book a Call</span>
+              <span className="lg:max-[1360px]:hidden">Book a growth consultation</span>
+              <span className="hidden lg:max-[1360px]:inline">Book a call</span>
             </Button>
           </span>
 
@@ -309,7 +309,7 @@ export function Header({ searchEntries }: { searchEntries: SearchEntry[] }) {
             })}
             <div className="flex flex-col gap-3 py-5">
               <Button href="/book-a-consultation" onClick={() => setOpen(false)}>
-                Book a Growth Consultation
+                Book a growth consultation
               </Button>
               <ContactPhone onClick={() => setOpen(false)} className="text-center text-body text-muted" />
             </div>

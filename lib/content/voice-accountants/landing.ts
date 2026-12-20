@@ -60,7 +60,7 @@ export const accountantsLandingMarkup = String.raw`
     <h1 class="h1-c mx-auto mt-6" id="hero-title">AI Voice Agent for Accountants &amp; Financial Advisers<span class="sr-only">:</span> <br class="max-md:hidden"><span class="hl">Every Client Call Answered</span></h1>
     <p class="lead mx-auto mt-6">Our AI voice agent works as an AI receptionist for accountants, financial advisers and brokers. It answers every call on the first ring, books meetings, takes new enquiries and puts existing clients through to the right person, even in the January self-assessment rush. It never gives financial, tax or mortgage advice. We build it around your firm and manage it every month.</p>
     <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" id="hero-form">
-      <a href="#book-demo-form" class="btn btn-primary w-full sm:w-auto" data-track="hero_book_demo">Book a 30-Minute Demo</a>
+      <a href="#book-demo-form" class="btn btn-primary w-full sm:w-auto" data-track="hero_book_demo">Book a 30-minute demo</a>
       <a href="#hero-video" class="btn btn-secondary w-full sm:w-auto" data-track="hero_watch_demo">Watch the demo</a>
     </div>
     <p class="t-small mt-4 text-muted">Live in as little as 3 working days · Keep your number · Billed monthly, 30 days' notice</p>
@@ -234,7 +234,7 @@ export const accountantsLandingMarkup = String.raw`
     </div>
     </div>
     <div class="mt-10 flex flex-col items-center gap-3 text-center">
-      <a href="#book-demo-form" class="btn btn-primary">Book a 30-Minute Demo</a>
+      <a href="#book-demo-form" class="btn btn-primary">Book a 30-minute demo</a>
       <p class="t-small text-muted">Somewhere else? We set up firms in towns and cities across the UK. <a href="#book-demo-form" class="link link-tap text-[15px]">Ask us about your area</a></p>
     </div>
   </div>

@@ -117,8 +117,8 @@ export const primaryNav: NavItem[] = [
         ],
       },
     ],
-    // AI-specific demo strip; the header's "Book a Growth Consultation" stays the general CTA.
-    cta: { text: "Hear an AI voice agent handle a real call.", label: "Book a Free Demo", href: "/ai-voice-agents#book-demo-form" },
+    // AI-specific demo strip; the header's "Book a growth consultation" stays the general CTA.
+    cta: { text: "Hear an AI voice agent handle a real call.", label: "Book a free demo", href: "/ai-voice-agents#book-demo-form" },
   },
   { label: "Case Studies", href: "/case-studies" },
   { label: "Insights", href: "/insights" },
@@ -163,7 +163,7 @@ export const readyPages: NavLink[] = [
   { label: "Case Studies", href: "/case-studies", ready: true },
   { label: "Insights", href: "/insights", ready: true },
   { label: "Contact Us", href: "/contact-us", ready: true },
-  { label: "Book a Growth Consultation", href: "/book-a-consultation", ready: true },
+  { label: "Book a growth consultation", href: "/book-a-consultation", ready: true },
   { label: "Generate More Qualified Leads", href: "/solutions/generate-qualified-leads", ready: true },
   { label: "Increase Ecommerce Sales", href: "/solutions/increase-ecommerce-sales", ready: true },
   { label: "Improve Website Conversion", href: "/solutions/improve-website-conversion", ready: true },
@@ -198,7 +198,7 @@ export const readyPages: NavLink[] = [
 
 // href → friendly label, so the coming-soon page can title itself correctly.
 export const navLabels: Record<string, string> = (() => {
-  const out: Record<string, string> = { "/": "Home", "/book-a-consultation": "Book a Growth Consultation" };
+  const out: Record<string, string> = { "/": "Home", "/book-a-consultation": "Book a growth consultation" };
   for (const item of primaryNav) {
     if (item.href) out[item.href] = item.label;
     for (const col of item.columns ?? []) {

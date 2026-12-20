@@ -1834,7 +1834,21 @@ select:focus-visible {
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
 }
 
-/* The gentle bob the ticket badges had, out of step, and a lift on hover. */
+/* As the ticket badges moved (client, 21 Dec 2026): a slight tilt either way that straightens and lifts on hover, over a
+   gentle bob, out of step. The bob uses translate, so it never fights the tilt. */
+.law-badge {
+  transform: rotate(-1.5deg);
+}
+
+.law-badge + .law-badge {
+  transform: rotate(1.5deg);
+}
+
+.law-badge:hover,
+.law-badge + .law-badge:hover {
+  transform: rotate(0deg) translateY(-2px);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .law-badge {
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1843,10 +1857,6 @@ select:focus-visible {
 
   .law-badge + .law-badge {
     animation-delay: 2.6s;
-  }
-
-  .law-badge:hover {
-    transform: translateY(-3px) scale(1.02);
   }
 }
 
@@ -1858,23 +1868,6 @@ select:focus-visible {
     var(--color-soft) 58%,
     color-mix(in srgb, var(--accent) 34%, var(--color-soft))
   );
-}
-
-/* A ring that pulses out of a main button (law PPC form). */
-@media (prefers-reduced-motion: no-preference) {
-  .btn-pulse:not(:disabled) {
-    animation: btn-pulse 2.2s ease-out infinite;
-  }
-}
-
-@keyframes btn-pulse {
-  from {
-    box-shadow: 0 0 0 0 rgb(var(--accent-rgb) / 0.55);
-  }
-  70%,
-  to {
-    box-shadow: 0 0 0 14px rgb(var(--accent-rgb) / 0);
-  }
 }
 
 /* Law firm PPC hero over the client's photo (LawPpcHero, client 14 Dec 2026). Same layout as before; the look follows
@@ -1989,8 +1982,8 @@ select:focus-visible {
 /* Review platform logos (Google, Trustpilot, Clutch) on white pills, since their dark lettering needs a light ground. */
 .law-trust__logo {
   display: flex;
+  width: 6.125rem;
   height: 2rem;
-  padding: 0 0.75rem;
   align-items: center;
   justify-content: center;
   border-radius: 999px;

@@ -2,7 +2,7 @@ import { Fragment, type CSSProperties } from "react";
 import { Reveal } from "@/components/Reveal";
 import Image from "@/components/ui/SiteImage";
 import { ServiceBand as Band } from "@/components/services/ServiceBand";
-import { ServiceSectionIntro as Intro } from "@/components/services/ServicePrimitives";
+import { HighlightedText, ServiceSectionIntro as Intro } from "@/components/services/ServicePrimitives";
 import { Split } from "@/components/ui/Split";
 import { PageHero } from "@/components/ui/PageHero";
 import Link from "next/link";
@@ -166,7 +166,7 @@ function LawPpcTrustStrip() {
         <span className="text-bsm font-medium text-ink/90">{c.trust.reviews}</span>
         <span className="flex flex-wrap items-center gap-1.5">
           {c.trust.logos.map((l) => {
-            const img = <Image src={l.src} alt={l.name} width={l.width} height={l.height} className="h-auto w-[62px]" />;
+            const img = <Image src={l.src} alt={l.name} width={l.width} height={l.height} className="h-auto" style={{ width: l.show }} />;
             return "href" in l ? (
               <a key={l.name} className="law-trust__logo" href={l.href} target="_blank" rel="noopener" data-event="law_ppc_clutch_click" title="Online Marketing Help on Clutch">{img}</a>
             ) : (
@@ -315,6 +315,61 @@ export function LawPpcPractice() {
       <Reveal>
         <Intro title={c.practice.title} accent={c.practice.accent} body={c.practice.body} />
         <LawPpcPracticeExplorer />
+      </Reveal>
+    </Band>
+  );
+}
+
+/* About us and our team (client, 21 Dec 2026, after a reference layout): Melissa's photo on an offset accent block, a short
+   introduction, three facts, then buttons to /about-us and to its team section. Copy is a first version from facts
+   already on the site; the client will replace it. */
+const LEAD_FACT_ICONS = [CalendarCheck, UsersRound, ShieldCheck];
+
+export function LawPpcLead() {
+  const p = c.lead;
+  return (
+    <Band label={p.label} labelStyle="none" className="bg-soft">
+      <Reveal>
+        <div className="grid items-center gap-x-16 gap-y-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] max-lg:gap-x-10">
+          <div className="relative w-full max-w-[480px] pb-4 pr-4 max-md:mx-auto">
+            <span aria-hidden className="absolute inset-0 left-4 top-4 rounded-[20px] bg-amber" />
+            <div className="relative aspect-[7/8] overflow-hidden rounded-[20px] bg-warm">
+              <Image src={p.photo} alt={p.alt} fill sizes="(min-width: 768px) 480px, 100vw" className="object-cover" style={{ objectPosition: "50% 70%" }} />
+            </div>
+            <p className="absolute -left-2 bottom-11 rounded-[10px] bg-inverse px-4 py-2.5 font-sans text-base font-semibold text-oninverse shadow-[0_16px_32px_-16px_rgb(0_0_0/0.5)] max-sm:left-3">{p.tag}</p>
+          </div>
+          <div>
+            <p className="eyebrow text-amber-deep">{p.label}</p>
+            <h2 className="mt-3 font-sans text-h2 font-semibold"><HighlightedText text={p.title} highlight={p.accent} /></h2>
+            <p className="mt-3 inline-flex items-center gap-2.5 rounded-full bg-surface px-4 py-2 text-bsm font-semibold text-amber-deep">
+              <span aria-hidden className="size-2 rounded-full bg-amber" />
+              {p.role}
+            </p>
+            {p.body.map((t) => (
+              <p key={t} className="mt-5 text-body leading-relaxed text-ink/75">{t}</p>
+            ))}
+            <ul className="mt-7 grid gap-3 sm:grid-cols-3 md:max-lg:grid-cols-1">
+              {p.facts.map(([value, label], i) => {
+                const Icon = LEAD_FACT_ICONS[i % LEAD_FACT_ICONS.length];
+                return (
+                  <li key={label} className="flex items-center gap-3 rounded-[12px] border-b-[3px] border-amber bg-surface p-4">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-[10px] bg-amber text-white">
+                      <Icon className="size-5" strokeWidth={1.75} aria-hidden />
+                    </span>
+                    <span className="min-w-0 leading-tight">
+                      <strong className="block font-sans text-h4 font-semibold">{value}</strong>
+                      <span className="mt-0.5 block text-bsm text-muted">{label}</span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Button href="/about-us#team" data-event="law_ppc_about_team">{p.ctas.team}</Button>
+              <Button href="/about-us" variant="secondary" data-event="law_ppc_about_us">{p.ctas.about}</Button>
+            </div>
+          </div>
+        </div>
       </Reveal>
     </Band>
   );

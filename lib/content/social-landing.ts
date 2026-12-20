@@ -22,7 +22,7 @@ export const socialLanding = {
   subtitle: "Grow Brand Awareness, Engagement, Traffic and Sell",
   standfirst:
     "We have a team of experienced SMM & SMO experts that can support the growth of your social channels and also work towards generating brand awareness and traffic. SMO with a well organise strategy and clear goals can be a great way to keep advertising costs low and create a great ROI.",
-  ctas: { consultation: "Book a Free Consultation", pricing: "View Pricing" },
+  ctas: { consultation: "Book a free consultation", pricing: "View pricing" },
 
   jump: [
     { label: "Need Help?", href: "#need-help" },
@@ -188,7 +188,7 @@ export const socialLanding = {
   },
 
   consultation: {
-    label: "Free Consultation",
+    label: "Free consultation",
     title: "Let Us Help You Book A Call At A Time Convenient For You",
     accent: "Book A Call At A Time Convenient For You",
   },
@@ -203,7 +203,7 @@ export const instagramLanding = {
   subtitle: "Grow Your Brand on Instagram with Reels, Ads and Organic Strategy",
   standfirst:
     "We are an Instagram marketing agency that helps UK businesses turn Instagram into a genuine revenue channel. Our team builds Instagram ad campaigns, creates Reels and carousel content, manages your account day to day, and reports on what is actually working. Whether you need paid Instagram ads to drive leads or a consistent organic posting strategy to build your audience, we handle the lot.",
-  ctas: { consultation: "Get a Free Instagram Audit", pricing: "View Instagram Packages" },
+  ctas: { consultation: "Get a free Instagram audit", pricing: "View Instagram packages" },
 
   creative: {
     title: "Instagram Content Built for Every Format",
@@ -294,7 +294,7 @@ export const instagramLanding = {
       "Every piece of content is designed for Instagram and aligned with your brand. If you do not have brand guidelines in place, your account manager can walk you through setting those up as a separate project.",
       "All Instagram creative comes with one round of revisions. We optimise content for each placement (feed, Stories, Reels) rather than posting the same asset everywhere. Packages run on a minimum three-month basis so we have enough time to test, learn and scale what works.",
     ],
-    cta: "See Instagram Pricing",
+    cta: "See Instagram pricing",
   },
 
   caseStudies: {
@@ -343,7 +343,7 @@ export const facebookLanding = {
   titleAccent: "Growing UK Businesses",
   standfirst:
     "We are a Facebook marketing agency that helps UK businesses get more from their Facebook presence. Our team handles page management, content creation, Facebook Ads campaigns and community engagement so your Facebook channel drives real enquiries and revenue.",
-  ctas: { consultation: "Discuss Facebook Marketing", pricing: "View Facebook Packages" },
+  ctas: { consultation: "Discuss Facebook marketing", pricing: "View Facebook packages" },
 
   goals: {
     ...socialLanding.goals,

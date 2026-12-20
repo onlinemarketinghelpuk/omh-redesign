@@ -27,7 +27,7 @@ export function WarrantyHero() {
               </p>
               <div className="mt-9">
                 <Button href="/book-a-consultation" data-event="warranty_hero_cta_click">
-                  Request My Free Consultation
+                  Request my free consultation
                 </Button>
               </div>
             </div>

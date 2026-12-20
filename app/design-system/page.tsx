@@ -86,7 +86,7 @@ export default function DesignSystem() {
       </header>
 
       {/* Funnel pages have no nav entry by design — the quote forms live under
-          "Get a Quote", and the thank-you pages are post-submit destinations that
+          "Get a quote", and the thank-you pages are post-submit destinations that
           are noindex. This index exists so they can still be reviewed in one
           place. Derived from the content modules, so it can't drift. */}
       <Spec title="Funnel pages (no nav entry)">
@@ -97,7 +97,7 @@ export default function DesignSystem() {
               <span className="ml-2 font-normal text-muted">(every booking and contact button goes to one of these)</span>
             </p>
             <ul className="flex flex-col">
-              {[{ slug: "book-a-consultation", label: "Book a Growth Consultation" }, { slug: "contact-us", label: "Contact Us" }].map(
+              {[{ slug: "book-a-consultation", label: "Book a growth consultation" }, { slug: "contact-us", label: "Contact Us" }].map(
                 (page) => (
                   <li key={page.slug} className="border-b border-line">
                     <Link
@@ -309,7 +309,7 @@ export default function DesignSystem() {
           eyebrow={googleAdsPpc.hero.eyebrow}
           title={<>Google Ads agency&nbsp;UK: PPC management built around <span className="text-amber-deep">measurable action</span></>}
           body={googleAdsPpc.hero.body}
-          actions={<><Button href="/book-a-consultation">Discuss Your Google Ads</Button><Button href="#packages" variant="secondary">View PPC Packages</Button></>}
+          actions={<><Button href="/book-a-consultation">Discuss your Google Ads</Button><Button href="#packages" variant="secondary">View PPC packages</Button></>}
           stats={[["Published packages from", "£750"], ["Required ad spend from", "£500"], ["Published set-up time", "14 days"]]}
           media={<Fpo ratio="16/11" tag="Screen" title="Hero media" note="" source="/images/Services/Images on the pages/Account baseline Before.png" alt="Illustrative account view" />}
           proof={<p className="text-body text-ink/75">Review proof sits here (ReviewProof on live pages).</p>}

@@ -64,7 +64,7 @@ export function GrowthReviewForm() {
         disabled={sending}
         className="button-motion btn-primary mt-7 w-full disabled:cursor-wait disabled:opacity-70"
       >
-        {sending ? "Sending…" : "Book a Growth Consultation"}
+        {sending ? "Sending…" : "Book a growth consultation"}
       </button>
       {error && (
         <p role="alert" className="mt-4 text-body font-medium text-error">

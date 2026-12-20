@@ -125,8 +125,8 @@ export const bestSeoServices: SeoLanding = {
     "We deliver professional SEO services that bring the right visitors to your website and turn them into leads. As a UK SEO agency based in Essex, we work with service businesses and ecommerce brands to build organic traffic that keeps growing month after month. Every strategy is built around your business, your market, and the keywords your customers are already searching for.",
   // The primary hero button scrolls to the free-audit offer; the secondary goes to contact.
   ctas: {
-    checklist: "Get Your Free SEO Audit",
-    audit: "Book a Growth Consultation",
+    checklist: "Get your free SEO audit",
+    audit: "Book a growth consultation",
     phone: "or Call Your SEO Expert on +44 20 3489 3934",
   },
   offer: {
@@ -179,7 +179,7 @@ export const bestSeoServices: SeoLanding = {
     accent: "Free SEO Audit Today",
     offerTitle: "Get Your Free SEO audit",
     offerSave: "Save £100",
-    submit: "Claim Your Free SEO Audit",
+    submit: "Claim your free SEO audit",
     body: "Find out exactly where your website stands and what it would take to rank higher. Our free SEO audit covers technical health, on-page optimisation, content gaps, and backlink profile. You get a clear, prioritised action plan, whether you work with us or not.",
     // The brief's offer line ("Free SEO Audit (worth £200) + SEO Checklist (worth £100) =
     // £300 value, yours free") is typeset as the receipt beside this copy, from `checklist`.

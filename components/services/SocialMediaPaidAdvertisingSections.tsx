@@ -80,10 +80,10 @@ export function PaidSocialHero() {
       actions={
         <>
           <Button href="/book-a-consultation" data-event="paid_social_hero_cta_click">
-            Request a Paid Social Review
+            Request a paid social review
           </Button>
           <Button href="#packages" variant="secondary" data-event="paid_social_packages_click">
-            View Paid Social Packages
+            View paid social packages
           </Button>
         </>
       }

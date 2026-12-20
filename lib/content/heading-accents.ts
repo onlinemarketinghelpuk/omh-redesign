@@ -130,7 +130,7 @@ export const headingAccents: Record<string, string> = {
   "Now is time to act, not tomorrow": "not tomorrow",
   "Browse the archive": "the archive",
   "Send us a message": "a message",
-  "Book a Growth Consultation instead": "Growth Consultation",
+  "Book a growth consultation instead": "growth consultation",
   "Need help choosing a service?": "choosing a service",
   "Rather see it than read it?": "than read it",
   "Prefer to see the numbers before you ask?": "see the numbers",

@@ -90,8 +90,8 @@ export function SocialHero({
   title = content.hero.title,
   highlight = "Growing UK Businesses",
   body = content.hero.body,
-  primary = { label: "Discuss Social Media Marketing Services", event: "social_hero_cta_click" },
-  secondary = { label: "View Social Media Packages", event: "social_packages_click" },
+  primary = { label: "Discuss social media marketing services", event: "social_hero_cta_click" },
+  secondary = { label: "View social media packages", event: "social_packages_click" },
   stats = [["Social media marketing services packages from", "£450"], ...socialHeroStats.slice(1)],
   visual = <Pointer><div className="pointer-parallax"><MediaFrame kind="image" theme="seo" ratio="16/11" title="Social media management" note="" source="/images/Services/social-media-management-hero.png" alt="A laptop showing a social media scheduling dashboard with a weekly content calendar beside a tablet with a visual content planner and a smartphone displaying a business post." /></div></Pointer>,
   proofId = "social-media",
@@ -163,7 +163,7 @@ export function SocialGoals({
         <div className="mt-10 flex flex-wrap items-center justify-between gap-5 ">
           <p className="text-body leading-relaxed text-oninverse/62">{note}</p>
           <Button href="/book-a-consultation" variant="secondary">
-            Talk Through Your Goals
+            Talk through your goals
           </Button>
         </div>
       </Reveal>
@@ -222,7 +222,7 @@ export function SocialPricing({
               <span className="ml-1 text-body font-normal text-muted">published price</span>
             </p>
           )}
-          cta={(pkg) => `Discuss ${pkg.name} Package`}
+          cta={(pkg) => `Discuss ${pkg.name} package`}
           event={`${event}_package_select`}
         />
         <div className="mt-8 rounded-card border border-line bg-warm p-6 text-body leading-relaxed text-muted">
