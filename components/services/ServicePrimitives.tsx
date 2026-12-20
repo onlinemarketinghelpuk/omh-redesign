@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { X } from "lucide-react";
 import { isHiddenHref } from "@/lib/flags";
 import { HighlightedText, SectionHeader } from "@/components/ui/SectionHeader";
 
@@ -42,22 +43,6 @@ export function CheckIcon({ className = "" }: { className?: string }) {
   );
 }
 
-export function MinusIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      aria-hidden
-      className={className}
-    >
-      <path d="M6 12h12" />
-    </svg>
-  );
-}
-
 // Shared package-table cell: strings are shown verbatim, booleans use an
 // accessible included/not-included status that can be recoloured per service.
 export function FeatureValue({
@@ -86,7 +71,7 @@ export function FeatureValue({
 
   return (
     <span className={`inline-flex items-center ${excludedClassName}`}>
-      <MinusIcon className="size-4" />
+      <X aria-hidden className="size-4" />
       <span className="sr-only">Not included</span>
     </span>
   );

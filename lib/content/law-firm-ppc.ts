@@ -134,7 +134,7 @@ export const lawFirmPpc = {
       {
         title: "Practice-area landing pages",
         // Three legal designs from the web design portfolio, in place of the old v2 carousel of the same designs.
-        media: { src: "/images/law-firm-ppc/legal-landing-pages.webp", alt: "Three law firm landing page designs from our web design portfolio", width: 1536, height: 1024 },
+        media: { src: "/images/law-firm-ppc/legal-designs-row.webp", alt: "Three law firm landing page designs from our web design portfolio", width: 1536, height: 1024, bare: true },
         short: "Focused pages built to convert clicks into enquiries.",
         body: "We design fast, distraction-free landing pages tailored to one legal department—matching the visitor’s exact search with clear trust signals and frictionless enquiry forms.",
         points: [

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import Image from "@/components/ui/SiteImage";
 import { ChevronLeft, ChevronRight, Phone, Search } from "lucide-react";
 import { Split } from "@/components/ui/Split";
@@ -108,32 +108,96 @@ export function LawPpcEnquiryForm() {
 }
 
 /* Services slider (client, 20 Dec 2026): a row of cards that scrolls sideways with snap points, so swipe, trackpad and
-   arrow keys work natively; the two arrows move it by one card. Two large cards from 1024px; below that one, with
-   the next one peeking in. Every card stays in the HTML. */
+   arrow keys work natively; a mouse can drag it, and the two arrows move it by one card. Three cards from 1024px, two
+   from 640px, one on phones with the next one peeking in. It moves on by itself every 4s and goes back to the start
+   after the last card; it waits while the mouse is over it, a keyboard user is inside it, it is being dragged or it is
+   off screen, and never runs for reduced motion. Every card stays in the HTML. */
+const SLIDE_MS = 4000;
+
 export function LawPpcServicesSlider({ label, children }: { label: string; children: ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLUListElement>(null);
+  const drag = useRef<{ x: number; left: number } | null>(null);
+  const lastUsed = useRef(0); // when the visitor last moved it, so it never jumps on straight after
   const [edge, setEdge] = useState({ start: true, end: false });
   const sync = () => {
     const el = track.current;
     if (!el) return;
     setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
   };
+  const stepOf = (el: HTMLElement) => {
+    const [a, b] = Array.from(el.children) as HTMLElement[];
+    return a && b ? b.offsetLeft - a.offsetLeft : el.clientWidth;
+  };
+  const glide = (el: HTMLElement, left: number) =>
+    el.scrollTo({ left, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   const move = (dir: 1 | -1) => {
     const el = track.current;
-    const [a, b] = el ? Array.from(el.children) as HTMLElement[] : [];
-    if (!el || !a || !b) return;
-    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollBy({ left: dir * (b.offsetLeft - a.offsetLeft), behavior: smooth ? "smooth" : "auto" });
+    if (!el) return;
+    lastUsed.current = performance.now();
+    glide(el, (Math.round(el.scrollLeft / stepOf(el)) + dir) * stepOf(el));
   };
+
+  useEffect(() => {
+    const box = root.current;
+    const el = track.current;
+    if (!box || !el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let visible = false;
+    const io = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.3 });
+    io.observe(el);
+    const timer = setInterval(() => {
+      if (!visible || document.hidden || drag.current || box.matches(":hover") || box.querySelector(":focus-visible")) return;
+      if (performance.now() - lastUsed.current < SLIDE_MS) return;
+      const atEnd = el.scrollLeft + el.clientWidth > el.scrollWidth - 8;
+      glide(el, atEnd ? 0 : (Math.round(el.scrollLeft / stepOf(el)) + 1) * stepOf(el));
+    }, SLIDE_MS);
+    return () => {
+      io.disconnect();
+      clearInterval(timer);
+    };
+  }, []);
+
+  // Mouse drag only: touch and pen already scroll the row natively. Snapping is off while dragging, then the row glides
+  // to the card the drag was heading for and snapping comes back.
+  const onPointerDown = (e: PointerEvent<HTMLUListElement>) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    const el = e.currentTarget;
+    el.setPointerCapture(e.pointerId);
+    el.style.scrollSnapType = "none";
+    drag.current = { x: e.clientX, left: el.scrollLeft };
+  };
+  const onPointerMove = (e: PointerEvent<HTMLUListElement>) => {
+    if (drag.current) e.currentTarget.scrollLeft = drag.current.left - (e.clientX - drag.current.x);
+  };
+  const onPointerEnd = (e: PointerEvent<HTMLUListElement>) => {
+    const from = drag.current;
+    if (!from) return;
+    const el = e.currentTarget;
+    drag.current = null;
+    lastUsed.current = performance.now();
+    const at = el.scrollLeft / stepOf(el);
+    const moved = el.scrollLeft - from.left;
+    const target = Math.min((moved > 40 ? Math.ceil(at) : moved < -40 ? Math.floor(at) : Math.round(at)) * stepOf(el), el.scrollWidth - el.clientWidth);
+    const restore = () => { if (!drag.current) el.style.scrollSnapType = ""; };
+    if (Math.abs(target - el.scrollLeft) < 1) return restore();
+    el.addEventListener("scrollend", restore, { once: true });
+    setTimeout(restore, 1200); // browsers without scrollend
+    glide(el, target);
+  };
+
   const arrow =
     "flex size-11 cursor-pointer items-center justify-center rounded-full border border-oninverse/25 text-oninverse transition-colors hover:border-oninverse/55 hover:bg-oninverse/10 aria-disabled:cursor-default aria-disabled:opacity-35";
   return (
-    <div role="region" aria-roledescription="carousel" aria-label={label} className="mt-12">
+    <div ref={root} role="region" aria-roledescription="carousel" aria-label={label} className="mt-12">
       <ul
         ref={track}
         tabIndex={0}
         onScroll={sync}
-        className="relative flex snap-x snap-mandatory gap-5 overflow-x-auto rounded-card [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber [&::-webkit-scrollbar]:hidden [&>li]:w-[88%] [&>li]:shrink-0 [&>li]:snap-start sm:[&>li]:w-[72%] lg:[&>li]:w-[calc((100%-1.25rem)/2)]"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
+        className="relative flex cursor-grab select-none active:cursor-grabbing snap-x snap-mandatory gap-5 overflow-x-auto rounded-card [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber [&::-webkit-scrollbar]:hidden [&>li]:w-[88%] [&>li]:shrink-0 [&>li]:snap-start sm:[&>li]:w-[calc((100%-1.25rem)/2)] lg:[&>li]:w-[calc((100%-2.5rem)/3)]"
       >
         {children}
       </ul>
@@ -229,7 +293,7 @@ export function LawPpcPracticeExplorer() {
                 <p className="eyebrow text-muted">Top negative keywords we block on day 1</p>
                 <ul className="mt-2.5 flex flex-wrap gap-2">
                   {a.negatives.map((n) => (
-                    <li key={n} className="rounded-[8px] border border-line bg-warm px-3 py-1 text-bsm font-medium">− {n}</li>
+                    <li key={n} className="rounded-[8px] border border-line bg-warm px-3 py-1 text-bsm font-medium">{n}</li>
                   ))}
                 </ul>
               </div>
@@ -489,8 +553,7 @@ export function LawPpcStatement() {
             className={`absolute ${chips[i % chips.length]} whitespace-nowrap rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink/80 shadow-[0_10px_24px_-16px_rgb(0_0_0/0.35)] motion-safe:animate-[cs-drift_5s_ease-in-out_infinite]`}
             style={{ animationDelay: `${i * -1.2}s` }}
           >
-            <span className="text-amber-deep">−</span>{" "}
-            <span>{b}</span>
+            {b}
           </li>
         ))}
       </ul>

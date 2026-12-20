@@ -1,9 +1,9 @@
+import { X } from "lucide-react";
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/Reveal";
 import { ServiceBand, type ServiceBandTone } from "@/components/services/ServiceBand";
 import {
   CheckIcon,
-  MinusIcon,
   ServiceSectionIntro,
 } from "@/components/services/ServicePrimitives";
 
@@ -62,13 +62,13 @@ export function ServiceFitSection({
 
           <div className="border-l border-line p-9 max-md:border-l-0 max-md:border-t max-sm:p-6">
             <h3 className="flex items-center gap-2.5 font-sans text-h3 font-semibold text-muted">
-              <MinusIcon className="size-5" />
+              <X aria-hidden className="size-5" />
               {notFitTitle}
             </h3>
             <ul className="mt-6">
               {notFit.map((item) => (
                 <li key={item} className="flex gap-3.5 border-b border-line py-3.5 text-body leading-snug text-muted last:border-b-0">
-                  <MinusIcon className="mt-1 size-4 shrink-0" />
+                  <X aria-hidden className="mt-1 size-4 shrink-0" />
                   {item}
                 </li>
               ))}

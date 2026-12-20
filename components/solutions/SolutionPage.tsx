@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Check, Minus, ArrowUpRight, MoveRight } from "lucide-react";
+import { Check, CircleAlert, ArrowUpRight, MoveRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { MediaFrame } from "@/components/ServiceMedia";
 import { Accordion } from "@/components/ui/Accordion";
@@ -344,7 +344,7 @@ function FitSection({ content }: { content: SolutionPageContent }) {
               <div className="border-l border-line bg-warm/70 p-7 max-md:border-l-0 max-md:border-t">
                 <h3 className="font-sans text-h4 font-semibold">Worth resolving first</h3>
                 <ul className="mt-6 space-y-4">
-                  {content.fit.notYet.map((item) => <li key={item} className="flex gap-3 text-body leading-relaxed text-ink/68"><Minus className="mt-1 size-4 shrink-0 text-amber" />{item}</li>)}
+                  {content.fit.notYet.map((item) => <li key={item} className="flex gap-3 text-body leading-relaxed text-ink/68"><CircleAlert className="mt-1 size-4 shrink-0 text-amber" />{item}</li>)}
                 </ul>
               </div>
             </div>

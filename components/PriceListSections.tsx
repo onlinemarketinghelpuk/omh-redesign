@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { Check, Minus, ChevronDown } from "lucide-react";
+import { Check, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { priceList, type PriceCell, type PriceTable } from "@/lib/content/price-list";
 import { HighlightedText } from "@/components/ui/SectionHeader";
@@ -16,7 +16,7 @@ const groups = [
 
 function Value({ value }: { value: PriceCell }) {
   if (typeof value === "boolean") {
-    const Icon = value ? Check : Minus;
+    const Icon = value ? Check : X;
     return <><Icon className={"mx-auto size-5 " + (value ? "text-amber-deep" : "text-muted/60")} aria-hidden /><span className="sr-only">{value ? "Included" : "Not included"}</span></>;
   }
   return <>{value}</>;

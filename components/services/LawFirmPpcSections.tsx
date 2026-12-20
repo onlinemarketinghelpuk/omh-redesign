@@ -7,7 +7,8 @@ import { Split } from "@/components/ui/Split";
 import { PageHero } from "@/components/ui/PageHero";
 import Link from "next/link";
 import {
-  ArrowRight, Award, Ban, CalendarCheck, Check, FileText, LayoutGrid, LineChart, MousePointerClick, PhoneCall, Search, ShieldCheck, Target, UsersRound,
+  ArrowRight, Award, Ban, CalendarCheck, ChartLine, FileText, LayoutGrid, LayoutTemplate, LineChart, MousePointerClick, PhoneCall, Search, SearchX, Send,
+  ShieldCheck, SlidersHorizontal, Target, UserRoundCheck, UsersRound,
 } from "lucide-react";
 import { Button, TextLink } from "@/components/ui/Button";
 import { lawFirmPpc as c } from "@/lib/content/law-firm-ppc";
@@ -165,7 +166,7 @@ function LawPpcTrustStrip() {
         <span className="text-bsm font-medium text-ink/90">{c.trust.reviews}</span>
         <span className="flex flex-wrap items-center gap-1.5">
           {c.trust.logos.map((l) => {
-            const img = <Image src={l.src} alt={l.name} width={l.width} height={l.height} className="h-4 w-auto" />;
+            const img = <Image src={l.src} alt={l.name} width={l.width} height={l.height} className="h-auto w-[62px]" />;
             return "href" in l ? (
               <a key={l.name} className="law-trust__logo" href={l.href} target="_blank" rel="noopener" data-event="law_ppc_clutch_click" title="Online Marketing Help on Clutch">{img}</a>
             ) : (
@@ -185,18 +186,18 @@ function LawPpcPartnerBadge({ logo, name, label }: (typeof c.hero.badges)[number
     <li className="law-badge">
       <span className="law-badge__mark">
       {logo === "google" ? (
-        <svg className="size-7" viewBox="0 0 48 48" fill="none" aria-hidden>
+        <svg className="size-6" viewBox="0 0 48 48" fill="none" aria-hidden>
           <path d="M18.6 9.5L5.8 31.8C3.9 35.1 5.1 39.3 8.4 41.2C11.7 43.1 15.9 41.9 17.8 38.6L30.6 16.3C32.5 13 31.3 8.8 28 6.9C24.7 5 20.5 6.2 18.6 9.5Z" fill="#FBBC04" />
           <path d="M42.2 31.8L29.4 9.5C27.5 6.2 23.3 5 20 6.9C16.7 8.8 15.5 13 17.4 16.3L30.2 38.6C32.1 41.9 36.3 43.1 39.6 41.2C42.9 39.3 44.1 35.1 42.2 31.8Z" fill="#4285F4" />
           <circle cx="11.8" cy="35.2" r="6.8" fill="#34A853" />
         </svg>
       ) : (
         /* Cut from the client's Meta Business Partner artwork (20 Dec 2026). */
-        <Image src="/images/law-firm-ppc/meta-mark.webp" alt="" width={167} height={111} className="h-auto w-8" />
+        <Image src="/images/law-firm-ppc/meta-mark.webp" alt="" width={167} height={111} className="h-auto w-7" />
       )}
       </span>
       <span className="leading-tight">
-        <span className="block font-sans text-h4 font-semibold tracking-tight">{name}</span>
+        <span className="block font-sans text-base font-semibold tracking-tight">{name}</span>
         <span className="block text-sm font-medium">{label}</span>
       </span>
     </li>
@@ -275,12 +276,13 @@ export function LawPpcServices() {
               <li key={s.title} className="flex flex-col overflow-hidden rounded-card bg-surface text-ink">
                 {/* The panel and the frame are both 3:2, the dashboards' own ratio, so those are never cropped. */}
                 <div className="law-art relative aspect-[3/2]">
-                  <div className="absolute inset-[5%] overflow-hidden rounded-[12px] bg-white shadow-[0_24px_48px_-20px_rgb(0_0_0/0.45)]">
+                  <div className={`absolute inset-[5%] ${"bare" in s.media ? "" : "overflow-hidden rounded-[12px] bg-white shadow-[0_24px_48px_-20px_rgb(0_0_0/0.45)]"}`}>
                     <Image
                       src={s.media.src}
                       alt={s.media.alt}
                       fill
-                      sizes="(min-width: 1024px) 640px, (min-width: 640px) 70vw, 88vw"
+                      draggable={false}
+                      sizes="(min-width: 640px) 640px, 88vw"
                       className="object-cover"
                       style={{ objectPosition: "position" in s.media ? s.media.position : "50% 0" }}
                     />
@@ -318,6 +320,9 @@ export function LawPpcPractice() {
   );
 }
 
+/* Icons for the "everything included" list, in the order of c.pricing.included. */
+const INCLUDED_ICONS = [SlidersHorizontal, LayoutTemplate, PhoneCall, SearchX, ShieldCheck, Send, ChartLine, UserRoundCheck];
+
 /* Pricing: one card, fee and ownership row on the left, what's included on the right. */
 export function LawPpcPricing() {
   const p = c.pricing;
@@ -354,13 +359,19 @@ export function LawPpcPricing() {
             </div>
             <div className="lg:border-l lg:border-line lg:pl-10">
               <h2 className="font-sans text-h3 font-semibold">{p.includedTitle}</h2>
-              <ul className="mt-6 grid gap-3.5 sm:grid-cols-2">
-                {p.included.map((item) => (
-                  <li key={item} className="flex gap-3 text-body leading-snug">
-                    <Check className="mt-0.5 size-4 shrink-0 text-amber-deep" />
-                    {item}
-                  </li>
-                ))}
+              {/* One Lucide icon per item (client, 20 Dec 2026). */}
+              <ul className="mt-6 grid gap-x-5 gap-y-4 sm:grid-cols-2">
+                {p.included.map((item, i) => {
+                  const Icon = INCLUDED_ICONS[i % INCLUDED_ICONS.length];
+                  return (
+                    <li key={item} className="flex items-center gap-3 text-body leading-snug">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-soft text-amber-deep">
+                        <Icon className="size-4.5" strokeWidth={1.75} aria-hidden />
+                      </span>
+                      {item}
+                    </li>
+                  );
+                })}
               </ul>
               <div className="mt-8">
                 <Button href="#enquire" data-event="law_ppc_pricing_quote">{p.cta}</Button>

@@ -360,7 +360,7 @@ export function LawPpcPracticeExplorer() {
                 <p className="eyebrow text-muted">Top negative keywords we block on day 1</p>
                 <ul className="mt-2.5 flex flex-wrap gap-2">
                   {a.negatives.map((n) => (
-                    <li key={n} className="rounded-[8px] border border-line bg-warm px-3 py-1 text-bsm font-medium">− {n}</li>
+                    <li key={n} className="rounded-[8px] border border-line bg-warm px-3 py-1 text-bsm font-medium">{n}</li>
                   ))}
                 </ul>
               </div>
@@ -699,8 +699,7 @@ export function LawPpcStatement() {
             className={`absolute ${chips[i % chips.length]} whitespace-nowrap rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink/80 shadow-[0_10px_24px_-16px_rgb(0_0_0/0.35)] motion-safe:animate-[cs-drift_5s_ease-in-out_infinite]`}
             style={{ animationDelay: `${i * -1.2}s` }}
           >
-            <span className="text-amber-deep">−</span>{" "}
-            <span>{b}</span>
+            {b}
           </li>
         ))}
       </ul>
