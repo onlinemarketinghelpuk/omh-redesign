@@ -22,14 +22,6 @@ export const defaultOgImages = [
   { url: "/opengraph-image", width: 1200, height: 630, alt: "Online Marketing Help: full-service digital marketing agency for UK businesses" },
 ];
 
-// Points at the site-wide ProfessionalService (a LocalBusiness subtype) in the layout.
-const provider = {
-  "@type": "ProfessionalService",
-  "@id": `${SITE}/#organisation`,
-  name: company.name,
-  url: `${SITE}/`,
-};
-
 export const organisation = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
@@ -54,6 +46,18 @@ export const organisation = {
   sameAs: company.socials.map((s) => s.href),
   // ponytail: no aggregateRating/review — brief §25 forbids it without real,
   // compliant reviews. Add only when the client supplies verified ones.
+};
+
+// The provider on every Service: the same ProfessionalService (a LocalBusiness subtype) as the layout's, by @id.
+// Google checks a typed LocalBusiness wherever it appears, so it carries the address and phone too (Search Console:
+// "address field is required" on all 12 service pages, 21 Dec 2026).
+const provider = {
+  "@type": "ProfessionalService",
+  "@id": organisation["@id"],
+  name: organisation.name,
+  url: organisation.url,
+  telephone: organisation.telephone,
+  address: organisation.address,
 };
 
 export const website = {
