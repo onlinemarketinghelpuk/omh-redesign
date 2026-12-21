@@ -12,12 +12,14 @@ import {
 } from "lucide-react";
 import { Button, TextLink } from "@/components/ui/Button";
 import { lawFirmPpc as c } from "@/lib/content/law-firm-ppc";
+import { about } from "@/lib/content/about";
 import {
   LawPpcEnquiryForm,
   LawPpcJourneyRing,
   LawPpcPracticeExplorer,
   LawPpcServicesSlider,
   LawPpcStatement,
+  LawPpcTeamMarquee,
 } from "@/components/services/LawFirmPpcInteractive";
 import { getInsightsIndex } from "@/lib/sanity/insights";
 import { archiveHref, insightHref } from "@/lib/content/insights-types";
@@ -73,7 +75,7 @@ export function LawPpcHero() {
       }
       actions={
         <>
-          <ul className="law-up flex flex-wrap items-center gap-3" style={rise(860)} aria-label="Partner status">
+          <ul className="law-up flex items-center gap-2 sm:flex-wrap sm:gap-3" style={rise(860)} aria-label="Partner status">
             {c.hero.badges.map((b) => (
               <LawPpcPartnerBadge key={b.name} {...b} />
             ))}
@@ -323,12 +325,14 @@ export function LawPpcPractice() {
 /* About us and our team (client, 21 Dec 2026, after a reference layout): Melissa's photo on an offset accent block, a short
    introduction, three facts, then buttons to /about-us and to its team section. Copy is a first version from facts
    already on the site; the client will replace it. */
-const LEAD_FACT_ICONS = [CalendarCheck, UsersRound, ShieldCheck];
+/* The team members with colour cut-out portraits (the older black-and-white entries are card graphics, several only a logo).
+   Melissa is left out: she has the big photo. */
+const TEAM = about.team.members.filter((m) => m.photo.includes("/global/"));
 
 export function LawPpcLead() {
   const p = c.lead;
   return (
-    <Band label={p.label} labelStyle="none" className="bg-soft">
+    <Band label={p.label} labelStyle="none">
       <Reveal>
         <div className="grid items-center gap-x-16 gap-y-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] max-lg:gap-x-10">
           <div className="relative w-full max-w-[480px] pb-4 pr-4 max-md:mx-auto">
@@ -338,35 +342,33 @@ export function LawPpcLead() {
             </div>
             <p className="absolute -left-2 bottom-11 rounded-[10px] bg-inverse px-4 py-2.5 font-sans text-base font-semibold text-oninverse shadow-[0_16px_32px_-16px_rgb(0_0_0/0.5)] max-sm:left-3">{p.tag}</p>
           </div>
-          <div>
+          <div className="min-w-0">
             <p className="eyebrow text-amber-deep">{p.label}</p>
             <h2 className="mt-3 font-sans text-h2 font-semibold"><HighlightedText text={p.title} highlight={p.accent} /></h2>
-            <p className="mt-3 inline-flex items-center gap-2.5 rounded-full bg-surface px-4 py-2 text-bsm font-semibold text-amber-deep">
+            <p className="mt-3 inline-flex items-center gap-2.5 rounded-full bg-soft px-4 py-2 text-bsm font-semibold text-amber-deep">
               <span aria-hidden className="size-2 rounded-full bg-amber" />
               {p.role}
             </p>
             {p.body.map((t) => (
               <p key={t} className="mt-5 text-body leading-relaxed text-ink/75">{t}</p>
             ))}
-            <ul className="mt-7 grid gap-3 sm:grid-cols-3 md:max-lg:grid-cols-1">
-              {p.facts.map(([value, label], i) => {
-                const Icon = LEAD_FACT_ICONS[i % LEAD_FACT_ICONS.length];
-                return (
-                  <li key={label} className="flex items-center gap-3 rounded-[12px] border-b-[3px] border-amber bg-surface p-4">
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-[10px] bg-amber text-white">
-                      <Icon className="size-5" strokeWidth={1.75} aria-hidden />
-                    </span>
-                    <span className="min-w-0 leading-tight">
-                      <strong className="block font-sans text-h4 font-semibold">{value}</strong>
-                      <span className="mt-0.5 block text-bsm text-muted">{label}</span>
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Button href="/about-us#team" data-event="law_ppc_about_team">{p.ctas.team}</Button>
-              <Button href="/about-us" variant="secondary" data-event="law_ppc_about_us">{p.ctas.about}</Button>
+            {/* One card: "Meet our team" with a link to the About page roster, then the team drifting past in circles
+                (client, 21 Dec 2026). */}
+            <div className="mt-8 flex items-center overflow-hidden rounded-card border border-line bg-surface shadow-[0_18px_40px_-28px_rgb(0_0_0/0.35)] max-sm:flex-col max-sm:items-stretch">
+              <div className="flex shrink-0 items-center gap-3.5 px-5 py-4 sm:border-r sm:border-line max-sm:border-b max-sm:border-line">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-amber/12 text-amber-deep">
+                  <UsersRound className="size-5" strokeWidth={1.75} aria-hidden />
+                </span>
+                <span className="leading-tight">
+                  <span className="block font-sans text-base font-semibold">{p.teamTitle}</span>
+                  <Link href="/about-us#team" data-event="law_ppc_about_team" className="mt-1 inline-flex items-center gap-1 text-sm font-medium text-amber-deep hover:underline">
+                    See everyone <ArrowRight className="size-3.5" aria-hidden />
+                  </Link>
+                </span>
+              </div>
+              <div className="min-w-0 flex-1 py-3.5">
+                <LawPpcTeamMarquee people={TEAM} />
+              </div>
             </div>
           </div>
         </div>

@@ -222,7 +222,7 @@ export function LawPpcPracticeExplorer() {
   const [active, setActive] = useState(0);
   return (
     <div className="mt-12">
-      <div role="tablist" aria-label="Practice areas" className="-mx-1 flex snap-x gap-2.5 overflow-x-auto px-1 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+      <div role="tablist" aria-label="Practice areas" className="flex flex-wrap gap-2 sm:gap-2.5">
         {c.practice.areas.map((a, i) => (
           <button
             key={a.name}
@@ -232,7 +232,7 @@ export function LawPpcPracticeExplorer() {
             aria-selected={active === i}
             aria-controls={`lawarea-panel-${i}`}
             onClick={() => setActive(i)}
-            className={`min-h-11 shrink-0 cursor-pointer snap-start rounded-[10px] border px-4 font-sans text-base font-semibold transition-colors ${
+            className={`min-h-11 cursor-pointer rounded-[10px] border px-3 font-sans text-[15px] sm:px-4 sm:text-base font-semibold transition-colors ${
               active === i ? "border-inverse bg-inverse text-oninverse" : "border-line bg-surface hover:border-ink/40"
             }`}
           >
@@ -557,6 +557,89 @@ export function LawPpcStatement() {
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/* Team marquee in "About us and our team" (client, 21 Dec 2026): round portraits that drift left for ever, no arrows.
+   A mouse can drag it and touch scrolls it natively; it pauses while held or hovered and stays still for reduced motion.
+   The list is drawn twice and the scroll jumps back by one copy's width, so the loop has no seam. */
+export function LawPpcTeamMarquee({ people }: { people: { name: string; role: string; photo: string }[] }) {
+  const track = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ x: number; left: number } | null>(null);
+
+  useEffect(() => {
+    const el = track.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    let last = performance.now();
+    let pos = el.scrollLeft;
+    const tick = (now: number) => {
+      const half = el.scrollWidth / 2;
+      if (drag.current || el.matches(":hover")) pos = el.scrollLeft;
+      else if (!document.hidden) {
+        pos += (now - last) * 0.03; // ~30px a second
+        el.scrollLeft = pos;
+      }
+      if (el.scrollLeft >= half) el.scrollLeft = pos = el.scrollLeft - half;
+      last = now;
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  const wrap = (el: HTMLDivElement) => {
+    const half = el.scrollWidth / 2;
+    if (el.scrollLeft <= 0) el.scrollLeft += half;
+    else if (el.scrollLeft >= half) el.scrollLeft -= half;
+  };
+  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    drag.current = { x: e.clientX, left: e.currentTarget.scrollLeft };
+  };
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (!drag.current) return;
+    const el = e.currentTarget;
+    el.scrollLeft = drag.current.left - (e.clientX - drag.current.x);
+    if (el.scrollLeft <= 0 || el.scrollLeft >= el.scrollWidth / 2) {
+      const before = el.scrollLeft;
+      wrap(el);
+      drag.current.left += el.scrollLeft - before;
+    }
+  };
+  const onPointerEnd = () => { drag.current = null; };
+
+  const row = (copy: number) => (
+    <ul className="flex shrink-0 gap-4 pr-4" aria-hidden={copy > 0 || undefined}>
+      {people.map((m) => (
+        <li key={m.name} className="w-[72px] shrink-0 text-center">
+          {/* The cut-out sits a little low in the circle so the hair never touches the edge. */}
+          <span className="relative mx-auto block size-16 overflow-hidden rounded-full bg-soft ring-1 ring-line">
+            <span className="absolute inset-x-0 bottom-0 top-[14%]">
+              <Image src={m.photo} alt={copy ? "" : `${m.name}, ${m.role}`} fill sizes="64px" className="object-cover object-top" draggable={false} />
+            </span>
+          </span>
+          <span className="mt-1.5 block truncate text-sm font-medium text-ink/80">{m.name.split(" ")[0]}</span>
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <div
+      ref={track}
+      role="region"
+      aria-label="Our team"
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerEnd}
+      onPointerCancel={onPointerEnd}
+      onScroll={(e) => { if (!drag.current) wrap(e.currentTarget); }}
+      className="flex cursor-grab select-none overflow-x-auto [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
+    >
+      {row(0)}
+      {row(1)}
     </div>
   );
 }
