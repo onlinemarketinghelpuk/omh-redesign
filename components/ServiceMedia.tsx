@@ -2,6 +2,7 @@ import Image from "@/components/ui/SiteImage";
 import { Reveal } from "@/components/Reveal";
 import { ServiceBand } from "@/components/services/ServiceBand";
 import { HighlightedText } from "@/components/ui/SectionHeader";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 // Global media primitives shared by service pages and future landing pages.
 
@@ -71,7 +72,7 @@ export function ShopifyStorefrontShowcase() {
         <Reveal>
           <div>
             <div>
-              <p className="text-[14px] font-semibold uppercase tracking-[0.16em] text-amber-deep">Storefront showcase</p>
+              <Eyebrow light>Storefront showcase</Eyebrow>
               <h2 className="mt-5 font-sans text-h2 font-semibold"><HighlightedText text="Let products and buying journeys do more of the explaining." /></h2>
             </div>
             <p className="mt-5 text-body leading-relaxed text-oninverse/68">From product discovery through to a completed checkout: every step of the storefront built to convert.</p>
@@ -97,7 +98,7 @@ export function MaintenanceControlRoom() {
         <Reveal>
           <div className="grid grid-cols-12 gap-x-10 gap-y-8 max-lg:block">
             <div className="col-span-4 max-lg:mb-9">
-              <p className="text-[14px] font-semibold uppercase tracking-[0.16em] text-amber">Maintenance control room</p>
+              <Eyebrow light>Maintenance control room</Eyebrow>
               <h2 className="mt-5 font-sans text-h2 font-semibold"><HighlightedText text="Show the WordPress maintenance and support work that normally happens quietly." /></h2>
               <p className="mt-5 text-body leading-relaxed text-oninverse/65">Uptime monitoring, update logs and a monthly report you can actually read: the ongoing care that keeps a site reliable.</p>
               <div className="mt-8 grid gap-3 text-body">
@@ -123,7 +124,7 @@ export function PpcCampaignStudio() {
         <Reveal>
           <div className="grid grid-cols-12 items-center gap-x-12 gap-y-9 max-lg:block">
             <div className="col-span-6 max-lg:mb-9">
-              <p className="text-[14px] font-semibold uppercase tracking-[0.17em] text-amber-deep">Campaign studio</p>
+              <Eyebrow light>Campaign studio</Eyebrow>
               <h2 className="mt-5 font-sans text-[clamp(34px,27px+2vw,52px)] font-semibold leading-[1.02]"><HighlightedText text="Watch how a search becomes a measured action." /></h2>
               <p className="mt-6 text-body leading-relaxed text-oninverse/66">From the initial campaign structure through search-term review to the landing page it drives traffic to.</p>
               <div className="mt-8 flex flex-wrap gap-2.5">
@@ -148,7 +149,7 @@ export function AmazonMarketplaceWorkbench() {
         <Reveal>
           <div className="grid grid-cols-12 items-end gap-x-12 gap-y-9 max-lg:block">
             <div className="col-span-5 max-lg:mb-9">
-              <p className="text-[14px] font-semibold uppercase tracking-[0.17em] text-amber-deep">Marketplace workbench</p>
+              <Eyebrow light>Marketplace workbench</Eyebrow>
               <h2 className="mt-5 font-sans text-[clamp(34px,27px+2vw,52px)] font-semibold leading-[1.02]"><HighlightedText text="See the listing, campaign and search term together." /></h2>
               <p className="mt-6 text-body leading-relaxed text-oninverse/68">Catalogue, campaign and listing performance reviewed together, because on Amazon they can’t be managed apart.</p>
             </div>
@@ -179,7 +180,7 @@ export function SeoSearchLandscape() {
         <Reveal>
           <div className="grid grid-cols-12 items-end gap-x-12 gap-y-9 max-lg:block">
             <div className="col-span-5 max-lg:mb-9">
-              <p className="text-[14px] font-semibold uppercase tracking-[0.17em] text-amber-deep">Search landscape</p>
+              <Eyebrow>Search landscape</Eyebrow>
               <h2 className="mt-5 font-sans text-[clamp(34px,27px+2vw,52px)] font-semibold leading-[1.02]"><HighlightedText text="Make the route from search to useful page visible." /></h2>
               <p className="mt-6 text-body leading-relaxed text-ink/68">How a site is crawled, how it performs in search, and how its content is structured: three views of the same picture.</p>
             </div>

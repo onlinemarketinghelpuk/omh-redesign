@@ -8,6 +8,7 @@ import {
   type CaseStudyServiceId,
 } from "@/lib/content/case-studies";
 import { CASE_STUDIES_LIVE } from "@/lib/flags";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 /*
   The related-work block reused across service pages. The archive and the single
@@ -63,9 +64,7 @@ export function ServiceCaseStudies({
         <Reveal>
           <div className="flex items-end justify-between gap-10 max-lg:block">
             <div>
-              <p className="font-sans text-[14px] font-semibold uppercase tracking-[0.16em] text-amber-deep">
-                {eyebrow}
-              </p>
+              <Eyebrow>{eyebrow}</Eyebrow>
               <h2
                 id={`${serviceId}-case-studies-title`}
                 className="mt-5 font-sans text-h2 font-semibold text-balance"

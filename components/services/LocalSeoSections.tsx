@@ -35,6 +35,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { ReviewProof } from "@/components/ui/Proof";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { localSeo as content } from "@/lib/content/local-seo";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 /*
   /local-seo after the client's "Final Local SEO Layouts" brief (30 Nov 2026): headings carry no full stops, the
@@ -255,10 +256,7 @@ export function LocalSeoCoverage() {
 
         <div className="mt-header border-t border-line pt-header">
           {/* The sub-section's own label, centred with its heading and description (client, 1 Dec 2026). */}
-          <p className="eyebrow mb-label flex items-center justify-center gap-4 text-muted">
-            <span aria-hidden className="h-0.5 w-7 shrink-0 bg-amber" />
-            Local SEO benefits
-          </p>
+          <div className="mb-label text-center"><Eyebrow>Local SEO benefits</Eyebrow></div>
           <SectionHeader
             align="center"
             title="How local SEO services make your business easier to find, check and contact"

@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { InstagramFeed } from "@/components/InstagramFeed";
 import { Reveal } from "@/components/Reveal";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ReviewRotator } from "@/components/ReviewRotator";
 import { ShowMore } from "@/components/ui/ShowMore";
 import { Pointer } from "@/components/Pointer";
@@ -69,18 +70,6 @@ export const metadata: Metadata = {
 
 const whoIcons: LucideIcon[] = [Store, ShoppingBag, Layers3, Users];
 
-function StarRating({ label }: { label: string }) {
-  return (
-    <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-body font-semibold text-ink shadow-[0_12px_28px_-24px_rgb(0_0_0/0.55)] max-sm:gap-1.5 max-sm:px-3.5 max-sm:text-base max-[359px]:rounded-2xl max-[359px]:text-balance">
-      {/* ponytail: no star glyphs — five stars next to no rating reads as a
-          review score, which brief §6/§33 forbids inventing. Restore only
-          alongside a real, attributed rating. */}
-      <span className="size-1.5 rounded-full bg-amber" aria-hidden />
-      {label}
-    </p>
-  );
-}
-
 function CardArrow({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-warm text-amber-deep transition-[color,background-color,border-color,box-shadow,transform] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.035] group-hover:border-teal group-hover:bg-teal group-hover:text-white group-hover:shadow-[0_12px_26px_-18px_rgb(var(--accent-rgb)/0.8)] max-sm:size-10 ${className}`}>
@@ -91,9 +80,7 @@ function CardArrow({ className = "" }: { className?: string }) {
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="flex items-center gap-3 font-sans text-[18px] font-semibold uppercase tracking-[0.14em] text-muted before:h-0.5 before:w-5 before:bg-amber before:content-['']">
-      {children}
-    </p>
+    <Eyebrow>{children}</Eyebrow>
   );
 }
 
@@ -136,7 +123,7 @@ export default async function Home() {
           {/* Above the fold: a CSS entrance (.hero-in) rather than <Reveal>, which waits for JS and held the
               headline back from painting (PageSpeed, 21 Oct 2026). */}
           <div className="hero-in relative z-10">
-            <StarRating label={hero.eyebrow} />
+            <Eyebrow>{hero.eyebrow}</Eyebrow>
             <h1 className="mb-7 mt-8 font-sans text-display font-semibold max-lg:max-w-none">
               Full-service digital marketing agency for <span className="text-amber-deep">UK businesses</span>
             </h1>
@@ -196,9 +183,7 @@ export default async function Home() {
         <div className="container-omh">
           <Reveal>
             <div className="mx-auto max-w-[1120px] text-center">
-              <p className="font-sans text-[18px] font-semibold uppercase tracking-[0.14em] text-amber">
-                Our programs
-              </p>
+              <Eyebrow light>Our programs</Eyebrow>
               <h2 className="mt-5 font-sans text-h2 font-semibold">
                 Digital marketing programs for <span className="text-amber">growing UK businesses</span>
               </h2>
@@ -354,9 +339,7 @@ export default async function Home() {
               </Pointer>
 
               <div>
-                <p className="font-sans text-[18px] font-semibold uppercase tracking-[0.14em] text-amber">
-                  Why choose us
-                </p>
+                <Eyebrow light>Why choose us</Eyebrow>
                 <h2 className="mt-6 font-sans text-h2 font-semibold">
                   Why UK businesses choose <span className="text-amber">a full-service agency</span>
                 </h2>
@@ -437,7 +420,7 @@ export default async function Home() {
           <Reveal>
             <div className="mb-12">
               <div>
-                <StarRating label={CASE_STUDIES_LIVE ? "Client success stories" : "Client reviews"} />
+                <Eyebrow>{CASE_STUDIES_LIVE ? "Client success stories" : "Client reviews"}</Eyebrow>
                 <h2 className="mt-6 font-sans text-h2 font-semibold">
                   What our <span className="text-amber-deep">clients say</span>
                 </h2>
@@ -507,9 +490,7 @@ export default async function Home() {
           <Reveal>
             <div className="grid grid-cols-[0.95fr_1.05fr] items-start gap-[clamp(48px,7vw,112px)] max-lg:grid-cols-1">
               <div>
-                <p className="font-sans text-[18px] font-semibold uppercase tracking-[0.14em] text-amber">
-                  {whoWeWorkWith.eyebrow}
-                </p>
+                <Eyebrow light>{whoWeWorkWith.eyebrow}</Eyebrow>
                 <h2 className="mt-6 font-sans text-h2 font-semibold">
                   A digital marketing agency for{" "}
                   <span className="text-amber">small businesses and growing UK brands</span>

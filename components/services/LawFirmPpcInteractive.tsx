@@ -10,6 +10,7 @@ import { HighlightedText } from "@/components/ui/SectionHeader";
 import { Honeypot, sendEnquiry } from "@/lib/send-enquiry";
 import { company } from "@/lib/content/nav";
 import { lawFirmPpc as c } from "@/lib/content/law-firm-ppc";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 /* Interactive parts of /law-firm-ppc (v2; the page as it was is in LawFirmPpcInteractiveOldv1.tsx). Tab panels are rendered and hidden rather than unmounted, so every word stays
    in the HTML (same as AboutTabs). */
@@ -74,7 +75,7 @@ export function LawPpcEnquiryForm() {
         setSent(true);
       }}
     >
-      <p className="eyebrow text-amber-deep">{c.form.eyebrow}</p>
+      <Eyebrow>{c.form.eyebrow}</Eyebrow>
       <h2 className="mt-3 font-sans text-h3 font-semibold"><HighlightedText text={c.form.title} highlight={c.form.accent} /></h2>
 
       <div className="mt-5 grid gap-x-4 gap-y-3.5 sm:grid-cols-2 lg:max-xl:grid-cols-1">

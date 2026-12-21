@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import type { ReactNode } from "react";
 import { headingAccents } from "@/lib/content/heading-accents";
 
@@ -66,7 +67,7 @@ export function SectionHeader({
   return (
     <div className={`${align === "center" ? "text-center" : ""} ${className}`.trim() || undefined}>
       {kicker && kickerOnPhones && (
-        <p className={`eyebrow mb-5 ${inverse ? "text-oninverse/55" : "text-amber-deep"}`}>{kicker}</p>
+        <Eyebrow light={inverse} className="mb-5">{kicker}</Eyebrow>
       )}
       <h2
         id={id}

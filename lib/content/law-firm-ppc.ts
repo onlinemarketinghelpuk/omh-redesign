@@ -323,8 +323,8 @@ export const lawFirmPpc = {
   // First version from facts already on the site (About page, hero, pricing); the client will send the final copy.
   lead: {
     label: "About us",
-    title: "About us and our team",
-    accent: "our team",
+    title: "One Team, No Handoffs",
+    accent: "No Handoffs",
     role: "Melissa, CEO of Online Marketing Help",
     photo: "/images/about/melissa-2026.jpg",
     alt: "Melissa, CEO of Online Marketing Help",

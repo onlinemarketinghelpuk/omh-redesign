@@ -23,6 +23,7 @@ import {
 } from "@/components/services/LawFirmPpcInteractive";
 import { getInsightsIndex } from "@/lib/sanity/insights";
 import { archiveHref, insightHref } from "@/lib/content/insights-types";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 /* Sections of /law-firm-ppc v2 in the order of the client's second draft. One label style on the page: "dot".
    The page as it was is at /law-firm-ppc-oldv1 (LawFirmPpcSectionsOldv1.tsx). */
@@ -237,10 +238,7 @@ export function LawPpcJourney() {
   return (
     <Band label={c.journey.label} tone="white" labelStyle="none">
       <Reveal>
-        <p className="eyebrow mb-label flex items-center justify-center gap-3 text-muted">
-          <span aria-hidden className="size-2 shrink-0 rounded-full bg-amber" />
-          {c.journey.label}
-        </p>
+        <div className="mb-label text-center"><Eyebrow>{c.journey.label}</Eyebrow></div>
         <Intro title={c.journey.title} accent={c.journey.accent} body={c.journey.body} align="center" className="mx-auto" />
         <LawPpcJourneyRing />
         <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:hidden">
@@ -352,7 +350,7 @@ export function LawPpcLead() {
             </p>
           </div>
           <div className="min-w-0">
-            <p className="eyebrow text-amber-deep">{p.label}</p>
+            <Eyebrow>{p.label}</Eyebrow>
             <h2 className="mt-3 font-sans text-h2 font-semibold"><HighlightedText text={p.title} highlight={p.accent} /></h2>
             {p.body.map((t) => (
               <p key={t} className="mt-5 text-body leading-relaxed text-ink/75">{t}</p>

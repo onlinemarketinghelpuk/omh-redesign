@@ -137,6 +137,10 @@ Agreed with the user when planning the responsive rebuild; the full plan and its
     responsive and type fixes for them go in the unlayered block at the end of
     `app/ai-voice-agents/voice-agents.css` (it has to beat the Tailwind classes in the strings). Body copy
     there is 18px through one rule; spans, small-caps labels, controls and mock-ups keep their sizes.
+27b. **One section label** (client, 21 Dec 2026). Every section subheading, hero eyebrow and band label is the
+    `Eyebrow` chip (`components/ui/Eyebrow.tsx`): tinted pill, the orbit mark (dashed ring round a solid dot, inline SVG), Instrument Sans small caps 13px (the client chose it below the 14px floor).
+    Pass `light` on black bands. `ServiceBand` and `SectionHeader` render it; every `labelStyle` but `none` looks the
+    same. Labels inside cards, stats and tables keep the plain `eyebrow` utility. AI pages are excluded.
 28. **Hover effects need a touch equivalent.** Anything that only happens on hover (the portfolio page
     previews) also happens on focus, so a tap starts it on a phone and Tab starts it on a keyboard.
 29. **One section spacing, no lines** (client, 17 Nov 2026, `docs/section-rhythm-plan.md`). Every band,

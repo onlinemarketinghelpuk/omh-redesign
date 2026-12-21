@@ -5,6 +5,7 @@ import { Field } from "@/components/ui/Field";
 import { whatsapp } from "@/lib/content/whatsapp";
 import { Honeypot, sendEnquiry } from "@/lib/send-enquiry";
 import { HighlightedText } from "@/components/ui/SectionHeader";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 const cardCls = "rounded-card border border-line bg-surface p-8 shadow-[0_36px_90px_-42px_rgb(0_0_0/0.48)] max-sm:p-6";
 
@@ -46,7 +47,7 @@ export function GrowthReviewForm() {
       }}
       className={cardCls}
     >
-      <p className="text-[14px] font-semibold uppercase tracking-[0.16em] text-amber-deep">Free growth review</p>
+      <Eyebrow>Free growth review</Eyebrow>
       <h2 className="mt-3 font-sans text-h3 font-semibold"><HighlightedText text="Book your free review" /></h2>
       <p className="mt-2 text-body text-ink/70">Four boxes. Takes 30 seconds.</p>
 

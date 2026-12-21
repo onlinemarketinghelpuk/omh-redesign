@@ -74,7 +74,7 @@ export default function ContactUsPage() {
 
           <aside className="grid content-start gap-6 lg:col-span-5">
             <div className="rounded-card bg-inverse p-8 text-oninverse max-sm:p-6">
-              <p className="eyebrow text-oninverse/70">Planning your growth?</p>
+              <Eyebrow light>Planning your growth?</Eyebrow>
               <h2 className="mt-4 font-sans text-h3 font-semibold"><HighlightedText text="Book a growth consultation instead" /></h2>
               <p className="mt-4 text-body leading-relaxed text-oninverse/75">
                 For advice on your website, ads or SEO, book a free 30-minute consultation and we&apos;ll come back
