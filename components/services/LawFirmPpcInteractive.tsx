@@ -115,7 +115,8 @@ export function LawPpcEnquiryForm() {
    off screen, and never runs for reduced motion. Every card stays in the HTML. */
 const SLIDE_MS = 4000;
 
-export function LawPpcServicesSlider({ label, children }: { label: string; children: ReactNode }) {
+/* Also used by /ai-ugc-video-ads: `noun` names the cards in the arrow labels and `eventPrefix` the analytics events. */
+export function LawPpcServicesSlider({ label, children, noun = "services", eventPrefix = "law_ppc_services", cols = 3 }: { label: string; children: ReactNode; noun?: string; eventPrefix?: string; /** Cards across from 1280px (three from 1024px either way). */ cols?: 3 | 4 }) {
   const root = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLUListElement>(null);
   const drag = useRef<{ x: number; left: number } | null>(null);
@@ -198,15 +199,15 @@ export function LawPpcServicesSlider({ label, children }: { label: string; child
         onPointerMove={onPointerMove}
         onPointerUp={onPointerEnd}
         onPointerCancel={onPointerEnd}
-        className="relative flex cursor-grab select-none active:cursor-grabbing snap-x snap-mandatory gap-5 overflow-x-auto rounded-card [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber [&::-webkit-scrollbar]:hidden [&>li]:w-[88%] [&>li]:shrink-0 [&>li]:snap-start sm:[&>li]:w-[calc((100%-1.25rem)/2)] lg:[&>li]:w-[calc((100%-2.5rem)/3)]"
+        className={`relative flex cursor-grab select-none active:cursor-grabbing snap-x snap-mandatory gap-5 overflow-x-auto rounded-card [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber [&::-webkit-scrollbar]:hidden [&>li]:w-[88%] [&>li]:shrink-0 [&>li]:snap-start sm:[&>li]:w-[calc((100%-1.25rem)/2)] lg:[&>li]:w-[calc((100%-2.5rem)/3)] ${cols === 4 ? "xl:[&>li]:w-[calc((100%-3.75rem)/4)]" : ""}`}
       >
         {children}
       </ul>
       <div className="mt-8 flex justify-center gap-3">
-        <button type="button" onClick={() => move(-1)} aria-disabled={edge.start} aria-label="Show previous services" data-event="law_ppc_services_previous" className={arrow}>
+        <button type="button" onClick={() => move(-1)} aria-disabled={edge.start} aria-label={`Show previous ${noun}`} data-event={`${eventPrefix}_previous`} className={arrow}>
           <ChevronLeft className="size-5" aria-hidden />
         </button>
-        <button type="button" onClick={() => move(1)} aria-disabled={edge.end} aria-label="Show more services" data-event="law_ppc_services_next" className={arrow}>
+        <button type="button" onClick={() => move(1)} aria-disabled={edge.end} aria-label={`Show more ${noun}`} data-event={`${eventPrefix}_next`} className={arrow}>
           <ChevronRight className="size-5" aria-hidden />
         </button>
       </div>

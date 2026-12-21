@@ -2331,3 +2331,73 @@ a.law-trust__logo:hover {
   0% { opacity: 0.55; transform: scale(1); }
   80%, 100% { opacity: 0; transform: scale(2.6); }
 }
+
+/* /ai-ugc-video-ads (no breadcrumb: see SiteBreadcrumbs). Motion for the page; all of it is off for reduced motion,
+   where everything simply shows.
+   - .ugc-marquee: the video reel, two copies of the list sliding left, paused on hover; every second card sits lower.
+   - .ugc-float: a slow bob (hero phones, floating labels).
+   - .ugc-stagger: children rise in one after another once their Reveal (.rv.in) is on screen.
+   - .ugc-bar: comparison bars grow to --w.
+   - .ugc-dot / .ugc-step: a dot runs along the process line and each step card lifts as it passes (10s loop, 5 steps).
+   - .ugc-panel: a tab panel eases in when it is shown.  .ugc-pulse: a ring that pings (the winning hook). */
+.ugc-marquee {
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.ugc-marquee > ul {
+  display: flex;
+  flex-shrink: 0;
+  gap: 20px;
+  padding-right: 20px;
+}
+.ugc-marquee > ul > li:nth-child(even) { margin-top: 36px; }
+.ugc-bar { width: var(--w); }
+@media (prefers-reduced-motion: no-preference) {
+  .ugc-marquee > ul { animation: ugc-marquee 60s linear infinite; }
+  .ugc-marquee:hover > ul { animation-play-state: paused; }
+  .ugc-float { animation: cs-drift 6s ease-in-out infinite; }
+  .rv .ugc-stagger > * {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .rv.in .ugc-stagger > * { opacity: 1; transform: none; }
+  .ugc-stagger > :nth-child(2) { transition-delay: 90ms; }
+  .ugc-stagger > :nth-child(3) { transition-delay: 180ms; }
+  .ugc-stagger > :nth-child(4) { transition-delay: 270ms; }
+  .ugc-stagger > :nth-child(5) { transition-delay: 360ms; }
+  .ugc-stagger > :nth-child(6) { transition-delay: 450ms; }
+  .rv .ugc-bar { width: 0; transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.25s; }
+  .rv.in .ugc-bar { width: var(--w); }
+  .ugc-dot { animation: ugc-travel 10s linear infinite; }
+  .ugc-step { animation: ugc-step 10s linear infinite; animation-delay: calc(var(--i) * 2s); }
+  .ugc-panel:not([hidden]) { animation: ugc-panel 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+  .ugc-pulse { animation: ugc-pulse 2.4s ease-out infinite; }
+}
+@keyframes ugc-marquee {
+  to { transform: translateX(-100%); }
+}
+@keyframes ugc-travel {
+  from { left: 10%; }
+  to { left: 90%; }
+}
+@keyframes ugc-step {
+  0%, 20% {
+    border-color: var(--accent);
+    box-shadow: 0 22px 44px -26px rgb(var(--accent-rgb) / 0.7);
+    transform: translateY(-6px);
+  }
+  26%, 100% {
+    border-color: var(--color-line);
+    box-shadow: none;
+    transform: none;
+  }
+}
+@keyframes ugc-panel {
+  from { opacity: 0; transform: translateY(14px); }
+}
+@keyframes ugc-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(var(--accent-rgb) / 0.55); }
+  100% { box-shadow: 0 0 0 16px rgb(var(--accent-rgb) / 0); }
+}

@@ -13,6 +13,7 @@ import { socialMediaPaidAdvertising } from "@/lib/content/social-media-paid-adve
 import { facebookLanding, instagramLanding } from "@/lib/content/social-landing";
 import { bestSeoServices } from "@/lib/content/seo-landing";
 import { ecommerceSeo } from "@/lib/content/ecommerce-seo";
+import { aiUgcVideoAds } from "@/lib/content/ai-ugc-video-ads";
 
 export const SITE = "https://onlinemarketinghelp.co.uk";
 
@@ -141,6 +142,11 @@ const services: Record<string, { name: string; description: string; faqs: Faqs; 
     name: "Ecommerce SEO Services",
     description: "Ecommerce SEO services for UK online stores on Shopify, WooCommerce and Magento: audits, technical SEO, category and product page optimisation, content and link building, reported against organic revenue.",
     faqs: ecommerceSeo.faq.items,
+  },
+  "/ai-ugc-video-ads": {
+    name: "AI UGC Video Ads",
+    description: "Done-for-you AI UGC video ads for ecommerce and DTC brands: scripts, AI spokespeople, product-in-hand scenes and ad-ready files for Meta, TikTok, YouTube Shorts, Google PMax and Amazon.",
+    faqs: aiUgcVideoAds.faq.items,
   },
   "/seo-services": {
     name: "Professional SEO Services",

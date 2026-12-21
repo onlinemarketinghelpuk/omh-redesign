@@ -26,6 +26,8 @@ function ownsCrumbs(path: string) {
     path.startsWith("/lead-dashboard/") ||
     /* Paid-ad landing page: no breadcrumb (client, 13 Dec 2026). */
     path === "/law-firm-ppc" ||
+    /* Video-first landing page with a black hero: no breadcrumb (client, 22 Dec 2026). */
+    path === "/ai-ugc-video-ads" ||
     path === "/ai-voice-agents" ||
     path.startsWith("/ai-voice-agents/") ||
     (segs[0] === "case-studies" && segs.length > 1) ||

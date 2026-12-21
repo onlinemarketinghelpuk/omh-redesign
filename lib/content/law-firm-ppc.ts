@@ -123,7 +123,7 @@ export const lawFirmPpc = {
     items: [
       {
         title: "Search & Performance Max",
-        media: { src: "/images/law-firm-ppc/google-ads-channels.webp", alt: "Google Ads channel priority and budget allocation across Search, YouTube, Maps, Gmail, Discover and Display", width: 1600, height: 900 },
+        media: { src: "/images/law-firm-ppc/google-ads-channels-v2.webp", alt: "Google Ads channel priority and budget allocation across Search, YouTube, Maps, Gmail, Discover and Display", width: 1280, height: 854 },
         short: "Capture active legal intent across UK Google Search.",
         body: "We structure search campaigns around high-intent legal queries, separating brand, competitor, and practice-area budgets so every pound is accountable.",
         points: [
@@ -172,7 +172,7 @@ export const lawFirmPpc = {
       },
       {
         title: "SRA-compliant ad copy",
-        media: { src: "/images/Services/Google Ads management.png", alt: "Two people reviewing Google Ads formats together on a laptop and on paper", width: 1235, height: 1274 },
+        media: { src: "/images/law-firm-ppc/sra-ad-copy-review.webp", alt: "Two people reviewing a Google responsive search ad on screen before launch", width: 1280, height: 854 },
         short: "Clear, accurate messaging that builds immediate trust.",
         body: "Legal advertising requires accuracy and restraint. We write credible, high-CTR ads aligned with SRA publicity rules and reviewed by your team before launch.",
         points: [
