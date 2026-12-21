@@ -564,6 +564,52 @@ export function LawPpcStatement() {
 /* Team marquee in "About us and our team" (client, 21 Dec 2026): round portraits that drift left for ever, no arrows.
    A mouse can drag it and touch scrolls it natively; it pauses while held or hovered and stays still for reduced motion.
    The list is drawn twice and the scroll jumps back by one copy's width, so the loop has no seam. */
+/* Framing for the older team photos: 600x900 cards with the face somewhere in the upper half and a name bar along
+   the bottom. Per person: the face centre as a fraction of the photo's width and height, and how wide to draw the
+   photo in the 64px circle so the head fills it. Read off the files (21 Dec 2026). Older entries not listed here
+   only carry the agency logo, so they get their initial instead. Colour cut-outs (/global/) need none of this. */
+const OLD_FACES: Record<string, [x: number, y: number, width: number]> = {
+  Yvonne: [0.53, 0.42, 72],
+  Samantha: [0.53, 0.4, 98],
+  Leah: [0.7, 0.375, 90],
+  Lissa: [0.59, 0.33, 124],
+  Fendi: [0.46, 0.45, 72],
+};
+
+function TeamFace({ name, role, photo, decorative }: { name: string; role: string; photo: string; decorative: boolean }) {
+  const alt = decorative ? "" : `${name}, ${role}`;
+  if (photo.includes("/global/")) {
+    // Sits a little low so the hair never touches the edge.
+    return (
+      <span className="absolute inset-x-0 bottom-0 top-[14%]">
+        <Image src={photo} alt={alt} fill sizes="64px" className="object-cover object-top" draggable={false} />
+      </span>
+    );
+  }
+  const face = OLD_FACES[name];
+  if (!face) {
+    return (
+      <span role={decorative ? undefined : "img"} aria-label={alt || undefined} className="flex size-full items-center justify-center bg-soft font-sans text-xl font-semibold text-amber-deep">
+        {name[0]}
+      </span>
+    );
+  }
+  const [x, y, w] = face;
+  const h = w * 1.5;
+  return (
+    <Image
+      src={photo}
+      alt={alt}
+      width={w}
+      height={h}
+      sizes={`${Math.ceil(w)}px`}
+      className="absolute max-w-none"
+      style={{ width: w, height: h, left: 32 - x * w, top: 32 - y * h }}
+      draggable={false}
+    />
+  );
+}
+
 export function LawPpcTeamMarquee({ people }: { people: { name: string; role: string; photo: string }[] }) {
   const track = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; left: number } | null>(null);
@@ -615,11 +661,8 @@ export function LawPpcTeamMarquee({ people }: { people: { name: string; role: st
     <ul className="flex shrink-0 gap-4 pr-4" aria-hidden={copy > 0 || undefined}>
       {people.map((m) => (
         <li key={m.name} className="w-[72px] shrink-0 text-center">
-          {/* The cut-out sits a little low in the circle so the hair never touches the edge. */}
           <span className="relative mx-auto block size-16 overflow-hidden rounded-full bg-soft ring-1 ring-line">
-            <span className="absolute inset-x-0 bottom-0 top-[14%]">
-              <Image src={m.photo} alt={copy ? "" : `${m.name}, ${m.role}`} fill sizes="64px" className="object-cover object-top" draggable={false} />
-            </span>
+            <TeamFace {...m} decorative={copy > 0} />
           </span>
           <span className="mt-1.5 block truncate text-sm font-medium text-ink/80">{m.name.split(" ")[0]}</span>
         </li>

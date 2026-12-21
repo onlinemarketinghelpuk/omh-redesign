@@ -325,9 +325,8 @@ export function LawPpcPractice() {
 /* About us and our team (client, 21 Dec 2026, after a reference layout): Melissa's photo on an offset accent block, a short
    introduction, three facts, then buttons to /about-us and to its team section. Copy is a first version from facts
    already on the site; the client will replace it. */
-/* The team members with colour cut-out portraits (the older black-and-white entries are card graphics, several only a logo).
-   Melissa is left out: she has the big photo. */
-const TEAM = about.team.members.filter((m) => m.photo.includes("/global/"));
+/* Everyone on the About page roster but Melissa, who has the big photo. */
+const TEAM = about.team.members.filter((m) => m.name !== "Melissa");
 
 export function LawPpcLead() {
   const p = c.lead;
