@@ -102,15 +102,16 @@ export const lawFirmPpc = {
     title: "From search to signed client, one team runs it all",
     accent: "one team runs it all",
     body: "We set everything up before your first pound is spent. Most firms juggle separate suppliers for ads, landing pages and tracking. We handle the lot.",
-    // Third item: the centre photo while that step is active. The client's photos (20 Dec 2026), cropped square;
+    // Third item: the centre photo while that step is active. The client's photos (20 Dec 2026; research, review, track and
+    // report replaced from their Drive folder 21 Dec), cropped square;
     // step 3 is built from three legal designs in the web design portfolio.
     steps: [
-      ["Research your market", "We find the searches your future clients use right now.", "/images/law-firm-ppc/step-research.webp"],
+      ["Research your market", "We find the searches your future clients use right now.", "/images/law-firm-ppc/step-research-v2.webp"],
       ["Write compliant ads", "Every ad follows SRA rules and gets your sign-off.", "/images/law-firm-ppc/step-write-ads.webp"],
       ["Build landing pages", "Each practice area gets its own page built for enquiries.", "/images/law-firm-ppc/step-landing-pages.webp"],
-      ["You review everything", "We show you the plan, the costs and the ads before launch.", "/images/law-firm-ppc/step-review.webp"],
-      ["Track every enquiry", "You see which ad produced each call and form submission.", "/images/law-firm-ppc/step-track.webp"],
-      ["Optimise and report", "Results feedback in so your budget works harder each month.", "/images/law-firm-ppc/step-report.webp"],
+      ["You review everything", "We show you the plan, the costs and the ads before launch.", "/images/law-firm-ppc/step-review-v2.webp"],
+      ["Track every enquiry", "You see which ad produced each call and form submission.", "/images/law-firm-ppc/step-track-v2.webp"],
+      ["Optimise and report", "Results feedback in so your budget works harder each month.", "/images/law-firm-ppc/step-report-v2.webp"],
     ],
   },
 
@@ -122,7 +123,7 @@ export const lawFirmPpc = {
     items: [
       {
         title: "Search & Performance Max",
-        media: { src: "/images/Services/google-ads-hero.png", alt: "Google Ads campaign on a laptop and phone: conversions, cost per lead and click-through rate for search campaigns", width: 1513, height: 1039 },
+        media: { src: "/images/law-firm-ppc/google-ads-channels.webp", alt: "Google Ads channel priority and budget allocation across Search, YouTube, Maps, Gmail, Discover and Display", width: 1600, height: 900 },
         short: "Capture active legal intent across UK Google Search.",
         body: "We structure search campaigns around high-intent legal queries, separating brand, competitor, and practice-area budgets so every pound is accountable.",
         points: [
@@ -171,7 +172,7 @@ export const lawFirmPpc = {
       },
       {
         title: "SRA-compliant ad copy",
-        media: { src: "/images/Services/Google Ads management.png", alt: "Two people reviewing Google Ads formats together on a laptop and on paper", width: 1235, height: 1274, position: "50% 78%" },
+        media: { src: "/images/Services/Google Ads management.png", alt: "Two people reviewing Google Ads formats together on a laptop and on paper", width: 1235, height: 1274 },
         short: "Clear, accurate messaging that builds immediate trust.",
         body: "Legal advertising requires accuracy and restraint. We write credible, high-CTR ads aligned with SRA publicity rules and reviewed by your team before launch.",
         points: [

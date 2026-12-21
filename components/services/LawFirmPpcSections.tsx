@@ -274,18 +274,16 @@ export function LawPpcServices() {
             const Icon = SERVICE_ICONS[i];
             return (
               <li key={s.title} className="flex flex-col overflow-hidden rounded-card bg-surface text-ink">
-                {/* The panel and the frame are both 3:2, the dashboards' own ratio, so those are never cropped. */}
+                {/* The panel is 3:2; the frame takes the image's own shape inside it (widest that fits, centred), so no
+                    image is cropped whatever its ratio (client, 21 Dec 2026: the 16:9 and square ones were cut off). */}
                 <div className="law-art relative aspect-[3/2]">
-                  <div className={`absolute inset-[5%] ${"bare" in s.media ? "" : "overflow-hidden rounded-[12px] bg-white shadow-[0_24px_48px_-20px_rgb(0_0_0/0.45)]"}`}>
-                    <Image
-                      src={s.media.src}
-                      alt={s.media.alt}
-                      fill
-                      draggable={false}
-                      sizes="(min-width: 640px) 640px, 88vw"
-                      className="object-cover"
-                      style={{ objectPosition: "position" in s.media ? s.media.position : "50% 0" }}
-                    />
+                  <div className="absolute inset-[5%] flex items-center justify-center">
+                    <div
+                      className={`relative ${"bare" in s.media ? "" : "overflow-hidden rounded-[12px] bg-white shadow-[0_24px_48px_-20px_rgb(0_0_0/0.45)]"}`}
+                      style={frameFit(s.media.width, s.media.height)}
+                    >
+                      <Image src={s.media.src} alt={s.media.alt} fill draggable={false} sizes="(min-width: 640px) 640px, 88vw" className="object-cover" />
+                    </div>
                   </div>
                 </div>
                 <div className="flex flex-1 flex-col p-7 max-sm:p-6">
@@ -309,6 +307,11 @@ export function LawPpcServices() {
 /* One icon per service, in the order of c.services.items. */
 const SERVICE_ICONS = [Search, LayoutGrid, PhoneCall, Ban, FileText, LineChart];
 
+/* Size of an image frame inside the 3:2 service-card panel: full width for images wider than 3:2, full height for
+   narrower ones, so the whole image shows. */
+const frameFit = (w: number, h: number): CSSProperties =>
+  w / h >= 3 / 2 ? { width: "100%", aspectRatio: `${w} / ${h}` } : { height: "100%", aspectRatio: `${w} / ${h}` };
+
 export function LawPpcPractice() {
   return (
     <Band label={c.practice.label} labelStyle={L}>
@@ -331,11 +334,11 @@ export function LawPpcLead() {
   return (
     <Band label={p.label} labelStyle="none">
       <Reveal>
-        <div className="grid items-center gap-x-16 gap-y-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] max-lg:gap-x-10">
-          <div className="relative w-full max-w-[480px] pb-4 pr-4 max-md:mx-auto">
+                <div className="grid items-center gap-x-16 gap-y-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] max-lg:gap-x-10">
+          <div className="relative w-full max-w-[440px] pb-4 pr-4 max-md:mx-auto">
             <span aria-hidden className="absolute inset-0 left-4 top-4 rounded-[20px] bg-amber" />
             <div className="relative aspect-[7/8] overflow-hidden rounded-[20px] bg-warm">
-              <Image src={p.photo} alt={p.alt} fill sizes="(min-width: 768px) 480px, 100vw" className="object-cover" style={{ objectPosition: "50% 70%" }} />
+              <Image src={p.photo} alt={p.alt} fill sizes="(min-width: 768px) 440px, 100vw" className="object-cover" style={{ objectPosition: "50% 80%" }} />
             </div>
             {/* Name card over the photo: Melissa and her role (client, 21 Dec 2026; replaced the "real talk" tag and the pill
                 under the heading). */}
@@ -425,8 +428,8 @@ export function LawPpcPricing() {
                   const Icon = INCLUDED_ICONS[i % INCLUDED_ICONS.length];
                   return (
                     <li key={item} className="flex items-center gap-3 text-body leading-snug">
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-soft text-amber-deep">
-                        <Icon className="size-4.5" strokeWidth={1.75} aria-hidden />
+                      <span className="flex size-7 shrink-0 items-center justify-center rounded-[8px] bg-soft text-amber-deep">
+                        <Icon className="size-3.5" strokeWidth={1.75} aria-hidden />
                       </span>
                       {item}
                     </li>

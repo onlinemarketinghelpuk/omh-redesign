@@ -38,7 +38,7 @@ export default function LawFirmPpcPage() {
       <LawPpcPricing />
       <SiteTestimonials eventPrefix="law_ppc" labelStyle="dot" />
       <LawPpcLead />
-      <ServiceFaqSection title={c.faqTitle} titleAccent="managing partners" items={c.faqs} group="law-ppc-faq" labelStyle="dot" phoneEvent="law_ppc_faq_call" />
+      <ServiceFaqSection title={c.faqTitle} titleAccent="managing partners" items={c.faqs} group="law-ppc-faq" labelStyle="dot" />
       <LawPpcBlog />
     </div>
   );

@@ -92,7 +92,7 @@ export function LawPpcEnquiryForm() {
       </button>
       {error && <p role="alert" className="mt-4 text-body font-medium text-error">{error}</p>}
       {/* The phone line under a hairline, with a green "open" dot, as in the client's reference (PDF v2). */}
-      <p className="-mb-1 mt-6 flex flex-wrap items-center justify-evenly gap-x-4 gap-y-2 border-t border-line px-4 pt-6 text-bsm text-muted">
+      <p className="-mb-1 mt-4 flex flex-wrap items-center justify-evenly gap-x-4 gap-y-2 border-t border-line px-4 pt-4 text-bsm text-muted">
         <span>
           Or call{" "}
           <a href={company.phoneHref} data-event="law_ppc_form_call" className="font-semibold text-ink hover:text-amber-deep">{company.phoneDisplay}</a>
