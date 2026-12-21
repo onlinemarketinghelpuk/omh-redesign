@@ -328,7 +328,6 @@ export const lawFirmPpc = {
     role: "Melissa, CEO of Online Marketing Help",
     photo: "/images/about/melissa-2026.jpg",
     alt: "Melissa, CEO of Online Marketing Help",
-    tag: "A “real talk” approach",
     body: [
       "Online Marketing Help is a UK digital marketing agency based in Essex, led by our CEO, Melissa. We set out to be the agency that was hard to find: open about the work, and plain about what is working and what isn't.",
       "Our in-house team covers Google Ads, landing pages and tracking, so your firm deals with one agency instead of separate suppliers. You approve every ad before it runs, and your Google Ads account stays in your firm's name.",

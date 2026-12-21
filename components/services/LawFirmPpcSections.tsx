@@ -7,7 +7,7 @@ import { Split } from "@/components/ui/Split";
 import { PageHero } from "@/components/ui/PageHero";
 import Link from "next/link";
 import {
-  ArrowRight, Award, Ban, CalendarCheck, ChartLine, FileText, LayoutGrid, LayoutTemplate, LineChart, MousePointerClick, PhoneCall, Search, SearchX, Send,
+  ArrowRight, Award, BadgeCheck, Ban, CalendarCheck, ChartLine, FileText, LayoutGrid, LayoutTemplate, LineChart, MousePointerClick, PhoneCall, Search, SearchX, Send,
   ShieldCheck, SlidersHorizontal, Target, UserRoundCheck, UsersRound,
 } from "lucide-react";
 import { Button, TextLink } from "@/components/ui/Button";
@@ -339,15 +339,21 @@ export function LawPpcLead() {
             <div className="relative aspect-[7/8] overflow-hidden rounded-[20px] bg-warm">
               <Image src={p.photo} alt={p.alt} fill sizes="(min-width: 768px) 480px, 100vw" className="object-cover" style={{ objectPosition: "50% 70%" }} />
             </div>
-            <p className="absolute -left-2 bottom-11 rounded-[10px] bg-inverse px-4 py-2.5 font-sans text-base font-semibold text-oninverse shadow-[0_16px_32px_-16px_rgb(0_0_0/0.5)] max-sm:left-3">{p.tag}</p>
+            {/* Name card over the photo: Melissa and her role (client, 21 Dec 2026; replaced the "real talk" tag and the pill
+                under the heading). */}
+            <p className="absolute bottom-10 left-4 flex items-center gap-3 rounded-[14px] bg-surface/95 py-2.5 pl-2.5 pr-5 shadow-[0_18px_36px_-16px_rgb(0_0_0/0.45)] backdrop-blur max-sm:bottom-8">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-amber text-white">
+                <BadgeCheck className="size-5" strokeWidth={1.75} aria-hidden />
+              </span>
+              <span className="leading-tight">
+                <span className="block font-sans text-base font-semibold text-ink">{p.role.split(", ")[0]}</span>
+                <span className="mt-0.5 block text-sm text-muted">{p.role.split(", ").slice(1).join(", ")}</span>
+              </span>
+            </p>
           </div>
           <div className="min-w-0">
             <p className="eyebrow text-amber-deep">{p.label}</p>
             <h2 className="mt-3 font-sans text-h2 font-semibold"><HighlightedText text={p.title} highlight={p.accent} /></h2>
-            <p className="mt-3 inline-flex items-center gap-2.5 rounded-full bg-soft px-4 py-2 text-bsm font-semibold text-amber-deep">
-              <span aria-hidden className="size-2 rounded-full bg-amber" />
-              {p.role}
-            </p>
             {p.body.map((t) => (
               <p key={t} className="mt-5 text-body leading-relaxed text-ink/75">{t}</p>
             ))}
