@@ -148,7 +148,7 @@ export const lawFirmPpc = {
       },
       {
         title: "Call & intake tracking",
-        media: { src: "/images/Services/Images on the pages/Account baseline Before.png", alt: "Illustrative Google Ads overview showing clicks, impressions, cost and conversions for a dated period", width: 1536, height: 1024 },
+        media: { src: "/images/law-firm-ppc/ads-account-overview.webp", alt: "Illustrative Google Ads overview showing clicks, impressions, cost and conversions for a dated period", width: 1600, height: 1067 },
         short: "Know which keyword drove every phone call and form.",
         body: "Most legal clients still prefer to phone. We deploy dynamic UK call tracking and form attribution so every enquiry is traced back to the exact campaign and keyword.",
         points: [
@@ -160,7 +160,7 @@ export const lawFirmPpc = {
       },
       {
         title: "Negative keyword filtering",
-        media: { src: "/images/Services/Images on the pages/Search-term and budget view.png", alt: "Illustrative Google Ads search terms report listing the queries that triggered ads, with clicks, cost and conversions", width: 1536, height: 1024 },
+        media: { src: "/images/law-firm-ppc/ads-search-terms.webp", alt: "Illustrative Google Ads search terms report listing the queries that triggered ads, with clicks, cost and conversions", width: 1600, height: 1067 },
         short: "Block free-advice seekers before they click.",
         body: "We deploy a pre-built UK legal negative keyword firewall on day one—and review search terms every week to stop your budget funding non-fee-earning queries.",
         points: [
@@ -184,7 +184,7 @@ export const lawFirmPpc = {
       },
       {
         title: "Offline CRM conversions",
-        media: { src: "/images/Services/Images on the pages/Verified PPC result after.png", alt: "Illustrative verified Google Ads result: conversions, conversion value and cost per conversion against the previous period", width: 1536, height: 1024 },
+        media: { src: "/images/law-firm-ppc/ads-verified-result.webp", alt: "Illustrative verified Google Ads result: conversions, conversion value and cost per conversion against the previous period", width: 1600, height: 1067 },
         short: "Train Google Ads on signed instructions, not just leads.",
         body: "We connect your intake outcomes back into Google Ads so Smart Bidding optimises for signed retainers and high-value matters rather than cheap form fills.",
         points: [

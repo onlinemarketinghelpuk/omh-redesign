@@ -348,8 +348,8 @@ export function LawPpcJourneyRing() {
     const card = cardRefs.current[i];
     if (!box || !card) return 0;
     const r = 0.41 * box.offsetWidth;
-    const w = card.offsetWidth / 2 + 7;
-    const h = card.offsetHeight / 2 + 7;
+    const w = card.offsetWidth / 2 + 12;
+    const h = card.offsetHeight / 2 + 12;
     const span = (2 * Math.PI) / n;
     const at = (-90 + deg * i) * (Math.PI / 180);
     let d = 0;
@@ -451,8 +451,23 @@ export function LawPpcJourneyRing() {
           transform="rotate(-90 50 50)"
         />
         <g ref={dotRef} transform="rotate(0 50 50)">
-          <circle cx="50" cy="0" r="2.4" fill="var(--accent)" fillOpacity={0.2} className="motion-safe:animate-[pulse_2.4s_ease-in-out_infinite]" />
-          <circle cx="50" cy="0" r="1" fill="var(--accent)" />
+          {/* A rounded pointer in place of the plain dot (client, 22 Dec 2026, from their reference): it turns with the
+              group, so it always points the way it travels round the ring. Brand brown, light to deep. */}
+          <defs>
+            <linearGradient id="law-ring-pointer" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="color-mix(in srgb, var(--accent), #fff 35%)" />
+              <stop offset="1" stopColor="var(--accent)" />
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="0" r="3.4" fill="var(--accent)" fillOpacity={0.14} className="motion-safe:animate-[pulse_2.4s_ease-in-out_infinite]" />
+          <path
+            d="M48.6 -1.6 L51.9 0 L48.6 1.6 Z"
+            fill="url(#law-ring-pointer)"
+            stroke="url(#law-ring-pointer)"
+            strokeWidth="1.1"
+            strokeLinejoin="round"
+            style={{ filter: "drop-shadow(0 0.3px 0.5px rgb(0 0 0 / 0.3))" }}
+          />
         </g>
       </svg>
 

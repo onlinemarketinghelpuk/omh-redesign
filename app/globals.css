@@ -2242,8 +2242,15 @@ a.law-trust__logo:hover {
     height: 980px !important;
   }
 
+  /* Darker than before (client, 22 Dec 2026: on phones the blown-up photo was bright behind the headline and the
+     brown accent could not be read). The photo stays as a faint texture; the accent takes the lifted tan the rest of
+     the hero copy uses. */
   .law-hero__scrim {
-    background: linear-gradient(180deg, rgb(8 9 12 / 0.6) 0, rgb(8 9 12 / 0.45) 260px, rgb(8 9 12 / 0.7) 620px, #0c0d10 980px);
+    background: linear-gradient(180deg, rgb(8 9 12 / 0.88) 0, rgb(8 9 12 / 0.84) 320px, rgb(8 9 12 / 0.88) 620px, #0c0d10 980px);
+  }
+
+  .law-hero h1 .law-w > span.law-accent {
+    color: var(--color-amber-deep);
   }
 
   .law-hero .hero-in:not(.hero-in-2) {

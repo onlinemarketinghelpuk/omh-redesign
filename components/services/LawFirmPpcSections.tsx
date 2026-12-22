@@ -7,6 +7,7 @@ import { Split } from "@/components/ui/Split";
 import { PageHero } from "@/components/ui/PageHero";
 import Link from "next/link";
 import {
+  ChevronDown,
   ArrowRight, Award, BadgeCheck, Ban, CalendarCheck, ChartLine, FileText, LayoutGrid, LayoutTemplate, LineChart, MousePointerClick, PhoneCall, Search, SearchX, Send,
   ShieldCheck, SlidersHorizontal, Target, UserRoundCheck, UsersRound,
 } from "lucide-react";
@@ -17,7 +18,6 @@ import {
   LawPpcEnquiryForm,
   LawPpcJourneyRing,
   LawPpcPracticeExplorer,
-  LawPpcServicesSlider,
   LawPpcStatement,
   LawPpcTeamMarquee,
 } from "@/components/services/LawFirmPpcInteractive";
@@ -76,7 +76,7 @@ export function LawPpcHero() {
       }
       actions={
         <>
-          <ul className="law-up flex items-center gap-2 sm:flex-wrap sm:gap-3" style={rise(860)} aria-label="Partner status">
+          <ul className="law-up flex items-center gap-2 max-sm:justify-center sm:flex-wrap sm:gap-3" style={rise(860)} aria-label="Partner status">
             {c.hero.badges.map((b) => (
               <LawPpcPartnerBadge key={b.name} {...b} />
             ))}
@@ -241,14 +241,27 @@ export function LawPpcJourney() {
         <div className="mb-label text-center"><Eyebrow>{c.journey.label}</Eyebrow></div>
         <Intro title={c.journey.title} accent={c.journey.accent} body={c.journey.body} align="center" className="mx-auto" />
         <LawPpcJourneyRing />
-        <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:hidden">
-          {steps.map(([t, body], i) => (
-            <li key={t} className="flex gap-4 rounded-card border border-line bg-surface p-5">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-inverse font-sans text-base font-semibold text-oninverse">{i + 1}</span>
-              <span>
-                <span className="block font-sans text-h4 font-semibold">{t}</span>
-                <span className="mt-1 block text-body text-ink/70">{body}</span>
-              </span>
+        {/* Under 1024px: an accordion, so each step's picture shows (client, 22 Dec 2026). Native <details> sharing
+            one name, so opening a step closes the other; the first starts open. The round chevron button marks every
+            row as tappable, and the open row takes the accent border and number. */}
+        <ol className="mx-auto mt-10 grid max-w-2xl gap-3 lg:hidden">
+          {steps.map(([t, body, src], i) => (
+            <li key={t}>
+              <details name="law-ppc-steps" open={i === 0} className="group rounded-card border border-line bg-surface transition-colors open:border-amber">
+                <summary className="flex cursor-pointer list-none items-center gap-4 p-4 [&::-webkit-details-marker]:hidden" data-event="law_ppc_step_toggle">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-inverse font-sans text-base font-semibold text-oninverse transition-colors group-open:bg-amber group-open:text-white">{i + 1}</span>
+                  <span className="flex-1 font-sans text-h4 font-semibold">{t}</span>
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-line bg-soft text-amber-deep" aria-hidden>
+                    <ChevronDown className="size-5 transition-transform group-open:rotate-180" />
+                  </span>
+                </summary>
+                <div className="px-4 pb-4">
+                  <p className="text-body text-ink/70">{body}</p>
+                  <div className="relative mt-4 aspect-[3/2] overflow-hidden rounded-[12px] bg-soft">
+                    <Image src={src} alt="" fill sizes="(min-width: 672px) 640px, 92vw" className="object-cover" />
+                  </div>
+                </div>
+              </details>
             </li>
           ))}
         </ol>
@@ -269,7 +282,9 @@ export function LawPpcServices() {
             <Button href="/book-a-consultation" data-event="law_ppc_services_click">Get a free proposal</Button>
           </div>
         </div>
-        <LawPpcServicesSlider label={c.services.label}>
+        {/* No arrows and nothing moves by itself (client, 22 Dec 2026): all six cards in a grid from 1024px; below
+            that one swipeable row with the next card peeking in. */}
+        <ul className="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>li]:w-[88%] [&>li]:shrink-0 [&>li]:snap-start sm:[&>li]:w-[calc((100%-1.25rem)/2)] lg:grid lg:grid-cols-3 lg:overflow-visible lg:[&>li]:w-auto">
           {c.services.items.map((s, i) => {
             const Icon = SERVICE_ICONS[i];
             return (
@@ -298,7 +313,7 @@ export function LawPpcServices() {
               </li>
             );
           })}
-        </LawPpcServicesSlider>
+        </ul>
       </Reveal>
     </Band>
   );
