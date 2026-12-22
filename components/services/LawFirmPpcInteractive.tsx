@@ -426,6 +426,30 @@ export function LawPpcPracticeExplorer() {
    loop runs only while the ring is on screen. */
 const STEP_MS = 3200;
 
+/* The client's skydive mark (Downloads/Skydive icon.svg, 22 Dec 2026) in place of the plain dot, recoloured to the brand
+   brown, light to deep, on a soft pulsing disc. Drawn round 0,0, about 4.5 units wide, its tip pointing right (the way it
+   travels). Also runs along the "How it works" path on /ai-ugc-video-ads. `id` names its gradient. */
+export function JourneyMark({ id }: { id: string }) {
+  return (
+    <>
+      <defs>
+        <linearGradient id={id} x1="75%" y1="25%" x2="35%" y2="95%">
+          <stop offset="0%" stopColor="color-mix(in srgb, var(--accent), #fff 30%)" />
+          <stop offset="48%" stopColor="var(--accent)" />
+          <stop offset="100%" stopColor="color-mix(in srgb, var(--accent), #000 35%)" />
+        </linearGradient>
+      </defs>
+      <circle r="3.6" fill="var(--accent)" fillOpacity={0.12} className="motion-safe:animate-[pulse_2.4s_ease-in-out_infinite]" />
+      <path
+        transform="rotate(135) scale(0.1) translate(-48.5 -51.5)"
+        d="M 38.39 31.67 L 63.95 41.64 A 7 7 0 0 1 63.00 55.00 Q 53.73 57.05 50.25 67.15 A 6.6 6.6 0 0 1 37.70 66.96 L 28.73 40.80 A 7.4 7.4 0 0 1 38.39 31.67 Z"
+        fill={`url(#${id})`}
+        style={{ filter: "drop-shadow(0 0.3px 0.5px rgb(0 0 0 / 0.3))" }}
+      />
+    </>
+  );
+}
+
 export function LawPpcJourneyRing() {
   const steps = c.journey.steps;
   const n = steps.length;
@@ -552,23 +576,7 @@ export function LawPpcJourneyRing() {
           transform="rotate(-90 50 50)"
         />
         <g ref={dotRef} transform="rotate(0 50 50)">
-          {/* The client's skydive mark (Downloads/Skydive icon.svg, 22 Dec 2026) in place of the plain dot, recoloured to
-              the brand brown, light to deep. Its own 45-unit box is centred on the ring, scaled to about 4.5 units and
-              turned so its tip points the way it travels (it turns with the group). */}
-          <defs>
-            <linearGradient id="law-ring-mark" x1="75%" y1="25%" x2="35%" y2="95%">
-              <stop offset="0%" stopColor="color-mix(in srgb, var(--accent), #fff 30%)" />
-              <stop offset="48%" stopColor="var(--accent)" />
-              <stop offset="100%" stopColor="color-mix(in srgb, var(--accent), #000 35%)" />
-            </linearGradient>
-          </defs>
-          <circle cx="50" cy="0" r="3.6" fill="var(--accent)" fillOpacity={0.12} className="motion-safe:animate-[pulse_2.4s_ease-in-out_infinite]" />
-          <path
-            transform="translate(50 0) rotate(135) scale(0.1) translate(-48.5 -51.5)"
-            d="M 38.39 31.67 L 63.95 41.64 A 7 7 0 0 1 63.00 55.00 Q 53.73 57.05 50.25 67.15 A 6.6 6.6 0 0 1 37.70 66.96 L 28.73 40.80 A 7.4 7.4 0 0 1 38.39 31.67 Z"
-            fill="url(#law-ring-mark)"
-            style={{ filter: "drop-shadow(0 0.3px 0.5px rgb(0 0 0 / 0.3))" }}
-          />
+          <g transform="translate(50 0)"><JourneyMark id="law-ring-mark" /></g>
         </g>
       </svg>
 

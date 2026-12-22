@@ -22,7 +22,75 @@
   - 22 Dec 2026: client found the first build too generic. Layouts now borrow from the three reference sites
     (ltx.io AI UGC generator, influee.co/gb, convrt.studio UGC agency): fanned phones, video reel, figure bento,
     hook-test diagram, stepper with panels. Colours and fonts stay the site's.
+  - 22 Dec 2026, restructure: the page now opens with four media sections (`aiUgcMedia`): video-wall hero, curved
+    slider, single video, avatar preview. The hero's words are unchanged.
+  - 22 Dec 2026, second PDF ("Ai UGC draft - Google Docs": reference screenshots of sparkugc.com, billo.app and
+    creatify.ai): `process` became a pathway with pictures, `industries` a tabbed reel, `platforms` three placement
+    cards, `versus` (us and other agencies) is new, `comparison` is back, and `compliance` now answers "Is AI UGC
+    allowed in ads?". The wording is ours, not theirs, and their figures and customer names are not used.
+  - `versus`: the cells about other agencies and apps are general, not sourced; the client should read them through.
 */
+
+/* One video. `poster` is the still shown until it plays (and instead of it for people who ask for reduced motion). */
+export type UgcClip = { src: string; poster?: string };
+
+// Stand-in stock from mixkit.co (see `reel`). An OMH clip is written { src: "/video/ai-ugc/hero-01.mp4", poster: "/video/ai-ugc/hero-01.webp" }.
+const mixkit = (id: number, size: 360 | 720 = 360): UgcClip => ({
+  src: `https://assets.mixkit.co/videos/${id}/${id}-${size}.mp4`,
+  poster: `https://assets.mixkit.co/videos/${id}/${id}-thumb-${size}-0.jpg`,
+});
+
+/* The four sections the client asked for on 22 Dec 2026, top of the page. THE CLIENT IS SENDING THE REAL VIDEOS AND
+   AVATARS: put the files in /public/video/ai-ugc/ and swap the entries here; nothing else needs to change. */
+export const aiUgcMedia = {
+  // 1. Hero background: rows of silent looping clips, [clip, width / height of its tile]. Any number of rows and tiles;
+  //    a row always fills the width. Rows past the bottom of the hero are not loaded. (Reference: yulivanai.com)
+  hero: [
+    [[mixkit(49141), 16 / 9], [mixkit(42323), 3 / 4], [mixkit(44119), 4 / 3], [mixkit(40028), 1]],
+    [[mixkit(51186), 1], [mixkit(50488), 16 / 9], [mixkit(52079), 9 / 16], [mixkit(41272), 4 / 3]],
+    [[mixkit(10442), 4 / 3], [mixkit(42316), 3 / 4], [mixkit(50426), 16 / 9], [mixkit(34486), 1]],
+    [[mixkit(51187), 3 / 4], [mixkit(50406), 16 / 9], [mixkit(42137), 4 / 3], [mixkit(42133), 9 / 16]],
+    [[mixkit(41290), 1], [mixkit(42135), 3 / 4], [mixkit(33201), 16 / 9], [mixkit(40557), 1]],
+  ] as [UgcClip, number][][],
+
+  // 2. Curved slider: any number of clips, repeated round the ring. (Reference: higgsfield.ai/marketing-studio-intro)
+  slider: {
+    eyebrow: "Ad formats in motion",
+    title: "Every ad style your product needs",
+    titleAccent: "your product needs",
+    body: "Reviews, unboxings, demos and launch ads, all made around your product. Drag the reel to look through them.",
+    cta: { label: "Book a call", href: "/book-a-consultation" },
+    clips: [
+      { tag: "Product review", ...mixkit(50426) },
+      { tag: "Unboxing", ...mixkit(42137) },
+      { tag: "Problem-solution", ...mixkit(51187) },
+      { tag: "Before/after", ...mixkit(33201) },
+      { tag: "How-to-use", ...mixkit(50406) },
+      { tag: "Founder spokesperson", ...mixkit(41272) },
+      { tag: "Comparison", ...mixkit(40028) },
+      { tag: "Objection handling", ...mixkit(42323) },
+      { tag: "Day-in-the-life", ...mixkit(10442) },
+      { tag: "Seasonal launch", ...mixkit(50488) },
+    ],
+  },
+
+  // 3. One 16:9 video in a frame, with a sound button. (Reference: the same Higgsfield page)
+  showcase: {
+    eyebrow: "Watch the showreel",
+    label: "AI UGC showreel",
+    clip: mixkit(50422, 720),
+  },
+
+  // 4. Avatar preview: portrait stills (9:16) that follow the mouse. (Reference: sparkugc.com, "Turn creative into…")
+  avatars: {
+    eyebrow: "AI avatars",
+    title: "Find the face of",
+    titleAccent: "your next ad",
+    body: "Pick the AI avatar that matches your buyer persona. We recommend options based on your niche.",
+    cta: { label: "Book a call", href: "/book-a-consultation" },
+    images: [42323, 2963, 51183, 43270, 51252, 39813, 42306, 40028, 41290, 42308].map((id) => mixkit(id).poster!),
+  },
+};
 
 export const aiUgcVideoAds = {
   path: "/ai-ugc-video-ads",
@@ -72,12 +140,7 @@ export const aiUgcVideoAds = {
     { tag: "Objection handling", industry: "Fitness & sports", id: 41290 },
     { tag: "Day-in-the-life", industry: "Beauty & skincare", id: 40557 },
     { tag: "Seasonal launch", industry: "Home & lifestyle", id: 42137 },
-  ].map((item) => ({
-    ...item,
-    src: `https://assets.mixkit.co/videos/${item.id}/${item.id}-360.mp4`,
-    hd: `https://assets.mixkit.co/videos/${item.id}/${item.id}-720.mp4`,
-  })),
-  standInNote: "Sample footage shown for layout. Our AI UGC samples replace it before launch.",
+  ].map((item) => ({ ...item, ...mixkit(item.id), hd: mixkit(item.id, 720).src })),
 
   proof: {
     label: "Built for Shopify, WooCommerce & DTC brands",
@@ -104,17 +167,18 @@ export const aiUgcVideoAds = {
     eyebrow: "UGC for ecommerce",
     title: "UGC video ads for Shopify & DTC stores",
     titleAccent: "Shopify & DTC stores",
-    body: "As a UGC marketing agency for ecommerce, we make UGC product ads for the categories where native, people-first video sells best.",
+    body: "As a UGC marketing agency for ecommerce, we make UGC product ads for the categories where native, people-first video sells best. Pick yours to see the style.",
+    // Three 9:16 clips each (any number works). STAND-IN STOCK, like everything from mixkit(): swap for OMH's own.
     items: [
-      ["sparkles", "Beauty & skincare"],
-      ["shirt", "Fashion & apparel"],
-      ["cpu", "Electronics & gadgets"],
-      ["sofa", "Home & lifestyle"],
-      ["dumbbell", "Fitness & sports"],
-      ["gem", "Jewellery & accessories"],
-      ["package", "Unboxing products"],
-      ["app", "SaaS & apps"],
-    ] as [string, string][],
+      { icon: "sparkles", name: "Beauty & skincare", clips: [51186, 51185, 51187] },
+      { icon: "shirt", name: "Fashion & apparel", clips: [49939, 41491, 41489] },
+      { icon: "cpu", name: "Electronics & gadgets", clips: [41173, 51772, 39832] },
+      { icon: "sofa", name: "Home & lifestyle", clips: [4950, 4949, 26094] },
+      { icon: "dumbbell", name: "Fitness & sports", clips: [52079, 5065, 32635] },
+      { icon: "gem", name: "Jewellery & accessories", clips: [3672, 50782, 50784] },
+      { icon: "package", name: "Unboxing products", clips: [42135, 42137, 42164] },
+      { icon: "app", name: "SaaS & apps", clips: [42133, 41174, 43270] },
+    ].map((item) => ({ ...item, clips: item.clips.map((id) => mixkit(id, 720)) })),
   },
 
   formats: {
@@ -177,21 +241,21 @@ export const aiUgcVideoAds = {
     body: "How we create UGC ads with AI: as your UGC production agency, we run a clear UGC video production process, with your approval before anything is rendered.",
     timeline: "First cut in 3–5 days. Full batch in 7–9 days.",
     cta: "Book a call to start your brief",
-    // [title, body, who acts, panel rows shown beside the step]
+    // `points`: the ticks under the text (all said elsewhere on the page). `panel`: the words in the step's picture.
     steps: [
-      { title: "Brief", body: "Share your product URL or upload photos, and tell us about your target audience.", who: "You", panel: ["Product URL", "Product photos", "Target audience"] },
-      { title: "Script & hooks", body: "We write 5–10 script variations with tested hook structures. You approve them.", who: "We write, you approve", panel: ["Script 1 · Hook A", "Script 1 · Hook B", "Script 2 · Hook A", "Script 3 · Hook A"] },
-      { title: "Avatar selection", body: "Pick AI avatars that match your buyer persona. We recommend options based on your niche.", who: "You pick", panel: ["Avatar 1", "Avatar 2", "Avatar 3", "Avatar 4", "Avatar 5", "Avatar 6"] },
-      { title: "Production", body: "AI video render, product B-roll, captions, music and colour grade.", who: "We produce", panel: ["AI video render", "Product B-roll", "Captions", "Music", "Colour grade"] },
-      { title: "Delivery", body: "Ad-ready files in every format you need. Optional: we launch them directly in your Meta or TikTok ad account.", who: "We deliver", panel: ["9:16 · TikTok, Reels, Shorts", "1:1 · Feed", "16:9 · YouTube, PMax"] },
+      { title: "Brief", body: "Share your product URL or upload photos, and tell us about your target audience.", who: "You", points: ["A product link or a few photos is enough", "Brand rules and past winning ads, if you have them"], panel: ["Product URL", "Product photos", "Target audience"] },
+      { title: "Script & hooks", body: "We write 5–10 script variations with tested hook structures. You approve them.", who: "We write, you approve", points: ["A/B hooks to test against each other", "Nothing goes into production until you say yes"], panel: ["Script 1 · Hook A", "Script 1 · Hook B", "Script 2 · Hook A", "Script 3 · Hook A"] },
+      { title: "Avatar selection", body: "Pick AI avatars that match your buyer persona. We recommend options based on your niche.", who: "You pick", points: ["Realistic, natural-looking presenters", "Always labelled as AI spokespersons"], panel: ["Avatar 1", "Avatar 2", "Avatar 3", "Avatar 4", "Avatar 5", "Avatar 6"] },
+      { title: "Production", body: "AI video render, product B-roll, captions, music and colour grade.", who: "We produce", points: ["Your real product, label and packaging on screen", "2 revision rounds, with no re-shoot"], panel: ["AI video render", "Product B-roll", "Captions", "Music", "Colour grade"] },
+      { title: "Delivery", body: "Ad-ready files in every format you need. Optional: we launch them directly in your Meta or TikTok ad account.", who: "We deliver", points: ["9:16, 1:1 and 16:9 cuts", "Full commercial rights included"], panel: ["9:16 · TikTok, Reels, Shorts", "1:1 · Feed", "16:9 · YouTube, PMax"] },
     ],
   },
 
   comparison: {
     eyebrow: "AI UGC vs traditional UGC",
-    title: "AI-powered UGC ads at scale",
-    titleAccent: "at scale",
-    body: "How AI UGC ads compare with hiring UGC creators for the same job.",
+    title: "AI UGC or human creators? Cost and speed compared",
+    titleAccent: "Cost and speed",
+    body: "How AI-powered UGC ads at scale compare with hiring UGC creators for the same job. Plenty of brands use both: AI to find the hook that sells, then a creator for the stories only a customer can tell.",
     columns: ["", "Traditional UGC", "AI UGC (our service)"],
     rows: [
       ["Cost per video", "£200–£500", "£29–£100"],
@@ -201,7 +265,30 @@ export const aiUgcVideoAds = {
       ["A/B testing", "Expensive, slow", "Built-in batch mode"],
       ["Scale", "Linear cost", "Flat cost per batch"],
       ["Consistency", "Varies by creator", "Brand-controlled"],
+      ["Best for", "Real customer stories", "Testing hooks and languages fast"],
     ] as [string, string, string][],
+  },
+
+  /* Us and other agencies (client, 22 Dec 2026; layout reference: billo.app). First letter of a cell: "+" we tick it,
+     "-" a cross, "~" it depends. */
+  versus: {
+    eyebrow: "Why OMH",
+    title: "How we compare with other UGC agencies",
+    titleAccent: "other UGC agencies",
+    body: "Many agencies book human creators video by video. Video apps are quick, but the work is yours. We do the work, at the speed of AI.",
+    columns: ["OMH", "Other UGC agencies", "DIY AI video apps"],
+    rows: [
+      ["Videos per batch", "+10–100", "~A few per creator", "~As many as you make"],
+      ["Delivery", "+3–7 days", "~7–21 days", "~Down to your time"],
+      ["Scripts with A/B hooks", "+Written for you", "~Often one per video", "-You write them"],
+      ["Product in hand", "+From your photos", "+You post samples", "~Depends on the app"],
+      ["Languages", "+20–75+", "~1 per creator", "~Depends on the app"],
+      ["Changes", "+2 rounds, no re-shoot", "~Often a re-shoot", "-You redo them"],
+      ["Commercial rights", "+Full, included", "~Often limited or extra", "~Depends on your plan"],
+      ["Launch in your ad account", "+Optional", "~Some do", "-You run it"],
+    ] as [string, string, string, string][],
+    note: "Based on how creator-led agencies and self-serve apps usually work. Terms vary, so check any quote you're given.",
+    cta: { label: "Book a call", href: "/book-a-consultation" },
   },
 
   packages: {
@@ -226,24 +313,33 @@ export const aiUgcVideoAds = {
     title: "Built for Meta, TikTok & YouTube Shorts",
     titleAccent: "Meta, TikTok & YouTube Shorts",
     body: "Every video is cut to the specs, safe zones and lengths of the placement it runs in, from UGC Facebook ads and UGC Meta ads to TikTok UGC ads.",
-    // [platform, body, frame shape drawn on the card]
-    items: [
-      ["Meta Ads", "UGC Facebook ads and Instagram Reels, Stories and Feed.", "9/16"],
-      ["TikTok Ads", "Native 9:16 TikTok UGC ads with on-screen captions.", "9/16"],
-      ["YouTube Shorts", "Vertical cuts with a hook in the first second.", "9/16"],
-      ["Google PMax", "Video assets sized for Performance Max campaigns.", "16/9"],
-      ["Amazon Sponsored Brand Video", "Short product videos for Sponsored Brands placements.", "16/9"],
-      ["Shopify product pages", "Product-page video that answers questions before checkout.", "1/1"],
-    ] as [string, string, string][],
+    // `frames` are the shapes drawn on the card.
+    cards: [
+      { title: "TikTok", frames: ["9/16"], chips: ["9:16", "Hook first", "Captions on"], body: "Native, full-screen TikTok UGC ads. The hook lands in the first seconds, and talking to camera feels at home in the feed." },
+      { title: "Instagram Reels", frames: ["9/16"], chips: ["9:16", "Product early", "Clear lower third"], body: "Your product is in shot early, and key text stays clear of the lower third, where Reels puts the caption and buttons." },
+      { title: "Facebook & Instagram feeds", frames: ["4/5", "1/1"], chips: ["4:5 and 1:1", "9:16 for Stories", "Works on mute"], body: "Square and portrait cuts for the feed, vertical for Stories. Burned-in captions carry the message when the sound is off." },
+    ],
+    more: [
+      ["YouTube Shorts", "Vertical cuts with a hook in the first second."],
+      ["Google PMax", "Video assets sized for Performance Max campaigns."],
+      ["Amazon Sponsored Brand Video", "Short product videos for Sponsored Brands placements."],
+      ["Shopify product pages", "Product-page video that answers questions before checkout."],
+    ] as [string, string][],
   },
 
   compliance: {
     eyebrow: "Compliance & disclosure",
-    title: "AI UGC you can run with confidence",
-    titleAccent: "with confidence",
-    body: "Native UGC ads only work if the platforms keep running them. We build disclosure in from the start.",
+    title: "Is AI UGC allowed in ads?",
+    titleAccent: "allowed in ads?",
+    body: "Yes, as long as you follow two rules. Native UGC ads only work if the platforms keep running them, so we build disclosure in from the start.",
+    // Checked 22 Dec 2026: TikTok's "This ad contains AI-generated content" toggle (ads.tiktok.com help); the UK ban on
+    // fake reviews (DMCC Act 2024, in force 6 April 2025; CAP Code rule 3.44); the US FTC rule on fake testimonials.
+    rules: [
+      ["Say that it's AI", "TikTok and Meta label ads that show realistic AI people. In TikTok Ads Manager you switch the label on when you create the ad."],
+      ["Never fake a customer", "Fake reviews are banned in the UK and the US. Our avatars are labelled as AI spokespersons and speak as presenters, never as someone who bought your product."],
+    ] as [string, string][],
     points: [
-      "FTC compliance: AI avatars are labelled as AI spokespersons, never fake customers",
+      "FTC compliant disclosure",
       "TikTok AI label requirement met",
       "Meta AI content detection compliant",
       "EU AI Act Article 50 (for European clients)",

@@ -2337,28 +2337,76 @@ a.law-trust__logo:hover {
 
 /* /ai-ugc-video-ads (no breadcrumb: see SiteBreadcrumbs). Motion for the page; all of it is off for reduced motion,
    where everything simply shows.
-   - .ugc-marquee: the video reel, two copies of the list sliding left, paused on hover; every second card sits lower.
+   - .ugc-hero__scrim: darkens the hero's video wall, most behind the words, and fades it to black at the bottom.
+   - .ugc-ring: the curved slider's geometry; AiUgcRing sets --k from the number of cards and each card's --a (its
+     angle) as it turns. --w is the card width, --r the ring's radius and the viewer's distance.
+   - .ugc-face / .ugc-halo: a picture in the avatar trail, and the soft ground that keeps the words readable over it.
    - .ugc-float: a slow bob (hero phones, floating labels).
    - .ugc-stagger: children rise in one after another once their Reveal (.rv.in) is on screen.
-   - .ugc-bar: comparison bars grow to --w.
-   - .ugc-dot / .ugc-step: a dot runs along the process line and each step card lifts as it passes (10s loop, 5 steps).
+   - .ugc-belt: the industry reel; AiUgcIndustryReel places the cards.  .ugc-playhead: sweeps the production step's tracks.
    - .ugc-panel: a tab panel eases in when it is shown.  .ugc-pulse: a ring that pings (the winning hook). */
-.ugc-marquee {
-  display: flex;
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+.ugc-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(56% 60% at 50% 52%, rgb(8 8 10 / 0.66), transparent),
+    linear-gradient(180deg, rgb(8 8 10 / 0.8), transparent 200px),
+    linear-gradient(0deg, var(--color-inverse), transparent 24%),
+    rgb(8 8 10 / 0.5);
 }
-.ugc-marquee > ul {
-  display: flex;
-  flex-shrink: 0;
-  gap: 20px;
-  padding-right: 20px;
+.ugc-hero .law-trust { background: rgb(12 13 16 / 0.72); }
+.ugc-ring {
+  --w: clamp(200px, 25vw, 380px);
+  --r: calc((var(--w) + 10px) * var(--k));
+  position: relative;
+  height: calc(var(--w) * 1.12);
 }
-.ugc-marquee > ul > li:nth-child(even) { margin-top: 36px; }
-.ugc-bar { width: var(--w); }
+/* Warm light behind the middle card, in the brand brown. */
+.ugc-ring::before {
+  content: "";
+  position: absolute;
+  inset: -12% 50% -12% auto;
+  width: calc(var(--w) * 1.7);
+  transform: translateX(50%);
+  background: radial-gradient(closest-side, rgb(var(--accent-rgb) / 0.75), transparent);
+  pointer-events: none;
+}
+.ugc-ring li {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--w);
+  aspect-ratio: 357 / 279;
+  transform: translate(-50%, -50%) perspective(var(--r)) translateZ(var(--r)) rotateY(var(--a)) translateZ(calc(var(--r) * -1));
+  will-change: transform;
+}
+/* The next section is the same colour, so pictures fade out at the bottom edge rather than being cut. */
+.ugc-trail { mask-image: linear-gradient(#000 calc(100% - 90px), transparent); }
+.ugc-face {
+  position: absolute;
+  width: clamp(104px, 11vw, 160px);
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius-card);
+  object-fit: cover;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+.ugc-halo {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-surface) 84%, transparent) 62%, transparent);
+}
+.ugc-belt {
+  --cw: clamp(220px, 19vw, 320px);
+  position: relative;
+  height: calc(var(--cw) * 16 / 9);
+}
+.ugc-belt > div {
+  position: absolute;
+  left: 50%;
+  width: var(--cw);
+  aspect-ratio: 9 / 16;
+  will-change: transform, opacity;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .ugc-marquee > ul { animation: ugc-marquee 60s linear infinite; }
-  .ugc-marquee:hover > ul { animation-play-state: paused; }
   .ugc-float { animation: cs-drift 6s ease-in-out infinite; }
   .rv .ugc-stagger > * {
     opacity: 0;
@@ -2371,31 +2419,13 @@ a.law-trust__logo:hover {
   .ugc-stagger > :nth-child(4) { transition-delay: 270ms; }
   .ugc-stagger > :nth-child(5) { transition-delay: 360ms; }
   .ugc-stagger > :nth-child(6) { transition-delay: 450ms; }
-  .rv .ugc-bar { width: 0; transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.25s; }
-  .rv.in .ugc-bar { width: var(--w); }
-  .ugc-dot { animation: ugc-travel 10s linear infinite; }
-  .ugc-step { animation: ugc-step 10s linear infinite; animation-delay: calc(var(--i) * 2s); }
+  .ugc-playhead { animation: ugc-playhead 5s ease-in-out infinite alternate; }
   .ugc-panel:not([hidden]) { animation: ugc-panel 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
   .ugc-pulse { animation: ugc-pulse 2.4s ease-out infinite; }
 }
-@keyframes ugc-marquee {
-  to { transform: translateX(-100%); }
-}
-@keyframes ugc-travel {
-  from { left: 10%; }
-  to { left: 90%; }
-}
-@keyframes ugc-step {
-  0%, 20% {
-    border-color: var(--accent);
-    box-shadow: 0 22px 44px -26px rgb(var(--accent-rgb) / 0.7);
-    transform: translateY(-6px);
-  }
-  26%, 100% {
-    border-color: var(--color-line);
-    box-shadow: none;
-    transform: none;
-  }
+@keyframes ugc-playhead {
+  from { left: 12%; }
+  to { left: 88%; }
 }
 @keyframes ugc-panel {
   from { opacity: 0; transform: translateY(14px); }
