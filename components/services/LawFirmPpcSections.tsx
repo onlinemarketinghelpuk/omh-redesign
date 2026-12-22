@@ -18,6 +18,7 @@ import {
   LawPpcEnquiryForm,
   LawPpcJourneyRing,
   LawPpcPracticeExplorer,
+  LawPpcServicesBelt,
   LawPpcStatement,
   LawPpcTeamMarquee,
 } from "@/components/services/LawFirmPpcInteractive";
@@ -257,8 +258,8 @@ export function LawPpcJourney() {
                 </summary>
                 <div className="px-4 pb-4">
                   <p className="text-body text-ink/70">{body}</p>
-                  <div className="relative mt-4 aspect-[3/2] overflow-hidden rounded-[12px] bg-soft">
-                    <Image src={src} alt="" fill sizes="(min-width: 672px) 640px, 92vw" className="object-cover" />
+                  <div className="relative mx-auto mt-4 aspect-square max-w-md overflow-hidden rounded-[12px] bg-soft">
+                    <Image src={src} alt="" fill sizes="(min-width: 480px) 448px, 92vw" className="object-contain" />
                   </div>
                 </div>
               </details>
@@ -279,12 +280,10 @@ export function LawPpcServices() {
         <div className="flex items-end justify-between gap-8 max-md:block">
           <Intro title={c.services.title} accent={c.services.accent} body={c.services.body} inverse accentClassName="text-amber" />
           <div className="shrink-0 max-md:mt-6">
-            <Button href="/book-a-consultation" data-event="law_ppc_services_click">Get a free proposal</Button>
+            <Button href="#enquire" data-event="law_ppc_services_click">Get a free proposal</Button>
           </div>
         </div>
-        {/* No arrows and nothing moves by itself (client, 22 Dec 2026): all six cards in a grid from 1024px; below
-            that one swipeable row with the next card peeking in. */}
-        <ul className="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>li]:w-[88%] [&>li]:shrink-0 [&>li]:snap-start sm:[&>li]:w-[calc((100%-1.25rem)/2)] lg:grid lg:grid-cols-3 lg:overflow-visible lg:[&>li]:w-auto">
+        <LawPpcServicesBelt label={c.services.label}>
           {c.services.items.map((s, i) => {
             const Icon = SERVICE_ICONS[i];
             return (
@@ -313,7 +312,7 @@ export function LawPpcServices() {
               </li>
             );
           })}
-        </ul>
+        </LawPpcServicesBelt>
       </Reveal>
     </Band>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { Children, cloneElement, isValidElement, useEffect, useId, useRef, useState, type PointerEvent, type ReactElement, type ReactNode } from "react";
 import Image from "@/components/ui/SiteImage";
 import { ChevronLeft, ChevronRight, Phone, Search } from "lucide-react";
 import { Split } from "@/components/ui/Split";
@@ -211,6 +211,99 @@ export function LawPpcServicesSlider({ label, children, noun = "services", event
           <ChevronRight className="size-5" aria-hidden />
         </button>
       </div>
+    </div>
+  );
+}
+
+/* Services as an endless belt (client, 22 Dec 2026): no arrows; the cards glide left without stopping, the row loops
+   seamlessly (the cards are drawn twice, the copy hidden from assistive tech and the keyboard), and it can be dragged
+   with a mouse or swiped on touch, on every screen size. It holds still while the pointer is over it, while it is being
+   dragged and for a moment after, and off screen. Reduced motion: no glide, a plain scrollable row. */
+const BELT_PX_PER_S = 40;
+
+export function LawPpcServicesBelt({ label, children }: { label: string; children: ReactNode }) {
+  const track = useRef<HTMLUListElement>(null);
+  const drag = useRef<{ x: number; left: number } | null>(null);
+  const held = useRef(0); // until when the belt waits after a drag or swipe
+
+  // Keep scrollLeft inside the first copy so the loop never shows its seam.
+  const wrap = (el: HTMLElement) => {
+    const half = el.scrollWidth / 2;
+    if (el.scrollLeft >= half) el.scrollLeft -= half;
+    else if (el.scrollLeft <= 0) el.scrollLeft += half;
+  };
+
+  useEffect(() => {
+    const el = track.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let visible = false;
+    let raf = 0;
+    let last = 0;
+    let pos = el.scrollLeft; // fractional position: scrollLeft alone drops sub-pixel steps
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
+    io.observe(el);
+    const frame = (now: number) => {
+      const dt = last ? Math.min(now - last, 64) : 0;
+      last = now;
+      const paused = !visible || document.hidden || drag.current || el.matches(":hover") || now < held.current;
+      if (paused) pos = el.scrollLeft;
+      else {
+        pos += (BELT_PX_PER_S * dt) / 1000;
+        const half = el.scrollWidth / 2;
+        if (pos >= half) pos -= half;
+        el.scrollLeft = pos;
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    const hold = () => { held.current = performance.now() + 2500; };
+    el.addEventListener("touchstart", hold, { passive: true });
+    el.addEventListener("touchend", hold, { passive: true });
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+      el.removeEventListener("touchstart", hold);
+      el.removeEventListener("touchend", hold);
+    };
+  }, []);
+
+  const onPointerDown = (e: PointerEvent<HTMLUListElement>) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    drag.current = { x: e.clientX, left: e.currentTarget.scrollLeft };
+  };
+  const onPointerMove = (e: PointerEvent<HTMLUListElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    const el = e.currentTarget;
+    el.scrollLeft = d.left - (e.clientX - d.x);
+    const before = el.scrollLeft;
+    wrap(el);
+    d.left += el.scrollLeft - before; // keep the drag anchored across a wrap
+  };
+  const onPointerEnd = () => {
+    if (!drag.current) return;
+    drag.current = null;
+    held.current = performance.now() + 1500;
+  };
+
+  const copy = Children.map(children, (child) =>
+    isValidElement(child) ? cloneElement(child as ReactElement<Record<string, unknown>>, { "aria-hidden": true, inert: true }) : child,
+  );
+  return (
+    <div role="region" aria-roledescription="carousel" aria-label={label} className="mt-12">
+      <ul
+        ref={track}
+        onScroll={(e) => { if (!drag.current) wrap(e.currentTarget); }}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
+        className="flex cursor-grab select-none gap-5 overflow-x-auto [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden [&>li]:w-[85%] [&>li]:shrink-0 sm:[&>li]:w-[calc((100%-1.25rem)/2)] lg:[&>li]:w-[calc((100%-2.5rem)/3)]"
+      >
+        {children}
+        {copy}
+      </ul>
     </div>
   );
 }
@@ -451,23 +544,12 @@ export function LawPpcJourneyRing() {
           transform="rotate(-90 50 50)"
         />
         <g ref={dotRef} transform="rotate(0 50 50)">
-          {/* A rounded pointer in place of the plain dot (client, 22 Dec 2026, from their reference): it turns with the
-              group, so it always points the way it travels round the ring. Brand brown, light to deep. */}
-          <defs>
-            <linearGradient id="law-ring-pointer" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="color-mix(in srgb, var(--accent), #fff 35%)" />
-              <stop offset="1" stopColor="var(--accent)" />
-            </linearGradient>
-          </defs>
-          <circle cx="50" cy="0" r="3.4" fill="var(--accent)" fillOpacity={0.14} className="motion-safe:animate-[pulse_2.4s_ease-in-out_infinite]" />
-          <path
-            d="M48.6 -1.6 L51.9 0 L48.6 1.6 Z"
-            fill="url(#law-ring-pointer)"
-            stroke="url(#law-ring-pointer)"
-            strokeWidth="1.1"
-            strokeLinejoin="round"
-            style={{ filter: "drop-shadow(0 0.3px 0.5px rgb(0 0 0 / 0.3))" }}
-          />
+          {/* A map-style navigation puck in place of the plain dot (client, 22 Dec 2026): a white disc with a fine
+              ring and a soft shadow, a solid brown arrow inside. It turns with the group, so the arrow always points
+              the way it travels. */}
+          <circle cx="50" cy="0" r="4" fill="var(--accent)" fillOpacity={0.12} className="motion-safe:animate-[pulse_2.4s_ease-in-out_infinite]" />
+          <circle cx="50" cy="0" r="2.5" fill="#fff" stroke="var(--accent)" strokeOpacity={0.35} strokeWidth="0.15" style={{ filter: "drop-shadow(0 0.35px 0.6px rgb(0 0 0 / 0.28))" }} />
+          <path d="M51.35 0 48.95 -1.15 49.5 0 48.95 1.15Z" fill="var(--accent)" stroke="var(--accent)" strokeWidth="0.3" strokeLinejoin="round" />
         </g>
       </svg>
 
