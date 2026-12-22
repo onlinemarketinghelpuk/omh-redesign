@@ -218,68 +218,70 @@ export function LawPpcServicesSlider({ label, children, noun = "services", event
 /* Services as an endless belt (client, 22 Dec 2026): no arrows; the cards glide left without stopping, the row loops
    seamlessly (the cards are drawn twice, the copy hidden from assistive tech and the keyboard), and it can be dragged
    with a mouse or swiped on touch, on every screen size. It holds still while the pointer is over it, while it is being
-   dragged and for a moment after, and off screen. Reduced motion: no glide, a plain scrollable row. */
-const BELT_PX_PER_S = 40;
+   dragged and for a moment after, and off screen. Reduced motion: no glide, still draggable.
+   The row moves by a GPU transform at sub-pixel steps (client, 22 Dec 2026: the first version scrolled the box, which
+   snaps to whole pixels and repaints, so the glide stuttered). Vertical swipes still scroll the page (touch-action). */
+const BELT_PX_PER_S = 36;
 
 export function LawPpcServicesBelt({ label, children }: { label: string; children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLUListElement>(null);
-  const drag = useRef<{ x: number; left: number } | null>(null);
-  const held = useRef(0); // until when the belt waits after a drag or swipe
-
-  // Keep scrollLeft inside the first copy so the loop never shows its seam.
-  const wrap = (el: HTMLElement) => {
-    const half = el.scrollWidth / 2;
-    if (el.scrollLeft >= half) el.scrollLeft -= half;
-    else if (el.scrollLeft <= 0) el.scrollLeft += half;
-  };
+  const x = useRef(0); // current offset, px, 0..period
+  const drag = useRef<{ id: number; from: number; x: number; moved: boolean } | null>(null);
+  const held = useRef(0); // until when the belt waits after a drag
 
   useEffect(() => {
     const el = track.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const frame = box.current;
+    if (!el || !frame) return;
+    const glide = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let period = 0;
+    const measure = () => {
+      const items = el.children as HTMLCollectionOf<HTMLElement>;
+      const half = items.length / 2;
+      period = half >= 1 ? items[half].offsetLeft - items[0].offsetLeft : 0;
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
     let visible = false;
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
+    io.observe(frame);
     let raf = 0;
     let last = 0;
-    let pos = el.scrollLeft; // fractional position: scrollLeft alone drops sub-pixel steps
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
-    io.observe(el);
-    const frame = (now: number) => {
-      const dt = last ? Math.min(now - last, 64) : 0;
+    const tick = (now: number) => {
+      const dt = last ? Math.min(now - last, 50) : 0;
       last = now;
-      const paused = !visible || document.hidden || drag.current || el.matches(":hover") || now < held.current;
-      if (paused) pos = el.scrollLeft;
-      else {
-        pos += (BELT_PX_PER_S * dt) / 1000;
-        const half = el.scrollWidth / 2;
-        if (pos >= half) pos -= half;
-        el.scrollLeft = pos;
+      if (period > 0) {
+        if (glide && visible && !document.hidden && !drag.current && now > held.current && !frame.matches(":hover")) {
+          x.current += (BELT_PX_PER_S * dt) / 1000;
+        }
+        x.current = ((x.current % period) + period) % period;
+        el.style.transform = `translate3d(${-x.current}px,0,0)`;
       }
-      raf = requestAnimationFrame(frame);
+      raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(frame);
-    const hold = () => { held.current = performance.now() + 2500; };
-    el.addEventListener("touchstart", hold, { passive: true });
-    el.addEventListener("touchend", hold, { passive: true });
+    raf = requestAnimationFrame(tick);
     return () => {
-      io.disconnect();
       cancelAnimationFrame(raf);
-      el.removeEventListener("touchstart", hold);
-      el.removeEventListener("touchend", hold);
+      ro.disconnect();
+      io.disconnect();
     };
   }, []);
 
-  const onPointerDown = (e: PointerEvent<HTMLUListElement>) => {
-    if (e.pointerType !== "mouse" || e.button !== 0) return;
-    e.currentTarget.setPointerCapture(e.pointerId);
-    drag.current = { x: e.clientX, left: e.currentTarget.scrollLeft };
+  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    drag.current = { id: e.pointerId, from: e.clientX, x: x.current, moved: false };
   };
-  const onPointerMove = (e: PointerEvent<HTMLUListElement>) => {
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
     const d = drag.current;
-    if (!d) return;
-    const el = e.currentTarget;
-    el.scrollLeft = d.left - (e.clientX - d.x);
-    const before = el.scrollLeft;
-    wrap(el);
-    d.left += el.scrollLeft - before; // keep the drag anchored across a wrap
+    if (!d || d.id !== e.pointerId) return;
+    const dx = e.clientX - d.from;
+    if (!d.moved && Math.abs(dx) > 4) {
+      d.moved = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    if (d.moved) x.current = d.x - dx;
   };
   const onPointerEnd = () => {
     if (!drag.current) return;
@@ -291,15 +293,21 @@ export function LawPpcServicesBelt({ label, children }: { label: string; childre
     isValidElement(child) ? cloneElement(child as ReactElement<Record<string, unknown>>, { "aria-hidden": true, inert: true }) : child,
   );
   return (
-    <div role="region" aria-roledescription="carousel" aria-label={label} className="mt-12">
+    <div
+      ref={box}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={label}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerEnd}
+      onPointerCancel={onPointerEnd}
+      onDragStart={(e) => e.preventDefault()}
+      className="mt-12 cursor-grab touch-pan-y select-none overflow-hidden active:cursor-grabbing"
+    >
       <ul
         ref={track}
-        onScroll={(e) => { if (!drag.current) wrap(e.currentTarget); }}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerEnd}
-        onPointerCancel={onPointerEnd}
-        className="flex cursor-grab select-none gap-5 overflow-x-auto [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden [&>li]:w-[85%] [&>li]:shrink-0 sm:[&>li]:w-[calc((100%-1.25rem)/2)] lg:[&>li]:w-[calc((100%-2.5rem)/3)]"
+        className="flex w-full gap-5 will-change-transform [&>li]:w-[85%] [&>li]:shrink-0 sm:[&>li]:w-[calc((100%-1.25rem)/2)] lg:[&>li]:w-[calc((100%-2.5rem)/3)]"
       >
         {children}
         {copy}

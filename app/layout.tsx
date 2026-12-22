@@ -5,6 +5,7 @@ import { VisualEditing } from "next-sanity/visual-editing";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollTop } from "@/components/layout/ScrollTop";
+import { MotionGate } from "@/components/layout/MotionGate";
 import { SiteBreadcrumbs } from "@/components/layout/SiteBreadcrumbs";
 import { SiteAssistant } from "@/components/layout/SiteAssistant";
 import { getSearchIndex } from "@/lib/content/search-index";
@@ -124,6 +125,7 @@ new MutationObserver(go).observe(d.documentElement,{childList:true,subtree:true,
         </main>
         <Footer />
         <ScrollTop />
+        <MotionGate />
         {/* The public chat and voice assistant. Not on the dashboard: it is
             the thing the dashboard REPORTS ON, and mounting it there means
             the launcher sits over the bottom-left of every screen covering
