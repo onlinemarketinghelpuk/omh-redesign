@@ -2243,14 +2243,10 @@ a.law-trust__logo:hover {
   }
 
   /* Darker than before (client, 22 Dec 2026: on phones the blown-up photo was bright behind the headline and the
-     brown accent could not be read). The photo stays as a faint texture; the accent takes the lifted tan the rest of
-     the hero copy uses. */
+     brown accent could not be read). The photo stays as a faint texture. The accent keeps the brand brown, #7D5C33
+     (client, 22 Dec 2026: "do not change the color"). */
   .law-hero__scrim {
     background: linear-gradient(180deg, rgb(8 9 12 / 0.88) 0, rgb(8 9 12 / 0.84) 320px, rgb(8 9 12 / 0.88) 620px, #0c0d10 980px);
-  }
-
-  .law-hero h1 .law-w > span.law-accent {
-    color: var(--color-amber-deep);
   }
 
   .law-hero .hero-in:not(.hero-in-2) {
