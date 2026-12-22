@@ -140,9 +140,10 @@ function LawHeroTitle({ text, accent }: { text: string; accent: string }) {
    dark panel of its own so it stays readable over the bright desk in the photo (client, 14 Dec 2026). */
 const FACT_ICONS = [CalendarCheck, UsersRound, LayoutGrid];
 
-function LawPpcTrustStrip() {
+/* Also on /ai-ugc-video-ads (client, 22 Dec 2026: "exact same" as this page); `className` adds its placement there. */
+export function LawPpcTrustStrip({ className = "" }: { className?: string }) {
   return (
-    <div className="law-up law-trust basis-full rounded-card px-4 py-3.5" style={rise(960)}>
+    <div className={`law-up law-trust basis-full rounded-card px-4 py-3.5 ${className}`} style={rise(960)}>
       <ul className="grid grid-cols-3 gap-3 max-sm:grid-cols-1">
         {c.trust.facts.map(([v, l], i) => {
           const Icon = FACT_ICONS[i % FACT_ICONS.length];

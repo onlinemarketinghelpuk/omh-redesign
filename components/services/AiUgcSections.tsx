@@ -14,7 +14,7 @@ import { Button, TextLink } from "@/components/ui/Button";
 import { CheckList } from "@/components/ui/CheckList";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { FinalCta } from "@/components/ui/FinalCta";
-import { ReviewProof } from "@/components/ui/Proof";
+import { LawPpcTrustStrip } from "@/components/services/LawFirmPpcSections";
 import { Split } from "@/components/ui/Split";
 import { aiUgcVideoAds as page } from "@/lib/content/ai-ugc-video-ads";
 
@@ -43,7 +43,6 @@ function Clip({ index, hd = false, chip = true, className = "" }: { index: numbe
 
 /* Hero on the law firm page's dark ground (hairline grid, warm glow, light copy tokens): centred headline and
    buttons, the trust strip, then the reel running edge to edge. */
-const FACT_ICONS = [Clapperboard, Timer, Languages];
 
 export function AiUgcHero() {
   const h = page.hero;
@@ -75,25 +74,8 @@ export function AiUgcHero() {
             <Button href={h.primary.href} data-event={`${event}_hero_cta_click`}>{h.primary.label}</Button>
             <Button href={h.secondary.href} variant="secondary" data-event={`${event}_view_packages_click`}>{h.secondary.label}</Button>
           </div>
-          <div className="law-trust mx-auto mt-10 max-w-3xl rounded-card px-5 py-4 text-left">
-            <ul className="grid grid-cols-3 gap-3 max-sm:grid-cols-1">
-              {h.stats.map(([label, value], i) => {
-                const Icon = FACT_ICONS[i];
-                return (
-                  <li key={label} className="flex min-w-0 items-center gap-2.5">
-                    <span className="law-trust__icon flex size-9 shrink-0 items-center justify-center rounded-[10px]" aria-hidden><Icon className="size-5" strokeWidth={1.75} /></span>
-                    <span className="min-w-0 leading-snug">
-                      <strong className="block whitespace-nowrap font-sans text-base font-semibold">{value}</strong>
-                      <span className="block text-base text-muted">{label}</span>
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-            <p className="mt-3 border-t border-line pt-3 text-center text-bsm font-medium text-ink/90">{page.proof.label}</p>
-          </div>
-          {/* The site's verified review badge (design rule 15), with the paid social proof: UGC ads are paid social creative. */}
-          <ReviewProof serviceId="paid-social" heading="UGC ads from a UK paid social team" className="mx-auto mt-6 max-w-3xl text-left" />
+          {/* The law firm page's trust strip, as is (client, 22 Dec 2026): company facts, then reviews and platforms. */}
+          <LawPpcTrustStrip className="mx-auto mt-10 max-w-3xl text-left" />
         </div></div></div>
 
         <div className="ugc-marquee mt-14" role="group" aria-label="Sample AI UGC video ad formats">
