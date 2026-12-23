@@ -34,30 +34,6 @@ export function AiUgcVideo({ src, poster, label, muted = true, className = "" }:
   return <video ref={ref} src={src} poster={poster} muted={muted} loop playsInline preload="none" aria-label={label || undefined} aria-hidden={label ? undefined : true} className={`size-full object-cover ${className}`} />;
 }
 
-/* A card that leans toward the pointer and straightens on hover, as the law firm page's statement does. */
-export function AiUgcTilt({ children, className = "" }: { children: ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const set = (x: number, y: number) => {
-    ref.current?.style.setProperty("--rx", `${(-y * 8).toFixed(2)}deg`);
-    ref.current?.style.setProperty("--ry", `${(x * 10).toFixed(2)}deg`);
-  };
-  return (
-    <div
-      className={`group/tilt [perspective:1200px] ${className}`}
-      onPointerMove={(e) => {
-        if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        const r = e.currentTarget.getBoundingClientRect();
-        set((e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5);
-      }}
-      onPointerLeave={() => set(0, 0)}
-    >
-      <div ref={ref} className="transition-transform duration-500 ease-out [transform:rotate(-2deg)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] group-hover/tilt:[transform:rotate(0deg)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] motion-reduce:transition-none">
-        {children}
-      </div>
-    </div>
-  );
-}
-
 /* "How it works" path: the law firm ring's dashed line, arrow and card states (client, 22 Dec 2026), bent through the
    zig-zag of step cards. Children are the <li> rows; in each, [data-stop] marks the card the line runs to, and the row
    gets `data-on` while its step is lit (style it with group-data-on/step).

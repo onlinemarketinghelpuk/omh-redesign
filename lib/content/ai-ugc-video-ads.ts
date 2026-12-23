@@ -11,11 +11,11 @@
   - Timelines: hero "3–7 days" vs process "full batch in 7–9 days"; both kept as the client wrote them.
   - Compliance claims (FTC, TikTok, Meta, EU AI Act) are the client's; no source given.
   - Keywords (22 Dec 2026): the client asked for every missing term from the keyword document to be added. They sit
-    in: hero eyebrow (ugc agency uk), industries body (ugc marketing agency), process body (ugc production agency),
+    in: the first FAQ answer (ugc agency uk; it was the hero eyebrow until 23 Dec 2026), industries body (ugc marketing agency), process body (ugc production agency),
     platforms body (ugc facebook ads) and five FAQ answers (product holding ugc video ad ai, ugc content agency, hire
     ugc creators uk, ugc video agency, ugc ads agency). Keep them when editing copy.
   - 22 Dec 2026: the client removed the packages section from the page. Its data (`packages`) stays here, as it may
-    come back; the problem card reads `comparison.rows`. Copy elsewhere no longer names the plans (reworded the same
+    come back. Copy elsewhere no longer names the plans (reworded the same
     day); it speaks of batches instead.
   - No sample videos, client logos or UGC testimonials yet: every video slot (`reel`) shows an illustrative poster
     until its `src` is set, and the reviews band uses the site's published reviews.
@@ -26,11 +26,11 @@
     creatify.ai): `process` became a pathway with pictures, `industries` a tabbed reel, `comparison` is back, and
     `compliance` now answers "Is AI UGC allowed in ads?". The wording is ours, not theirs, and their figures and customer names are not used.
   - 23 Dec 2026, "AI ugc draft V2" PDF (the page before it is at /ai-ugc-video-ads-oldv1): the hero's last words change
-    one by one and its buttons became free offers; the curved slider and the "What AI makes possible" tabs are gone;
+    one by one and its main button became a free offer; the curved slider and the "What AI makes possible" tabs are gone;
     `problems` has the client's copy; `platforms` is a canvas of phones; `ways` replaced the agency comparison; `offer`
     and `launch` are new; the avatar section moved to the end with a new message. Copy in `problems`, `ways` and `offer`
     is the client's, word for word. It says "29+ languages", so every "20–75+" on the page became 29+.
-  - Free offers (5 ads, 1 video, 10 hooks) are the client's; the terms (who qualifies, how long) are not agreed yet, so
+  - Free offers (5 ads in the hero, 1 video in the closing section) are the client's; the terms (who qualifies, how long) are not agreed yet, so
     the page states none. Each link carries ?offer=…, which the enquiry email shows in its "page" line.
 */
 
@@ -94,18 +94,15 @@ export const aiUgcVideoAds = {
   ],
 
   hero: {
-    eyebrow: "AI UGC agency UK for ecommerce brands",
+    // Replaced the eyebrow (client, 23 Dec 2026; reference: billo.app).
+    expertsIn: "Experts in",
+    platforms: ["Meta", "TikTok", "Shorts"] as const,
     // The title ends in one of `titleWords`, which change one by one (client, 23 Dec 2026; reference: convrt.studio).
     title: "AI UGC video ads that convert for",
     titleWords: ["ecommerce", "DTC brands", "SaaS & apps"],
     body: "10–100 ad-ready videos in 3–7 days. No creators. No cameras. No delays. We script, produce and deliver UGC style ads with AI spokespeople, built to test fast on Meta, TikTok and YouTube Shorts.",
     primary: { label: "Get 5 free UGC ads", href: "/book-a-consultation?offer=5-free-ugc-ads" },
     secondary: { label: "Explore videos", href: "#industries" },
-    offersIntro: "Want to start smaller? Here are two more free ways in.",
-    offers: [
-      { icon: "video", count: "1", name: "video", body: "One finished ad, so you can judge the quality first.", cta: "Claim your free video", href: "/book-a-consultation?offer=1-free-video" },
-      { icon: "hooks", count: "10", name: "ad hooks", body: "Ten opening lines to test in your next ads.", cta: "Get your free hooks", href: "/book-a-consultation?offer=10-free-ad-hooks" },
-    ],
   },
 
   /* Video slots, one per ad format (same order as formats.items).
@@ -139,10 +136,9 @@ export const aiUgcVideoAds = {
       "Most ecommerce brands are stuck paying **£200 to £500 per UGC video**, waiting **2 to 3 weeks per round**, and hoping the hook works. It rarely does on the first try.",
       "Winning ads fatigue in **about 2 weeks**. You need fresh creatives constantly. Your creator pipeline can't keep up.",
       "We script, produce, and deliver AI UGC video ads **from £29**. **3 to 7 day turnaround**. **5 to 10 hook variations** per product. **29+ languages**. **2 revision rounds**, re-rendered in hours, not re-shot in weeks.",
+      "You focus on scaling. We'll handle the creatives.",
     ],
-    closing: "You focus on scaling. We'll handle the creatives.",
-    lifespan: "2 weeks",
-    admin: ["More creators", "More briefs", "More chasing", "More revisions"],
+    image: { src: "/images/ai-ugc/creator-problem.webp", alt: "A tired marketer at a laptop late at night, with invoices, overdue brief reminders, ad alerts and creator videos piling up around the desk" },
   },
 
   industries: {
@@ -322,7 +318,7 @@ export const aiUgcVideoAds = {
     title: "AI UGC video ads: your questions answered",
     titleAccent: "questions answered",
     items: [
-      { q: "What is OMH AI UGC?", a: "It's our done-for-you AI UGC video ad service for ecommerce and DTC brands. As your UGC content agency, we write the scripts, produce UGC style videos with AI spokespeople and your product, and deliver ad-ready files for Meta, TikTok, YouTube Shorts and more." },
+      { q: "What is OMH AI UGC?", a: "It's a done-for-you AI UGC video ad service from OMH, an AI UGC agency in the UK for ecommerce and DTC brands. As your UGC content agency, we write the scripts, produce UGC style videos with AI spokespeople and your product, and deliver ad-ready files for Meta, TikTok, YouTube Shorts and more." },
       { q: "How much does it cost?", a: "Batches start at 10 videos and scale to 50–100 a month. The price depends on the number of videos, formats and languages, so we confirm it on a short call. Brands that hire UGC creators UK-wide usually pay £200–£500 a video; AI UGC typically costs £29–£100 a video." },
       { q: "How long does delivery take?", a: "Most batches are delivered in 3–7 days. You'll see a first cut in 3–5 days, and larger batches are complete in 7–9 days." },
       { q: "Do the videos look like real people?", a: "Our AI avatars are realistic, natural-looking presenters. They are always presented as AI spokespersons, never as real customers, so your ads stay within platform and advertising rules." },

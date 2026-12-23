@@ -1,13 +1,12 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
-  AppWindow, ArrowRight, ArrowUpRight, BatteryFull, Bookmark, Check, Clapperboard, Cpu, Dumbbell, Gem, Heart, House, LayoutGrid, Link2, Menu,
-  MessageCircle, MicVocal, Package, Plus, Search, Send, ShieldCheck, Shirt, ShoppingBag, Signal, Sparkles, ThumbsUp, Timer, UserRound, Wifi, X, Zap,
+  AppWindow, ArrowRight, BatteryFull, Bookmark, Check, Clapperboard, Cpu, Dumbbell, Gem, Heart, House, LayoutGrid, Link2, Menu,
+  MessageCircle, MicVocal, Package, Plus, Search, Send, ShieldCheck, Shirt, ShoppingBag, Signal, Sparkles, ThumbsUp, Timer, UserRound, Wifi,
   type LucideIcon,
 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
-import { AiUgcCanvas, AiUgcIndustryReel, AiUgcPath, AiUgcShowcaseVideo, AiUgcTilt, AiUgcTrail, AiUgcVideo } from "@/components/services/AiUgcVideo";
+import { AiUgcCanvas, AiUgcIndustryReel, AiUgcPath, AiUgcShowcaseVideo, AiUgcTrail, AiUgcVideo } from "@/components/services/AiUgcVideo";
 import { LawPpcServicesSlider } from "@/components/services/LawFirmPpcInteractive";
 import { ServiceBand as Band } from "@/components/services/ServiceBand";
 import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
@@ -44,11 +43,10 @@ function Clip({ index, hd = false, chip = true, className = "" }: { index: numbe
   );
 }
 
-const OFFER_ICONS: Record<string, LucideIcon> = { video: Clapperboard, hooks: Zap };
-
 /* Hero: words over a wall of silent clips, as on yulivanai.com (client, 22 Dec 2026). The wall is never narrower than
    1200px, so phones see the middle of it at a readable size; clips cut off by the hero never load.
-   The title's last words change one by one and the buttons are free offers, as on convrt.studio (client, 23 Dec 2026).
+   Above the title, "Experts in" and the platforms' marks, as on billo.app (client, 23 Dec 2026).
+   The title's last words change one by one, as on convrt.studio (client, 23 Dec 2026).
    The changing words are drawn by CSS (.ugc-words); the one real copy, all three in a row, is for screen readers and
    search engines, and is what people who ask for reduced motion see. */
 export function AiUgcHero() {
@@ -77,7 +75,10 @@ export function AiUgcHero() {
           rules reorder and reset the direct children of .hero-in. */}
       <div className="section-hero" style={{ paddingTop: "calc(var(--hero-pt) + 85px)" }}>
         <div className="container-omh text-center"><div className="hero-in"><div>
-          <Eyebrow light>{h.eyebrow}</Eyebrow>
+          <p className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-sans text-h4 font-semibold max-sm:gap-x-3.5 max-sm:text-body">
+            <span className="text-body font-normal text-ink/90 max-sm:basis-full">{h.expertsIn}</span>
+            {h.platforms.map((name) => <span key={name} className="inline-flex items-center gap-1.5"><PlatformLogo name={name} />{name}</span>)}
+          </p>
           <h1 className="mx-auto mt-7 max-w-4xl font-sans text-h1 font-semibold">
             {h.title}{" "}
             <span className="text-amber-deep motion-safe:sr-only">{h.titleWords.map((word, i) => <Fragment key={word}>{i > 0 && ", "}<span className="whitespace-nowrap">{word}</span></Fragment>)}</span>
@@ -90,26 +91,8 @@ export function AiUgcHero() {
             <Button href={h.primary.href} data-event={`${event}_hero_cta_click`}>{h.primary.label}</Button>
             <Button href={h.secondary.href} variant="secondary" data-event={`${event}_explore_videos_click`}>{h.secondary.label}</Button>
           </div>
-          <p className="mt-8 text-body text-ink/80">{h.offersIntro}</p>
-          <ul className="mx-auto mt-4 grid max-w-3xl gap-3 text-left sm:grid-cols-2">
-            {h.offers.map((offer) => {
-              const Icon = OFFER_ICONS[offer.icon];
-              return (
-                <li key={offer.icon}>
-                  <Link href={offer.href} data-event={`${event}_offer_${offer.icon}_click`} className="ugc-offer group flex h-full gap-4 rounded-card p-5 transition-colors duration-300">
-                    <span className="law-trust__icon flex size-11 shrink-0 items-center justify-center rounded-[10px]" aria-hidden><Icon className="size-5" strokeWidth={1.75} /></span>
-                    <span className="min-w-0">
-                      <span className="block font-sans text-h4 font-semibold">{offer.count} <span className="text-amber-deep">free</span> {offer.name}</span>
-                      <span className="mt-1 block text-body leading-snug text-ink/80">{offer.body}</span>
-                      <span className="mt-2.5 flex items-center gap-1.5 font-semibold text-amber-deep">{offer.cta}<ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden /></span>
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
           {/* The law firm page's trust strip (client, 22 Dec 2026), both rows centred here (client, 23 Dec 2026). */}
-          <LawPpcTrustStrip className="mx-auto mt-3 max-w-3xl text-left [&>div]:justify-center [&>ul]:flex [&>ul]:justify-center [&>ul]:gap-x-12 max-sm:[&>ul]:mx-auto max-sm:[&>ul]:w-fit max-sm:[&>ul]:flex-col" />
+          <LawPpcTrustStrip className="mx-auto mt-10 max-w-3xl text-left [&>div]:justify-center [&>div>span:last-child]:justify-center max-sm:[&>div>span:last-child>*]:w-22! [&>ul]:flex [&>ul]:justify-center [&>ul]:gap-x-12 max-sm:[&>ul]:mx-auto max-sm:[&>ul]:w-fit max-sm:[&>ul]:flex-col" />
         </div></div></div>
       </div>
     </section>
@@ -117,24 +100,23 @@ export function AiUgcHero() {
 }
 
 /* Service video: one film in a frame, straight after the hero (client, 22 and 23 Dec 2026; reference:
-   higgsfield.ai/marketing-studio-intro). */
+   higgsfield.ai/marketing-studio-intro). It starts small and grows to full width as it scrolls up the screen, as there
+   (.ugc-grow in globals.css). */
 export function AiUgcShowcase() {
   const s = media.showcase;
   return (
     <Band label={s.eyebrow} tone="dark" labelStyle="centered">
-      <Reveal><AiUgcShowcaseVideo clip={s.clip} label={s.label} /></Reveal>
+      <div className="ugc-grow"><AiUgcShowcaseVideo clip={s.clip} label={s.label} /></div>
     </Band>
   );
 }
 
-/* The creator problem: the client's copy beside a tilted "creator quote" card with the admin floating round it, in the
-   manner of the law firm page's statement graphic. Its rows are the draft's own figures. */
+/* The creator problem: the client's copy beside the client's picture (23 Dec 2026; it replaced a "creator quote" card).
+   The picture has lettering in it, so it is never cropped. */
 const bold = (text: string) => text.split("**").map((part, i) => (i % 2 ? <strong key={i} className="font-semibold text-ink">{part}</strong> : part));
 
 export function AiUgcProblems() {
   const p = page.problems;
-  const rows = page.comparison.rows;
-  const chips = ["-left-10 top-2", "-right-4 top-16 xl:-right-12", "-left-8 -bottom-2", "-right-2 -bottom-4 xl:-right-8"];
   return (
     <Band label={p.eyebrow} labelStyle={L}>
       <Reveal>
@@ -144,40 +126,9 @@ export function AiUgcProblems() {
             <div className="mt-6 grid gap-5 text-lead leading-relaxed text-ink/75">
               {p.body.map((text) => <p key={text}>{bold(text)}</p>)}
             </div>
-            <p className="mt-7 font-sans text-h3 font-semibold text-balance">{p.closing}</p>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[440px] py-8">
-            <AiUgcTilt>
-              <div data-mock className="rounded-card border border-line bg-surface p-card-lg shadow-[0_40px_80px_-40px_rgb(0_0_0/0.5)]">
-                <div className="flex items-center justify-between gap-4 border-b border-line pb-5">
-                  <div>
-                    <p className="eyebrow text-muted">Creator quote</p>
-                    <p className="mt-1.5 font-sans text-h4 font-semibold">Traditional UGC, one video</p>
-                  </div>
-                  <span className={`${tile} size-11`} aria-hidden><Clapperboard className="size-5" strokeWidth={1.75} /></span>
-                </div>
-                <dl className="divide-y divide-line">
-                  {rows.slice(0, 4).map(([label, theirs]) => (
-                    <div key={label} className="flex items-baseline justify-between gap-4 py-3.5">
-                      <dt className="text-body text-ink/65">{label}</dt>
-                      <dd className="font-sans text-h4 font-semibold">{theirs}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="mt-2 flex items-center justify-between gap-4 rounded-[10px] bg-soft px-4 py-3 font-sans text-body font-semibold">
-                  Works for about <span className="text-h4 text-amber-deep">{p.lifespan}</span>
-                </p>
-              </div>
-            </AiUgcTilt>
-            <ul aria-hidden className="max-sm:hidden">
-              {p.admin.map((item, i) => (
-                <li key={item} className={`ugc-float absolute ${chips[i]} flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink/80 shadow-[0_10px_24px_-16px_rgb(0_0_0/0.35)]`} style={{ animationDelay: `${i * -1.4}s` }}>
-                  <X className="size-3.5 text-amber-deep" strokeWidth={3} />{item}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <Image src={p.image.src} alt={p.image.alt} width={1400} height={1050} sizes="(min-width: 768px) 50vw, 100vw" className="h-auto w-full rounded-card" />
         </Split>
       </Reveal>
     </Band>
@@ -185,7 +136,8 @@ export function AiUgcProblems() {
 }
 
 /* What we offer (client's PDF, 23 Dec 2026; reference: convrt.studio): four black cards, each lit from another corner,
-   with a ghost number. The line under the title sits on the right from 1024px because the client's brief says so. */
+   with a ghost number. Only the button is a link: the client had the card link and its corner arrow removed (23 Dec
+   2026). The line under the title sits on the right from 1024px because the client's brief says so. */
 const OFFER_CARD_ICONS: Record<string, LucideIcon> = { ads: Clapperboard, app: AppWindow, presenter: MicVocal, social: LayoutGrid };
 const GLOW_FROM = ["0% 0%", "100% 0%", "0% 100%", "100% 100%"];
 
@@ -201,20 +153,16 @@ export function AiUgcOffer() {
         <ul className="ugc-stagger mt-header grid gap-grid md:grid-cols-2">
           {o.cards.map((card, i) => {
             const Icon = OFFER_CARD_ICONS[card.icon];
-            const Tag = card.href.startsWith("#") ? "a" : Link;
             return (
               <li key={card.title}>
-                <Tag href={card.href} data-event={`${event}_offer_${card.icon}_card_click`} className="ugc-glow group relative flex h-full flex-col overflow-hidden rounded-card border border-oninverse/15 bg-inverse p-card-lg text-oninverse transition-colors duration-500 hover:border-amber" style={{ "--from": GLOW_FROM[i] } as CSSProperties}>
+                <div className="ugc-glow relative flex h-full flex-col overflow-hidden rounded-card border border-oninverse/15 bg-inverse p-card-lg text-oninverse" style={{ "--from": GLOW_FROM[i] } as CSSProperties}>
                   <span className="pointer-events-none absolute -bottom-5 right-5 select-none font-sans text-9xl font-bold leading-none text-oninverse/[0.08]" aria-hidden>0{i + 1}</span>
-                  <span className="flex items-center justify-between" aria-hidden>
-                    <span className="flex size-14 items-center justify-center rounded-card bg-amber text-white"><Icon className="size-6" strokeWidth={1.75} /></span>
-                    <span className="flex size-11 items-center justify-center rounded-full border border-oninverse/25 transition-colors duration-500 group-hover:border-amber group-hover:bg-amber group-hover:text-white"><ArrowUpRight className="size-5" /></span>
-                  </span>
+                  <span className="flex size-14 items-center justify-center rounded-card bg-amber text-white" aria-hidden><Icon className="size-6" strokeWidth={1.75} /></span>
                   <h3 className="mt-7 font-sans text-h3 font-semibold">{card.title}</h3>
                   <span className="mt-3 block max-w-lg text-body leading-relaxed text-oninverse/75">{card.body}</span>
                   <span className="mt-5 flex flex-wrap gap-2">{card.tags.map((t) => <span key={t} className="rounded-full border border-oninverse/20 bg-oninverse/[0.07] px-3 py-1 text-sm font-semibold text-oninverse/90">{t}</span>)}</span>
-                  <span className="relative mt-auto pt-9"><span className="btn-secondary">{card.cta}</span></span>
-                </Tag>
+                  <div className="relative mt-auto pt-9"><Button href={card.href} variant="secondary" data-event={`${event}_offer_${card.icon}_card_click`}>{card.cta}</Button></div>
+                </div>
               </li>
             );
           })}
@@ -407,11 +355,24 @@ function Wires({ from, to, delay }: { from: number[]; to: number[]; delay: numbe
   );
 }
 
-// The two marks, drawn from their owners' own shapes: they name where the ads run.
+// The platforms' marks, drawn from their owners' own shapes: they name where the ads run.
 const PLATFORM_MARKS = {
   Meta: "M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z",
   TikTok: "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z",
+  Shorts: "m18.931 9.99-1.441-.601 1.717-.913a4.48 4.48 0 0 0 1.874-6.078 4.506 4.506 0 0 0-6.09-1.874L4.792 5.929a4.504 4.504 0 0 0-2.402 4.193 4.521 4.521 0 0 0 2.666 3.904c.036.012 1.442.6 1.442.6l-1.706.901a4.51 4.51 0 0 0-2.369 3.967A4.528 4.528 0 0 0 6.93 24c.725 0 1.437-.174 2.08-.508l10.21-5.406a4.494 4.494 0 0 0 2.39-4.192 4.525 4.525 0 0 0-2.678-3.904ZM9.597 15.19V8.824l6.007 3.184z",
 };
+
+// The same marks in their owners' colours, for the black hero.
+function PlatformLogo({ name }: { name: keyof typeof PLATFORM_MARKS }) {
+  const d = PLATFORM_MARKS[name];
+  return (
+    <svg viewBox="0 0 24 24" className="size-6 shrink-0 overflow-visible max-sm:size-5" aria-hidden>
+      {name === "Meta" && <path d={d} fill="#0081fb" />}
+      {name === "TikTok" && <><path d={d} fill="#25f4ee" transform="translate(-1 -1)" /><path d={d} fill="#fe2c55" transform="translate(1 1)" /><path d={d} fill="#fff" /></>}
+      {name === "Shorts" && <><path d="M9 8h7v8H9z" fill="#fff" /><path d={d} fill="#f03" /></>}
+    </svg>
+  );
+}
 
 /* From an approved video to a live ad, right after "How it works" (client's PDF, 23 Dec 2026; reference: noovid's
    integrations section). Three approved clips run into OMH, out to Meta and TikTok, and back as results. */

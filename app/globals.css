@@ -2338,7 +2338,8 @@ a.law-trust__logo:hover {
 /* /ai-ugc-video-ads (no breadcrumb: see SiteBreadcrumbs). Motion for the page; all of it is off for reduced motion,
    where everything simply shows.
    - .ugc-hero__scrim: darkens the hero's video wall, most behind the words, and fades it to black at the bottom.
-   - .ugc-words: the hero's last words, one at a time (three words, 2.6s each).  .ugc-offer: a free-offer card under them.
+   - .ugc-words: the hero's last words, one at a time (three words, 2.6s each).
+   - .ugc-grow: the service video, small at first and full width by the time it is a third of the way down the screen.
    - .ugc-glow: a card lit in the brand brown from the corner in --from.
    - .ugc-wires: the launch diagram's lines, with a light running along each.  .ugc-bar: its result bars, growing.
    - .ugc-canvas: the dotted ground of the placements canvas.
@@ -2379,11 +2380,6 @@ a.law-trust__logo:hover {
   border-radius: 999px;
   background: currentColor;
 }
-.ugc-offer {
-  background: rgb(12 13 16 / 0.72);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
-}
-.ugc-offer:hover { background: rgb(var(--accent-rgb) / 0.34); }
 .ugc-glow {
   background-image:
     radial-gradient(90% 110% at var(--from, 0% 0%), rgb(var(--accent-rgb) / 0.42), transparent 68%),
@@ -2472,6 +2468,22 @@ a.law-trust__logo:hover {
   .ugc-bar { transform-origin: left; animation: ugc-bar 3.6s cubic-bezier(0.16, 1, 0.3, 1) 2.4s infinite alternate both; }
   .ugc-panel:not([hidden]) { animation: ugc-panel 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
   .ugc-pulse { animation: ugc-pulse 2.4s ease-out infinite; }
+}
+/* The service video's numbers are higgsfield.ai's own: 70% wide until its top is 80% of the way down the screen, full
+   width from 33%. Browsers without scroll timelines show it full width. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ugc-grow { view-timeline: --ugc-grow block; }
+    .ugc-grow > * {
+      transform-origin: 50% 0;
+      animation: ugc-grow linear both;
+      animation-timeline: --ugc-grow;
+      animation-range: entry 20vh entry 67vh;
+    }
+  }
+}
+@keyframes ugc-grow {
+  from { transform: scale(0.7); }
 }
 @keyframes ugc-playhead {
   from { left: 12%; }
