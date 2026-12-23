@@ -8,6 +8,9 @@ import { isHiddenHref } from "@/lib/flags";
 // OLD variants inverse (white on black) and ghost-white became primary and secondary; `small` and `arrow` went.
 type Variant = "primary" | "secondary";
 
+/* In-page links ("#enquire") are plain anchors, not next/link: Next only scrolls when the hash changes, so once the
+   address bar said #enquire every further click on an #enquire button did nothing (23 Dec 2026, /law-firm-ppc). */
+
 export function Button({
   href,
   variant = "primary",
@@ -19,10 +22,11 @@ export function Button({
   children: ReactNode;
 } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href">) {
   if (isHiddenHref(href)) return null;
+  const Tag = href.startsWith("#") ? "a" : Link;
   return (
-    <Link href={href} {...props} className={`button-motion btn-${variant} ${props.className ?? ""}`}>
+    <Tag href={href} {...props} className={`button-motion btn-${variant} ${props.className ?? ""}`}>
       {children}
-    </Link>
+    </Tag>
   );
 }
 
@@ -35,15 +39,16 @@ export function TextLink({
   children: ReactNode;
 } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href">) {
   if (isHiddenHref(href)) return null;
+  const Tag = href.startsWith("#") ? "a" : Link;
   return (
-    <Link
+    <Tag
       href={href}
       {...props}
       className={`tap-target group inline-flex items-center gap-2 font-semibold text-amber-deep transition-colors duration-500 hover:text-amber-deep hover:underline underline-offset-4 ${props.className ?? ""}`}
     >
       {children}
       <ArrowRight className="size-4 transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:translate-x-0.5" />
-    </Link>
+    </Tag>
   );
 }
 

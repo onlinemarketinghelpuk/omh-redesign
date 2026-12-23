@@ -40,7 +40,7 @@ export function LawPpcEnquiryForm() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // md:max-lg:col-span-2: PageHero lays media and proof two-up on tablets and this page has no proof, so the form takes the row.
-  const card = "rounded-card border border-line bg-surface p-7 shadow-[0_36px_90px_-42px_rgb(0_0_0/0.48)] max-sm:p-6 md:max-lg:col-span-2";
+  const card = "scroll-mt-28 rounded-card border border-line bg-surface p-7 shadow-[0_36px_90px_-42px_rgb(0_0_0/0.48)] max-sm:p-6 md:max-lg:col-span-2";
 
   if (sent) {
     return (
@@ -64,7 +64,7 @@ export function LawPpcEnquiryForm() {
     <form
       id="enquire"
       data-event="law_ppc_form_submit"
-      className={`${card} scroll-mt-28`}
+      className={card}
       onSubmit={async (e) => {
         e.preventDefault();
         setSending(true);
