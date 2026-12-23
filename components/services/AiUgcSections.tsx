@@ -1,14 +1,17 @@
-import type { ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import {
-  AppWindow, BadgeCheck, Check, Clapperboard, Clock, Cpu, Dumbbell, FlaskConical, Gem, Languages, Link2, Minus, Package, Plus, PoundSterling,
-  ShieldCheck, Shirt, Sofa, Sparkles, Timer, TrendingDown, X, type LucideIcon,
+  AppWindow, ArrowRight, ArrowUpRight, BatteryFull, Bookmark, Check, Clapperboard, Cpu, Dumbbell, Gem, Heart, House, LayoutGrid, Link2, Menu,
+  MessageCircle, MicVocal, Package, Plus, Search, Send, ShieldCheck, Shirt, ShoppingBag, Signal, Sparkles, ThumbsUp, Timer, UserRound, Wifi, X, Zap,
+  type LucideIcon,
 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
-import { AiUgcIndustryReel, AiUgcPath, AiUgcRing, AiUgcShowcaseVideo, AiUgcTabs, AiUgcTilt, AiUgcTrail, AiUgcVideo } from "@/components/services/AiUgcVideo";
+import { AiUgcCanvas, AiUgcIndustryReel, AiUgcPath, AiUgcShowcaseVideo, AiUgcTilt, AiUgcTrail, AiUgcVideo } from "@/components/services/AiUgcVideo";
 import { LawPpcServicesSlider } from "@/components/services/LawFirmPpcInteractive";
 import { ServiceBand as Band } from "@/components/services/ServiceBand";
 import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
-import { HighlightedText, ServiceSectionIntro as Intro } from "@/components/services/ServicePrimitives";
+import { ServiceSectionIntro as Intro } from "@/components/services/ServicePrimitives";
 import { SiteTestimonials } from "@/components/Testimonials";
 import { Button, TextLink } from "@/components/ui/Button";
 import { CheckList } from "@/components/ui/CheckList";
@@ -18,13 +21,11 @@ import { LawPpcTrustStrip } from "@/components/services/LawFirmPpcSections";
 import { Split } from "@/components/ui/Split";
 import { aiUgcMedia as media, aiUgcVideoAds as page } from "@/lib/content/ai-ugc-video-ads";
 
-/* /ai-ugc-video-ads. Fourth build (22 Dec 2026), then restructured the same day: the first four sections (hero wall,
-   curved slider, single video, avatar preview) come from the client's reference sites and read `aiUgcMedia`. For the
-   rest, the client asked for the look of /law-firm-ppc: so every section is
-   a ServiceBand on white or black only, headings are the shared intro (44px), cards are rounded-card with a hairline,
-   icons sit in small tinted tiles, and the same slider, tab and tilted-card patterns are used. The section ideas still
-   come from the three reference sites (video reel: influee.co; hook diagram and phone hero: convrt.studio; media rows
-   and numbered steps: ltx.io). Motion is in globals.css (.ugc-*). The footage is stand-in stock: see `reel` in
+/* /ai-ugc-video-ads. Rebuilt section by section with the client in Dec 2026; the last pass is their "AI ugc draft V2" PDF
+   (23 Dec 2026), and the page before it is at /ai-ugc-video-ads-oldv1. The client asked for the look of /law-firm-ppc:
+   every section is a ServiceBand on white or black only, turn and turn about, headings are the shared intro (44px), cards
+   are rounded-card with a hairline and icons sit in small tinted tiles. The section ideas come from their reference
+   sites, named above each one. Motion is in globals.css (.ugc-*). The footage is stand-in stock: see `reel` in
    lib/content/ai-ugc-video-ads.ts. */
 
 const event = "ai_ugc";
@@ -43,23 +44,31 @@ function Clip({ index, hd = false, chip = true, className = "" }: { index: numbe
   );
 }
 
-/* Hero (client, 22 Dec 2026): the same words over a wall of silent clips, as on yulivanai.com. The wall is never
-   narrower than 1200px, so phones see the middle of it at a readable size; clips cut off by the hero never load. */
+const OFFER_ICONS: Record<string, LucideIcon> = { video: Clapperboard, hooks: Zap };
+
+/* Hero: words over a wall of silent clips, as on yulivanai.com (client, 22 Dec 2026). The wall is never narrower than
+   1200px, so phones see the middle of it at a readable size; clips cut off by the hero never load.
+   The title's last words change one by one and the buttons are free offers, as on convrt.studio (client, 23 Dec 2026).
+   The changing words are drawn by CSS (.ugc-words); the one real copy, all three in a row, is for screen readers and
+   search engines, and is what people who ask for reduced motion see. */
 export function AiUgcHero() {
   const h = page.hero;
   return (
     <section suppressHydrationWarning className="law-hero ugc-hero relative isolate overflow-clip">
       <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden>
-        <div className="absolute left-1/2 top-0 grid w-full min-w-[1200px] -translate-x-1/2 gap-[7px]">
-          {media.hero.map((tiles, row) => (
-            <div key={row} className="flex gap-[7px]">
-              {tiles.map(([clip, ratio], i) => (
-                <div key={i} className="min-w-0 overflow-hidden rounded-lg bg-white/5" style={{ flex: `${ratio} 1 0px`, aspectRatio: ratio }}>
-                  <AiUgcVideo {...clip} label="" className="object-[50%_30%]" />
-                </div>
-              ))}
-            </div>
-          ))}
+        {/* The wall stops 8px short, under the solid end of the fade: flush with the edge, its tiles showed as a thin line on scaled screens. */}
+        <div className="absolute inset-x-0 bottom-2 top-0 overflow-hidden">
+          <div className="absolute left-1/2 top-0 grid w-full min-w-[1200px] -translate-x-1/2 gap-[7px]">
+            {media.hero.map((tiles, row) => (
+              <div key={row} className="flex gap-[7px]">
+                {tiles.map(([clip, ratio], i) => (
+                  <div key={i} className="min-w-0 overflow-hidden rounded-lg bg-white/5" style={{ flex: `${ratio} 1 0px`, aspectRatio: ratio }}>
+                    <AiUgcVideo {...clip} label="" className="object-[50%_30%]" />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
         <div className="ugc-hero__scrim" />
       </div>
@@ -70,40 +79,45 @@ export function AiUgcHero() {
         <div className="container-omh text-center"><div className="hero-in"><div>
           <Eyebrow light>{h.eyebrow}</Eyebrow>
           <h1 className="mx-auto mt-7 max-w-4xl font-sans text-h1 font-semibold">
-            <HighlightedText text={h.title} highlight={h.titleAccent} />
+            {h.title}{" "}
+            <span className="text-amber-deep motion-safe:sr-only">{h.titleWords.map((word, i) => <Fragment key={word}>{i > 0 && ", "}<span className="whitespace-nowrap">{word}</span></Fragment>)}</span>
+            <span className="block text-amber-deep motion-reduce:hidden" aria-hidden>
+              <span className="ugc-words">{h.titleWords.map((word, i) => <span key={word} data-word={word} style={{ "--i": i } as CSSProperties} />)}</span>
+            </span>
           </h1>
           <p className="mx-auto mt-6 max-w-3xl text-lead leading-relaxed text-ink/90">{h.body}</p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5 max-sm:flex-col max-sm:items-stretch">
             <Button href={h.primary.href} data-event={`${event}_hero_cta_click`}>{h.primary.label}</Button>
-            <Button href={h.secondary.href} variant="secondary" data-event={`${event}_view_packages_click`}>{h.secondary.label}</Button>
+            <Button href={h.secondary.href} variant="secondary" data-event={`${event}_explore_videos_click`}>{h.secondary.label}</Button>
           </div>
-          {/* The law firm page's trust strip, as is (client, 22 Dec 2026): company facts, then reviews and platforms. */}
-          <LawPpcTrustStrip className="mx-auto mt-10 max-w-3xl text-left" />
+          <p className="mt-8 text-body text-ink/80">{h.offersIntro}</p>
+          <ul className="mx-auto mt-4 grid max-w-3xl gap-3 text-left sm:grid-cols-2">
+            {h.offers.map((offer) => {
+              const Icon = OFFER_ICONS[offer.icon];
+              return (
+                <li key={offer.icon}>
+                  <Link href={offer.href} data-event={`${event}_offer_${offer.icon}_click`} className="ugc-offer group flex h-full gap-4 rounded-card p-5 transition-colors duration-300">
+                    <span className="law-trust__icon flex size-11 shrink-0 items-center justify-center rounded-[10px]" aria-hidden><Icon className="size-5" strokeWidth={1.75} /></span>
+                    <span className="min-w-0">
+                      <span className="block font-sans text-h4 font-semibold">{offer.count} <span className="text-amber-deep">free</span> {offer.name}</span>
+                      <span className="mt-1 block text-body leading-snug text-ink/80">{offer.body}</span>
+                      <span className="mt-2.5 flex items-center gap-1.5 font-semibold text-amber-deep">{offer.cta}<ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden /></span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          {/* The law firm page's trust strip (client, 22 Dec 2026), both rows centred here (client, 23 Dec 2026). */}
+          <LawPpcTrustStrip className="mx-auto mt-3 max-w-3xl text-left [&>div]:justify-center [&>ul]:flex [&>ul]:justify-center [&>ul]:gap-x-12 max-sm:[&>ul]:mx-auto max-sm:[&>ul]:w-fit max-sm:[&>ul]:flex-col" />
         </div></div></div>
       </div>
     </section>
   );
 }
 
-/* Curved, endless, draggable slider of clips (client, 22 Dec 2026; reference: higgsfield.ai/marketing-studio-intro). */
-export function AiUgcSlider() {
-  const s = media.slider;
-  // -mb-px: the next section is black too, and a part-pixel gap between them showed the white page as a hairline.
-  return (
-    <section suppressHydrationWarning className="-mb-px overflow-x-clip bg-inverse text-oninverse">
-      <div className="section-md">
-        <div className="container-omh text-center">
-          <Eyebrow light>{s.eyebrow}</Eyebrow>
-          <Intro title={s.title} accent={s.titleAccent} body={s.body} align="center" inverse accentClassName="text-amber" className="mx-auto mt-label" />
-          <div className="mt-8"><Button href={s.cta.href} data-event={`${event}_slider_cta_click`}>{s.cta.label}</Button></div>
-        </div>
-        <div className="mt-10"><AiUgcRing label={s.eyebrow} clips={s.clips} /></div>
-      </div>
-    </section>
-  );
-}
-
-/* One video in a frame (client, 22 Dec 2026; reference: the same page, the section under its slider). */
+/* Service video: one film in a frame, straight after the hero (client, 22 and 23 Dec 2026; reference:
+   higgsfield.ai/marketing-studio-intro). */
 export function AiUgcShowcase() {
   const s = media.showcase;
   return (
@@ -113,32 +127,9 @@ export function AiUgcShowcase() {
   );
 }
 
-/* Avatar preview: pictures follow the mouse behind the words (client, 22 Dec 2026; reference: sparkugc.com). */
-export function AiUgcAvatars() {
-  const a = media.avatars;
-  return (
-    <section suppressHydrationWarning className="bg-surface">
-      <AiUgcTrail images={a.images}>
-        <div className="container-omh flex min-h-[720px] flex-col items-center justify-center py-20 text-center">
-          <div className="ugc-halo px-20 py-12 max-md:-mx-12 max-md:px-12 max-md:py-6">
-            {/* The chip's tint is see-through; the solid ground keeps it readable over the pictures. */}
-            <span className="inline-block rounded-full bg-surface"><Eyebrow as="span">{a.eyebrow}</Eyebrow></span>
-            <h2 className="mt-6 font-sans text-h1 font-semibold">
-              {a.title}{" "}
-              <span className="mt-2 block w-fit rounded-[10px] bg-inverse px-5 pb-2.5 pt-1.5 text-oninverse max-sm:px-4 mx-auto">{a.titleAccent}</span>
-            </h2>
-            <p className="mx-auto mt-6 max-w-xl text-lead leading-relaxed text-ink/80">{a.body}</p>
-            <div className="mt-8"><Button href={a.cta.href} data-event={`${event}_avatars_cta_click`}>{a.cta.label}</Button></div>
-          </div>
-        </div>
-      </AiUgcTrail>
-    </section>
-  );
-}
-
-/* Problem: copy and the five pain points beside a tilted "creator quote" card with the admin floating round it,
-   in the manner of the law firm page's statement graphic. Its rows are the draft's own figures. */
-const PROBLEM_ICONS = [Clock, PoundSterling, TrendingDown, Languages, FlaskConical];
+/* The creator problem: the client's copy beside a tilted "creator quote" card with the admin floating round it, in the
+   manner of the law firm page's statement graphic. Its rows are the draft's own figures. */
+const bold = (text: string) => text.split("**").map((part, i) => (i % 2 ? <strong key={i} className="font-semibold text-ink">{part}</strong> : part));
 
 export function AiUgcProblems() {
   const p = page.problems;
@@ -149,21 +140,11 @@ export function AiUgcProblems() {
       <Reveal>
         <Split ratio="6/6" align="center" gap={10}>
           <div>
-            <Intro title={p.title} accent={p.titleAccent} body={p.body} />
-            <ul className="ugc-stagger mt-8 grid gap-5">
-              {p.items.map(([figure, title, body], i) => {
-                const Icon = PROBLEM_ICONS[i];
-                return (
-                  <li key={title} className="flex gap-4">
-                    <span className={`${tile} size-10`} aria-hidden><Icon className="size-5" strokeWidth={1.75} /></span>
-                    <div>
-                      <h3 className="font-sans text-h4 font-semibold">{title} <span className="whitespace-nowrap text-amber-deep">· {figure}</span></h3>
-                      <p className="mt-1 text-body leading-relaxed text-ink/70">{body}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
+            <Intro title={p.title} accent={p.titleAccent} />
+            <div className="mt-6 grid gap-5 text-lead leading-relaxed text-ink/75">
+              {p.body.map((text) => <p key={text}>{bold(text)}</p>)}
+            </div>
+            <p className="mt-7 font-sans text-h3 font-semibold text-balance">{p.closing}</p>
           </div>
 
           <div className="relative mx-auto w-full max-w-[440px] py-8">
@@ -185,7 +166,7 @@ export function AiUgcProblems() {
                   ))}
                 </dl>
                 <p className="mt-2 flex items-center justify-between gap-4 rounded-[10px] bg-soft px-4 py-3 font-sans text-body font-semibold">
-                  Works for about <span className="text-h4 text-amber-deep">{p.items[2][0]}</span>
+                  Works for about <span className="text-h4 text-amber-deep">{p.lifespan}</span>
                 </p>
               </div>
             </AiUgcTilt>
@@ -203,67 +184,48 @@ export function AiUgcProblems() {
   );
 }
 
-/* What AI makes possible: three tabs (as the law firm page's practice-area explorer), each a video composition
-   beside its copy and one headline figure. */
-export function AiUgcCapabilities() {
-  const c = page.capabilities;
+/* What we offer (client's PDF, 23 Dec 2026; reference: convrt.studio): four black cards, each lit from another corner,
+   with a ghost number. The line under the title sits on the right from 1024px because the client's brief says so. */
+const OFFER_CARD_ICONS: Record<string, LucideIcon> = { ads: Clapperboard, app: AppWindow, presenter: MicVocal, social: LayoutGrid };
+const GLOW_FROM = ["0% 0%", "100% 0%", "0% 100%", "100% 100%"];
+
+export function AiUgcOffer() {
+  const o = page.offer;
   return (
-    <Band label={c.eyebrow} tone="white" labelStyle={L}>
+    <Band label={o.eyebrow} tone="white" labelStyle={L} id="services">
       <Reveal>
-        <Intro title={c.title} accent={c.titleAccent} />
-        <AiUgcTabs label="What AI makes possible" tabs={c.rows.map((row) => row.tab)}>
-          {c.rows.map((row) => (
-            <Split key={row.kind} ratio="6/6" gap={10} align="center">
-              <div>
-                {row.kind === "product" && (
-                  <div className="mx-auto grid w-full max-w-[460px] grid-cols-2 gap-4">
-                    <Clip index={2} hd chip="Product in hand" className="rounded-card" />
-                    <Clip index={1} hd chip="Unboxing" className="mt-10 rounded-card" />
-                  </div>
-                )}
-                {"hooks" in row && row.hooks && (
-                  <div className="mx-auto w-full max-w-[500px]">
-                    <p className="mx-auto w-fit rounded-full bg-inverse px-5 py-2.5 font-sans text-body font-semibold text-oninverse">One script, one avatar, one offer</p>
-                    <div className="mx-auto h-6 w-px bg-ink/30" aria-hidden />
-                    <div className="mx-[16.6%] h-px bg-ink/30" aria-hidden />
-                    <ul className="grid grid-cols-3 gap-3">
-                      {row.hooks.map((hook, i) => (
-                        <li key={hook} className="flex flex-col items-center">
-                          <span className="h-5 w-px bg-ink/30" aria-hidden />
-                          <Clip index={[0, 7, 5][i]} chip={`Hook ${"ABC"[i]}`} className={`w-full rounded-[14px] ${i === 1 ? "ugc-pulse ring-2 ring-amber" : ""}`} />
-                          <p className="mt-3 text-center text-sm font-semibold text-ink/75">“{hook}”</p>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-                {"languages" in row && row.languages && (
-                  <div className="mx-auto flex w-full max-w-[460px] items-center gap-5">
-                    <Clip index={7} hd chip={false} className="w-[52%] shrink-0 rounded-card" />
-                    <ul className="grid flex-1 gap-2" aria-label="Example languages">
-                      {row.languages.slice(0, 6).map((language, i) => (
-                        <li key={language} className={`flex items-center justify-between gap-3 rounded-[10px] border px-4 py-2.5 font-sans text-bsm font-semibold ${i === 0 ? "border-inverse bg-inverse text-oninverse" : "border-line bg-surface"}`}>
-                          {language}
-                          <span className={`size-2 rounded-full ${i === 0 ? "bg-amber" : "bg-ink/20"}`} aria-hidden />
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-              <div>
-                <p className="eyebrow text-muted">{row.stat[0]}</p>
-                <p className="mt-2 font-sans text-h2 font-semibold leading-tight text-amber-deep">{row.stat[1]}</p>
-                <h3 className="mt-6 font-sans text-h3 font-semibold text-balance">{row.title}</h3>
-                <p className="mt-3 text-body leading-relaxed text-ink/75">{row.body}</p>
-                <CheckList items={row.points} className="mt-6" />
-                <div className="mt-7">
-                  <TextLink href="/book-a-consultation" data-event={`${event}_capability_${row.kind}_click`}>Book a call</TextLink>
-                </div>
-              </div>
-            </Split>
-          ))}
-        </AiUgcTabs>
+        <div className="flex items-end justify-between gap-12 max-lg:flex-col max-lg:items-start max-lg:gap-5">
+          <Intro title={o.title} accent={o.titleAccent} />
+          <p className="text-lead leading-relaxed text-ink/75 lg:max-w-md lg:text-right">{o.body}</p>
+        </div>
+        <ul className="ugc-stagger mt-header grid gap-grid md:grid-cols-2">
+          {o.cards.map((card, i) => {
+            const Icon = OFFER_CARD_ICONS[card.icon];
+            const Tag = card.href.startsWith("#") ? "a" : Link;
+            return (
+              <li key={card.title}>
+                <Tag href={card.href} data-event={`${event}_offer_${card.icon}_card_click`} className="ugc-glow group relative flex h-full flex-col overflow-hidden rounded-card border border-oninverse/15 bg-inverse p-card-lg text-oninverse transition-colors duration-500 hover:border-amber" style={{ "--from": GLOW_FROM[i] } as CSSProperties}>
+                  <span className="pointer-events-none absolute -bottom-5 right-5 select-none font-sans text-9xl font-bold leading-none text-oninverse/[0.08]" aria-hidden>0{i + 1}</span>
+                  <span className="flex items-center justify-between" aria-hidden>
+                    <span className="flex size-14 items-center justify-center rounded-card bg-amber text-white"><Icon className="size-6" strokeWidth={1.75} /></span>
+                    <span className="flex size-11 items-center justify-center rounded-full border border-oninverse/25 transition-colors duration-500 group-hover:border-amber group-hover:bg-amber group-hover:text-white"><ArrowUpRight className="size-5" /></span>
+                  </span>
+                  <h3 className="mt-7 font-sans text-h3 font-semibold">{card.title}</h3>
+                  <span className="mt-3 block max-w-lg text-body leading-relaxed text-oninverse/75">{card.body}</span>
+                  <span className="mt-5 flex flex-wrap gap-2">{card.tags.map((t) => <span key={t} className="rounded-full border border-oninverse/20 bg-oninverse/[0.07] px-3 py-1 text-sm font-semibold text-oninverse/90">{t}</span>)}</span>
+                  <span className="relative mt-auto pt-9"><span className="btn-secondary">{card.cta}</span></span>
+                </Tag>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="mt-5 flex items-center justify-between gap-6 rounded-card border border-line p-card max-md:flex-col max-md:items-start">
+          <div>
+            <h3 className="font-sans text-h4 font-semibold">{o.note.title}</h3>
+            <p className="mt-1 text-body text-ink/75">{o.note.body}</p>
+          </div>
+          <Button href={o.note.cta.href} className="shrink-0" data-event={`${event}_offer_call_click`}>{o.note.cta.label}</Button>
+        </div>
       </Reveal>
     </Band>
   );
@@ -326,7 +288,7 @@ const stepPictures: ((panel: string[]) => ReactNode)[] = [
       <div>
         <p className="text-sm font-semibold text-muted">{photos}</p>
         <div className="mt-1.5 grid grid-cols-4 gap-2">
-          {[4, 2, 0].map((i) => <Still key={i} src={media.slider.clips[i].poster!} className="aspect-square w-full rounded-[10px]" />)}
+          {[0, 1, 2].map((i) => <Still key={i} src={media.productPhotos[i]} className="aspect-square w-full rounded-[10px]" />)}
           <span className="flex aspect-square items-center justify-center rounded-[10px] border border-dashed border-ink/30 text-amber-deep"><Plus className="size-5" /></span>
         </div>
       </div>
@@ -344,7 +306,7 @@ const stepPictures: ((panel: string[]) => ReactNode)[] = [
           <span className={`flex size-8 shrink-0 items-center justify-center rounded-full ${i < 2 ? "bg-amber text-white" : "border border-ink/25"}`}>{i < 2 && <Check className="size-4" strokeWidth={3} />}</span>
           <span className="min-w-0">
             <span className="block text-sm font-semibold text-muted">{name}</span>
-            <span className="block font-sans text-bsm font-semibold">“{page.capabilities.rows[1].hooks![i]}”</span>
+            <span className="block font-sans text-bsm font-semibold">“{page.process.hooks[i]}”</span>
           </span>
         </li>
       ))}
@@ -394,7 +356,7 @@ const stepPictures: ((panel: string[]) => ReactNode)[] = [
 export function AiUgcProcess() {
   const p = page.process;
   return (
-    <Band label={p.eyebrow} labelStyle="centered">
+    <Band label={p.eyebrow} labelStyle="centered" id="how-it-works">
       <Reveal>
         <Intro title={p.title} accent={p.titleAccent} body={p.body} align="center" className="mx-auto" />
         <ul className="mt-8 flex flex-wrap justify-center gap-3">
@@ -429,7 +391,88 @@ export function AiUgcProcess() {
   );
 }
 
-const industryIcons: Record<string, LucideIcon> = { sparkles: Sparkles, shirt: Shirt, cpu: Cpu, sofa: Sofa, dumbbell: Dumbbell, gem: Gem, package: Package, app: AppWindow };
+/* The lines between two columns of nodes: from every height in `from` to every height in `to` (percent of the diagram),
+   with a light running along them. Below 1024px the diagram stands up, so the same lines are drawn with x and y swapped. */
+function Wires({ from, to, delay }: { from: number[]; to: number[]; delay: number }) {
+  const d = from.flatMap((a) => to.map((b) => {
+    const r = Math.sign(b - a) * 6;
+    return r ? `M0 ${a}H40Q50 ${a} 50 ${a + r}V${b - r}Q50 ${b} 60 ${b}H100` : `M0 ${a}H100`;
+  }));
+  const lines = (className: string) => d.map((path) => <path key={path} d={path} className={className} style={{ animationDelay: `${delay}s` }} vectorEffect="non-scaling-stroke" />);
+  return (
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden className="ugc-wires h-14 w-full lg:h-full">
+      <g className="hidden lg:inline">{lines("")}{lines("ugc-wires__light")}</g>
+      <g className="lg:hidden" transform="matrix(0 1 1 0 0 0)">{lines("")}{lines("ugc-wires__light")}</g>
+    </svg>
+  );
+}
+
+// The two marks, drawn from their owners' own shapes: they name where the ads run.
+const PLATFORM_MARKS = {
+  Meta: "M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z",
+  TikTok: "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z",
+};
+
+/* From an approved video to a live ad, right after "How it works" (client's PDF, 23 Dec 2026; reference: noovid's
+   integrations section). Three approved clips run into OMH, out to Meta and TikTok, and back as results. */
+export function AiUgcLaunch() {
+  const l = page.launch;
+  const faces = media.avatars.images.slice(0, 3);
+  const node = "flex items-center justify-center rounded-card bg-oninverse text-inverse shadow-[0_18px_40px_-20px_rgb(var(--accent-rgb)/0.9)]";
+  const column = "flex justify-around lg:flex-col lg:items-center"; // no gap: it would move the nodes off the lines
+  return (
+    <Band label={l.eyebrow} tone="dark" labelStyle="centered">
+      <Reveal>
+        <Intro title={l.title} accent={l.titleAccent} body={l.body} align="center" inverse accentClassName="text-amber" className="mx-auto" />
+        <div data-mock aria-hidden className="ugc-glow mt-header grid grid-cols-[minmax(0,1fr)] rounded-card border border-oninverse/15 p-12 [--from:50%_0%] max-lg:mx-auto max-lg:max-w-md max-sm:p-6 lg:h-[400px] lg:grid-cols-[auto_1fr_auto_1fr_auto_1fr_auto]">
+          <div className={column}>
+            {faces.map((src) => (
+              <span key={src} className="relative size-20 max-sm:size-16">
+                <Still src={src} className="size-full rounded-full border-2 border-oninverse object-[50%_20%]" />
+                <span className="absolute -bottom-0.5 -right-0.5 flex size-6 items-center justify-center rounded-full bg-amber text-white"><Check className="size-3.5" strokeWidth={3} /></span>
+              </span>
+            ))}
+          </div>
+          <Wires from={[100 / 6, 50, 500 / 6]} to={[50]} delay={0} />
+          <div className={column}><span className={`${node} px-7 py-6`}><Image src="/images/logo-dark.png" alt="" width={140} height={36} className="h-auto w-[120px]" /></span></div>
+          <Wires from={[50]} to={[25, 75]} delay={0.9} />
+          <div className={column}>
+            {(["Meta", "TikTok"] as const).map((name) => (
+              <span key={name} className={`${node} w-40 gap-2.5 py-5 font-sans text-h4 font-semibold max-sm:w-[46%] max-sm:text-body`}>
+                <svg viewBox="0 0 24 24" fill="currentColor" className="size-6 shrink-0"><path d={PLATFORM_MARKS[name]} /></svg>{name}
+              </span>
+            ))}
+          </div>
+          <Wires from={[25, 75]} to={[50]} delay={1.8} />
+          <div className={column}>
+            <div className={`${node} w-64 flex-col items-stretch! gap-3.5 p-5`}>
+              <p className="font-sans text-body font-semibold">{l.results.title}</p>
+              {faces.map((src, i) => (
+                <div key={src} className="flex items-center gap-3">
+                  <Still src={src} className="size-8 shrink-0 rounded-full object-[50%_20%]" />
+                  <span className="h-2 flex-1 overflow-hidden rounded-full bg-inverse/10"><span className="ugc-bar block h-full rounded-full bg-amber" style={{ width: ["100%", "62%", "38%"][i], opacity: [1, 0.7, 0.45][i] }} /></span>
+                  {i === 0 && <span className="rounded-full bg-amber px-2.5 py-0.5 text-sm font-semibold text-white">{l.results.winner}</span>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <ol className="mt-10 grid gap-x-6 gap-y-8 text-center lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
+          {l.steps.flatMap(([title, body], i) => [
+            i > 0 && <li key={`${title}-arrow`} aria-hidden className="mt-1 text-oninverse/50 max-lg:hidden"><ArrowRight className="size-5" /></li>,
+            <li key={title}>
+              <h3 className="font-sans text-h4 font-semibold">{title}</h3>
+              <p className="mx-auto mt-2 max-w-sm text-body leading-relaxed text-oninverse/75">{body}</p>
+            </li>,
+          ])}
+        </ol>
+        <div className="mt-10 text-center"><Button href={l.cta.href} data-event={`${event}_launch_click`}>{l.cta.label}</Button></div>
+      </Reveal>
+    </Band>
+  );
+}
+
+const industryIcons: Record<string, LucideIcon> = { sparkles: Sparkles, shirt: Shirt, cpu: Cpu, dumbbell: Dumbbell, gem: Gem, package: Package, app: AppWindow };
 
 /* Who it is for: industry tabs over a reel of phone-shaped clips (client's PDF; reference: billo.app). */
 export function AiUgcIndustries() {
@@ -452,96 +495,123 @@ export function AiUgcIndustries() {
   );
 }
 
-/* Where it runs: three placement cards, each with the frame that placement uses, then the other four (client's PDF). */
+/* One placement on the canvas: a phone with the app drawn round the clip. A mock-up, so it is hidden from screen readers;
+   the words about each placement are in the panel under the canvas. */
+type Placement = (typeof page.platforms.placements)[number];
+
+function PlacementPhone({ item, hook }: { item: Placement; hook: string }) {
+  const status = <span className="flex items-center justify-between px-5 pt-3 text-xs font-semibold">9:41<span className="flex items-center gap-1"><Signal className="size-3" /><Wifi className="size-3" /><BatteryFull className="size-4" /></span></span>;
+  const island = <span className="absolute left-1/2 top-2.5 z-10 h-5 w-20 -translate-x-1/2 rounded-full bg-black" />;
+  const frame = "relative flex h-[560px] w-[270px] flex-col overflow-hidden rounded-[42px] border-[7px] border-black shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)]";
+  const video = <AiUgcVideo {...item.clip} label="" />;
+
+  if (item.screen === "full") {
+    return (
+      <div className={`${frame} bg-black text-white`}>
+        {island}
+        <div className="absolute inset-0">{video}</div>
+        <div className="absolute inset-0 bg-linear-to-b from-black/45 via-transparent via-35% to-black/80" />
+        <div className="relative flex flex-1 flex-col">
+          {status}
+          <p className="mt-4 text-center text-sm font-semibold">{item.bar}</p>
+          <div className="mt-auto flex items-end gap-3 px-4 pb-4">
+            <div className="min-w-0 flex-1">
+              <p className="font-semibold leading-tight">@yourbrand</p>
+              <p className="text-xs text-white/80">Sponsored</p>
+              <p className="mt-1.5 text-sm leading-snug">“{hook}”</p>
+              <p className="mt-3 flex items-center justify-between rounded-[8px] bg-amber px-3 py-2 text-sm font-semibold">{item.button}<ArrowRight className="size-3.5" /></p>
+            </div>
+            <span className="flex flex-col gap-5 pb-1"><Heart className="size-6" /><MessageCircle className="size-6" /><Bookmark className="size-6" /><Send className="size-6" /></span>
+          </div>
+          <span className="flex justify-around bg-black py-3.5"><House className="size-5" /><Search className="size-5" /><Plus className="size-5" /><MessageCircle className="size-5" /><UserRound className="size-5" /></span>
+        </div>
+      </div>
+    );
+  }
+
+  const search = item.bar === "Search";
+  const lines = (widths: string[]) => widths.map((w) => <span key={w} className="mt-2 block h-2 rounded-full bg-ink/15" style={{ width: w }} />);
+  return (
+    <div className={`${frame} bg-surface text-ink`}>
+      {island}
+      {status}
+      <div className="flex items-center gap-2.5 px-4 pb-3 pt-4">
+        {search ? (
+          <span className="flex flex-1 items-center gap-2 rounded-full border border-line px-3 py-2 text-sm text-muted"><Search className="size-4" />Search</span>
+        ) : (
+          <><Menu className="size-5" /><span className="flex-1 font-sans font-semibold">{item.bar}</span><Search className="size-5" />{item.screen === "store" ? <ShoppingBag className="size-5" /> : <MessageCircle className="size-5" />}</>
+        )}
+      </div>
+      {item.screen === "store" ? null : (
+        <div className="flex items-center gap-2.5 px-4 pb-3">
+          <span className="flex size-9 items-center justify-center rounded-full bg-amber text-white"><Sparkles className="size-4" /></span>
+          <span className="text-sm font-semibold leading-tight">Your brand<span className="block text-xs font-normal text-muted">Sponsored</span></span>
+        </div>
+      )}
+      <div className="w-full shrink-0 overflow-hidden bg-black" style={{ aspectRatio: item.ratio }}>{video}</div>
+      {item.screen === "feed" ? (
+        <p className="flex items-center justify-between px-4 pt-3 font-sans text-sm font-semibold">Your product<span className="rounded-[8px] bg-amber px-3 py-1.5 text-white">{item.button}</span></p>
+      ) : (
+        <div className="px-4 pt-3.5">
+          <p className="font-sans text-sm font-semibold">Your product</p>
+          {lines(item.screen === "shop" ? ["94%", "70%", "46%"] : ["80%"])}
+          <p className="mt-4 rounded-[8px] bg-amber py-2.5 text-center text-sm font-semibold text-white">{item.button}</p>
+        </div>
+      )}
+      {item.screen === "feed" && <span className="mt-auto flex justify-around px-4 pb-4 pt-2 text-muted"><ThumbsUp className="size-5" /><MessageCircle className="size-5" /><Send className="size-5" /></span>}
+      {item.screen === "shop" && (
+        <div className="grid grid-cols-2 gap-3 px-4 pt-5">{["55%", "65%"].map((w) => <span key={w}><span className="block aspect-square rounded-[10px] bg-ink/8" />{lines([w])}</span>)}</div>
+      )}
+    </div>
+  );
+}
+
+/* Where it runs: every placement on one canvas you can drag and zoom (client's PDF, 23 Dec 2026; reference: vibiz's
+   "Every ad, on one canvas"). */
 export function AiUgcPlatforms() {
   const p = page.platforms;
-  const clips = [page.industries.items[7].clips[1], page.industries.items[1].clips[0], reel[2]];
   return (
-    <Band label={p.eyebrow} tone="white" labelStyle={L}>
+    <Band label={p.eyebrow} tone="white" labelStyle="centered">
       <Reveal>
-        <Intro title={p.title} accent={p.titleAccent} body={p.body} />
-        <ul className="mt-header grid gap-5 lg:grid-cols-3">
-          {p.cards.map((card, i) => (
-            <li key={card.title} className="flex flex-col overflow-hidden rounded-card border border-line bg-surface">
-              <div className="flex h-[340px] items-end justify-center gap-4 overflow-hidden bg-soft px-6 pt-8" aria-hidden>
-                {card.frames.map((ratio) => (
-                  <div key={ratio} className={`relative overflow-hidden bg-inverse shadow-[0_24px_48px_-24px_rgb(0_0_0/0.55)] ${ratio === "9/16" ? "h-full w-[210px] rounded-t-[24px] border-[5px] border-b-0 border-inverse" : "mb-8 w-1/2 max-w-[190px] rounded-[12px]"}`} style={ratio === "9/16" ? undefined : { aspectRatio: ratio }}>
-                    <AiUgcVideo src={clips[i].src} poster={clips[i].poster} label="" className={ratio === "9/16" ? "object-top" : ""} />
-                    <span className="absolute left-3 top-3 rounded-full bg-black/65 px-2.5 py-0.5 text-sm font-semibold text-white">{ratio.replace("/", ":")}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="flex flex-1 flex-col p-7 max-sm:p-6">
-                <h3 className="font-sans text-h3 font-semibold">{card.title}</h3>
-                <p className="mt-3 flex-1 text-body leading-relaxed text-ink/75">{card.body}</p>
-                <ul className="mt-6 flex flex-wrap gap-2">{card.chips.map((t) => <li key={t} className={chip}>{t}</li>)}</ul>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <ul className="mt-5 grid gap-x-8 gap-y-6 rounded-card border border-line p-7 sm:grid-cols-2 xl:grid-cols-4 max-sm:p-6">
-          {p.more.map(([title, body]) => (
-            <li key={title}>
-              <h3 className="flex items-center gap-2.5 font-sans text-body font-semibold leading-snug"><BadgeCheck className="size-5 shrink-0 text-amber-deep" strokeWidth={1.75} aria-hidden />{title}</h3>
-              <p className="mt-2 text-body leading-relaxed text-ink/70">{body}</p>
-            </li>
-          ))}
-        </ul>
+        <Intro title={p.title} accent={p.titleAccent} body={p.body} align="center" className="mx-auto" />
+        <AiUgcCanvas
+          label="Ad placements"
+          {...p.canvas}
+          items={p.placements.map((item, i) => ({
+            name: item.name,
+            phone: <PlacementPhone item={item} hook={page.process.hooks[i % 3]} />,
+            panel: (
+              <>
+                <p className="mx-auto max-w-3xl text-lead leading-relaxed text-ink/75">{item.body}</p>
+                <ul className="mt-4 flex flex-wrap justify-center gap-2">{item.chips.map((t) => <li key={t} className={chip}>{t}</li>)}</ul>
+              </>
+            ),
+          }))}
+        />
       </Reveal>
     </Band>
   );
 }
 
-/* Us and other agencies (client's PDF; reference: billo.app). On phones a row becomes its question over the three
-   answers, so nothing scrolls sideways; the roles keep it a table for screen readers there. */
-const MARKS = { "+": [Check, "Yes: "], "-": [X, "No: "], "~": [Minus, ""] } as const;
-
-export function AiUgcVersus() {
-  const v = page.versus;
-  const row = "max-md:grid max-md:grid-cols-3";
-  const ours = "bg-amber text-white";
+/* Three ways we help you sell (client's PDF, 23 Dec 2026): it replaced the table comparing us with other agencies. */
+export function AiUgcWays() {
+  const w = page.ways;
   return (
-    <Band label={v.eyebrow} tone="dark" labelStyle="centered">
+    <Band label={w.eyebrow} tone="dark" labelStyle="centered">
       <Reveal>
-        <Intro title={v.title} accent={v.titleAccent} body={v.body} align="center" inverse accentClassName="text-amber" className="mx-auto" />
-        <table role="table" className="mt-header w-full table-fixed border-separate border-spacing-0 text-center max-md:block">
-          <caption className="sr-only">{v.title}</caption>
-          <thead role="rowgroup" className="max-md:block">
-            <tr role="row" className={row}>
-              <td className="max-md:hidden" />
-              {v.columns.map((name, i) => (
-                <th key={name} role="columnheader" scope="col" className={`px-4 py-5 font-sans font-semibold max-md:px-1.5 max-md:text-sm max-md:leading-snug ${i ? "text-body" : `rounded-t-card text-h3 max-md:text-h4 ${ours}`}`}>{name}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody role="rowgroup" className="max-md:block">
-            {v.rows.map(([label, ...cells], r) => (
-              <tr key={label} role="row" className={row}>
-                <th role="rowheader" scope="row" className={`rounded-l-[12px] px-6 py-4 text-left text-body font-semibold max-md:col-span-3 max-md:rounded-none max-md:bg-oninverse/10 max-md:px-4 max-md:py-2.5 ${r % 2 ? "" : "md:bg-oninverse/10"}`}>{label}</th>
-                {cells.map((cell, i) => {
-                  const [Icon, spoken] = MARKS[cell[0] as keyof typeof MARKS];
-                  return (
-                    <td key={i} role="cell" className={`px-4 py-4 text-body leading-snug max-md:px-1.5 max-md:text-sm ${i === 0 ? `font-semibold ${ours} ${r === v.rows.length - 1 ? "max-md:rounded-b-card" : ""}` : `text-oninverse/75 ${r % 2 ? "" : "md:bg-oninverse/10"} ${i === 2 ? "md:rounded-r-[12px]" : ""}`}`}>
-                      <span className="flex items-center justify-center gap-3 max-lg:flex-col max-lg:gap-1.5">
-                        <span className={`flex size-6 shrink-0 items-center justify-center rounded-full ${i === 0 ? "bg-white text-black" : "border border-oninverse/25"}`} aria-hidden><Icon className="size-3.5" strokeWidth={3} /></span>
-                        <span className="lg:min-w-[9.5rem] lg:text-left"><span className="sr-only">{spoken}</span>{cell.slice(1)}</span>
-                      </span>
-                    </td>
-                  );
-                })}
-              </tr>
-            ))}
-            <tr className="max-md:hidden">
-              <td />
-              <td className={`rounded-b-card px-4 pb-7 pt-4 ${ours}`}><Button href={v.cta.href} variant="secondary" className="whitespace-nowrap max-lg:px-3!" data-event={`${event}_versus_click`}>{v.cta.label}</Button></td>
-              <td colSpan={2} className="px-6 pt-4 text-left align-top text-bsm text-oninverse/65">{v.note}</td>
-            </tr>
-          </tbody>
-        </table>
-        <div className="mt-8 text-center md:hidden">
-          <Button href={v.cta.href} data-event={`${event}_versus_click`}>{v.cta.label}</Button>
-          <p className="mt-6 text-bsm text-oninverse/65">{v.note}</p>
-        </div>
+        <Intro title={w.title} accent={w.titleAccent} align="center" inverse accentClassName="text-amber" className="mx-auto" />
+        <ul className="ugc-stagger mt-header grid gap-grid lg:grid-cols-3">
+          {w.cards.map(([title, points], i) => (
+            <li key={title} className="ugc-glow rounded-card border border-oninverse/15 p-card-lg" style={{ "--from": ["0% 0%", "50% 0%", "100% 0%"][i] } as CSSProperties}>
+              <h3 className="font-sans text-h3 font-semibold">{title}</h3>
+              <ul className="mt-6 grid gap-3.5">
+                {points.map((point) => (
+                  <li key={point} className="flex gap-3.5 text-body leading-relaxed text-oninverse/80"><span className="mt-[0.65em] size-2 shrink-0 rounded-full bg-amber" aria-hidden />{point}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
       </Reveal>
     </Band>
   );
@@ -629,4 +699,31 @@ export function AiUgcFAQ() {
 export function AiUgcFinalCTA() {
   const f = page.final;
   return <FinalCta title={f.title} titleAccent={f.titleAccent} />;
+}
+
+/* Last section before the footer (client's PDF, 23 Dec 2026): the avatar pictures that follow the mouse, now behind the
+   free-video offer. */
+export function AiUgcFreeVideo() {
+  const a = media.avatars;
+  return (
+    <section suppressHydrationWarning className="bg-surface">
+      <AiUgcTrail images={a.images}>
+        <div className="container-omh flex min-h-[720px] flex-col items-center justify-center py-20 text-center">
+          <div className="ugc-halo px-20 py-12 max-md:-mx-12 max-md:px-12 max-md:py-6">
+            {/* The chip's tint is see-through; the solid ground keeps it readable over the pictures. */}
+            <span className="inline-block rounded-full bg-surface"><Eyebrow as="span">{a.eyebrow}</Eyebrow></span>
+            <h2 className="mt-6 font-sans text-h1 font-semibold">
+              {a.title}{" "}
+              <span className="mt-2 block w-fit rounded-[10px] bg-inverse px-5 pb-2.5 pt-1.5 text-oninverse max-sm:px-4 mx-auto">{a.titleAccent}</span>
+            </h2>
+            <p className="mx-auto mt-6 max-w-xl text-lead leading-relaxed text-ink/80">{a.body}</p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 max-sm:flex-col max-sm:items-stretch">
+              <Button href={a.primary.href} data-event={`${event}_free_video_click`}>{a.primary.label}</Button>
+              <Button href={a.secondary.href} variant="secondary" className="bg-surface!" data-event={`${event}_free_video_question_click`}>{a.secondary.label}</Button>
+            </div>
+          </div>
+        </div>
+      </AiUgcTrail>
+    </section>
+  );
 }

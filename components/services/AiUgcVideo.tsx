@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { ChevronLeft, ChevronRight, Hand, Minus, Plus, Volume2, VolumeX } from "lucide-react";
 import { JourneyMark } from "@/components/services/LawFirmPpcInteractive";
 import type { UgcClip } from "@/lib/content/ai-ugc-video-ads";
 
@@ -34,40 +34,6 @@ export function AiUgcVideo({ src, poster, label, muted = true, className = "" }:
   return <video ref={ref} src={src} poster={poster} muted={muted} loop playsInline preload="none" aria-label={label || undefined} aria-hidden={label ? undefined : true} className={`size-full object-cover ${className}`} />;
 }
 
-/* Tabs in the style of the law firm page's practice-area explorer. Panels are rendered and hidden, not unmounted, so
-   every word stays in the HTML. */
-export function AiUgcTabs({ label, tabs, children }: { label: string; tabs: readonly string[]; children: ReactNode[] }) {
-  const [active, setActive] = useState(0);
-  return (
-    <div className="mt-12">
-      <div role="tablist" aria-label={label} className="flex flex-wrap gap-2 sm:gap-2.5">
-        {tabs.map((tab, i) => (
-          <button
-            key={tab}
-            type="button"
-            role="tab"
-            id={`ugc-tab-${i}`}
-            aria-selected={active === i}
-            aria-controls={`ugc-panel-${i}`}
-            onClick={() => setActive(i)}
-            data-event="ai_ugc_capability_tab"
-            className={`min-h-11 cursor-pointer rounded-[10px] border px-4 font-sans text-base font-semibold transition-colors duration-200 ${
-              active === i ? "border-inverse bg-inverse text-oninverse" : "border-line bg-surface hover:border-ink/40"
-            }`}
-          >
-            {tab}
-          </button>
-        ))}
-      </div>
-      {children.map((panel, i) => (
-        <div key={i} role="tabpanel" id={`ugc-panel-${i}`} aria-labelledby={`ugc-tab-${i}`} hidden={active !== i} className="ugc-panel mt-8 rounded-card border border-line bg-surface p-8 max-sm:p-5">
-          {panel}
-        </div>
-      ))}
-    </div>
-  );
-}
-
 /* A card that leans toward the pointer and straightens on hover, as the law firm page's statement does. */
 export function AiUgcTilt({ children, className = "" }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -87,144 +53,6 @@ export function AiUgcTilt({ children, className = "" }: { children: ReactNode; c
     >
       <div ref={ref} className="transition-transform duration-500 ease-out [transform:rotate(-2deg)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] group-hover/tilt:[transform:rotate(0deg)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] motion-reduce:transition-none">
         {children}
-      </div>
-    </div>
-  );
-}
-
-/* The curved slider: cards on the inside of a ring, seen from its middle, so the row bends towards you at both ends.
-   It turns right to left without stopping, hover included (client, 22 Dec 2026), loops because it is a ring, and can be
-   dragged, swiped or stepped with the arrows. Only the cards in view are shown and play. The clips go round a whole
-   number of times (at least 20 cards), so the join never shows. Geometry is in globals.css (.ugc-ring): every card is
-   placed by its own --a. Do not go back to one rotated preserve-3d list: it sat exactly on the camera plane and whole
-   runs of cards went missing on the client's screen. */
-const MIN_CARDS = 20;
-const TURN_DEG_PER_S = 3;
-// Degrees a card at the middle turns per pixel; k is the ring's radius per pixel of card pitch (card width + 10px gap).
-const degPerPx = (list: HTMLElement, k: number) => 180 / Math.PI / (((list.firstElementChild as HTMLElement).offsetWidth + 10) * k);
-const fromMiddle = (deg: number) => (((deg % 360) + 540) % 360) - 180; // -180 to 180, 0 is the middle of the screen
-
-export function AiUgcRing({ label, clips }: { label: string; clips: readonly (UgcClip & { tag: string })[] }) {
-  const count = clips.length * Math.ceil(MIN_CARDS / clips.length);
-  const step = 360 / count; // degrees between cards
-  const box = useRef<HTMLDivElement>(null);
-  const ring = useRef<HTMLUListElement>(null);
-  const turn = useRef(0); // degrees turned so far
-  const speed = useRef(0); // degrees per second
-  const nudge = useRef(0); // degrees an arrow press still has to cover
-  const drag = useRef<{ id: number; x: number; t: number; from: number; moved: boolean } | null>(null);
-  const k = 0.5 / Math.sin(Math.PI / count);
-
-  useEffect(() => {
-    const frame = box.current;
-    const el = ring.current;
-    if (!frame || !el) return;
-    const glide = !reducedMotion();
-    const cards = Array.from(el.children as HTMLCollectionOf<HTMLElement>, (li) => ({ li, video: li.querySelector("video")!, on: null as boolean | null }));
-    let raf = 0;
-    let last = 0;
-    let limit = 180; // degrees from the centre at which a card has left the screen
-    const measure = () => {
-      limit = Math.atan(((frame.clientWidth / 2) * Math.PI * degPerPx(el, k)) / 180) * (180 / Math.PI) + step;
-    };
-    const ro = new ResizeObserver(measure);
-    ro.observe(frame);
-    const tick = (now: number) => {
-      const dt = last ? Math.min(now - last, 50) / 1000 : 0;
-      last = now;
-      if (!drag.current?.moved) {
-        speed.current += ((glide ? TURN_DEG_PER_S : 0) - speed.current) * (1 - Math.exp(-dt * 3));
-        const by = glide ? nudge.current * (1 - Math.exp(-dt * 7)) : nudge.current;
-        nudge.current -= by;
-        turn.current += speed.current * dt + by;
-      }
-      cards.forEach((card, i) => {
-        const angle = fromMiddle(i * step - turn.current);
-        const on = Math.abs(angle) < limit;
-        if (on) card.li.style.setProperty("--a", `${-angle}deg`);
-        if (on === card.on) return;
-        card.on = on;
-        card.li.style.visibility = on ? "" : "hidden";
-        if (on && glide) card.video.play().catch(() => {});
-        else card.video.pause();
-      });
-      raf = requestAnimationFrame(tick);
-    };
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        cancelAnimationFrame(raf);
-        last = 0;
-        if (entry.isIntersecting) raf = requestAnimationFrame(tick);
-        else cards.forEach((card) => { card.on = null; card.video.pause(); });
-      },
-      { rootMargin: "100px" },
-    );
-    io.observe(frame);
-    return () => {
-      cancelAnimationFrame(raf);
-      io.disconnect();
-      ro.disconnect();
-    };
-  }, [step, k]);
-
-  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === "mouse" && e.button !== 0) return;
-    drag.current = { id: e.pointerId, x: e.clientX, t: e.timeStamp, from: e.clientX, moved: false };
-  };
-  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
-    const d = drag.current;
-    if (!d || d.id !== e.pointerId) return;
-    if (!d.moved) {
-      if (Math.abs(e.clientX - d.from) < 5) return;
-      d.moved = true;
-      nudge.current = 0;
-      e.currentTarget.setPointerCapture(e.pointerId);
-    }
-    const by = (d.x - e.clientX) * degPerPx(ring.current!, k);
-    turn.current += by;
-    // Kept as the throw speed when the drag ends; the loop then eases it back to the normal pace.
-    speed.current = Math.max(-90, Math.min(90, (by * 1000) / Math.max(e.timeStamp - d.t, 8)));
-    d.x = e.clientX;
-    d.t = e.timeStamp;
-  };
-  const onPointerEnd = (e: PointerEvent<HTMLDivElement>) => {
-    if (drag.current?.moved && e.timeStamp - drag.current.t > 100) speed.current = 0; // held still before letting go
-    drag.current = null;
-  };
-
-  const arrow = "flex size-11 cursor-pointer items-center justify-center rounded-full border border-oninverse/25 text-oninverse transition-colors hover:border-oninverse/55 hover:bg-oninverse/10";
-  return (
-    <div role="region" aria-roledescription="carousel" aria-label={label}>
-      <div
-        ref={box}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerEnd}
-        onPointerCancel={onPointerEnd}
-        onDragStart={(e) => e.preventDefault()}
-        className="ugc-ring cursor-grab touch-pan-y select-none active:cursor-grabbing"
-        style={{ "--k": k.toFixed(4) } as CSSProperties}
-      >
-        <ul ref={ring}>
-          {Array.from({ length: count }, (_, i) => {
-            const clip = clips[i % clips.length];
-            const repeat = i >= clips.length;
-            return (
-              <li key={i} aria-hidden={repeat || undefined} className="overflow-hidden rounded-card bg-inverse" style={{ "--a": `${-fromMiddle(i * step)}deg`, visibility: Math.abs(fromMiddle(i * step)) < 70 ? undefined : "hidden" } as CSSProperties}>
-                <video src={clip.src} poster={clip.poster} muted loop playsInline preload="none" aria-label={repeat ? undefined : `Sample ${clip.tag.toLowerCase()} video ad`} className="size-full object-cover object-[50%_30%]" />
-                <span className="absolute bottom-3 left-3 rounded-full bg-black/65 px-3 py-1 text-sm font-semibold text-white">{clip.tag}</span>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-      <div className="mt-8 flex justify-center gap-3">
-        <button type="button" onClick={() => { nudge.current -= step; }} aria-label="Show previous videos" data-event="ai_ugc_slider_previous" className={arrow}>
-          <ChevronLeft className="size-5" aria-hidden />
-        </button>
-        <button type="button" onClick={() => { nudge.current += step; }} aria-label="Show more videos" data-event="ai_ugc_slider_next" className={arrow}>
-          <ChevronRight className="size-5" aria-hidden />
-        </button>
       </div>
     </div>
   );
@@ -516,8 +344,138 @@ export function AiUgcIndustryReel({ groups }: { groups: readonly { name: string;
   );
 }
 
+/* Every ad placement on one canvas (client, 23 Dec 2026): a row of phones on a dotted plane that is dragged like a map and
+   zoomed with the buttons. The placement nearest the middle is the chosen one: its tab is on and its words show below. A
+   tab, or a click on a phone, glides to it. Panels are hidden, not unmounted, so every word stays in the HTML. */
+const PHONE_PITCH = 326; // px from one phone's middle to the next (270 wide, 56 apart)
+const ZOOM = { min: 60, max: 120, step: 10, start: 80 }; // percent
+
+export function AiUgcCanvas({ label, name, hint, items }: { label: string; name: string; hint: readonly [drag: string, rest: string]; items: readonly { name: string; phone: ReactNode; panel: ReactNode }[] }) {
+  const middle = (items.length - 1) / 2;
+  const [active, setActive] = useState(Math.round(middle));
+  const [zoom, setZoom] = useState(ZOOM.start);
+  const plane = useRef<HTMLDivElement>(null);
+  const view = useRef({ x: 0, y: 0, zoom: ZOOM.start }); // the point of the plane, from its middle, at the canvas's middle
+  const drag = useRef<{ id: number; x: number; y: number; moved: boolean } | null>(null);
+
+  const paint = (glide: boolean) => {
+    const el = plane.current!;
+    const v = view.current;
+    el.style.transition = glide && !reducedMotion() ? "transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1)" : "none";
+    el.style.transform = `translate(-50%, -50%) scale(${v.zoom / 100}) translate(${-v.x}px, ${-v.y}px)`;
+  };
+  const show = (i: number) => {
+    view.current.x = (i - middle) * PHONE_PITCH;
+    view.current.y = 0;
+    setActive(i);
+    paint(true);
+  };
+  const zoomBy = (step: number) => {
+    const next = Math.min(ZOOM.max, Math.max(ZOOM.min, zoom + step));
+    view.current.zoom = next;
+    setZoom(next);
+    paint(true);
+  };
+
+  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+  };
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    const v = view.current;
+    if (!d || d.id !== e.pointerId) return;
+    if (!d.moved) {
+      if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) return;
+      d.moved = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    const edge = middle * PHONE_PITCH;
+    v.x = Math.max(-edge, Math.min(edge, v.x - ((e.clientX - d.x) * 100) / v.zoom));
+    v.y = Math.max(-140, Math.min(140, v.y - ((e.clientY - d.y) * 100) / v.zoom));
+    d.x = e.clientX;
+    d.y = e.clientY;
+    paint(false);
+    setActive(Math.round(v.x / PHONE_PITCH + middle));
+  };
+  const onPointerEnd = (e: PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d || d.moved || e.type !== "pointerup") return;
+    const phone = (e.target as HTMLElement).closest<HTMLElement>("[data-i]");
+    if (phone) show(Number(phone.dataset.i));
+  };
+
+  const pill = "absolute flex items-center rounded-full border border-line bg-surface font-sans text-sm font-semibold shadow-[0_10px_24px_-14px_rgb(0_0_0/0.4)]";
+  const zoomButton = "flex size-11 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-ink/8 disabled:cursor-default disabled:opacity-35";
+  return (
+    <div className="mt-header">
+      <div role="tablist" aria-label={label} className="flex flex-wrap justify-center gap-2">
+        {items.map((item, i) => (
+          <button
+            key={item.name}
+            type="button"
+            role="tab"
+            id={`ugc-place-${i}`}
+            aria-selected={active === i}
+            aria-controls={`ugc-place-panel-${i}`}
+            onClick={() => show(i)}
+            data-event="ai_ugc_placement_tab"
+            className={`min-h-11 cursor-pointer rounded-full border px-4 font-sans text-base font-semibold transition-colors duration-300 max-sm:px-3 max-sm:text-sm ${
+              active === i ? "border-inverse bg-inverse text-oninverse dark:border-oninverse dark:bg-oninverse dark:text-inverse" : "border-line bg-surface hover:border-ink/40"
+            }`}
+          >
+            {item.name}
+          </button>
+        ))}
+      </div>
+
+      <div className="relative mt-6">
+        <div
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerEnd}
+          onPointerCancel={onPointerEnd}
+          onDragStart={(e) => e.preventDefault()}
+          className="ugc-canvas relative h-[640px] cursor-grab touch-pan-y select-none overflow-hidden rounded-card border border-line active:cursor-grabbing"
+        >
+          {/* The style is the starting place only: it never changes between renders, so React leaves paint()'s values alone. */}
+          <div ref={plane} data-mock aria-hidden className="absolute left-1/2 top-1/2 flex gap-14" style={{ transform: `translate(-50%, -50%) scale(${ZOOM.start / 100})` }}>
+            {items.map((item, i) => (
+              <div key={item.name} data-i={i} className="flex w-[270px] shrink-0 flex-col items-center gap-4">
+                <span className={`whitespace-nowrap rounded-full border px-4 py-1.5 font-sans text-sm font-semibold transition-colors duration-300 ${active === i ? "border-amber bg-amber text-white" : "border-line bg-surface text-ink/75"}`}>{item.name}</span>
+                {item.phone}
+              </div>
+            ))}
+          </div>
+        </div>
+        <p aria-hidden className={`${pill} pointer-events-none left-4 top-4 gap-2.5 py-1.5 pl-4 pr-1.5 max-sm:hidden`}>
+          {name}<span className="rounded-full bg-inverse px-3 py-1 text-oninverse">{items.length} placements</span>
+        </p>
+        <p aria-hidden className={`${pill} pointer-events-none bottom-4 left-4 min-h-11 gap-2 px-4`}><Hand className="size-4 text-amber-deep" /><span>{hint[0]}<span className="max-sm:hidden"> {hint[1]}</span></span></p>
+        <div role="group" aria-label="Zoom" className={`${pill} bottom-4 right-4`}>
+          <button type="button" className={zoomButton} disabled={zoom <= ZOOM.min} onClick={() => zoomBy(-ZOOM.step)} aria-label="Zoom out"><Minus className="size-4" /></button>
+          <span aria-live="polite" className="w-11 text-center tabular-nums">{zoom}%</span>
+          <button type="button" className={zoomButton} disabled={zoom >= ZOOM.max} onClick={() => zoomBy(ZOOM.step)} aria-label="Zoom in"><Plus className="size-4" /></button>
+        </div>
+      </div>
+
+      {/* All panels share one grid cell, so the section keeps its height as the words change. */}
+      <div className="mt-8 grid text-center">
+        {items.map((item, i) => (
+          <div key={item.name} role="tabpanel" id={`ugc-place-panel-${i}`} aria-labelledby={`ugc-place-${i}`} className={`[grid-area:1/1] transition-opacity duration-300 ${active === i ? "" : "invisible opacity-0"}`}>
+            <h3 className="mb-2 font-sans text-h4 font-semibold">{item.name}</h3>
+            {item.panel}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /* One framed 16:9 video: plays silently while on screen, with a button to turn the sound on. The button sits on the left
-   because the site's assistant bubble covers the bottom right corner of the screen. */
+   because the site's assistant bubble covers the bottom right corner of the screen. Reduced motion gets the browser's
+   own controls, so the button goes. */
 export function AiUgcShowcaseVideo({ clip, label }: { clip: UgcClip; label: string }) {
   const [muted, setMuted] = useState(true);
   const Icon = muted ? VolumeX : Volume2;
@@ -528,8 +486,8 @@ export function AiUgcShowcaseVideo({ clip, label }: { clip: UgcClip; label: stri
         type="button"
         onClick={() => setMuted(!muted)}
         aria-label={muted ? "Turn sound on" : "Turn sound off"}
-        data-event="ai_ugc_showreel_sound"
-        className="absolute bottom-6 left-6 flex size-12 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-black/80 max-sm:bottom-3 max-sm:left-3 max-sm:size-11"
+        data-event="ai_ugc_service_video_sound"
+        className="absolute bottom-6 left-6 flex size-12 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-black/80 max-sm:bottom-3 max-sm:left-3 max-sm:size-11 motion-reduce:hidden"
       >
         <Icon className="size-5" aria-hidden />
       </button>

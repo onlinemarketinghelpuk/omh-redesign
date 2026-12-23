@@ -2338,13 +2338,17 @@ a.law-trust__logo:hover {
 /* /ai-ugc-video-ads (no breadcrumb: see SiteBreadcrumbs). Motion for the page; all of it is off for reduced motion,
    where everything simply shows.
    - .ugc-hero__scrim: darkens the hero's video wall, most behind the words, and fades it to black at the bottom.
-   - .ugc-ring: the curved slider's geometry; AiUgcRing sets --k from the number of cards and each card's --a (its
-     angle) as it turns. --w is the card width, --r the ring's radius and the viewer's distance.
+   - .ugc-words: the hero's last words, one at a time (three words, 2.6s each).  .ugc-offer: a free-offer card under them.
+   - .ugc-glow: a card lit in the brand brown from the corner in --from.
+   - .ugc-wires: the launch diagram's lines, with a light running along each.  .ugc-bar: its result bars, growing.
+   - .ugc-canvas: the dotted ground of the placements canvas.
+   - .ugc-ring, .ugc-panel, .ugc-pulse: used only by the frozen /ai-ugc-video-ads-oldv1 (its curved slider, tab panels and
+     winning hook). AiUgcRing sets --k from the number of cards and each card's --a (its angle) as it turns; --w is the
+     card width, --r the ring's radius and the viewer's distance.
    - .ugc-face / .ugc-halo: a picture in the avatar trail, and the soft ground that keeps the words readable over it.
    - .ugc-float: a slow bob (hero phones, floating labels).
    - .ugc-stagger: children rise in one after another once their Reveal (.rv.in) is on screen.
-   - .ugc-belt: the industry reel; AiUgcIndustryReel places the cards.  .ugc-playhead: sweeps the production step's tracks.
-   - .ugc-panel: a tab panel eases in when it is shown.  .ugc-pulse: a ring that pings (the winning hook). */
+   - .ugc-belt: the industry reel; AiUgcIndustryReel places the cards.  .ugc-playhead: sweeps the production step's tracks. */
 .ugc-hero__scrim {
   position: absolute;
   inset: 0;
@@ -2355,6 +2359,49 @@ a.law-trust__logo:hover {
     rgb(8 8 10 / 0.5);
 }
 .ugc-hero .law-trust { background: rgb(12 13 16 / 0.72); }
+.ugc-words {
+  display: inline-grid;
+  justify-items: center;
+}
+.ugc-words > span {
+  grid-area: 1 / 1;
+  position: relative;
+  padding-bottom: 0.14em;
+  white-space: nowrap;
+  opacity: 0;
+}
+.ugc-words > span::before { content: attr(data-word); }
+.ugc-words > span::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0.04em;
+  height: 0.07em;
+  border-radius: 999px;
+  background: currentColor;
+}
+.ugc-offer {
+  background: rgb(12 13 16 / 0.72);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+}
+.ugc-offer:hover { background: rgb(var(--accent-rgb) / 0.34); }
+.ugc-glow {
+  background-image:
+    radial-gradient(90% 110% at var(--from, 0% 0%), rgb(var(--accent-rgb) / 0.42), transparent 68%),
+    linear-gradient(rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.045));
+}
+.ugc-wires path {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.ugc-wires .ugc-wires__light {
+  stroke: color-mix(in srgb, var(--accent), #fff 62%);
+  stroke-linecap: round;
+  stroke-dasharray: 34 2000;
+  stroke-dashoffset: 36;
+}
+.ugc-canvas {
+  background: radial-gradient(color-mix(in srgb, var(--color-ink) 16%, transparent) 1.2px, transparent 1.6px) 0 0 / 22px 22px var(--color-surface);
+}
 .ugc-ring {
   --w: clamp(200px, 25vw, 380px);
   --r: calc((var(--w) + 10px) * var(--k));
@@ -2420,12 +2467,30 @@ a.law-trust__logo:hover {
   .ugc-stagger > :nth-child(5) { transition-delay: 360ms; }
   .ugc-stagger > :nth-child(6) { transition-delay: 450ms; }
   .ugc-playhead { animation: ugc-playhead 5s ease-in-out infinite alternate; }
+  .ugc-words > span { animation: ugc-word 7.8s calc(var(--i) * 2.6s) infinite; }
+  .ugc-wires__light { animation: ugc-wire 3.6s ease-in-out infinite; }
+  .ugc-bar { transform-origin: left; animation: ugc-bar 3.6s cubic-bezier(0.16, 1, 0.3, 1) 2.4s infinite alternate both; }
   .ugc-panel:not([hidden]) { animation: ugc-panel 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
   .ugc-pulse { animation: ugc-pulse 2.4s ease-out infinite; }
 }
 @keyframes ugc-playhead {
   from { left: 12%; }
   to { left: 88%; }
+}
+/* In from below with a small overshoot, held, then up and out just as the next word starts (a third of the way). */
+@keyframes ugc-word {
+  0% { opacity: 0; transform: translateY(90%) scale(0.9); filter: blur(8px); }
+  4% { opacity: 1; filter: blur(0); }
+  6% { transform: translateY(-7%) scale(1.03); }
+  9%, 30% { opacity: 1; transform: none; filter: blur(0); }
+  34%, 100% { opacity: 0; transform: translateY(-55%); filter: blur(6px); }
+}
+@keyframes ugc-wire {
+  0% { stroke-dashoffset: 36; }
+  45%, 100% { stroke-dashoffset: -480; }
+}
+@keyframes ugc-bar {
+  from { transform: scaleX(0.35); }
 }
 @keyframes ugc-panel {
   from { opacity: 0; transform: translateY(14px); }
