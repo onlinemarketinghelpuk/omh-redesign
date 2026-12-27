@@ -31,6 +31,8 @@ function ownsCrumbs(path: string) {
     path === "/ai-voice-agents" ||
     path.startsWith("/ai-voice-agents/") ||
     (segs[0] === "case-studies" && segs.length > 1) ||
+    // The old /insights/<post> address shows the post itself (next.config.ts), which draws its own.
+    (segs[0] === "insights" && segs.length > 1) ||
     (segs.length === 1 && !crumbLabels[path])
   );
 }

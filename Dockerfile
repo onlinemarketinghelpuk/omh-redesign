@@ -18,7 +18,9 @@ RUN --mount=type=secret,id=env,target=/app/.env npm run build
 FROM node:22-alpine
 WORKDIR /app
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0
-COPY --from=build /app/.next/standalone ./
+# Owned by node, the user the server runs as: Next saves resized images (.next/cache) and hourly page refreshes there.
+# As root it could not, so every image was re-encoded for every visitor (x-nextjs-cache: MISS, 27 Dec 2026).
+COPY --from=build --chown=node:node /app/.next/standalone ./
 # .next/static is a volume (docker-compose.yml) that keeps every build's CSS and JS, so a page a phone saved before
 # a deploy (a restored tab, the back button) still finds its files. Each start adds the new build's files to it.
 # ponytail: the volume grows by a few MB a deploy; clear it now and then with docker volume rm when stopped.

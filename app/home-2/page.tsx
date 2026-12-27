@@ -23,7 +23,6 @@ import {
 import { Reveal } from "@/components/Reveal";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { getSearchIndex } from "@/lib/content/search-index";
 import "./home2.css";
 import { Pointer } from "@/components/Pointer";
 import { ArrowRight, Button } from "@/components/ui/Button";
@@ -110,7 +109,6 @@ const recognitionIcons: LucideIcon[] = [
 ];
 
 export default async function Home2() {
-  const searchEntries = await getSearchIndex();
   const featured = await getFeaturedInsights();
   const insights = featured.map((post) => ({
     category: post.topic.name,
@@ -125,7 +123,7 @@ export default async function Home2() {
     // which also hides the root layout header/footer so this page can carry its own recoloured pair.
     // If this direction is chosen, move the .home2 variables to :root and delete this page.
     <div className="home2">
-      <Header searchEntries={searchEntries} />
+      <Header />
       <section className="hero-grid relative overflow-x-clip border-b border-line bg-warm">
         <div className="container-omh grid min-h-[680px] grid-cols-[minmax(0,0.92fr)_minmax(440px,0.78fr)] items-center gap-[clamp(48px,7vw,116px)] py-[clamp(40px,3.5vw,60px)] max-lg:min-h-0 max-lg:grid-cols-1 max-lg:gap-8 max-sm:gap-8">
           {/* Above the fold: a CSS entrance (.hero-in) rather than <Reveal>, which waits for JS and held the

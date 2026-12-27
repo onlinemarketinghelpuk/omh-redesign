@@ -18,7 +18,9 @@ export function FaqHero() {
   return (
     <section className="hero-grid bg-warm">
       <div className="container-omh section-md">
-        <Reveal>
+        {/* First screen: the same fade as <Reveal>, played by CSS on first paint. <Reveal> waits for the JavaScript,
+            which kept the headline and photo invisible and made them the slow "largest paint". */}
+        <div className="rv in rv-now">
           <Eyebrow>{faqPage.eyebrow}</Eyebrow>
           <Split ratio="7/5" align="center" className="mt-8">
             <div>
@@ -48,9 +50,9 @@ export function FaqHero() {
                 theme="wordpress"
                 ratio="4/3"
                 title="The questions we get asked most"
-                note="Add a short video answering the three most common questions." source="/images/home/agency-collaboration.webp" alt="Agency team discussing a project" />
+                note="Add a short video answering the three most common questions." source="/images/home/agency-collaboration.webp" alt="Agency team discussing a project" hero />
           </Split>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

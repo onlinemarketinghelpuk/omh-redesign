@@ -2,17 +2,24 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Search } from "lucide-react";
+import { readyPages } from "@/lib/content/nav";
 import type { SearchEntry } from "@/lib/content/search-index";
 import { CASE_STUDIES_LIVE } from "@/lib/flags";
+
+// What the box suggests before anyone types; also all it can search until the full index arrives.
+const pages: SearchEntry[] = readyPages.map((page) => ({ title: page.label, href: page.href, group: "Page" }));
 
 /*
   Native <dialog> does the modal work — focus trap, inert background, Escape —
   so this only has to own the filtering. Cmd/Ctrl+K opens it from anywhere.
 */
-export function SiteSearch({ entries }: { entries: SearchEntry[] }) {
+export function SiteSearch() {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [index, setIndex] = useState<SearchEntry[] | null>(null);
+  const requested = useRef(false);
+  const entries = index ?? pages;
   const [query, setQuery] = useState("");
   const pathname = usePathname();
 
@@ -23,6 +30,19 @@ export function SiteSearch({ entries }: { entries: SearchEntry[] }) {
       .filter((entry) => `${entry.title} ${entry.hint ?? ""}`.toLocaleLowerCase("en-GB").includes(needle))
       .slice(0, 12);
   }, [entries, query]);
+
+  // The full index (every post) loads once, when someone reaches for the search. Sent inside every page it was 22 KB of
+  // HTML in front of the headline (27 Dec 2026). A failed request is tried again on the next key press.
+  const loadIndex = useCallback(() => {
+    if (requested.current) return;
+    requested.current = true;
+    fetch("/search-index.json")
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
+      .then(setIndex)
+      .catch(() => {
+        requested.current = false;
+      });
+  }, []);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -36,12 +56,13 @@ export function SiteSearch({ entries }: { entries: SearchEntry[] }) {
       event.preventDefault();
       const dialog = dialogRef.current;
       if (!dialog) return;
+      loadIndex();
       if (dialog.open) dialog.close();
       else dialog.showModal();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [loadIndex]);
 
   // Route change means the visitor picked something.
   useEffect(() => {
@@ -52,7 +73,12 @@ export function SiteSearch({ entries }: { entries: SearchEntry[] }) {
     <>
       <button
         type="button"
-        onClick={() => dialogRef.current?.showModal()}
+        onPointerEnter={loadIndex}
+        onFocus={loadIndex}
+        onClick={() => {
+          loadIndex();
+          dialogRef.current?.showModal();
+        }}
         className="group flex h-10 cursor-pointer items-center gap-2.5 rounded-button border border-line px-3 text-muted transition-colors hover:border-ink/25 hover:text-ink max-lg:size-11 max-lg:justify-center max-lg:px-0"
       >
         <Search className="size-[18px]" aria-hidden />
@@ -76,7 +102,10 @@ export function SiteSearch({ entries }: { entries: SearchEntry[] }) {
             id="site-search-input"
             autoFocus
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              loadIndex();
+              setQuery(event.target.value);
+            }}
             placeholder={CASE_STUDIES_LIVE ? "Search pages, case studies and insights" : "Search pages and insights"}
             className="min-w-0 flex-1 bg-transparent py-4 text-body outline-none placeholder:text-muted/70"
           />
@@ -108,7 +137,7 @@ export function SiteSearch({ entries }: { entries: SearchEntry[] }) {
           </ul>
         ) : (
           <p className="px-5 py-8 text-body text-muted">
-            Nothing matches “{query.trim()}”. Try a shorter phrase.
+            {index ? `Nothing matches “${query.trim()}”. Try a shorter phrase.` : "Searching…"}
           </p>
         )}
       </dialog>

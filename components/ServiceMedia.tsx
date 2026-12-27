@@ -18,7 +18,7 @@ const themeStyles: Record<MediaTheme, string> = {
   seo: "border-ink/25 bg-inverse text-oninverse",
 };
 
-export function MediaFrame({ kind, theme, title, ratio = "16/10", className = "", source, poster, alt }: {
+export function MediaFrame({ kind, theme, title, ratio = "16/10", className = "", source, poster, alt, hero = false }: {
   kind: MediaKind;
   theme: MediaTheme;
   title: string;
@@ -28,6 +28,8 @@ export function MediaFrame({ kind, theme, title, ratio = "16/10", className = ""
   source: string;
   poster?: string;
   alt?: string;
+  /** The page's main image, on screen as it opens: load it first instead of lazily. */
+  hero?: boolean;
 }) {
   return (
     <div data-media-kind={kind} style={{ aspectRatio: ratio }}
@@ -37,7 +39,7 @@ export function MediaFrame({ kind, theme, title, ratio = "16/10", className = ""
           <source src={source} />
         </video>
       ) : (
-        <Image src={source} alt={alt ?? title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+        <Image src={source} alt={alt ?? title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" {...(hero && { loading: "eager", fetchPriority: "high" })} />
       )}
     </div>
   );

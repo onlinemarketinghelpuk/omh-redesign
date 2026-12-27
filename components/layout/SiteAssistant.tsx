@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import Script from "next/script";
 
 /*
@@ -28,6 +29,8 @@ const LIFT =
   "@media (max-width:460px){.fab{bottom:calc(12px + var(--omh-fab-lift,0px))!important}}";
 
 export function SiteAssistant() {
+  // Not on the client dashboard (see app/layout.tsx).
+  if (/^\/lead-dashboard(\/|$)/.test(usePathname())) return null;
   return (
     <Script
       src="/ohm-assistant.js"

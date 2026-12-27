@@ -8,7 +8,6 @@ import { ContactPhone } from "@/components/layout/ContactPhone";
 import { SiteSearch } from "@/components/layout/SiteSearch";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { Button } from "@/components/ui/Button";
-import type { SearchEntry } from "@/lib/content/search-index";
 import { primaryNav, columnLinks, type NavItem, type NavLink } from "@/lib/content/nav";
 
 // The "Case Studies" link (2 Dec 2026) made a seventh top-level item, which pushed the CTA past the container at 1024,
@@ -78,7 +77,7 @@ function isCurrent(pathname: string, item: NavItem) {
 }
 
 // Future Elementor widget: "OMH Header".
-export function Header({ searchEntries }: { searchEntries: SearchEntry[] }) {
+export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false); // mobile menu
   const [menu, setMenu] = useState<string | null>(null); // open desktop dropdown
@@ -228,7 +227,7 @@ export function Header({ searchEntries }: { searchEntries: SearchEntry[] }) {
           {/* No phone number in this row: at 2xl the logo, nav and buttons already
               take ~1294px of the 1344px container, so the number pushed the CTA
               past the body's right edge. It stays in the mobile menu and footer. */}
-          <SiteSearch entries={searchEntries} />
+          <SiteSearch />
           <ThemeToggle />
           <span className="max-md:hidden">
             <Button href="/book-a-consultation" className="whitespace-nowrap px-4.5 py-3 max-[1420px]:px-3.5">

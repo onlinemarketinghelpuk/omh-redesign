@@ -2532,6 +2532,11 @@ a.law-trust__logo:hover {
       translate 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
+  /* A first-screen block, rendered with .in already on it: the same fade, from first paint, with no JS. */
+  .rv-now {
+    animation: rv-now 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
   :where(.rv.in :is(.grid, ul, ol) > *) {
     animation: rv-item 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
@@ -2541,6 +2546,13 @@ a.law-trust__logo:hover {
   :where(.rv.in :is(.grid, ul, ol) > :nth-child(5)) { animation-delay: 0.28s; }
   :where(.rv.in :is(.grid, ul, ol) > :nth-child(6)) { animation-delay: 0.35s; }
   :where(.rv.in :is(.grid, ul, ol) > :nth-child(n + 7)) { animation-delay: 0.42s; }
+}
+
+/* 1%, not 0, for the same reason as hero-in above. */
+@keyframes rv-now {
+  from {
+    opacity: 0.01;
+  }
 }
 
 @keyframes rv-item {

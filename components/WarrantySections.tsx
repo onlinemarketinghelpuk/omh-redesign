@@ -15,7 +15,9 @@ export function WarrantyHero() {
   return (
     <section className="hero-grid bg-warm">
       <div className="container-omh section-md">
-        <Reveal>
+        {/* First screen: the same fade as <Reveal>, played by CSS on first paint. <Reveal> waits for the JavaScript,
+            which kept the headline and photo invisible and made them the slow "largest paint". */}
+        <div className="rv in rv-now">
           <Eyebrow>{warranty.eyebrow}</Eyebrow>
           <Split ratio="6/6" from="lg" align="center" className="mt-9">
             <div>
@@ -40,10 +42,11 @@ export function WarrantyHero() {
                 note="Replace with a photograph of the support team or an approved support-desk screen."
                 source="/images/Services/website maintenance.jpg"
                 alt="Miniature maintenance figures at work on a laptop keyboard, standing in for the ongoing repair work covered by the warranty."
+                hero
               />
             </div>
           </Split>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
