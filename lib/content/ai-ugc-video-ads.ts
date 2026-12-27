@@ -342,10 +342,4 @@ export const aiUgcVideoAds = {
       { title: "Shopify Development", href: "/shopify-development", body: "Product pages built to convert the traffic your ads send." },
     ],
   },
-
-  final: {
-    // "buy ugc videos" lived in the packages heading; it sits here since that section was removed (22 Dec 2026).
-    title: "Buy UGC videos that are ad-ready for your next campaign",
-    titleAccent: "ad-ready",
-  },
 };

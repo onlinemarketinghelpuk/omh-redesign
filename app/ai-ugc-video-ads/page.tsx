@@ -3,7 +3,6 @@ import {
   AiUgcComparison,
   AiUgcCompliance,
   AiUgcFAQ,
-  AiUgcFinalCTA,
   AiUgcFormats,
   AiUgcFreeVideo,
   AiUgcHero,
@@ -56,7 +55,6 @@ export default function AiUgcVideoAdsPage() {
       <AiUgcCompliance />
       <AiUgcTestimonials />
       <AiUgcFAQ />
-      <AiUgcFinalCTA />
       <AiUgcFreeVideo />
     </div>
   );

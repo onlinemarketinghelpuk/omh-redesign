@@ -15,7 +15,6 @@ import { SiteTestimonials } from "@/components/Testimonials";
 import { Button, TextLink } from "@/components/ui/Button";
 import { CheckList } from "@/components/ui/CheckList";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { FinalCta } from "@/components/ui/FinalCta";
 import { LawPpcTrustStrip } from "@/components/services/LawFirmPpcSections";
 import { Split } from "@/components/ui/Split";
 import { aiUgcMedia as media, aiUgcVideoAds as page } from "@/lib/content/ai-ugc-video-ads";
@@ -655,11 +654,6 @@ export function AiUgcTestimonials() {
 export function AiUgcFAQ() {
   const f = page.faq;
   return <ServiceFaqSection label={f.eyebrow} title={f.title} titleAccent={f.titleAccent} items={f.items} group="ai-ugc-faq" labelStyle={L} />;
-}
-
-export function AiUgcFinalCTA() {
-  const f = page.final;
-  return <FinalCta title={f.title} titleAccent={f.titleAccent} />;
 }
 
 /* Last section before the footer (client's PDF, 23 Dec 2026): the avatar pictures that follow the mouse, now behind the
