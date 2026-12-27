@@ -1,6 +1,6 @@
 import { statSync } from "node:fs";
 import path from "node:path";
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import Link from "next/link";
 import { Download } from "lucide-react";
 import { Pointer } from "@/components/Pointer";
@@ -111,7 +111,7 @@ export function Footer() {
         <div className="py-14">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
             <div>
-              <Image src="/images/logo-white.png" alt={company.name} width={180} height={46} className="h-auto w-[180px]" />
+              <Image src="/images/logo-white.webp" alt={company.name} width={180} height={46} className="h-auto w-[180px]" />
               <p className="mt-5 text-body leading-relaxed text-oninverse/62">
                 {company.positioning}
               </p>

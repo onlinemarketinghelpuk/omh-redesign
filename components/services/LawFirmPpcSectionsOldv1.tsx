@@ -219,7 +219,7 @@ export function LawPpcPricing() {
               ))}
             </ul>
             <div className="mt-7 flex items-center gap-4 rounded-[10px] bg-oninverse/[0.07] p-4 max-sm:flex-col max-sm:items-start">
-              <Image src="/images/about/Melissa.jpg" alt="Melissa, CEO at OMH" width={48} height={48} className="size-12 shrink-0 rounded-full object-cover" />
+              <Image src="/images/about/Melissa.webp" alt="Melissa, CEO at OMH" width={48} height={48} className="size-12 shrink-0 rounded-full object-cover" />
               <p className="text-bsm leading-snug text-oninverse/75">
                 <strong className="block text-base text-oninverse">{p.access[0]}</strong>
                 {p.access[1]}

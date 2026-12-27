@@ -12,8 +12,21 @@ import type { UgcClip } from "@/lib/content/ai-ugc-video-ads";
    clip is decoration (no label). */
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function AiUgcVideo({ src, poster, label, muted = true, className = "" }: UgcClip & { label: string; muted?: boolean; className?: string }) {
+export function AiUgcVideo({ src, poster, label, muted = true, className = "", hero = false }: UgcClip & { label: string; muted?: boolean; className?: string; /** On the first screen: its still is in the HTML. */ hero?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
+  // Browsers cannot lazy-load a poster, and all 38 at once slowed the first screen (27 Dec 2026): a section's stills load
+  // together when it is within 1000px. The section is watched, not the video, so sliders have the next clip's still ready.
+  const [near, setNear] = useState(hero);
+  useEffect(() => {
+    if (hero || !ref.current) return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setNear(true);
+      io.disconnect();
+    }, { rootMargin: "1000px" });
+    io.observe(ref.current.closest("section") ?? ref.current);
+    return () => io.disconnect();
+  }, [hero]);
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
@@ -31,7 +44,7 @@ export function AiUgcVideo({ src, poster, label, muted = true, className = "" }:
     io.observe(video);
     return () => io.disconnect();
   }, [label]);
-  return <video ref={ref} src={src} poster={poster} muted={muted} loop playsInline preload="none" aria-label={label || undefined} aria-hidden={label ? undefined : true} className={`size-full object-cover ${className}`} />;
+  return <video ref={ref} src={src} poster={near ? poster : undefined} muted={muted} loop playsInline preload="none" aria-label={label || undefined} aria-hidden={label ? undefined : true} className={`size-full object-cover ${className}`} />;
 }
 
 /* "How it works" path: the law firm ring's dashed line, arrow and card states (client, 22 Dec 2026), bent through the

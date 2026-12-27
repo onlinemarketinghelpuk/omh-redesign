@@ -46,7 +46,7 @@ export function EcommerceSeoHero() {
       media={
         <Pointer>
           <div className="pointer-parallax" role="img" aria-label={h.visualLabel}>
-            <MediaFrame kind="image" theme="seo" ratio="16/11" title="Ecommerce SEO services" note="" source="/images/Services/ecommerce-seo-hero.png" alt="A laptop showing an online store analytics dashboard with rising organic revenue beside a smartphone displaying product search results with star ratings and prices." />
+            <MediaFrame kind="image" theme="seo" ratio="16/11" title="Ecommerce SEO services" note="" source="/images/Services/ecommerce-seo-hero.webp" alt="A laptop showing an online store analytics dashboard with rising organic revenue beside a smartphone displaying product search results with star ratings and prices." />
           </div>
         </Pointer>
       }

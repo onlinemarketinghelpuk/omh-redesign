@@ -44,7 +44,7 @@ export function SeoHero() {
       }
       stats={page.heroStats}
       statsStyle="figures"
-      media={<Pointer><div className="pointer-parallax"><MediaFrame kind="image" theme="seo" ratio="16/11" title="Searching for a service" note="" source="/images/Services/seo-services-hero.png" alt="A laptop showing a search analytics dashboard with rising organic traffic beside a smartphone displaying search results with a local listing and review stars." /></div></Pointer>}
+      media={<Pointer><div className="pointer-parallax"><MediaFrame kind="image" theme="seo" ratio="16/11" title="Searching for a service" note="" source="/images/Services/seo-services-hero.webp" alt="A laptop showing a search analytics dashboard with rising organic traffic beside a smartphone displaying search results with a local listing and review stars." /></div></Pointer>}
       proof={<ReviewProof serviceId="seo" heading="SEO work backed by verified client trust" />}
     />
   );
@@ -123,12 +123,12 @@ export function SeoMedia() {
         {/* Every image at its own proportions, never cropped (client, 3 Nov 2026): the reports have lettering in them.
             Each row's columns are sized by the two images' width/height ratios, so both end on the same line. */}
         <div className="mt-header grid gap-6 md:grid-cols-[1.416fr_1.329fr]">
-          <MediaFrame kind="screen" theme="seo" ratio="1492/1054" title="Organic search performance view" note="" source="/images/Services/Images on the pages/Organic search performance view SEO.png" alt="Illustrative organic search performance report showing clicks, impressions, average position and top queries." className="min-h-0!" />
-          <MediaFrame kind="image" theme="seo" ratio="1446/1088" title="Crawl and architecture map" note="" source="/images/Services/Images on the pages/Crawl and architecture map.png" alt="Illustrative site crawl and architecture map showing page hierarchy and internal linking depth." className="min-h-0!" />
+          <MediaFrame kind="screen" theme="seo" ratio="1492/1054" title="Organic search performance view" note="" source="/images/Services/Images on the pages/Organic search performance view SEO.webp" alt="Illustrative organic search performance report showing clicks, impressions, average position and top queries." className="min-h-0!" />
+          <MediaFrame kind="image" theme="seo" ratio="1446/1088" title="Crawl and architecture map" note="" source="/images/Services/Images on the pages/Crawl and architecture map.webp" alt="Illustrative site crawl and architecture map showing page hierarchy and internal linking depth." className="min-h-0!" />
         </div>
         <div className="mt-6 grid gap-6 md:grid-cols-[1.498fr_1.654fr]">
-          <MediaFrame kind="image" theme="seo" ratio="5000/3337" title="Searching on a tablet" note="" source="/images/Services/SEO 2.jpg" alt="A search results page open on a tablet, the view a customer sees before they choose a page." className="min-h-0!" />
-          <MediaFrame kind="image" theme="seo" ratio="1920/1161" title="SEO review walkthrough" note="" source="/images/Services/SEO 1.jpg" alt="Search engine optimisation review" className="min-h-0!" />
+          <MediaFrame kind="image" theme="seo" ratio="5000/3337" title="Searching on a tablet" note="" source="/images/Services/SEO 2.webp" alt="A search results page open on a tablet, the view a customer sees before they choose a page." className="min-h-0!" />
+          <MediaFrame kind="image" theme="seo" ratio="1920/1161" title="SEO review walkthrough" note="" source="/images/Services/SEO 1.webp" alt="Search engine optimisation review" className="min-h-0!" />
         </div>
       </Reveal>
     </Band>

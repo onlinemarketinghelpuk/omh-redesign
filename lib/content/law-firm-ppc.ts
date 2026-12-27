@@ -304,7 +304,7 @@ export const lawFirmPpc = {
     // 14 Dec 2026: same text, new design only).
     ownership: {
       text: "Your ad budget goes directly to Google. You retain 100% ownership of your Google Ads account, data, and landing pages.",
-      photo: "/images/about/melissa-2026.jpg",
+      photo: "/images/about/melissa-2026.webp",
       alt: "Melissa, CEO of Online Marketing Help",
     },
     includedTitle: "Everything included in monthly management",
@@ -327,7 +327,7 @@ export const lawFirmPpc = {
     title: "One Team, No Handoffs",
     accent: "No Handoffs",
     role: "Melissa, CEO of Online Marketing Help",
-    photo: "/images/about/melissa-2026.jpg",
+    photo: "/images/about/melissa-2026.webp",
     alt: "Melissa, CEO of Online Marketing Help",
     body: [
       "Online Marketing Help is a UK digital marketing agency based in Essex, led by our CEO, Melissa. We set out to be the agency that was hard to find: open about the work, and plain about what is working and what isn't.",

@@ -181,10 +181,10 @@ export const solutions: Record<string, SolutionPageContent> = {
       journey: ["Search or audience", "Landing page", "Enquiry", "Sales outcome"],
       videoTitle: "Lead-generation campaign walkthrough",
       imageTitle: "Campaign landing-page example",
-      imageSrc: "/images/Solutions/1.jpg",
+      imageSrc: "/images/Solutions/1.webp",
       imageAlt: "A lead-generation landing page being reviewed on screen alongside a marketing plan.",
       screenTitle: "Lead quality reporting view",
-      screenSrc: "/images/Services/Images on the pages/Search-term and budget view.png",
+      screenSrc: "/images/Services/Images on the pages/Search-term and budget view.webp",
       screenAlt: "Illustrative search terms and budget report showing which queries produced enquiries over a dated period."
     },
     approach: {
@@ -295,10 +295,10 @@ export const solutions: Record<string, SolutionPageContent> = {
       ],
       videoTitle: "Mobile shopping-journey walkthrough",
       imageTitle: "Product and collection page example",
-      imageSrc: "/images/Services/Images on the pages/Shopify development after.png",
+      imageSrc: "/images/Services/Images on the pages/Shopify development after.webp",
       imageAlt: "A demo storefront homepage with collections, featured products and checkout links laid out on desktop.",
       screenTitle: "Ecommerce performance dashboard",
-      screenSrc: "/images/Services/Images on the pages/Search-term and ACoS view Amazon PPC.png",
+      screenSrc: "/images/Services/Images on the pages/Search-term and ACoS view Amazon PPC.webp",
       screenAlt: "Illustrative marketplace advertising report showing spend, sales, ACoS and ROAS by search term."
     },
     approach: {
@@ -415,10 +415,10 @@ export const solutions: Record<string, SolutionPageContent> = {
       body: "When we show a before-and-after, it sets out the original conversion problem, the change made and the verified outcome, with the page, date range, traffic context and the action measured.",
       videoTitle: "Conversion review walkthrough",
       imageTitle: "Before-and-after page comparison",
-      imageSrc: "/images/Services/Images on the pages/Shopify development before.png",
+      imageSrc: "/images/Services/Images on the pages/Shopify development before.webp",
       imageAlt: "A dated storefront layout before a conversion-focused rebuild.",
       screenTitle: "User journey and conversion view",
-      screenSrc: "/images/Services/Images on the pages/Organic search performance view SEO.png",
+      screenSrc: "/images/Services/Images on the pages/Organic search performance view SEO.webp",
       screenAlt: "Illustrative performance report showing the pages and queries people arrive on before converting."
     },
     approach: {
@@ -530,10 +530,10 @@ export const solutions: Record<string, SolutionPageContent> = {
       journey: ["Business Profile", "Useful local page", "Enquiry or call"],
       videoTitle: "Local visibility review walkthrough",
       imageTitle: "Service-area page example",
-      imageSrc: "/images/Services/local seo 2.jpg",
+      imageSrc: "/images/Services/local seo 2.webp",
       imageAlt: "A service-area page being reviewed for a local business.",
       screenTitle: "Google Business Profile view",
-      screenSrc: "/images/Services/Images on the pages/Google Business Profile and local performance local SEO.png",
+      screenSrc: "/images/Services/Images on the pages/Google Business Profile and local performance local SEO.webp",
       screenAlt: "Illustrative Google Business Profile performance view showing calls, direction requests and website clicks."
     },
     approach: {
@@ -662,10 +662,10 @@ export const solutions: Record<string, SolutionPageContent> = {
       body: "The working relationship stays clear: planning and priorities, visible delivery, agreed owners and a joined-up report that connects activity to the next commercial decision.",
       videoTitle: "Monthly strategy and performance review",
       imageTitle: "Shared priority and delivery plan",
-      imageSrc: "/images/Solutions/2.jpg",
+      imageSrc: "/images/Solutions/2.webp",
       imageAlt: "Two marketers planning channels and priorities against a digital marketing map on a whiteboard.",
       screenTitle: "Plain-English reporting view",
-      screenSrc: "/images/Services/Images on the pages/Verified PPC result after.png",
+      screenSrc: "/images/Services/Images on the pages/Verified PPC result after.webp",
       screenAlt: "Illustrative campaign report showing conversions, cost per conversion, conversion value and ROAS against the previous period."
     },
     approach: {

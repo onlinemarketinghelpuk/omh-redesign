@@ -61,7 +61,7 @@ export function LocalSeoHero() {
               ratio="16/11"
               title="Local search visibility view"
               note="Replace with an approved local rank, Google Business Profile or location-performance screen with dates and metric definitions visible."
-              source="/images/Services/local-seo-hero.png"
+              source="/images/Services/local-seo-hero.webp"
               alt="A smartphone showing a map with location pins and a business listing beside a tablet displaying a local performance dashboard with calls and direction requests."
             />
           </div>
@@ -87,7 +87,7 @@ export function LocalSeoMap() {
             ratio="16/9"
             title="Google Business Profile and local performance"
             note="Use an approved profile or reporting screen showing the business, date range and meaningful actions."
-            source="/images/Services/Images on the pages/Google Business Profile and local performance local SEO.png"
+            source="/images/Services/Images on the pages/Google Business Profile and local performance local SEO.webp"
             alt="Illustrative Google Business Profile performance view showing calls, direction requests, website clicks and search queries for a dated period."
           />
         </Split>
@@ -98,7 +98,7 @@ export function LocalSeoMap() {
             ratio="5/4"
             title="Business details and directory review"
             note="Add an approved NAP and citation audit view."
-            source="/images/Services/Images on the pages/Business details and directory review.png"
+            source="/images/Services/Images on the pages/Business details and directory review.webp"
             alt="Illustrative business details and directory audit showing name, address and phone consistency across listings."
             className="col-span-5 max-md:col-span-12"
           />
@@ -109,7 +109,7 @@ export function LocalSeoMap() {
             title="Local visibility review"
             note="Replace with a short profile, website and location-page walkthrough."
             className="col-span-7 max-md:col-span-12"
-            source="/images/Services/local seo 2.jpg"
+            source="/images/Services/local seo 2.webp"
             alt="Local search optimisation"
           />
         </div>

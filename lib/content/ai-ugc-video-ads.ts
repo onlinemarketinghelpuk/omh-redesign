@@ -40,7 +40,8 @@ export type UgcClip = { src: string; poster?: string };
 // Stand-in stock from mixkit.co (see `reel`). An OMH clip is written { src: "/video/ai-ugc/hero-01.mp4", poster: "/video/ai-ugc/hero-01.webp" }.
 const mixkit = (id: number, size: 360 | 720 = 360): UgcClip => ({
   src: `https://assets.mixkit.co/videos/${id}/${id}-${size}.mp4`,
-  poster: `https://assets.mixkit.co/videos/${id}/${id}-thumb-${size}-0.jpg`,
+  // Through the image optimiser: WebP or AVIF instead of Mixkit's JPG.
+  poster: `/_next/image?url=${encodeURIComponent(`https://assets.mixkit.co/videos/${id}/${id}-thumb-${size}-0.jpg`)}&w=${size === 720 ? 1920 : 640}&q=90`,
 });
 
 /* The video and picture slots of the hero, the service video and the closing section. THE CLIENT IS SENDING THE REAL

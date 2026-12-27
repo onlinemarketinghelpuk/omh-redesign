@@ -36,7 +36,7 @@ const pages = {
   facebook: {
     content: facebookLanding,
     platform: "Facebook",
-    heroImage: "/images/Services/facebook-marketing-hero.png",
+    heroImage: "/images/Services/facebook-marketing-hero.webp",
     heroAlt: "A laptop showing a social media page management dashboard with rising engagement beside a smartphone displaying a business page on a social feed with posts and reviews.",
     proofHeading: "Facebook marketing backed by verified client trust",
     related: facebookLanding.solutions.links,
@@ -45,7 +45,7 @@ const pages = {
   instagram: {
     content: instagramLanding,
     platform: "Instagram",
-    heroImage: "/images/Services/instagram-marketing-hero.png",
+    heroImage: "/images/Services/instagram-marketing-hero.webp",
     heroAlt: "A smartphone showing a business profile with a grid of lifestyle images beside a laptop displaying a content performance dashboard with reach and engagement.",
     proofHeading: "Instagram marketing backed by verified client trust",
     related: instagramLanding.solutions.links,
@@ -78,8 +78,8 @@ function FacebookReporting() {
       <Reveal>
         <SectionHeader inverse title={facebookLanding.media.title} body="Content, ad creative and the reporting that shows what each post did." />
         <div className="mt-header grid grid-cols-12 gap-6">
-          <MediaFrame kind="screen" theme="seo" ratio="16/9" title="Campaign manager view" note="Anonymised ad-set and audience screen." className="col-span-7 max-md:col-span-12" source="/images/Services/social media paid advertising.jpg" alt="Paid social campaign planning" />
-          <MediaFrame kind="image" theme="seo" ratio="5/4" title="Ad creative set" note="Approved branded post and ad designs." source="/images/Services/social media paid advertising 1.jpg" alt="A set of branded paid social ad designs." className="col-span-5 max-md:col-span-12" />
+          <MediaFrame kind="screen" theme="seo" ratio="16/9" title="Campaign manager view" note="Anonymised ad-set and audience screen." className="col-span-7 max-md:col-span-12" source="/images/Services/social media paid advertising.webp" alt="Paid social campaign planning" />
+          <MediaFrame kind="image" theme="seo" ratio="5/4" title="Ad creative set" note="Approved branded post and ad designs." source="/images/Services/social media paid advertising 1.webp" alt="A set of branded paid social ad designs." className="col-span-5 max-md:col-span-12" />
         </div>
       </Reveal>
     </Band>
@@ -94,13 +94,13 @@ function InstagramCreative() {
       <Reveal>
         <Split ratio="4/8" from="lg" align="center">
           <div className="max-lg:max-w-xs">
-            <MediaFrame kind="image" theme="amazon" ratio="9/16" title="Vertical creative in the feed" note="Add a Reel or Story cut from a real campaign." source="/images/Services/social media marketing 1(2).jpg" alt="Instagram and social media apps on a phone" />
+            <MediaFrame kind="image" theme="amazon" ratio="9/16" title="Vertical creative in the feed" note="Add a Reel or Story cut from a real campaign." source="/images/Services/social media marketing 1(2).webp" alt="Instagram and social media apps on a phone" />
           </div>
           <div>
             <SectionHeader inverse title={creative.title} body={creative.body} />
             <div className="mt-10 grid grid-cols-2 gap-6 max-sm:grid-cols-1">
-              <MediaFrame kind="image" theme="amazon" ratio="16/10" title="Carousel frames" note="Approved multi-slide creative." source="/images/Services/social media paid advertising.jpg" alt="A marketing team reviewing paid social campaign results on a tablet, with performance charts on the table." />
-              <MediaFrame kind="screen" theme="amazon" ratio="16/10" title="Engagement report" note="Anonymised monthly analytics screen." source="/images/Services/social media marketing 1(1).jpg" alt="Social media team reviewing campaign charts" />
+              <MediaFrame kind="image" theme="amazon" ratio="16/10" title="Carousel frames" note="Approved multi-slide creative." source="/images/Services/social media paid advertising.webp" alt="A marketing team reviewing paid social campaign results on a tablet, with performance charts on the table." />
+              <MediaFrame kind="screen" theme="amazon" ratio="16/10" title="Engagement report" note="Anonymised monthly analytics screen." source="/images/Services/social media marketing 1(1).webp" alt="Social media team reviewing campaign charts" />
             </div>
           </div>
         </Split>

@@ -2548,7 +2548,7 @@ a.law-trust__logo:hover {
   :where(.rv.in :is(.grid, ul, ol) > :nth-child(n + 7)) { animation-delay: 0.42s; }
 }
 
-/* 1%, not 0, for the same reason as hero-in above. */
+/* These two start at 1%, not 0, for the same reason as hero-in above. */
 @keyframes rv-now {
   from {
     opacity: 0.01;
@@ -2557,7 +2557,7 @@ a.law-trust__logo:hover {
 
 @keyframes rv-item {
   from {
-    opacity: 0;
+    opacity: 0.01;
     translate: 0 16px;
   }
 }

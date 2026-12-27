@@ -85,7 +85,7 @@ export function LocalSeoHero() {
               ratio="16/11"
               title="Local search visibility view"
               note="Replace with an approved local rank, Google Business Profile or location-performance screen with dates and metric definitions visible."
-              source="/images/Services/local-seo-hero.png"
+              source="/images/Services/local-seo-hero.webp"
               alt="A smartphone showing a map with location pins and a business listing beside a tablet displaying a local performance dashboard with calls and direction requests."
             />
           </div>
@@ -187,21 +187,21 @@ export function LocalSeoFit() {
 // did not look professional). Screenshots are shown whole; the photo fills its frame from the top.
 const footprintSlides: readonly MediaSlide[] = [
   {
-    src: "/images/Services/Images on the pages/Google Business Profile and local performance local SEO.png",
+    src: "/images/Services/Images on the pages/Google Business Profile and local performance local SEO.webp",
     alt: "Illustrative Google Business Profile performance view showing calls, direction requests, website clicks and search queries for a dated period.",
     title: "Google Business Profile performance",
     caption: "Views, searches, direction requests, phone calls and website clicks from the profile.",
     fit: "contain",
   },
   {
-    src: "/images/Services/Images on the pages/Business details and directory review.png",
+    src: "/images/Services/Images on the pages/Business details and directory review.webp",
     alt: "Illustrative business details and directory audit showing name, address and phone consistency across listings.",
     title: "Business details and directory audit",
     caption: "Name, address and phone consistency across Google, Bing, Facebook, Yelp, Yellow Pages and TripAdvisor.",
     fit: "contain",
   },
   {
-    src: "/images/Services/Local SEO.png",
+    src: "/images/Services/Local SEO.webp",
     alt: "Two people on a sofa looking at a laptop that shows a local SEO services page, one holding a notebook and pen.",
     title: "Local search optimisation",
     caption: "Profile, local pages, directories and reviews worked on as one programme.",

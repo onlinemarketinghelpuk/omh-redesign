@@ -324,7 +324,7 @@ export default async function Home() {
                 </div>
                 <div className="image-hover-frame media-shine absolute bottom-0 left-[-22px] h-[42%] w-[43%] overflow-hidden rounded-[8px] border-4 border-teal bg-inverse shadow-[0_24px_60px_-24px_rgb(0_0_0/0.8)] max-sm:left-0 max-sm:h-[34%] max-sm:w-[50%] max-sm:border-[3px]">
                   <Image
-                    src="/images/Solutions/1.jpg"
+                    src="/images/Solutions/1.webp"
                     alt="WordPress website build being planned beside a sitemap sketch"
                     fill
                     sizes="(max-width: 640px) 42vw, 22vw"

@@ -76,7 +76,8 @@ export async function InsightArticle({ post }: { post: InsightPost }) {
         {/* pt-4 puts the trail where SiteBreadcrumbs draws it on every other page; its margin then brings the
             heading back to the usual section-md start (16px + 24px trail + this = the section's top padding). */}
         <div className="container-omh section-md pt-4!">
-          <Reveal>
+          {/* The first screen: the same fade as <Reveal>, but from the first paint instead of after the JavaScript. */}
+          <div className="rv in rv-now">
             <Breadcrumbs
               items={[{ name: "Home", href: "/" }, { name: "Insights", href: "/insights" }, { name: post.title }]}
               className="mb-[clamp(24px,7.4px+4.42vw,64px)]"
@@ -138,7 +139,7 @@ export async function InsightArticle({ post }: { post: InsightPost }) {
             {/* One byline strip instead of a floating meta panel — the old 3-column
                 card left a tall empty gap beside the heading on every post. */}
             <Byline post={post} className="mt-10 max-lg:hidden" />
-          </Reveal>
+          </div>
         </div>
       </header>
 

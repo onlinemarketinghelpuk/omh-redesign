@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
     // Optimised images are immutable per URL, so let browsers and the CDN keep them for 31 days
     // (PageSpeed, 26 Oct 2026: the 4-hour default was flagged as an inefficient cache policy).
     minimumCacheTTL: 2678400,
+    // 90: the video stills on /ai-ugc-video-ads, with no visible loss.
+    qualities: [75, 90],
     remotePatterns: [
       {
         protocol: "https",
@@ -26,6 +28,8 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "**.fbcdn.net" },
       // Shorts posters for the law firms page's video flow (lib/content/voice-law/extras.ts).
       { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
+      // Stills of the stand-in stock clips on /ai-ugc-video-ads; goes when the client's own videos arrive.
+      { protocol: "https", hostname: "assets.mixkit.co", pathname: "/videos/**" },
     ],
   },
   // Portfolio demos (public/portfolio/, shown in the popup on /website-designs) are made-up shops: keep them out of
@@ -33,6 +37,8 @@ const nextConfig: NextConfig = {
   // directly back to the gallery, so the answer varies with how it was requested.
   async headers() {
     return [
+      // Our own pictures are sent as files (components/ui/SiteImage.tsx): keep them 31 days, as minimumCacheTTL above.
+      { source: "/images/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=2678400" }] },
       {
         source: "/portfolio/:path*",
         headers: [

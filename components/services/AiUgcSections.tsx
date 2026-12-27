@@ -1,5 +1,5 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import {
   AppWindow, ArrowRight, BatteryFull, Bookmark, Check, Clapperboard, Cpu, Dumbbell, Gem, Heart, House, LayoutGrid, Link2, Menu,
   MessageCircle, MicVocal, Package, Plus, Search, Send, ShieldCheck, Shirt, ShoppingBag, Signal, Sparkles, ThumbsUp, Timer, UserRound, Wifi,
@@ -60,7 +60,7 @@ export function AiUgcHero() {
               <div key={row} className="flex gap-[7px]">
                 {tiles.map(([clip, ratio], i) => (
                   <div key={i} className="min-w-0 overflow-hidden rounded-lg bg-white/5" style={{ flex: `${ratio} 1 0px`, aspectRatio: ratio }}>
-                    <AiUgcVideo {...clip} label="" className="object-[50%_30%]" />
+                    <AiUgcVideo {...clip} label="" className="object-[50%_30%]" hero />
                   </div>
                 ))}
               </div>
@@ -194,7 +194,7 @@ export function AiUgcFormats() {
         <LawPpcServicesSlider label={f.eyebrow} noun="formats" eventPrefix={`${event}_formats`} cols={4}>
           {f.items.map(([title, body], index) => (
             <li key={title} className="flex flex-col overflow-hidden rounded-card bg-surface text-ink">
-              <div className="relative aspect-[4/5] bg-inverse">
+              <div className="relative aspect-[9/16] bg-inverse">
                 <AiUgcVideo src={reel[index].src} poster={reel[index].poster} label={`Sample ${reel[index].tag.toLowerCase()} video ad`} />
                 <span className="absolute left-4 top-4 rounded-full bg-black/65 px-3 py-1 text-sm font-semibold text-white backdrop-blur-sm">{reel[index].industry}</span>
               </div>
@@ -394,7 +394,7 @@ export function AiUgcLaunch() {
             ))}
           </div>
           <Wires from={[100 / 6, 50, 500 / 6]} to={[50]} delay={0} />
-          <div className={column}><span className={`${node} px-7 py-6`}><Image src="/images/logo-dark.png" alt="" width={140} height={36} className="h-auto w-[120px]" /></span></div>
+          <div className={column}><span className={`${node} px-7 py-6`}><Image src="/images/logo-dark.webp" alt="" width={140} height={36} className="h-auto w-[120px]" /></span></div>
           <Wires from={[50]} to={[25, 75]} delay={0.9} />
           <div className={column}>
             {(["Meta", "TikTok"] as const).map((name) => (

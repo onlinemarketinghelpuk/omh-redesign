@@ -311,7 +311,7 @@ export default function DesignSystem() {
           body={googleAdsPpc.hero.body}
           actions={<><Button href="/book-a-consultation">Discuss your Google Ads</Button><Button href="#packages" variant="secondary">View PPC packages</Button></>}
           stats={[["Published packages from", "£750"], ["Required ad spend from", "£500"], ["Published set-up time", "14 days"]]}
-          media={<Fpo ratio="16/11" tag="Screen" title="Hero media" note="" source="/images/Services/Images on the pages/Account baseline Before.png" alt="Illustrative account view" />}
+          media={<Fpo ratio="16/11" tag="Screen" title="Hero media" note="" source="/images/Services/Images on the pages/Account baseline Before.webp" alt="Illustrative account view" />}
           proof={<p className="text-body text-ink/75">Review proof sits here (ReviewProof on live pages).</p>}
         />
       </Spec>

@@ -122,7 +122,7 @@ function FaqMediaBreak() {
             ratio="16/9"
             title="Project walkthrough"
             note="Replace with a consultation-to-launch screen recording."
-            source="/images/Services/wordpress development.jpg" alt="Website development workspace" />
+            source="/images/Services/wordpress development.webp" alt="Website development workspace" />
         </Split>
       </Reveal>
     </ServiceBand>

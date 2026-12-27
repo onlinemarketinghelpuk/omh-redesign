@@ -197,9 +197,9 @@ export function ServiceHeroArt({ variant }: { variant: "shopify" | "maintenance"
         <Screens
           badge="Built on WordPress"
           shots={[
-            ["/images/website-designs/WordPress-Website-Theme-Essex-Construction.png", "Construction company website theme built by Online Marketing Help"],
-            ["/images/website-designs/Bar-Restaurant-Website-Theme.jpg", "Bar and restaurant website theme built by Online Marketing Help"],
-            ["/images/website-designs/Brand-New-Website-Development.png", "A new WordPress website build shown on desktop and laptop"],
+            ["/images/website-designs/WordPress-Website-Theme-Essex-Construction.webp", "Construction company website theme built by Online Marketing Help"],
+            ["/images/website-designs/Bar-Restaurant-Website-Theme.webp", "Bar and restaurant website theme built by Online Marketing Help"],
+            ["/images/website-designs/Brand-New-Website-Development.webp", "A new WordPress website build shown on desktop and laptop"],
           ]}
         />
       );
@@ -208,9 +208,9 @@ export function ServiceHeroArt({ variant }: { variant: "shopify" | "maintenance"
         <Screens
           badge="38 designs in the portfolio"
           shots={[
-            ["/images/website-designs/Legal-Firm-Website-Design-Light-Essex.jpg", "Legal firm website design by Online Marketing Help"],
-            ["/images/website-designs/Sleek-and-Modern-eCommerce-Website-Theme-Design-for-Online-Marketing-Help.jpg", "Ecommerce website theme design by Online Marketing Help"],
-            ["/images/website-designs/New-Website-Theme-Design.png", "One of the Online Marketing Help website themes shown on desktop"],
+            ["/images/website-designs/Legal-Firm-Website-Design-Light-Essex.webp", "Legal firm website design by Online Marketing Help"],
+            ["/images/website-designs/Sleek-and-Modern-eCommerce-Website-Theme-Design-for-Online-Marketing-Help.webp", "Ecommerce website theme design by Online Marketing Help"],
+            ["/images/website-designs/New-Website-Theme-Design.webp", "One of the Online Marketing Help website themes shown on desktop"],
           ]}
         />
       );

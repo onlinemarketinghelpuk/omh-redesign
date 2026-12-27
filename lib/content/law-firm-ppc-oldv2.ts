@@ -94,9 +94,9 @@ export const lawFirmPpc = {
     body: "Every element is connected before your first pound of ad spend goes live. Most firms use a different supplier for each step; we run the whole journey.",
     // Third item: the centre photo while that step is active. Sample images until the client sends their own.
     steps: [
-      ["UK Google search", "High-intent local legal query", "/images/Services/local seo 1.jpg"],
-      ["SRA-compliant ad", "Clear, accurate legal messaging", "/images/Services/social media paid advertising 1.jpg"],
-      ["Dedicated landing page", "Focused on one practice area", "/images/Services/wordpress development 1.jpg"],
+      ["UK Google search", "High-intent local legal query", "/images/Services/local seo 1.webp"],
+      ["SRA-compliant ad", "Clear, accurate legal messaging", "/images/Services/social media paid advertising 1.webp"],
+      ["Dedicated landing page", "Focused on one practice area", "/images/Services/wordpress development 1.webp"],
       ["Tracked call or form", "Keyword-level attribution", "/images/home/agency-collaboration.webp"],
       ["Your firm's CRM", "Signed matters fed back to Google", "/images/home/campaign-review.webp"],
     ],
@@ -110,7 +110,7 @@ export const lawFirmPpc = {
     items: [
       {
         title: "Search & Performance Max",
-        media: { src: "/images/Services/google-ads-hero.png", alt: "Google Ads campaign on a laptop and phone: conversions, cost per lead and click-through rate for search campaigns", width: 1513, height: 1039 },
+        media: { src: "/images/Services/google-ads-hero.webp", alt: "Google Ads campaign on a laptop and phone: conversions, cost per lead and click-through rate for search campaigns", width: 1513, height: 1039 },
         short: "Capture active legal intent across UK Google Search.",
         body: "We structure search campaigns around high-intent legal queries, separating brand, competitor, and practice-area budgets so every pound is accountable.",
         points: [
@@ -135,7 +135,7 @@ export const lawFirmPpc = {
       },
       {
         title: "Call & intake tracking",
-        media: { src: "/images/Services/Images on the pages/Account baseline Before.png", alt: "Illustrative Google Ads overview showing clicks, impressions, cost and conversions for a dated period", width: 1536, height: 1024 },
+        media: { src: "/images/Services/Images on the pages/Account baseline Before.webp", alt: "Illustrative Google Ads overview showing clicks, impressions, cost and conversions for a dated period", width: 1536, height: 1024 },
         short: "Know which keyword drove every phone call and form.",
         body: "Most legal clients still prefer to phone. We deploy dynamic UK call tracking and form attribution so every enquiry is traced back to the exact campaign and keyword.",
         points: [
@@ -147,7 +147,7 @@ export const lawFirmPpc = {
       },
       {
         title: "Negative keyword filtering",
-        media: { src: "/images/Services/Images on the pages/Search-term and budget view.png", alt: "Illustrative Google Ads search terms report listing the queries that triggered ads, with clicks, cost and conversions", width: 1536, height: 1024 },
+        media: { src: "/images/Services/Images on the pages/Search-term and budget view.webp", alt: "Illustrative Google Ads search terms report listing the queries that triggered ads, with clicks, cost and conversions", width: 1536, height: 1024 },
         short: "Block free-advice seekers before they click.",
         body: "We deploy a pre-built UK legal negative keyword firewall on day one—and review search terms every week to stop your budget funding non-fee-earning queries.",
         points: [
@@ -159,7 +159,7 @@ export const lawFirmPpc = {
       },
       {
         title: "SRA-compliant ad copy",
-        media: { src: "/images/Services/Google Ads management.png", alt: "Two people reviewing Google Ads formats together on a laptop and on paper", width: 1235, height: 1274, position: "50% 78%" },
+        media: { src: "/images/Services/Google Ads management.webp", alt: "Two people reviewing Google Ads formats together on a laptop and on paper", width: 1235, height: 1274, position: "50% 78%" },
         short: "Clear, accurate messaging that builds immediate trust.",
         body: "Legal advertising requires accuracy and restraint. We write credible, high-CTR ads aligned with SRA publicity rules and reviewed by your team before launch.",
         points: [
@@ -171,7 +171,7 @@ export const lawFirmPpc = {
       },
       {
         title: "Offline CRM conversions",
-        media: { src: "/images/Services/Images on the pages/Verified PPC result after.png", alt: "Illustrative verified Google Ads result: conversions, conversion value and cost per conversion against the previous period", width: 1536, height: 1024 },
+        media: { src: "/images/Services/Images on the pages/Verified PPC result after.webp", alt: "Illustrative verified Google Ads result: conversions, conversion value and cost per conversion against the previous period", width: 1536, height: 1024 },
         short: "Train Google Ads on signed instructions, not just leads.",
         body: "We connect your intake outcomes back into Google Ads so Smart Bidding optimises for signed retainers and high-value matters rather than cheap form fills.",
         points: [
@@ -327,7 +327,7 @@ export const lawFirmPpc = {
     // 14 Dec 2026: same text, new design only).
     ownership: {
       text: "Your ad budget goes directly to Google. You retain 100% ownership of your Google Ads account, data, and landing pages.",
-      photo: "/images/about/melissa-2026.jpg",
+      photo: "/images/about/melissa-2026.webp",
       alt: "Melissa, CEO of Online Marketing Help",
     },
     includedTitle: "Everything included in monthly management",

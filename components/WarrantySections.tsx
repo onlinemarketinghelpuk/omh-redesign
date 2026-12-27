@@ -40,7 +40,7 @@ export function WarrantyHero() {
                 ratio="4/3"
                 title="Warranty cover in practice"
                 note="Replace with a photograph of the support team or an approved support-desk screen."
-                source="/images/Services/website maintenance.jpg"
+                source="/images/Services/website maintenance.webp"
                 alt="Miniature maintenance figures at work on a laptop keyboard, standing in for the ongoing repair work covered by the warranty."
                 hero
               />
@@ -90,7 +90,7 @@ export function WarrantyCoverage() {
                 ratio="4/3"
                 title="Support request handled under warranty"
                 note="Use an anonymised support ticket or resolution log."
-                source="/images/Services/website maintenance 1.jpg"
+                source="/images/Services/website maintenance 1.webp"
                 alt="A website showing an under-construction screen while fixes are carried out, with the job notes beside it."
                 className="mt-8"
               />
@@ -181,7 +181,7 @@ export function WarrantyGuarantee() {
                 theme="maintenance"
                 ratio="4/3"
                 title="What the guarantee means in practice"
-                note="Add a short message from the team explaining the guarantee." source="/images/Services/website maintenance.jpg" alt="Website support and maintenance" />
+                note="Add a short message from the team explaining the guarantee." source="/images/Services/website maintenance.webp" alt="Website support and maintenance" />
             </div>
           </Split>
         </Reveal>

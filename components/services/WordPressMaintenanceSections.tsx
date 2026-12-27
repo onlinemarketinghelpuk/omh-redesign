@@ -48,7 +48,7 @@ export function MaintenanceHero() {
       media={
         <Pointer>
           <div className="pointer-parallax">
-            <MediaFrame kind="image" theme="wordpress" ratio="16/11" title="Website maintenance" note="" source="/images/Services/website-maintenance-hero.png" alt="A monitor showing a website health dashboard with green status indicators for uptime, security and backups beside a laptop displaying a performance report with improving page load times." />
+            <MediaFrame kind="image" theme="wordpress" ratio="16/11" title="Website maintenance" note="" source="/images/Services/website-maintenance-hero.webp" alt="A monitor showing a website health dashboard with green status indicators for uptime, security and backups beside a laptop displaying a performance report with improving page load times." />
           </div>
         </Pointer>
       }
@@ -211,12 +211,12 @@ export function MaintenanceProofSection() {
                   ratio="4/3"
                   tag="Before"
                   title="WordPress issue screenshot"
-                  note="Use the real fault, warning or previous setup." source="/images/Services/Images on the pages/before website maintenance.png" alt="Illustrative WordPress dashboard before maintenance" />
+                  note="Use the real fault, warning or previous setup." source="/images/Services/Images on the pages/before website maintenance.webp" alt="Illustrative WordPress dashboard before maintenance" />
                 <Fpo
                   ratio="4/3"
                   tag="After"
                   title="Maintenance report or fix"
-                  note="Use an approved result, report or resolved screen." source="/images/Services/Images on the pages/After website maintenance.png" alt="Illustrative WordPress dashboard after maintenance" />
+                  note="Use an approved result, report or resolved screen." source="/images/Services/Images on the pages/After website maintenance.webp" alt="Illustrative WordPress dashboard after maintenance" />
               </div>
             </div>
           </div>

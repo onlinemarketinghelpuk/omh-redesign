@@ -59,7 +59,7 @@ export function ServiceHero() {
       media={
         <Pointer>
           <div className="pointer-parallax">
-            <MediaFrame kind="image" theme="wordpress" ratio="16/11" title="WordPress development" note="" source="/images/Services/wordpress-development-hero.png" alt="A monitor showing a visual page builder with draggable content blocks beside a laptop displaying the live preview of a professional business website." />
+            <MediaFrame kind="image" theme="wordpress" ratio="16/11" title="WordPress development" note="" source="/images/Services/wordpress-development-hero.webp" alt="A monitor showing a visual page builder with draggable content blocks beside a laptop displaying the live preview of a professional business website." />
           </div>
         </Pointer>
       }
@@ -86,7 +86,7 @@ export function PainPointSection() {
                 ratio="4/3"
                 tag="Annotated screen"
                 title="Website issue snapshot"
-                note="Add a real annotated screenshot from a reviewed WordPress site." source="/images/Services/Images on the pages/WordPress Development.png" alt="Illustrative WordPress development screen" />
+                note="Add a real annotated screenshot from a reviewed WordPress site." source="/images/Services/Images on the pages/WordPress Development.webp" alt="Illustrative WordPress development screen" />
             </div>
           </div>
           <ol className="border-t border-line">
@@ -309,8 +309,8 @@ export function CaseStudyFeature() {
 
             <div className="col-span-12 mt-9">
               <div className="grid grid-cols-2 gap-5 max-sm:grid-cols-1">
-                <Fpo ratio="4/3" tag="Before" title="Before website screenshot" note="Use the real previous website screen." source="/images/Services/shopify/before.png" alt="Illustrative website layout before redesign" />
-                <Fpo ratio="4/3" tag="After" title="After website screenshot" note="Use the real launched website screen." source="/images/Services/shopify/after.png" alt="Illustrative website layout after redesign" />
+                <Fpo ratio="4/3" tag="Before" title="Before website screenshot" note="Use the real previous website screen." source="/images/Services/shopify/before.webp" alt="Illustrative website layout before redesign" />
+                <Fpo ratio="4/3" tag="After" title="After website screenshot" note="Use the real launched website screen." source="/images/Services/shopify/after.webp" alt="Illustrative website layout after redesign" />
               </div>
             </div>
           </div>

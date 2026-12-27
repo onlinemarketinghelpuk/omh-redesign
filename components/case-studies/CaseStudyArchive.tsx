@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import Link from "next/link";
 import { ArrowDown, Check, LockKeyhole, Star } from "lucide-react";
 import { ArrowRight, Button } from "@/components/ui/Button";

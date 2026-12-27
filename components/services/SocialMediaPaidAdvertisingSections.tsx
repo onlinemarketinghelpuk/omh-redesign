@@ -93,7 +93,7 @@ export function PaidSocialHero() {
         ["Published term", "3 months"],
       ]}
       statsStyle="divided"
-      media={<Pointer><div className="pointer-parallax"><MediaFrame kind="image" theme="seo" ratio="16/11" title="Paid social advertising" note="" source="/images/Services/paid-social-hero.png" alt="A laptop showing a paid social advertising dashboard with rising leads beside a smartphone displaying a sponsored post in a social feed with a call-to-action button." /></div></Pointer>}
+      media={<Pointer><div className="pointer-parallax"><MediaFrame kind="image" theme="seo" ratio="16/11" title="Paid social advertising" note="" source="/images/Services/paid-social-hero.webp" alt="A laptop showing a paid social advertising dashboard with rising leads beside a smartphone displaying a sponsored post in a social feed with a call-to-action button." /></div></Pointer>}
       proof={<ReviewProof serviceId="paid-social" heading="Paid social backed by verified client trust" />}
     />
   );

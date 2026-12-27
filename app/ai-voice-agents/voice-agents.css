@@ -489,11 +489,14 @@ html:has(.va-page dialog[open]) {
    works inside both the .va-page and .v4l wrappers. */
 #va-page .va-car { position: relative; }
 #va-page .va-car-track {
-  display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory;
   padding: 6px 6px 18px; margin: -6px -6px 0; scrollbar-width: none; -webkit-overflow-scrolling: touch;
   -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 48px), transparent);
   mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 48px), transparent);
 }
+/* Not always on: as the page opens the strip snaps 6px, and a smooth scroll at that moment makes Chrome stop looking for
+   the main content, so these pages got no speed score (27 Dec 2026). The arrows ask for smooth themselves. */
+@media (prefers-reduced-motion: no-preference) { #va-page .va-car-track:is(:hover, :focus-within) { scroll-behavior: smooth; } }
 #va-page .va-car-track::-webkit-scrollbar { display: none; }
 #va-page .va-car-track:focus-visible { outline: 2px solid var(--va-hl); outline-offset: 4px; border-radius: 12px; }
 #va-page .va-car-track > * { flex: 0 0 min(100%, var(--car-w, 400px)); width: min(100%, var(--car-w, 400px)); scroll-snap-align: start; margin: 0; }
@@ -597,7 +600,7 @@ html:has(.va-page dialog[open]) {
 /* Hero (20 Oct 2026): a wider video and an intro that plays on load (VoiceMotion.tsx). */
 #va-page .hero4 .hero-video { width: min(100%, 1280px); max-width: none; }
 .motion-ready #va-page .hero-video .video-frame { transform: scale(.86); border-radius: 30px; }
-.motion-ready #va-page .m-hero:not(.is-in) { opacity: 0; transform: translateY(28px); filter: blur(8px); }
+.motion-ready #va-page .m-hero:not(.is-in) { opacity: 0.01; transform: translateY(28px); filter: blur(8px); }
 .motion-ready #va-page .m-hero { transition: opacity 1.1s cubic-bezier(.16, 1, .3, 1) var(--d, 0ms), transform 1.3s cubic-bezier(.16, 1, .3, 1) var(--d, 0ms), filter 1.1s cubic-bezier(.16, 1, .3, 1) var(--d, 0ms); }
 .motion-ready #va-page .hero-video.m-hero:not(.is-in) { transform: translateY(70px); }
 .motion-ready #va-page .m-words .mw > span { transition-delay: calc(var(--wd, 0ms) + var(--i, 0) * 55ms); transition-duration: 1.1s; }
@@ -687,10 +690,10 @@ html:has(.va-page dialog[open]) {
 
 /* 1. Hero: hidden from the first paint while the script is on its way, so a reload no longer shows it and then
    replays it. Lets go when the motion layer starts (motion-ready), when it decides not to run (motion-skip),
-   and after 2.5s regardless. */
+   and after 2.5s regardless. 1%, not 0: Chrome does not count fully transparent text as the main content (hero-in). */
 @media (prefers-reduced-motion: no-preference) {
   html[data-js]:not(.motion-ready):not(.motion-skip) #va-page #top :is(.badge, h1, .lead, #hero-form, #hero-form + p, #industries-strip, .hero-video) {
-    opacity: 0; animation: va-failsafe 0s linear 2.5s forwards;
+    opacity: 0.01; animation: va-failsafe 0s linear 2.5s forwards;
   }
 }
 @keyframes va-failsafe { to { opacity: 1; } }

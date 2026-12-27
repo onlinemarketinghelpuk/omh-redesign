@@ -71,5 +71,10 @@ const components: Partial<PortableTextHtmlComponents> = {
   },
 };
 
+// PNG pictures in a post are shown as lossless WebP (app/blog-image). JPGs stay as they are: a lossless copy would be
+// bigger. Done on the finished HTML so posts stored as raw HTML are covered too.
+const webp = (html: string) =>
+  html.replace(/(<img\b[^>]*?\ssrc=")https:\/\/cdn\.sanity\.io\/images\/[^"?/]+\/[^"?/]+\/([0-9a-f]{40}-\d+x\d+)\.png"/g, '$1/blog-image/$2.webp"');
+
 export const toArticleHtml = (blocks: unknown) =>
-  Array.isArray(blocks) ? toHTML(blocks, { components }) : "";
+  Array.isArray(blocks) ? webp(toHTML(blocks, { components })) : "";

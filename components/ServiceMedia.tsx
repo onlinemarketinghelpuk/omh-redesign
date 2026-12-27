@@ -55,12 +55,12 @@ export function WordPressVisualStory() {
         <h2 className="font-sans text-h2 font-semibold text-balance"><HighlightedText text="See the thinking, the build and the editable result." /></h2>
         <p className="mt-6 text-body leading-relaxed text-ink/70">From the first wireframe to a live, editable website: the same process behind every WordPress build we deliver.</p>
         <div className="mt-11 grid gap-6 md:grid-cols-[0.987fr_1.778fr]">
-          <MediaFrame kind="image" theme="wordpress" ratio="1366/1384" title="WordPress dashboard" note="" source="/images/Services/wordpress development 1.jpg" alt="A WordPress dashboard open on a desktop monitor, with site stats and recent comments." className="min-h-0!" />
-          <MediaFrame kind="screen" theme="wordpress" ratio="1920/1080" title="Responsive website reveal" note="" source="/images/website-designs/WordPress-Website-Theme-Essex.png" alt="A WordPress website theme shown across desktop and smaller screens." className="min-h-0!" />
+          <MediaFrame kind="image" theme="wordpress" ratio="1366/1384" title="WordPress dashboard" note="" source="/images/Services/wordpress development 1.webp" alt="A WordPress dashboard open on a desktop monitor, with site stats and recent comments." className="min-h-0!" />
+          <MediaFrame kind="screen" theme="wordpress" ratio="1920/1080" title="Responsive website reveal" note="" source="/images/website-designs/WordPress-Website-Theme-Essex.webp" alt="A WordPress website theme shown across desktop and smaller screens." className="min-h-0!" />
         </div>
         <div className="mt-6 grid gap-6 md:grid-cols-[1.778fr_0.801fr]">
-          <MediaFrame kind="screen" theme="wordpress" ratio="1920/1080" title="Construction theme on desktop and laptop" note="" source="/images/website-designs/WordPress-Website-Theme-Essex-Team.png" alt="A construction company WordPress theme shown on a laptop beside its full desktop homepage." className="min-h-0!" />
-          <MediaFrame kind="image" theme="wordpress" ratio="1108/1384" title="Planning and wireframe" note="" source="/images/Services/wordpress development.jpg" alt="A designer’s desk with page code on one screen, a live layout on another and the same design open on a tablet." className="min-h-0!" />
+          <MediaFrame kind="screen" theme="wordpress" ratio="1920/1080" title="Construction theme on desktop and laptop" note="" source="/images/website-designs/WordPress-Website-Theme-Essex-Team.webp" alt="A construction company WordPress theme shown on a laptop beside its full desktop homepage." className="min-h-0!" />
+          <MediaFrame kind="image" theme="wordpress" ratio="1108/1384" title="Planning and wireframe" note="" source="/images/Services/wordpress development.webp" alt="A designer’s desk with page code on one screen, a live layout on another and the same design open on a tablet." className="min-h-0!" />
         </div>
       </Reveal>
     </ServiceBand>
@@ -80,9 +80,9 @@ export function ShopifyStorefrontShowcase() {
             <p className="mt-5 text-body leading-relaxed text-oninverse/68">From product discovery through to a completed checkout: every step of the storefront built to convert.</p>
           </div>
           <div className="mt-11 grid grid-cols-12 gap-5 max-md:block">
-            <MediaFrame kind="image" theme="shopify" ratio="4/5" title="Product page" note="Approved product or collection image." source="/images/Services/Shopify Development 1.jpg" alt="A Shopify product page being reviewed on screen." className="col-span-4 max-md:mb-5" />
-            <MediaFrame kind="image" theme="shopify" ratio="4/5" title="Store journey walkthrough" note="Replace with a mobile or desktop shopping-flow video." className="col-span-4 max-md:mb-5" source="/images/Services/Shopify Development.jpg" alt="Shopify storefront design" />
-            <MediaFrame kind="image" theme="shopify" ratio="4/5" title="Mobile checkout" note="Approved checkout or cart screen." source="/images/Services/shopify/mobile-checkout.png" alt="A hand holding a phone showing a simple mobile checkout with a one-item order summary and a Pay now button." className="col-span-4" />
+            <MediaFrame kind="image" theme="shopify" ratio="4/5" title="Product page" note="Approved product or collection image." source="/images/Services/Shopify Development 1.webp" alt="A Shopify product page being reviewed on screen." className="col-span-4 max-md:mb-5" />
+            <MediaFrame kind="image" theme="shopify" ratio="4/5" title="Store journey walkthrough" note="Replace with a mobile or desktop shopping-flow video." className="col-span-4 max-md:mb-5" source="/images/Services/Shopify Development.webp" alt="Shopify storefront design" />
+            <MediaFrame kind="image" theme="shopify" ratio="4/5" title="Mobile checkout" note="Approved checkout or cart screen." source="/images/Services/shopify/mobile-checkout.webp" alt="A hand holding a phone showing a simple mobile checkout with a one-item order summary and a Pay now button." className="col-span-4" />
           </div>
           <div className="mt-5 grid grid-cols-3 gap-5 max-sm:grid-cols-1">
             {["Discovery", "Product confidence", "Checkout"].map((label, index) => <div key={label} className="border-t border-oninverse/20 pt-4"><span className="mr-3 text-body font-semibold text-amber-deep">0{index + 1}</span><span className="text-[18px] font-semibold uppercase tracking-[0.1em] text-oninverse/75">{label}</span></div>)}
@@ -108,9 +108,9 @@ export function MaintenanceControlRoom() {
               </div>
             </div>
             <div className="col-span-8 grid grid-cols-8 gap-5">
-              <MediaFrame kind="screen" theme="maintenance" ratio="16/9" title="Monitoring and maintenance dashboard" note="Replace with an approved, anonymised status or reporting screen." source="/images/Services/Images on the pages/WordPress maintenance.png" alt="Maintenance control room dashboard showing uptime, active alerts, pending WordPress updates and site health across a portfolio of sites." className="col-span-8" />
-              <MediaFrame kind="image" theme="maintenance" ratio="3/2" title="Monthly report walkthrough" note="Add a short screen-recorded client update." className="col-span-4 max-sm:col-span-8" source="/images/Services/website maintenance 1.jpg" alt="Website maintenance and reporting" />
-              <MediaFrame kind="image" theme="maintenance" ratio="3/2" title="Update log" note="Use a clear before-and-after maintenance record." source="/images/Services/Images on the pages/before website maintenance.png" alt="WordPress admin dashboard before maintenance, showing pending core and plugin updates and a site health warning." className="col-span-4 max-sm:col-span-8" />
+              <MediaFrame kind="screen" theme="maintenance" ratio="16/9" title="Monitoring and maintenance dashboard" note="Replace with an approved, anonymised status or reporting screen." source="/images/Services/Images on the pages/WordPress maintenance.webp" alt="Maintenance control room dashboard showing uptime, active alerts, pending WordPress updates and site health across a portfolio of sites." className="col-span-8" />
+              <MediaFrame kind="image" theme="maintenance" ratio="3/2" title="Monthly report walkthrough" note="Add a short screen-recorded client update." className="col-span-4 max-sm:col-span-8" source="/images/Services/website maintenance 1.webp" alt="Website maintenance and reporting" />
+              <MediaFrame kind="image" theme="maintenance" ratio="3/2" title="Update log" note="Use a clear before-and-after maintenance record." source="/images/Services/Images on the pages/before website maintenance.webp" alt="WordPress admin dashboard before maintenance, showing pending core and plugin updates and a site health warning." className="col-span-4 max-sm:col-span-8" />
             </div>
           </div>
         </Reveal>
@@ -133,10 +133,10 @@ export function PpcCampaignStudio() {
                 {['Search intent', 'Ad message', 'Landing page', 'Conversion'].map((label, index) => <span key={label} className="rounded-full border border-amber/40 px-3 py-2 text-body font-semibold text-oninverse"><b className="mr-2 text-amber-deep">0{index + 1}</b>{label}</span>)}
               </div>
             </div>
-            <MediaFrame kind="image" theme="ppc" ratio="1/1" title="Google Ads campaign walkthrough" note="Replace with a concise, anonymised screen recording." className="col-span-6" source="/images/Services/Google Ads management.png" alt="Google Ads campaign planning" />
+            <MediaFrame kind="image" theme="ppc" ratio="1/1" title="Google Ads campaign walkthrough" note="Replace with a concise, anonymised screen recording." className="col-span-6" source="/images/Services/Google Ads management.webp" alt="Google Ads campaign planning" />
           </div>
           <div className="mt-7 grid grid-cols-12 gap-5">
-            <MediaFrame kind="screen" theme="ppc" ratio="16/9" title="Search-term and budget view" note="Show the decisions, not unsupported results." source="/images/Services/Images on the pages/Search-term and budget view.png" alt="Illustrative Google Ads search terms report reviewed during PPC management, showing match types, CTR, average CPC and cost per conversion" className="col-span-12" />
+            <MediaFrame kind="screen" theme="ppc" ratio="16/9" title="Search-term and budget view" note="Show the decisions, not unsupported results." source="/images/Services/Images on the pages/Search-term and budget view.webp" alt="Illustrative Google Ads search terms report reviewed during PPC management, showing match types, CTR, average CPC and cost per conversion" className="col-span-12" />
           </div>
         </Reveal>
       </div>
@@ -155,11 +155,11 @@ export function AmazonMarketplaceWorkbench() {
               <h2 className="mt-5 font-sans text-[clamp(34px,27px+2vw,52px)] font-semibold leading-[1.02]"><HighlightedText text="See the listing, campaign and search term together." /></h2>
               <p className="mt-6 text-body leading-relaxed text-oninverse/68">Catalogue, campaign and listing performance reviewed together, because on Amazon they can’t be managed apart.</p>
             </div>
-            <MediaFrame kind="image" theme="amazon" ratio="16/10" title="Amazon campaign walkthrough" note="Add a concise, anonymised account and optimisation review." className="col-span-7" source="/images/Services/Amazon PPC.png" alt="Amazon advertising campaign planning" />
+            <MediaFrame kind="image" theme="amazon" ratio="16/10" title="Amazon campaign walkthrough" note="Add a concise, anonymised account and optimisation review." className="col-span-7" source="/images/Services/Amazon PPC.webp" alt="Amazon advertising campaign planning" />
           </div>
           <div className="mt-7 grid grid-cols-12 gap-5">
-            <MediaFrame kind="image" theme="amazon" ratio="3/2" title="Product listing review" note="Replace with an approved listing, storefront or catalogue image." source="/images/Services/Images on the pages/Product listing review Amazon PPC.png" alt="Illustrative Amazon product listing review showing title, imagery, bullet points and review signals assessed before advertising spend." className="col-span-6 max-md:col-span-12" />
-            <MediaFrame kind="screen" theme="amazon" ratio="3/2" title="Search-term and ACoS view" note="Show real decisions with dates, spend and metric definitions visible." source="/images/Services/Images on the pages/Search-term and ACoS view Amazon PPC.png" alt="Illustrative Amazon Ads search term report showing spend, sales, ACoS and ROAS by search term over a dated period." className="col-span-6 max-md:col-span-12" />
+            <MediaFrame kind="image" theme="amazon" ratio="3/2" title="Product listing review" note="Replace with an approved listing, storefront or catalogue image." source="/images/Services/Images on the pages/Product listing review Amazon PPC.webp" alt="Illustrative Amazon product listing review showing title, imagery, bullet points and review signals assessed before advertising spend." className="col-span-6 max-md:col-span-12" />
+            <MediaFrame kind="screen" theme="amazon" ratio="3/2" title="Search-term and ACoS view" note="Show real decisions with dates, spend and metric definitions visible." source="/images/Services/Images on the pages/Search-term and ACoS view Amazon PPC.webp" alt="Illustrative Amazon Ads search term report showing spend, sales, ACoS and ROAS by search term over a dated period." className="col-span-6 max-md:col-span-12" />
           </div>
           <div className="mt-6 grid grid-cols-4 gap-3 max-md:grid-cols-2 max-sm:grid-cols-1">
             {["Catalogue readiness", "Search intent", "Bid control", "Sales context"].map((label, index) => (
@@ -186,11 +186,11 @@ export function SeoSearchLandscape() {
               <h2 className="mt-5 font-sans text-[clamp(34px,27px+2vw,52px)] font-semibold leading-[1.02]"><HighlightedText text="Make the route from search to useful page visible." /></h2>
               <p className="mt-6 text-body leading-relaxed text-ink/68">How a site is crawled, how it performs in search, and how its content is structured: three views of the same picture.</p>
             </div>
-            <MediaFrame kind="screen" theme="seo" ratio="16/10" title="Organic search performance view" note="Use an anonymised Search Console or reporting screen with dates and metric definitions." source="/images/Services/SEO 2.jpg" alt="A search results page open on a tablet, the view a customer sees before they choose a page." className="col-span-7" />
+            <MediaFrame kind="screen" theme="seo" ratio="16/10" title="Organic search performance view" note="Use an anonymised Search Console or reporting screen with dates and metric definitions." source="/images/Services/SEO 2.webp" alt="A search results page open on a tablet, the view a customer sees before they choose a page." className="col-span-7" />
           </div>
           <div className="mt-7 grid grid-cols-12 gap-5">
-            <MediaFrame kind="image" theme="seo" ratio="5/4" title="Crawl and architecture map" note="Add a real sitemap, crawl visual or annotated page hierarchy." source="/images/Services/Images on the pages/Crawl and architecture map.png" alt="Illustrative site crawl and architecture map showing page hierarchy, internal linking depth and indexation status." className="col-span-5 max-md:col-span-12" />
-            <MediaFrame kind="image" theme="seo" ratio="16/8" title="SEO review walkthrough" note="Replace with a short audit-to-priority screen recording." className="col-span-7 max-md:col-span-12" source="/images/Services/SEO 1.jpg" alt="Search engine optimisation review" />
+            <MediaFrame kind="image" theme="seo" ratio="5/4" title="Crawl and architecture map" note="Add a real sitemap, crawl visual or annotated page hierarchy." source="/images/Services/Images on the pages/Crawl and architecture map.webp" alt="Illustrative site crawl and architecture map showing page hierarchy, internal linking depth and indexation status." className="col-span-5 max-md:col-span-12" />
+            <MediaFrame kind="image" theme="seo" ratio="16/8" title="SEO review walkthrough" note="Replace with a short audit-to-priority screen recording." className="col-span-7 max-md:col-span-12" source="/images/Services/SEO 1.webp" alt="Search engine optimisation review" />
           </div>
           <div className="mt-6 grid grid-cols-4 gap-3 max-md:grid-cols-2 max-sm:grid-cols-1">
             {["Discover", "Understand", "Choose a page", "Take action"].map((label, index) => (

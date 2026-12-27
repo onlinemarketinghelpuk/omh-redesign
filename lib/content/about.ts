@@ -106,7 +106,7 @@ export const about = {
     // Global names and roles come from the client's photo file names; "Maz" and "Shohan" were the old
     // cards for Mazharul Islam and Shohanur Rahman and were removed in their favour.
     members: [
-      { name: "Melissa", role: "CEO", photo: "/images/about/melissa-2026.jpg" },
+      { name: "Melissa", role: "CEO", photo: "/images/about/melissa-2026.webp" },
       // New colour photos (Dec 2026): Mazharul, Fahad, then development (Alamgir, Shohanur, Monzur), then the rest
       { name: "Mazharul Islam", role: "Manager", photo: "/images/about/global/mazharul-islam.webp" },
       { name: "Fahad Ahmed", role: "Amazon Store Manager", photo: "/images/about/global/fahad-ahmed.webp" },
@@ -120,18 +120,18 @@ export const about = {
       { name: "Shariful Alam", role: "Google Ads & Conversion Tracking Specialist", photo: "/images/about/global/shariful-alam.webp" },
       { name: "Al Nahian", role: "Video Editor", photo: "/images/about/global/al-nahian.webp" },
       // Black-and-white photos last, in the original About page order
-      { name: "Yvonne", role: "Finance Director", photo: "/images/about/Yvonne.jpg" },
-      { name: "Aaron", role: "Head of Creative", photo: "/images/about/Aaron.jpg" },
-      { name: "Molly", role: "Head of Social", photo: "/images/about/Molly.jpg" },
-      { name: "Tania", role: "PPC Specialist", photo: "/images/about/tania.jpg" },
-      { name: "Samantha", role: "Account Executive", photo: "/images/about/Samantha.jpg" },
-      { name: "Matt", role: "Graphic Designer", photo: "/images/about/Matt.jpg" },
-      { name: "Christian", role: "Videographer", photo: "/images/about/Christian.jpg" },
-      { name: "Argin", role: "Videographer", photo: "/images/about/argin.jpg" },
-      { name: "Katie", role: "Photographer", photo: "/images/about/Katie.jpg" },
-      { name: "Leah", role: "Finance", photo: "/images/about/Leah.jpg" },
-      { name: "Lissa", role: "Administration", photo: "/images/about/Lissa.jpg" },
-      { name: "Fendi", role: "Head of Fun", photo: "/images/about/Fendi.jpg" },
+      { name: "Yvonne", role: "Finance Director", photo: "/images/about/Yvonne.webp" },
+      { name: "Aaron", role: "Head of Creative", photo: "/images/about/Aaron.webp" },
+      { name: "Molly", role: "Head of Social", photo: "/images/about/Molly.webp" },
+      { name: "Tania", role: "PPC Specialist", photo: "/images/about/tania.webp" },
+      { name: "Samantha", role: "Account Executive", photo: "/images/about/Samantha.webp" },
+      { name: "Matt", role: "Graphic Designer", photo: "/images/about/Matt.webp" },
+      { name: "Christian", role: "Videographer", photo: "/images/about/Christian.webp" },
+      { name: "Argin", role: "Videographer", photo: "/images/about/argin.webp" },
+      { name: "Katie", role: "Photographer", photo: "/images/about/Katie.webp" },
+      { name: "Leah", role: "Finance", photo: "/images/about/Leah.webp" },
+      { name: "Lissa", role: "Administration", photo: "/images/about/Lissa.webp" },
+      { name: "Fendi", role: "Head of Fun", photo: "/images/about/Fendi.webp" },
     ] satisfies TeamMember[],
   },
 } as const;

@@ -131,7 +131,7 @@ function GuaranteeBadge() {
 
 export function WebsiteDesignsPage() {
   const websiteCases = caseStudies.filter((c) => c.category === "Website").slice(0, 2);
-  const ceo = { name: "Melissa", role: "CEO, Online Marketing Help", photo: "/images/about/melissa-2026.jpg" };
+  const ceo = { name: "Melissa", role: "CEO, Online Marketing Help", photo: "/images/about/melissa-2026.webp" };
 
   return (
     <main>
@@ -152,7 +152,7 @@ export function WebsiteDesignsPage() {
         media={
           <Pointer>
             <div className="pointer-parallax">
-              <MediaFrame kind="image" theme="wordpress" ratio="16/11" title="Website design" note="" source="/images/Services/website-designs-hero.png" alt="A monitor showing a website design in progress with a homepage layout beside a laptop displaying wireframe components and a smartphone showing the mobile version." />
+              <MediaFrame kind="image" theme="wordpress" ratio="16/11" title="Website design" note="" source="/images/Services/website-designs-hero.webp" alt="A monitor showing a website design in progress with a homepage layout beside a laptop displaying wireframe components and a smartphone showing the mobile version." />
             </div>
           </Pointer>
         }

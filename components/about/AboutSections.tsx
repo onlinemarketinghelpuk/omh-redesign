@@ -127,7 +127,7 @@ export function AboutStory() {
             <div>
               <div className="relative aspect-[4/5] overflow-hidden rounded-media border border-line bg-soft max-lg:aspect-[16/10]">
                 <Image
-                  src="/images/Solutions/2.jpg"
+                  src="/images/Solutions/2.webp"
                   alt="Two of the team mapping channels and priorities against a marketing plan on a whiteboard"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"

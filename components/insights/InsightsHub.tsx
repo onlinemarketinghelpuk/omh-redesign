@@ -109,7 +109,8 @@ export async function InsightsHub({ topic = "", query = "", page = 1 }: { topic?
     <>
       <section className="hero-grid relative overflow-hidden bg-warm">
         <div className="container-omh section-md">
-          <Reveal>
+          {/* The first screen: the same fade as <Reveal>, but from the first paint instead of after the JavaScript. */}
+          <div className="rv in rv-now">
             <Eyebrow>Insights</Eyebrow>
             <div className="mt-8 grid grid-cols-12 items-start gap-x-12 gap-y-10 max-lg:block">
               <div className="col-span-7">
@@ -168,7 +169,7 @@ export async function InsightsHub({ topic = "", query = "", page = 1 }: { topic?
                 </div>
               </div>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 

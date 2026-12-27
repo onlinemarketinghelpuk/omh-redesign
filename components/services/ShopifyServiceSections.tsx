@@ -42,7 +42,7 @@ export function ShopifyHero() {
       media={
         <Pointer>
           <div className="pointer-parallax">
-            <MediaFrame kind="image" theme="shopify" ratio="16/11" title="Shopify development" note="" source="/images/Services/shopify-development-hero.png" alt="A monitor showing an online store admin with a product image uploader beside a laptop displaying the customer-facing storefront with product cards and prices." />
+            <MediaFrame kind="image" theme="shopify" ratio="16/11" title="Shopify development" note="" source="/images/Services/shopify-development-hero.webp" alt="A monitor showing an online store admin with a product image uploader beside a laptop displaying the customer-facing storefront with product cards and prices." />
           </div>
         </Pointer>
       }
@@ -63,7 +63,7 @@ A store can look great and still be hard to grow. Confusing navigation, slow pag
 
             </p>
             <div className="mt-8 max-lg:max-w-md">
-              <MediaFrame kind="image" theme="shopify" ratio="4/3" title="Shopify friction snapshot" note="Add a real annotated mobile or desktop screen from a reviewed store." source="/images/Services/shopify/Shopify-friction-snapshot.png" alt="A store review on desktop and mobile, annotated with four problems: a menu that is hard to use on mobile, a slow hero image, products buried below the fold and a hidden add-to-cart button." />
+              <MediaFrame kind="image" theme="shopify" ratio="4/3" title="Shopify friction snapshot" note="Add a real annotated mobile or desktop screen from a reviewed store." source="/images/Services/shopify/Shopify-friction-snapshot.webp" alt="A store review on desktop and mobile, annotated with four problems: a menu that is hard to use on mobile, a slow hero image, products buried below the fold and a hidden add-to-cart button." />
             </div>
           </div>
           <ol className="border-t border-line">
@@ -176,11 +176,11 @@ export function ShopifyCaseStudyFeature() {
               <div className="grid grid-cols-2 gap-5 max-sm:grid-cols-1">
                 {/* The frame drops its badge once media lands, but before/after is content here, so caption it. */}
                 <figure>
-                  <MediaFrame kind="image" theme="shopify" ratio="4/3" title="Before Shopify screenshot" note="Use the real previous store or platform." source="/images/Services/shopify/before.png" alt="An outdated online store with a crowded menu, a sale banner and a newsletter pop-up covering the products." />
+                  <MediaFrame kind="image" theme="shopify" ratio="4/3" title="Before Shopify screenshot" note="Use the real previous store or platform." source="/images/Services/shopify/before.webp" alt="An outdated online store with a crowded menu, a sale banner and a newsletter pop-up covering the products." />
                   <figcaption className="mt-3 text-[14px] font-semibold uppercase tracking-[0.14em] text-muted">Before</figcaption>
                 </figure>
                 <figure>
-                  <MediaFrame kind="image" theme="shopify" ratio="4/3" title="After Shopify screenshot" note="Use the real launched Shopify store." source="/images/Services/shopify/after.png" alt="The same store rebuilt on Shopify with a clean header, a lifestyle hero image and a tidy row of products." />
+                  <MediaFrame kind="image" theme="shopify" ratio="4/3" title="After Shopify screenshot" note="Use the real launched Shopify store." source="/images/Services/shopify/after.webp" alt="The same store rebuilt on Shopify with a clean header, a lifestyle hero image and a tidy row of products." />
                   <figcaption className="mt-3 text-[14px] font-semibold uppercase tracking-[0.14em] text-muted">After</figcaption>
                 </figure>
               </div>

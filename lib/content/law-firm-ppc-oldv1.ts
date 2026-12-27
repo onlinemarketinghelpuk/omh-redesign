@@ -303,9 +303,9 @@ export const lawFirmPpc = {
     centre: ["OMH", "One team. The whole journey."],
     // Third item: the centre photo while that step is active. Sample images until the client sends their own.
     steps: [
-      ["UK Google search", "High-intent local legal query", "/images/Services/local seo 1.jpg"],
-      ["SRA-compliant ad", "Clear, accurate legal messaging", "/images/Services/social media paid advertising 1.jpg"],
-      ["Dedicated landing page", "Focused on one practice area", "/images/Services/wordpress development 1.jpg"],
+      ["UK Google search", "High-intent local legal query", "/images/Services/local seo 1.webp"],
+      ["SRA-compliant ad", "Clear, accurate legal messaging", "/images/Services/social media paid advertising 1.webp"],
+      ["Dedicated landing page", "Focused on one practice area", "/images/Services/wordpress development 1.webp"],
       ["Tracked call or form", "Keyword-level attribution", "/images/home/agency-collaboration.webp"],
       ["Your firm's CRM", "Signed matters fed back to Google", "/images/home/campaign-review.webp"],
     ],
@@ -350,12 +350,12 @@ export const lawFirmPpc = {
     accent: "law firm brands",
     body: "Connected services built to support your paid search performance, from the website a click lands on to the calls it creates.",
     items: [
-      { title: "Google Ads Management", tags: ["Search", "PMax", "Remarketing"], href: "/google-adwords-ppc", image: "/images/Services/google-ads-hero.png" },
-      { title: "SEO Services", tags: ["Technical", "Content", "Links"], href: "/seo-services", image: "/images/Services/SEO 1.jpg" },
-      { title: "Local SEO", tags: ["Maps", "Profile", "Reviews"], href: "/local-seo", image: "/images/Services/local seo 1.jpg" },
-      { title: "Website Design", tags: ["Websites", "Landing pages"], href: "/website-designs", image: "/images/Services/website-designs-hero.png" },
-      { title: "Paid Social", tags: ["Meta", "Lead forms"], href: "/social-media-paid-advertising", image: "/images/Services/social media paid advertising 1.jpg" },
-      { title: "AI Agent for Law Firms", tags: ["Calls", "Intake", "24/7"], href: "/ai-voice-agents/law-firms", image: "/images/voice-agents/ai-receptionist-video-poster.jpg" },
+      { title: "Google Ads Management", tags: ["Search", "PMax", "Remarketing"], href: "/google-adwords-ppc", image: "/images/Services/google-ads-hero.webp" },
+      { title: "SEO Services", tags: ["Technical", "Content", "Links"], href: "/seo-services", image: "/images/Services/SEO 1.webp" },
+      { title: "Local SEO", tags: ["Maps", "Profile", "Reviews"], href: "/local-seo", image: "/images/Services/local seo 1.webp" },
+      { title: "Website Design", tags: ["Websites", "Landing pages"], href: "/website-designs", image: "/images/Services/website-designs-hero.webp" },
+      { title: "Paid Social", tags: ["Meta", "Lead forms"], href: "/social-media-paid-advertising", image: "/images/Services/social media paid advertising 1.webp" },
+      { title: "AI Agent for Law Firms", tags: ["Calls", "Intake", "24/7"], href: "/ai-voice-agents/law-firms", image: "/images/voice-agents/ai-receptionist-video-poster.webp" },
     ],
   },
 

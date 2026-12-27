@@ -43,7 +43,7 @@ const snapshot: InstagramReel[] = [
   "🚨 £149 IN GOOGLE ADS. £8,162 IN REPORTED EVENT TICKET REVENUE.",
 ].map((caption, i) => ({
   id: `reel-${i + 1}`,
-  image: `/images/instagram/reel-${i + 1}.jpg`,
+  image: `/images/instagram/reel-${i + 1}.webp`,
   caption,
   permalink: "https://www.instagram.com/onlinemarketinghelpuk/",
 }));

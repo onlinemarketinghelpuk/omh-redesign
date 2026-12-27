@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useState } from "react";
@@ -123,8 +123,8 @@ export function Header() {
             widths keeps the strapline the same size in both themes. Under 360px the
             logo drops to 116px so it fits beside three 44px buttons (320px phones). */}
         <Link href="/" aria-label="Online Marketing Help, home" className="shrink-0 max-lg:py-1.5 max-[359px]:py-2">
-          <Image src="/images/logo-dark.png" alt="" width={140} height={36} priority className="h-auto w-[140px] max-[359px]:w-[116px] lg:max-[1420px]:w-[120px] dark:hidden" />
-          <Image src="/images/logo-white.png" alt="" width={140} height={36} priority className="hidden h-auto w-[140px] max-[359px]:w-[116px] lg:max-[1420px]:w-[120px] dark:block" />
+          <Image src="/images/logo-dark.webp" alt="" width={140} height={36} priority className="h-auto w-[140px] max-[359px]:w-[116px] lg:max-[1420px]:w-[120px] dark:hidden" />
+          <Image src="/images/logo-white.webp" alt="" width={140} height={36} priority className="hidden h-auto w-[140px] max-[359px]:w-[116px] lg:max-[1420px]:w-[120px] dark:block" />
         </Link>
 
         <nav aria-label="Primary" className="ml-auto flex items-center gap-0.5 max-lg:hidden min-[1420px]:gap-1">

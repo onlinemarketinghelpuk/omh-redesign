@@ -131,7 +131,7 @@ export default function GetMoreLeadsPage() {
             />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/0.6),transparent_35%),linear-gradient(20deg,rgb(0_0_0/0.85)_15%,rgb(0_0_0/0.2)_75%)]" />
             <figcaption className="absolute inset-0 flex flex-col justify-between p-[clamp(24px,4vw,56px)] text-oninverse">
-              <Image src="/images/logo-white.png" alt="" width={140} height={36} className="h-auto w-[140px]" />
+              <Image src="/images/logo-white.webp" alt="" width={140} height={36} className="h-auto w-[140px]" />
               <div>
                 <span className="inline-flex rounded-full bg-teal px-3 py-1.5 text-[14px] font-semibold text-white">Free growth review</span>
                 <span className="mt-4 block font-sans text-h2 font-semibold">More enquiries. One joined-up team.</span>

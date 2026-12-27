@@ -55,7 +55,7 @@ export function AmazonPpcHero() {
       }
       stats={[["Packages from", "£750"], ["Required ad spend from", "£500"], ["Published set-up time", "14 days"]]}
       statsStyle="divided"
-      media={<Pointer><div className="pointer-parallax"><MediaFrame kind="screen" theme="amazon" ratio="16/11" title="Amazon advertising account view" note="Replace with an approved, anonymised account showing date range, spend and attributed sales." source="/images/Services/amazon-ppc-hero.png" alt="A laptop showing a marketplace advertising dashboard with rising ad sales beside a smartphone displaying a sponsored product listing with review stars." /></div></Pointer>}
+      media={<Pointer><div className="pointer-parallax"><MediaFrame kind="screen" theme="amazon" ratio="16/11" title="Amazon advertising account view" note="Replace with an approved, anonymised account showing date range, spend and attributed sales." source="/images/Services/amazon-ppc-hero.webp" alt="A laptop showing a marketplace advertising dashboard with rising ad sales beside a smartphone displaying a sponsored product listing with review stars." /></div></Pointer>}
       proof={<ReviewProof serviceId="amazon" heading="Amazon PPC with verified client trust" />}
     />
   );
@@ -214,7 +214,7 @@ export function AmazonProofGuide() {
             {CASE_STUDIES_LIVE && <div className="mt-7"><TextLink href="/case-studies" className="text-amber-deep hover:text-oninverse" data-event="amazon_case_study_click">View case studies</TextLink></div>}
           </div>
           <div className="col-span-7">
-            <MediaFrame kind="image" theme="amazon" ratio="16/10" title="Verified Amazon PPC case study" note="Replace with approved product imagery and a comparable before-and-after account view." source="/images/Services/Images on the pages/Verified Amazon PPC case study.png" alt="An Amazon PPC case-study summary showing spend, sales, ACoS, orders and ROAS for a single product over a 30-day period." />
+            <MediaFrame kind="image" theme="amazon" ratio="16/10" title="Verified Amazon PPC case study" note="Replace with approved product imagery and a comparable before-and-after account view." source="/images/Services/Images on the pages/Verified Amazon PPC case study.webp" alt="An Amazon PPC case-study summary showing spend, sales, ACoS, orders and ROAS for a single product over a 30-day period." />
           </div>
         </div>
       </Reveal>

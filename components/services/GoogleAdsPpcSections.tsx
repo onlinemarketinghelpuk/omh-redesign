@@ -35,7 +35,7 @@ export function PpcHero() {
         </>
       }
       stats={[["Published packages from", "£750"], ["Required ad spend from", "£500"], ["Published set-up time", "14 days"]]}
-      media={<Pointer><div className="pointer-parallax"><MediaFrame kind="screen" theme="ppc" ratio="16/11" title="Google Ads campaign view" note="Replace with a real, anonymised account view with spend, date range and conversion definition visible." source="/images/Services/google-ads-hero.png" alt="A laptop showing a search advertising dashboard with rising conversions beside a smartphone displaying text ads with call buttons on a search results page." /></div></Pointer>}
+      media={<Pointer><div className="pointer-parallax"><MediaFrame kind="screen" theme="ppc" ratio="16/11" title="Google Ads campaign view" note="Replace with a real, anonymised account view with spend, date range and conversion definition visible." source="/images/Services/google-ads-hero.webp" alt="A laptop showing a search advertising dashboard with rising conversions beside a smartphone displaying text ads with call buttons on a search results page." /></div></Pointer>}
       proof={<ReviewProof serviceId="google-ads" heading="Google Ads experience with verified client trust" />}
     />
   );
@@ -135,8 +135,8 @@ export function PpcProofSection() {
           <ul className="mt-7 border-t border-soft-dark">{["Starting account and business goal", "Campaign and landing-page work", "Spend and measurement period", "Verified lead, sale or efficiency outcome"].map((field) => <li key={field} className="border-b border-soft-dark py-3 text-body text-ink/70">{field}</li>)}</ul>
           <div className="mt-7"><TextLink href="/case-studies" data-event="ppc_case_study_click">View case studies</TextLink></div>
           <div className="mt-9 grid gap-5 sm:grid-cols-2">
-            <Fpo ratio="4/3" tag="Before" title="Account baseline" note="Show an approved starting view and date range." source="/images/Services/Images on the pages/Account baseline Before.png" alt="Illustrative Google Ads account baseline" />
-            <Fpo ratio="4/3" tag="After" title="Verified PPC result" note="Use the same metric definition and a comparable period." source="/images/Services/Images on the pages/Verified PPC result after.png" alt="Illustrative Google Ads reporting example" />
+            <Fpo ratio="4/3" tag="Before" title="Account baseline" note="Show an approved starting view and date range." source="/images/Services/Images on the pages/Account baseline Before.webp" alt="Illustrative Google Ads account baseline" />
+            <Fpo ratio="4/3" tag="After" title="Verified PPC result" note="Use the same metric definition and a comparable period." source="/images/Services/Images on the pages/Verified PPC result after.webp" alt="Illustrative Google Ads reporting example" />
           </div>
         </div>
       </Reveal>
