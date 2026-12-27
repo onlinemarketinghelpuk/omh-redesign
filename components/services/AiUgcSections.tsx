@@ -1,13 +1,11 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import Image from "@/components/ui/SiteImage";
 import {
-  AppWindow, ArrowRight, BatteryFull, Bookmark, Check, Clapperboard, Cpu, Dumbbell, Gem, Heart, House, LayoutGrid, Link2, Menu,
-  MessageCircle, MicVocal, Package, Plus, Search, Send, ShieldCheck, Shirt, ShoppingBag, Signal, Sparkles, ThumbsUp, Timer, UserRound, Wifi,
-  type LucideIcon,
+  AppWindow, ArrowRight, Check, Clapperboard, Cpu, Dumbbell, Gem, LayoutGrid, Link2, MicVocal, Package, Plus, ShieldCheck, Shirt, Sparkles, type LucideIcon,
 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
-import { AiUgcCanvas, AiUgcIndustryReel, AiUgcPath, AiUgcShowcaseVideo, AiUgcTrail, AiUgcVideo } from "@/components/services/AiUgcVideo";
-import { LawPpcServicesSlider } from "@/components/services/LawFirmPpcInteractive";
+import { PlacementPhone, SHORTS_MARK } from "@/components/services/AiUgcPhones";
+import { AiUgcCanvas, AiUgcGlow, AiUgcIndustryReel, AiUgcPath, AiUgcShowcaseVideo, AiUgcTrail, AiUgcVideo } from "@/components/services/AiUgcVideo";
 import { ServiceBand as Band } from "@/components/services/ServiceBand";
 import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
 import { ServiceSectionIntro as Intro } from "@/components/services/ServicePrimitives";
@@ -29,7 +27,6 @@ import { aiUgcMedia as media, aiUgcVideoAds as page } from "@/lib/content/ai-ugc
 const event = "ai_ugc";
 const reel = page.reel;
 const L = "dot" as const;
-const tile = "flex shrink-0 items-center justify-center rounded-[10px] bg-soft text-amber-deep";
 
 /* A 9:16 clip with its format chip. */
 function Clip({ index, hd = false, chip = true, className = "" }: { index: number; hd?: boolean; chip?: boolean | string; className?: string }) {
@@ -44,7 +41,8 @@ function Clip({ index, hd = false, chip = true, className = "" }: { index: numbe
 
 /* Hero: words over a wall of silent clips, as on yulivanai.com (client, 22 Dec 2026). The wall is never narrower than
    1200px, so phones see the middle of it at a readable size; clips cut off by the hero never load.
-   Above the title, "Experts in" and the platforms' marks, as on billo.app (client, 23 Dec 2026).
+   Above the title, "Experts in" and the platforms' marks, as on billo.app (client, 23 Dec 2026), small and on frosted
+   glass (client, 27 Dec 2026).
    The title's last words change one by one, as on convrt.studio (client, 23 Dec 2026).
    The changing words are drawn by CSS (.ugc-words); the one real copy, all three in a row, is for screen readers and
    search engines, and is what people who ask for reduced motion see. */
@@ -74,15 +72,18 @@ export function AiUgcHero() {
           rules reorder and reset the direct children of .hero-in. */}
       <div className="section-hero" style={{ paddingTop: "calc(var(--hero-pt) + 85px)" }}>
         <div className="container-omh text-center"><div className="hero-in"><div>
-          <p className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-sans text-h4 font-semibold max-sm:gap-x-3.5 max-sm:text-body">
-            <span className="text-body font-normal text-ink/90 max-sm:basis-full">{h.expertsIn}</span>
+          <p className="mx-auto flex w-fit items-center justify-center gap-x-3.5 whitespace-nowrap rounded-full border border-white/15 bg-black/30 px-4 py-2 font-sans text-sm font-semibold backdrop-blur-md max-sm:gap-x-2.5 max-sm:px-3 max-[359px]:text-xs">
+            <span className="font-normal text-ink/90">{h.expertsIn}</span>
             {h.platforms.map((name) => <span key={name} className="inline-flex items-center gap-1.5"><PlatformLogo name={name} />{name}</span>)}
           </p>
-          <h1 className="mx-auto mt-7 max-w-4xl font-sans text-h1 font-semibold">
-            {h.title}{" "}
-            <span className="text-amber-deep motion-safe:sr-only">{h.titleWords.map((word, i) => <Fragment key={word}>{i > 0 && ", "}<span className="whitespace-nowrap">{word}</span></Fragment>)}</span>
-            <span className="block text-amber-deep motion-reduce:hidden" aria-hidden>
-              <span className="ugc-words">{h.titleWords.map((word, i) => <span key={word} data-word={word} style={{ "--i": i } as CSSProperties} />)}</span>
+          <h1 className="mx-auto mt-6 max-w-4xl font-sans text-h1 font-semibold">
+            {h.title[0]}{" "}
+            <span className="sm:block">
+              {h.title[1]}{" "}
+              <span className="text-amber-deep motion-safe:sr-only">{h.titleWords.map((word, i) => <Fragment key={word}>{i > 0 && ", "}<span className="whitespace-nowrap">{word}</span></Fragment>)}</span>
+              <span className="text-amber-deep max-sm:block motion-reduce:hidden" aria-hidden>
+                <span className="ugc-words">{h.titleWords.map((word, i) => <span key={word} data-word={word} style={{ "--i": i } as CSSProperties} />)}</span>
+              </span>
             </span>
           </h1>
           <p className="mx-auto mt-6 max-w-3xl text-lead leading-relaxed text-ink/90">{h.body}</p>
@@ -138,7 +139,8 @@ export function AiUgcProblems() {
    with a ghost number. Only the button is a link: the client had the card link and its corner arrow removed (23 Dec
    2026). The line under the title sits on the right from 1024px because the client's brief says so. */
 const OFFER_CARD_ICONS: Record<string, LucideIcon> = { ads: Clapperboard, app: AppWindow, presenter: MicVocal, social: LayoutGrid };
-const GLOW_FROM = ["0% 0%", "100% 0%", "0% 100%", "100% 100%"];
+const glowFrom = (x: string, y = "0%") => ({ "--from-x": x, "--from-y": y }) as CSSProperties;
+const GLOW_FROM = [glowFrom("0%"), glowFrom("100%"), glowFrom("0%", "100%"), glowFrom("100%", "100%")];
 
 export function AiUgcOffer() {
   const o = page.offer;
@@ -149,12 +151,12 @@ export function AiUgcOffer() {
           <Intro title={o.title} accent={o.titleAccent} />
           <p className="text-lead leading-relaxed text-ink/75 lg:max-w-md lg:text-right">{o.body}</p>
         </div>
-        <ul className="ugc-stagger mt-header grid gap-grid md:grid-cols-2">
+        <AiUgcGlow><ul className="ugc-stagger mt-header grid gap-grid md:grid-cols-2">
           {o.cards.map((card, i) => {
             const Icon = OFFER_CARD_ICONS[card.icon];
             return (
               <li key={card.title}>
-                <div className="ugc-glow relative flex h-full flex-col overflow-hidden rounded-card border border-oninverse/15 bg-inverse p-card-lg text-oninverse" style={{ "--from": GLOW_FROM[i] } as CSSProperties}>
+                <div className="ugc-glow relative flex h-full flex-col overflow-hidden rounded-card border border-oninverse/15 bg-inverse p-card-lg text-oninverse" style={GLOW_FROM[i]}>
                   <span className="pointer-events-none absolute -bottom-5 right-5 select-none font-sans text-9xl font-bold leading-none text-oninverse/[0.08]" aria-hidden>0{i + 1}</span>
                   <span className="flex size-14 items-center justify-center rounded-card bg-amber text-white" aria-hidden><Icon className="size-6" strokeWidth={1.75} /></span>
                   <h3 className="mt-7 font-sans text-h3 font-semibold">{card.title}</h3>
@@ -165,7 +167,7 @@ export function AiUgcOffer() {
               </li>
             );
           })}
-        </ul>
+        </ul></AiUgcGlow>
         <div className="mt-5 flex items-center justify-between gap-6 rounded-card border border-line p-card max-md:flex-col max-md:items-start">
           <div>
             <h3 className="font-sans text-h4 font-semibold">{o.note.title}</h3>
@@ -178,42 +180,7 @@ export function AiUgcOffer() {
   );
 }
 
-/* The ten ad formats on black, as the law firm page's services slider: white cards, footage on top, moving on by
-   itself. */
-export function AiUgcFormats() {
-  const f = page.formats;
-  return (
-    <Band label={f.eyebrow} tone="dark" labelStyle={L} id="formats">
-      <Reveal>
-        <div className="flex items-end justify-between gap-8 max-md:block">
-          <Intro title={f.title} accent={f.titleAccent} body={f.body} inverse accentClassName="text-amber" />
-          <div className="shrink-0 max-md:mt-6">
-            <Button href="/book-a-consultation" data-event={`${event}_formats_click`}>Book a call</Button>
-          </div>
-        </div>
-        <LawPpcServicesSlider label={f.eyebrow} noun="formats" eventPrefix={`${event}_formats`} cols={4}>
-          {f.items.map(([title, body], index) => (
-            <li key={title} className="flex flex-col overflow-hidden rounded-card bg-surface text-ink">
-              <div className="relative aspect-[9/16] bg-inverse">
-                <AiUgcVideo src={reel[index].src} poster={reel[index].poster} label={`Sample ${reel[index].tag.toLowerCase()} video ad`} />
-                <span className="absolute left-4 top-4 rounded-full bg-black/65 px-3 py-1 text-sm font-semibold text-white backdrop-blur-sm">{reel[index].industry}</span>
-              </div>
-              <div className="flex flex-1 flex-col p-7 max-sm:p-6">
-                <h3 className="flex items-center gap-3 font-sans text-h4 font-semibold">
-                  <span className={`${tile} size-8 rounded-[8px] text-sm tabular-nums`}>{String(index + 1).padStart(2, "0")}</span>
-                  {title}
-                </h3>
-                <p className="mt-3 text-body leading-relaxed text-ink/70">{body}</p>
-              </div>
-            </li>
-          ))}
-        </LawPpcServicesSlider>
-      </Reveal>
-    </Band>
-  );
-}
-
-/* How it works (client's PDF, 22 Dec 2026; references: sparkugc.com/how-it-works and the dentist page's step path).
+/* How we work (client's PDF, 22 Dec 2026, their own words since 27 Dec; references: sparkugc.com/how-it-works and the dentist page's step path).
    Five steps zig-zag down the page, each a text card beside a picture of what happens in it, joined by the law firm
    page's dashed line and travelling arrow (AiUgcPath), which light each card as the scroll brings them to it. The pictures are small mock-ups made of the step's own `panel` words. */
 const chip = "rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-semibold";
@@ -245,10 +212,10 @@ const stepPictures: ((panel: string[]) => ReactNode)[] = [
       </div>
     </div>
   ),
-  // Script & hooks: versions to approve.
+  // Research + hook scripting: versions to compare.
   (panel) => (
     <ul className="w-full max-w-[400px] space-y-3">
-      {panel.slice(0, 3).map((name, i) => (
+      {panel.map((name, i) => (
         <li key={name} className={`${doc} flex items-center gap-4 p-4! ${["", "sm:ml-6", "sm:ml-12"][i]}`}>
           <span className={`flex size-8 shrink-0 items-center justify-center rounded-full ${i < 2 ? "bg-amber text-white" : "border border-ink/25"}`}>{i < 2 && <Check className="size-4" strokeWidth={3} />}</span>
           <span className="min-w-0">
@@ -259,18 +226,24 @@ const stepPictures: ((panel: string[]) => ReactNode)[] = [
       ))}
     </ul>
   ),
-  // Avatar selection: a casting grid with one picked.
-  (panel) => (
-    <ul className="grid w-full max-w-[340px] grid-cols-3 gap-3">
-      {panel.map((name, i) => (
-        <li key={name} className={`relative overflow-hidden rounded-[12px] ${i === 0 ? "ring-3 ring-amber ring-offset-3 ring-offset-soft" : ""}`}>
-          <Still src={media.avatars.images[i]} className="aspect-[4/5] w-full object-[50%_20%]" />
-          {i === 0 && <span className="absolute right-2 top-2 flex size-6 items-center justify-center rounded-full bg-amber text-white"><Check className="size-3.5" strokeWidth={3} /></span>}
-        </li>
-      ))}
-    </ul>
+  // Your decision: a script approved, and a casting grid with one picked.
+  ([script, approved]) => (
+    <div className="w-full max-w-[340px] space-y-4">
+      <p className={`${doc} flex items-center gap-3 p-4! text-sm font-semibold`}>
+        <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-amber text-white"><Check className="size-3.5" strokeWidth={3} /></span>
+        <span className="flex-1">{script}</span><span className="text-muted">{approved}</span>
+      </p>
+      <ul className="grid grid-cols-3 gap-3">
+        {media.avatars.images.slice(0, 6).map((src, i) => (
+          <li key={src} className={`relative overflow-hidden rounded-[12px] ${i === 0 ? "ring-3 ring-amber ring-offset-3 ring-offset-soft" : ""}`}>
+            <Still src={src} className="aspect-[4/5] w-full object-[50%_20%]" />
+            {i === 0 && <span className="absolute right-2 top-2 flex size-6 items-center justify-center rounded-full bg-amber text-white"><Check className="size-3.5" strokeWidth={3} /></span>}
+          </li>
+        ))}
+      </ul>
+    </div>
   ),
-  // Production: the clip and its tracks.
+  // Editing & production: the clip and its tracks.
   (panel) => (
     <div className="flex w-full max-w-[440px] items-center gap-4">
       <div className="aspect-[9/16] w-[32%] shrink-0 overflow-hidden rounded-[14px] bg-inverse"><AiUgcVideo src={reel[2].src} poster={reel[2].poster} label="" /></div>
@@ -287,7 +260,7 @@ const stepPictures: ((panel: string[]) => ReactNode)[] = [
       </div>
     </div>
   ),
-  // Delivery: one ad in its three shapes.
+  // Review + publish: one ad in its three shapes.
   (panel) => (
     <div className="flex w-full max-w-[460px] items-end justify-center gap-3">
       {(["9/16", "1/1", "16/9"] as const).map((ratio, i) => (
@@ -305,14 +278,7 @@ export function AiUgcProcess() {
   return (
     <Band label={p.eyebrow} labelStyle="centered" id="how-it-works">
       <Reveal>
-        <Intro title={p.title} accent={p.titleAccent} body={p.body} align="center" className="mx-auto" />
-        <ul className="mt-8 flex flex-wrap justify-center gap-3">
-          {p.timeline.replace(/\.$/, "").split(". ").map((part) => (
-            <li key={part} className="flex items-center gap-2.5 rounded-[10px] border border-line px-4 py-2.5 font-sans text-body font-semibold">
-              <Timer className="size-4 text-amber-deep" strokeWidth={1.75} aria-hidden />{part}
-            </li>
-          ))}
-        </ul>
+        <Intro title={p.title} accent={p.titleAccent} accentClassName="text-amber-deep sm:whitespace-nowrap" body={p.body} align="center" className="mx-auto" />
       </Reveal>
       <AiUgcPath>
         {p.steps.map((step, i) => (
@@ -320,12 +286,11 @@ export function AiUgcProcess() {
             <Reveal>
               <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-12">
                 <div data-stop className={`group/card flex flex-col justify-center rounded-card border-2 border-line bg-surface p-10 shadow-[0_24px_60px_-36px_rgb(0_0_0/0.35)] transition-[border-color,box-shadow] duration-500 ease-out hover:border-amber group-data-on/step:border-amber group-data-on/step:shadow-[0_24px_60px_-30px_color-mix(in_srgb,var(--accent)_55%,transparent)] max-lg:p-8 max-sm:p-6 lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}>
-                  <p className="eyebrow text-amber-deep">{step.who}</p>
-                  <h3 className="mt-3 flex items-center gap-4 font-sans text-h2 font-semibold leading-tight">
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-inverse text-h4 text-oninverse transition-colors duration-500 ease-out group-hover/card:bg-amber group-hover/card:text-white group-data-on/step:bg-amber group-data-on/step:text-white">{i + 1}</span>{step.title}
+                  <h3 className="flex items-center gap-4 font-sans text-h2 font-semibold leading-tight">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-inverse text-h4 text-oninverse transition-colors duration-500 ease-out group-hover/card:bg-amber group-hover/card:text-white group-data-on/step:bg-amber group-data-on/step:text-white">0{i + 1}</span>{step.title}
                   </h3>
-                  <p className="mt-4 text-body leading-relaxed text-ink/75">{step.body}</p>
-                  <CheckList items={step.points} className="mt-6" />
+                  <p className="mt-5 font-sans text-h4 font-semibold">{step.lead}</p>
+                  <p className="mt-2 text-body leading-relaxed text-ink/75">{step.body}</p>
                 </div>
                 <div data-mock aria-hidden className="flex min-h-[360px] items-center justify-center rounded-card bg-soft p-8 max-sm:min-h-0 max-sm:p-5 lg:col-span-5">{stepPictures[i](step.panel)}</div>
               </div>
@@ -358,14 +323,14 @@ function Wires({ from, to, delay }: { from: number[]; to: number[]; delay: numbe
 const PLATFORM_MARKS = {
   Meta: "M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z",
   TikTok: "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z",
-  Shorts: "m18.931 9.99-1.441-.601 1.717-.913a4.48 4.48 0 0 0 1.874-6.078 4.506 4.506 0 0 0-6.09-1.874L4.792 5.929a4.504 4.504 0 0 0-2.402 4.193 4.521 4.521 0 0 0 2.666 3.904c.036.012 1.442.6 1.442.6l-1.706.901a4.51 4.51 0 0 0-2.369 3.967A4.528 4.528 0 0 0 6.93 24c.725 0 1.437-.174 2.08-.508l10.21-5.406a4.494 4.494 0 0 0 2.39-4.192 4.525 4.525 0 0 0-2.678-3.904ZM9.597 15.19V8.824l6.007 3.184z",
+  Shorts: SHORTS_MARK,
 };
 
 // The same marks in their owners' colours, for the black hero.
 function PlatformLogo({ name }: { name: keyof typeof PLATFORM_MARKS }) {
   const d = PLATFORM_MARKS[name];
   return (
-    <svg viewBox="0 0 24 24" className="size-6 shrink-0 overflow-visible max-sm:size-5" aria-hidden>
+    <svg viewBox="0 0 24 24" className="size-4 shrink-0 overflow-visible" aria-hidden>
       {name === "Meta" && <path d={d} fill="#0081fb" />}
       {name === "TikTok" && <><path d={d} fill="#25f4ee" transform="translate(-1 -1)" /><path d={d} fill="#fe2c55" transform="translate(1 1)" /><path d={d} fill="#fff" /></>}
       {name === "Shorts" && <><path d="M9 8h7v8H9z" fill="#fff" /><path d={d} fill="#f03" /></>}
@@ -384,7 +349,7 @@ export function AiUgcLaunch() {
     <Band label={l.eyebrow} tone="dark" labelStyle="centered">
       <Reveal>
         <Intro title={l.title} accent={l.titleAccent} body={l.body} align="center" inverse accentClassName="text-amber" className="mx-auto" />
-        <div data-mock aria-hidden className="ugc-glow mt-header grid grid-cols-[minmax(0,1fr)] rounded-card border border-oninverse/15 p-12 [--from:50%_0%] max-lg:mx-auto max-lg:max-w-md max-sm:p-6 lg:h-[400px] lg:grid-cols-[auto_1fr_auto_1fr_auto_1fr_auto]">
+        <AiUgcGlow><div data-mock aria-hidden className="ugc-glow mt-header grid grid-cols-[minmax(0,1fr)] rounded-card border border-oninverse/15 p-12 [--from-x:50%] max-lg:mx-auto max-lg:max-w-md max-sm:p-6 lg:h-[400px] lg:grid-cols-[auto_1fr_auto_1fr_auto_1fr_auto]">
           <div className={column}>
             {faces.map((src) => (
               <span key={src} className="relative size-20 max-sm:size-16">
@@ -416,7 +381,7 @@ export function AiUgcLaunch() {
               ))}
             </div>
           </div>
-        </div>
+        </div></AiUgcGlow>
         <ol className="mt-10 grid gap-x-6 gap-y-8 text-center lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
           {l.steps.flatMap(([title, body], i) => [
             i > 0 && <li key={`${title}-arrow`} aria-hidden className="mt-1 text-oninverse/50 max-lg:hidden"><ArrowRight className="size-5" /></li>,
@@ -455,91 +420,21 @@ export function AiUgcIndustries() {
   );
 }
 
-/* One placement on the canvas: a phone with the app drawn round the clip. A mock-up, so it is hidden from screen readers;
-   the words about each placement are in the panel under the canvas. */
-type Placement = (typeof page.platforms.placements)[number];
-
-function PlacementPhone({ item, hook }: { item: Placement; hook: string }) {
-  const status = <span className="flex items-center justify-between px-5 pt-3 text-xs font-semibold">9:41<span className="flex items-center gap-1"><Signal className="size-3" /><Wifi className="size-3" /><BatteryFull className="size-4" /></span></span>;
-  const island = <span className="absolute left-1/2 top-2.5 z-10 h-5 w-20 -translate-x-1/2 rounded-full bg-black" />;
-  const frame = "relative flex h-[560px] w-[270px] flex-col overflow-hidden rounded-[42px] border-[7px] border-black shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)]";
-  const video = <AiUgcVideo {...item.clip} label="" />;
-
-  if (item.screen === "full") {
-    return (
-      <div className={`${frame} bg-black text-white`}>
-        {island}
-        <div className="absolute inset-0">{video}</div>
-        <div className="absolute inset-0 bg-linear-to-b from-black/45 via-transparent via-35% to-black/80" />
-        <div className="relative flex flex-1 flex-col">
-          {status}
-          <p className="mt-4 text-center text-sm font-semibold">{item.bar}</p>
-          <div className="mt-auto flex items-end gap-3 px-4 pb-4">
-            <div className="min-w-0 flex-1">
-              <p className="font-semibold leading-tight">@yourbrand</p>
-              <p className="text-xs text-white/80">Sponsored</p>
-              <p className="mt-1.5 text-sm leading-snug">“{hook}”</p>
-              <p className="mt-3 flex items-center justify-between rounded-[8px] bg-amber px-3 py-2 text-sm font-semibold">{item.button}<ArrowRight className="size-3.5" /></p>
-            </div>
-            <span className="flex flex-col gap-5 pb-1"><Heart className="size-6" /><MessageCircle className="size-6" /><Bookmark className="size-6" /><Send className="size-6" /></span>
-          </div>
-          <span className="flex justify-around bg-black py-3.5"><House className="size-5" /><Search className="size-5" /><Plus className="size-5" /><MessageCircle className="size-5" /><UserRound className="size-5" /></span>
-        </div>
-      </div>
-    );
-  }
-
-  const search = item.bar === "Search";
-  const lines = (widths: string[]) => widths.map((w) => <span key={w} className="mt-2 block h-2 rounded-full bg-ink/15" style={{ width: w }} />);
-  return (
-    <div className={`${frame} bg-surface text-ink`}>
-      {island}
-      {status}
-      <div className="flex items-center gap-2.5 px-4 pb-3 pt-4">
-        {search ? (
-          <span className="flex flex-1 items-center gap-2 rounded-full border border-line px-3 py-2 text-sm text-muted"><Search className="size-4" />Search</span>
-        ) : (
-          <><Menu className="size-5" /><span className="flex-1 font-sans font-semibold">{item.bar}</span><Search className="size-5" />{item.screen === "store" ? <ShoppingBag className="size-5" /> : <MessageCircle className="size-5" />}</>
-        )}
-      </div>
-      {item.screen === "store" ? null : (
-        <div className="flex items-center gap-2.5 px-4 pb-3">
-          <span className="flex size-9 items-center justify-center rounded-full bg-amber text-white"><Sparkles className="size-4" /></span>
-          <span className="text-sm font-semibold leading-tight">Your brand<span className="block text-xs font-normal text-muted">Sponsored</span></span>
-        </div>
-      )}
-      <div className="w-full shrink-0 overflow-hidden bg-black" style={{ aspectRatio: item.ratio }}>{video}</div>
-      {item.screen === "feed" ? (
-        <p className="flex items-center justify-between px-4 pt-3 font-sans text-sm font-semibold">Your product<span className="rounded-[8px] bg-amber px-3 py-1.5 text-white">{item.button}</span></p>
-      ) : (
-        <div className="px-4 pt-3.5">
-          <p className="font-sans text-sm font-semibold">Your product</p>
-          {lines(item.screen === "shop" ? ["94%", "70%", "46%"] : ["80%"])}
-          <p className="mt-4 rounded-[8px] bg-amber py-2.5 text-center text-sm font-semibold text-white">{item.button}</p>
-        </div>
-      )}
-      {item.screen === "feed" && <span className="mt-auto flex justify-around px-4 pb-4 pt-2 text-muted"><ThumbsUp className="size-5" /><MessageCircle className="size-5" /><Send className="size-5" /></span>}
-      {item.screen === "shop" && (
-        <div className="grid grid-cols-2 gap-3 px-4 pt-5">{["55%", "65%"].map((w) => <span key={w}><span className="block aspect-square rounded-[10px] bg-ink/8" />{lines([w])}</span>)}</div>
-      )}
-    </div>
-  );
-}
-
 /* Where it runs: every placement on one canvas you can drag and zoom (client's PDF, 23 Dec 2026; reference: vibiz's
    "Every ad, on one canvas"). */
 export function AiUgcPlatforms() {
   const p = page.platforms;
   return (
-    <Band label={p.eyebrow} tone="white" labelStyle="centered">
+    <Band label={p.eyebrow} tone="white" labelStyle="centered" id="platforms">
       <Reveal>
         <Intro title={p.title} accent={p.titleAccent} body={p.body} align="center" className="mx-auto" />
         <AiUgcCanvas
           label="Ad placements"
           {...p.canvas}
-          items={p.placements.map((item, i) => ({
+          items={p.placements.map((item) => ({
             name: item.name,
-            phone: <PlacementPhone item={item} hook={page.process.hooks[i % 3]} />,
+            tag: item.tag,
+            phone: <PlacementPhone item={item} />,
             panel: (
               <>
                 <p className="mx-auto max-w-3xl text-lead leading-relaxed text-ink/75">{item.body}</p>
@@ -560,18 +455,18 @@ export function AiUgcWays() {
     <Band label={w.eyebrow} tone="dark" labelStyle="centered">
       <Reveal>
         <Intro title={w.title} accent={w.titleAccent} align="center" inverse accentClassName="text-amber" className="mx-auto" />
-        <ul className="ugc-stagger mt-header grid gap-grid lg:grid-cols-3">
+        <AiUgcGlow><ul className="ugc-stagger mt-header grid gap-grid lg:grid-cols-3">
           {w.cards.map(([title, points], i) => (
-            <li key={title} className="ugc-glow rounded-card border border-oninverse/15 p-card-lg" style={{ "--from": ["0% 0%", "50% 0%", "100% 0%"][i] } as CSSProperties}>
+            <li key={title}><div className="ugc-glow h-full rounded-card border border-oninverse/15 p-card-lg" style={glowFrom(["0%", "50%", "100%"][i])}>
               <h3 className="font-sans text-h3 font-semibold">{title}</h3>
               <ul className="mt-6 grid gap-3.5">
                 {points.map((point) => (
                   <li key={point} className="flex gap-3.5 text-body leading-relaxed text-oninverse/80"><span className="mt-[0.65em] size-2 shrink-0 rounded-full bg-amber" aria-hidden />{point}</li>
                 ))}
               </ul>
-            </li>
+            </div></li>
           ))}
-        </ul>
+        </ul></AiUgcGlow>
       </Reveal>
     </Band>
   );

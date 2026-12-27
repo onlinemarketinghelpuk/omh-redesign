@@ -7,7 +7,7 @@
 import fs from "node:fs";
 import sharp from "sharp";
 
-const WIDTHS = [384, 640, 828, 1200, 1920]; // the same list is in components/ui/SiteImage.tsx
+const WIDTHS = [384, 640, 750, 828, 1200, 1920]; // the same list is in components/ui/SiteImage.tsx
 const files = (dir) => fs.readdirSync(dir, { recursive: true }).map((f) => `${dir}/${f.replaceAll("\\", "/")}`);
 const isSize = new RegExp(`-(${WIDTHS.join("|")})\\.webp$`);
 const code = ["app", "components", "lib"].flatMap(files).filter((f) => /\.tsx?$/.test(f)).map((f) => fs.readFileSync(f, "utf8")).join("\n");

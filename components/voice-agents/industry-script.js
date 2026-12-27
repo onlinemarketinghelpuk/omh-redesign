@@ -1272,6 +1272,7 @@ export function runIndustryScript({ setTimeout, setInterval, requestAnimationFra
     function sync() {
       var show = pastHero && !nearEnd;
       bar.classList.toggle('is-visible', show);
+      document.documentElement.toggleAttribute('data-booking-bar', show); // lifts the chat button (voice-agents.css)
       bar.inert = !show;
     }
     new IntersectionObserver(function (entries) {

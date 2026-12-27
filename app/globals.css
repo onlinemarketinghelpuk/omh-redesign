@@ -270,7 +270,7 @@
   --section-pt: initial;
 }
 /* The page behind the portfolio demo popup (components/DemoViewer.tsx) does not scroll while it is open. */
-html:has(dialog.demo-viewer[open]) {
+html[data-popup] {
   overflow: hidden;
 }
 /* Dark mode: a black panel on a black page lost its edge, so its inner padding read as extra space under the
@@ -2178,27 +2178,27 @@ a.law-trust__logo:hover {
 /* The header is see-through over the photo until the page scrolls (as on the AI pages): the hero slides up under it
    and its nav, logo and icon buttons turn light. Dropdown panels keep the page's colours. With the mobile menu
    open it stays solid. */
-:root:has(.law-hero) header:not([data-scrolled]):not(:has(#mobile-menu)) {
+:root[data-law-hero] header:not([data-scrolled]):not(:has(#mobile-menu)) {
   background-color: transparent;
   border-color: transparent;
 }
 
-:root:has(.law-hero) header:not([data-scrolled]):not(:has(#mobile-menu)) :is(.nav-item, button.nav-item > svg) {
+:root[data-law-hero] header:not([data-scrolled]):not(:has(#mobile-menu)) :is(.nav-item, button.nav-item > svg) {
   color: #fff;
 }
 
-:root:has(.law-hero) header:not([data-scrolled]):not(:has(#mobile-menu)) > div > div > button,
-:root:has(.law-hero) header:not([data-scrolled]):not(:has(#mobile-menu)) > div > button {
+:root[data-law-hero] header:not([data-scrolled]):not(:has(#mobile-menu)) > div > div > button,
+:root[data-law-hero] header:not([data-scrolled]):not(:has(#mobile-menu)) > div > button {
   color: #fff;
   border-color: rgb(255 255 255 / 0.28);
   background-color: rgb(255 255 255 / 0.06);
 }
 
-:root:has(.law-hero) header:not([data-scrolled]):not(:has(#mobile-menu)) img[src*="logo-dark"] {
+:root[data-law-hero] header:not([data-scrolled]):not(:has(#mobile-menu)) img[src*="logo-dark"] {
   display: none;
 }
 
-:root:has(.law-hero) header:not([data-scrolled]):not(:has(#mobile-menu)) img[src*="logo-white"] {
+:root[data-law-hero] header:not([data-scrolled]):not(:has(#mobile-menu)) img[src*="logo-white"] {
   display: block;
 }
 
@@ -2340,9 +2340,10 @@ a.law-trust__logo:hover {
    - .ugc-hero__scrim: darkens the hero's video wall, most behind the words, and fades it to black at the bottom.
    - .ugc-words: the hero's last words, one at a time (three words, 2.6s each).
    - .ugc-grow: the service video, small at first and full width by the time it is a third of the way down the screen.
-   - .ugc-glow: a card lit in the brand brown from the corner in --from.
+   - .ugc-glow: a card lit in the brand brown from its own corner (--from-x, --from-y); AiUgcGlow moves the light to the mouse.
    - .ugc-wires: the launch diagram's lines, with a light running along each.  .ugc-bar: its result bars, growing.
-   - .ugc-canvas: the dotted ground of the placements canvas.
+   - .ugc-canvas: the dotted ground of the placements canvas.  .ugc-phone: an iPhone Pro in its real units (402 x 874
+     screen): metal edge with its buttons, black bezel, screen, camera island.
    - .ugc-ring, .ugc-panel, .ugc-pulse: used only by the frozen /ai-ugc-video-ads-oldv1 (its curved slider, tab panels and
      winning hook). AiUgcRing sets --k from the number of cards and each card's --a (its angle) as it turns; --w is the
      card width, --r the ring's radius and the viewer's distance.
@@ -2380,10 +2381,21 @@ a.law-trust__logo:hover {
   border-radius: 999px;
   background: currentColor;
 }
+/* Registered, so that a change of place glides. */
+@property --gx { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
+@property --gy { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
+@property --glow { syntax: "<number>"; inherits: false; initial-value: 0.42; }
 .ugc-glow {
+  --gx: var(--from-x, 0%);
+  --gy: var(--from-y, 0%);
+  transition: --gx 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), --gy 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), --glow 0.5s;
   background-image:
-    radial-gradient(90% 110% at var(--from, 0% 0%), rgb(var(--accent-rgb) / 0.42), transparent 68%),
+    radial-gradient(90% 110% at var(--gx) var(--gy), rgb(var(--accent-rgb) / var(--glow)), transparent 68%),
     linear-gradient(rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.045));
+}
+/* Brighter while it follows the mouse: in the middle of a card the same light looks weaker than in a corner. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ugc-lit:hover .ugc-glow { --glow: 0.7; }
 }
 .ugc-wires path {
   stroke: var(--accent);
@@ -2397,6 +2409,48 @@ a.law-trust__logo:hover {
 }
 .ugc-canvas {
   background: radial-gradient(color-mix(in srgb, var(--color-ink) 16%, transparent) 1.2px, transparent 1.6px) 0 0 / 22px 22px var(--color-surface);
+}
+.ugc-phone {
+  --metal: #d3d5d8, #7d8187 12%, #b9bcc0 28%, #eceded 48%, #83878d 70%, #c3c6c9 86%, #6f7379;
+  position: relative;
+  width: 434px;
+  height: 906px;
+  padding: 16px;
+  border-radius: 78px;
+  background: linear-gradient(120deg, var(--metal));
+  box-shadow: inset 0 0 0 1.5px rgb(40 42 46 / 0.55), inset 0 0 2px 3px rgb(255 255 255 / 0.4), 0 70px 90px -50px rgb(0 0 0 / 0.55), 0 18px 40px -18px rgb(0 0 0 / 0.35);
+}
+/* The buttons: action and volume on the left, power and camera control on the right. */
+.ugc-phone::before,
+.ugc-phone::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 168px;
+  width: 8px;
+  height: 420px;
+  --key: linear-gradient(90deg, #5f6368, #b4b7bb 50%, #74787d);
+}
+.ugc-phone::before { left: -4px; background: var(--key) 0 0 / 100% 34px no-repeat, var(--key) 0 66px / 100% 64px no-repeat, var(--key) 0 146px / 100% 64px no-repeat; }
+.ugc-phone::after { right: -4px; background: var(--key) 0 88px / 100% 104px no-repeat, var(--key) 0 320px / 100% 68px no-repeat; }
+.ugc-phone__screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 62px;
+  background: #000;
+  box-shadow: 0 0 0 11px #050506, 0 0 0 12px rgb(255 255 255 / 0.25);
+}
+.ugc-phone__island {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  z-index: 20;
+  width: 124px;
+  height: 36px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: radial-gradient(circle at 104px 18px, #1d2b4a 0 3px, #0d1220 4px 7px, transparent 8px) #000;
 }
 .ugc-ring {
   --w: clamp(200px, 25vw, 380px);

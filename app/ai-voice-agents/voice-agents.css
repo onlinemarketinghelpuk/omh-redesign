@@ -85,14 +85,12 @@
     scroll-margin-top: 88px;
   }
 }
-html:has(.va-page dialog[open]) {
-  overflow: hidden;
-}
+/* No scrolling behind an open popup: html[data-popup] in globals.css. */
 /* The mobile booking bar takes the bottom of the screen: lift the site
    assistant's pill (components/layout/SiteAssistant.tsx) above it, and the
    back-to-top button above that. */
 @media (max-width: 767px) and (min-height: 481px) {
-  body:has(.va-page [data-sticky-bar].is-visible) {
+  html[data-booking-bar] body {
     #ohm-assistant-root { --omh-fab-lift: 76px; }
     .scroll-top { bottom: 156px; }
   }
@@ -606,8 +604,10 @@ html:has(.va-page dialog[open]) {
 .motion-ready #va-page .m-words .mw > span { transition-delay: calc(var(--wd, 0ms) + var(--i, 0) * 55ms); transition-duration: 1.1s; }
 @media (prefers-reduced-motion: reduce) { #va-page .hero-video .video-frame { transform: none; border-radius: 18px; } }
 
-/* Set while VoiceMotion applies hidden states, so they take effect at once instead of animating out. */
-.m-setup #va-page *, .m-setup #va-page *::before { transition: none !important; }
+/* Set while VoiceMotion applies hidden states, so they take effect at once instead of animating out. Lists every part
+   that has one: as "*" it made the browser restyle the whole page twice (27 Dec 2026). A new entrance goes in here too. */
+.m-setup #va-page :is(h1, .m-up, .m-left, .m-right, .m-slide, .m-scale, .m-blur, .m-pop, .m-eyebrow, .m-clip, .m-words, .m-hero, .m-done, .mw > span, .eyebrow-mark, .voice-mark, .video-frame),
+.m-setup #va-page .tl::before { transition: none !important; }
 /* The lead flow diagram on /ai-voice-agents (.lf), tidied up.
    Overridden here, unlayered, rather than edited in the generated landing-v4.css.
 

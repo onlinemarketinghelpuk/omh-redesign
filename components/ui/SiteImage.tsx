@@ -5,7 +5,7 @@ import { useState } from "react";
 
 // Our own pictures come in ready-made sizes, <name>-384.webp to <name>-1920.webp, cut from the originals by
 // scripts/webp-images.mjs (same list there). Above that the full-size <name>.webp is used.
-const WIDTHS = [384, 640, 828, 1200, 1920];
+const WIDTHS = [384, 640, 750, 828, 1200, 1920];
 const readySize = ({ src, width }: { src: string; width: number }) => {
   const size = WIDTHS.find((w) => w >= width);
   return encodeURI(size ? src.replace(/\.webp$/, `-${size}.webp`) : src);

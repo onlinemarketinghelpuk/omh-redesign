@@ -8,11 +8,12 @@
   - Currency: the draft's cost figures lost their symbol in the PDF; shown in £ for the UK market.
   - Revisions: the draft's comparison said "Instant, unlimited" but its plans say 2 revision rounds; the table now
     matches the plans.
-  - Timelines: hero "3–7 days" vs process "full batch in 7–9 days"; both kept as the client wrote them.
+  - Timelines: "3–7 days" everywhere, but the delivery FAQ still says larger batches take 7–9 days; the client removed the
+    chip that said so on 27 Dec 2026.
   - Compliance claims (FTC, TikTok, Meta, EU AI Act) are the client's; no source given.
   - Keywords (22 Dec 2026): the client asked for every missing term from the keyword document to be added. They sit
-    in: the first FAQ answer (ugc agency uk; it was the hero eyebrow until 23 Dec 2026), industries body (ugc marketing agency), process body (ugc production agency),
-    platforms body (ugc facebook ads) and five FAQ answers (product holding ugc video ad ai, ugc content agency, hire
+    in: the first FAQ answer (ugc agency uk; it was the hero eyebrow until 23 Dec 2026), industries body (ugc marketing agency),
+    platforms body (ugc facebook ads) and six FAQ answers (ugc production agency, product holding ugc video ad ai, ugc content agency, hire
     ugc creators uk, ugc video agency, ugc ads agency). Keep them when editing copy.
   - 22 Dec 2026: the client removed the packages section from the page. Its data (`packages`) stays here, as it may
     come back. Copy elsewhere no longer names the plans (reworded the same
@@ -30,6 +31,8 @@
     `problems` has the client's copy; `platforms` is a canvas of phones; `ways` replaced the agency comparison; `offer`
     and `launch` are new; the avatar section moved to the end with a new message. Copy in `problems`, `ways` and `offer`
     is the client's, word for word. It says "29+ languages", so every "20–75+" on the page became 29+.
+  - 27 Dec 2026: the client removed the ten ad formats ("UGC ad creatives") and the timing chips over the steps, and
+    rewrote `process`; "ugc production agency" moved from its text to the FAQ answer on what we need to start.
   - Free offers (5 ads in the hero, 1 video in the closing section) are the client's; the terms (who qualifies, how long) are not agreed yet, so
     the page states none. Each link carries ?offer=…, which the enquiry email shows in its "page" line.
 */
@@ -99,14 +102,14 @@ export const aiUgcVideoAds = {
     expertsIn: "Experts in",
     platforms: ["Meta", "TikTok", "Shorts"] as const,
     // The title ends in one of `titleWords`, which change one by one (client, 23 Dec 2026; reference: convrt.studio).
-    title: "AI UGC video ads that convert for",
+    title: ["AI UGC video ads that", "convert for"], // two lines from 640px up (client, 27 Dec 2026)
     titleWords: ["ecommerce", "DTC brands", "SaaS & apps"],
     body: "10–100 ad-ready videos in 3–7 days. No creators. No cameras. No delays. We script, produce and deliver UGC style ads with AI spokespeople, built to test fast on Meta, TikTok and YouTube Shorts.",
     primary: { label: "Get 5 free UGC ads", href: "/book-a-consultation?offer=5-free-ugc-ads" },
     secondary: { label: "Explore videos", href: "#industries" },
   },
 
-  /* Video slots, one per ad format (same order as formats.items).
+  /* Video slots, one per ad format.
      STAND-IN FOOTAGE: these are free stock clips from mixkit.co (Mixkit Free License), hotlinked so the layout can
      be judged with moving video. They show real people, not AI output, so they MUST be replaced with OMH's own AI
      UGC videos before the page goes live: put files in /public/video/ai-ugc/ and change `src` (and `hd`). */
@@ -159,25 +162,6 @@ export const aiUgcVideoAds = {
     ].map((item) => ({ ...item, clips: item.clips.map((id) => mixkit(id, 720)) })),
   },
 
-  formats: {
-    eyebrow: "UGC ad creatives",
-    title: "UGC video ad creatives that convert",
-    titleAccent: "that convert",
-    body: "Pick the formats that suit your funnel. Each batch can mix them, so you test angles, not just thumbnails.",
-    items: [
-      ["Product review / testimonial", "An AI spokesperson shares what they like about the product, in a natural, to-camera style."],
-      ["Unboxing / first impression", "The reveal moment: packaging, first look and first reaction."],
-      ["Problem-solution", "Open on the pain point, land on your product as the fix."],
-      ["Before/after", "Show the change your product makes, framed within ad platform rules."],
-      ["How-to-use / demo", "A quick walkthrough that answers 'how does it work?' before it's asked."],
-      ["Founder spokesperson", "Your brand story told to camera, without booking a shoot."],
-      ["Comparison ad", "Your product against the usual alternative, point by point."],
-      ["Retargeting / objection handling", "Short answers to the doubts that stop a cart from checking out."],
-      ["Routine / day-in-the-life", "Your product placed naturally into a daily routine."],
-      ["Seasonal / launch campaign", "Fresh creatives for launches, sales and peak trading dates."],
-    ] as [string, string][],
-  },
-
   /* What we offer: the client's copy, word for word (reference: convrt.studio, "What we offer"). `cta` and `note` are
      ours; the cards point at the part of the site that shows each service, as none has its own page. */
   offer: {
@@ -186,7 +170,7 @@ export const aiUgcVideoAds = {
     titleAccent: "paid and organic social.",
     body: "From script and strategy to AI avatars and final edit. Platform-ready video ads, delivered in days.",
     cards: [
-      { icon: "ads", title: "AI UGC video ads", body: "AI-generated UGC ads built to capture attention and test creative angles at scale.", tags: ["AI UGC", "Hook Testing", "From £29"], cta: "See the ad formats", href: "#formats" },
+      { icon: "ads", title: "AI UGC video ads", body: "AI-generated UGC ads built to capture attention and test creative angles at scale.", tags: ["AI UGC", "Hook Testing", "From £29"], cta: "See where they run", href: "#platforms" },
       { icon: "app", title: "SaaS & app videos", body: "Product demos, explainers and video ads that make your software easier to understand.", tags: ["Product Demos", "Explainers", "Video Ads"], cta: "Watch the videos", href: "#industries" },
       { icon: "presenter", title: "Spokesperson videos", body: "AI presenters for ads, demos and brand messages. Multilingual, on-brand, no scheduling.", tags: ["AI Presenters", "Multilingual", "Brand Messages"], cta: "See how it works", href: "#how-it-works" },
       { icon: "social", title: "Organic social video", body: "Scroll-stopping content for TikTok, Reels and Shorts. Planned, produced and delivered.", tags: ["Organic Video", "Short-Form", "Content Planning"], cta: "Explore social media", href: "/social-media-marketing-services" },
@@ -194,21 +178,21 @@ export const aiUgcVideoAds = {
     note: { title: "Not sure where to start?", body: "Tell us what you sell and we'll suggest the videos to make first.", cta: { label: "Book a call", href: "/book-a-consultation" } },
   },
 
+  // The client's copy, word for word (27 Dec 2026).
   process: {
-    eyebrow: "How it works",
-    title: "From brief to ad-ready UGC, step by step",
-    titleAccent: "ad-ready UGC",
-    body: "How we create UGC ads with AI: as your UGC production agency, we run a clear UGC video production process, with your approval before anything is rendered.",
-    timeline: "First cut in 3–5 days. Full batch in 7–9 days.",
+    eyebrow: "How we work",
+    title: "From product link to scroll-stopping UGC in 5 steps",
+    titleAccent: "scroll-stopping UGC",
+    body: "Five clear steps, with most batches delivered in 3–7 days. Nothing is rendered until you approve it.",
     cta: "Book a call to start your brief",
     hooks: ["POV: you finally found…", "Stop scrolling if you…", "Nobody told me that…"],
-    // `points`: the ticks under the text (all said elsewhere on the page). `panel`: the words in the step's picture.
+    // `panel`: the words in the step's picture.
     steps: [
-      { title: "Brief", body: "Share your product URL or upload photos, and tell us about your target audience.", who: "You", points: ["A product link or a few photos is enough", "Brand rules and past winning ads, if you have them"], panel: ["Product URL", "Product photos", "Target audience"] },
-      { title: "Script & hooks", body: "We write 5–10 script variations with tested hook structures. You approve them.", who: "We write, you approve", points: ["A/B hooks to test against each other", "Nothing goes into production until you say yes"], panel: ["Script 1 · Hook A", "Script 1 · Hook B", "Script 2 · Hook A", "Script 3 · Hook A"] },
-      { title: "Avatar selection", body: "Pick AI avatars that match your buyer persona. We recommend options based on your niche.", who: "You pick", points: ["Realistic, natural-looking presenters", "Always labelled as AI spokespersons"], panel: ["Avatar 1", "Avatar 2", "Avatar 3", "Avatar 4", "Avatar 5", "Avatar 6"] },
-      { title: "Production", body: "AI video render, product B-roll, captions, music and colour grade.", who: "We produce", points: ["Your real product, label and packaging on screen", "2 revision rounds, with no re-shoot"], panel: ["AI video render", "Product B-roll", "Captions", "Music", "Colour grade"] },
-      { title: "Delivery", body: "Ad-ready files in every format you need. Optional: we launch them directly in your Meta or TikTok ad account.", who: "We deliver", points: ["9:16, 1:1 and 16:9 cuts", "Full commercial rights included"], panel: ["9:16 · TikTok, Reels, Shorts", "1:1 · Feed", "16:9 · YouTube, PMax"] },
+      { title: "Your Brief", lead: "First, we get to know your brand.", body: "Share your story, brand rules, product details, your audience and your goals. We'll learn how your brand speaks and what your buyers need to hear.", panel: ["Product URL", "Product photos", "Target audience"] },
+      { title: "Research + Hook Scripting", lead: "Hooks built on what buyers care about.", body: "We study your market and competitors to find the best angles. Then we write script variations for you to compare.", panel: ["Script 1 · Hook A", "Script 1 · Hook B", "Script 2 · Hook A"] },
+      { title: "Your Decision", lead: "You choose the script and the face.", body: "Approve your favourite scripts and pick an AI avatar that suits your buyer. Production starts only when you say yes.", panel: ["Script 1 · Hook A", "Approved"] },
+      { title: "Editing & Production", lead: "Your product on screen. No filming day.", body: "We render your avatar with your real product, then edit in captions, music and B-roll. You'll see a first cut in 3–5 days.", panel: ["Avatar", "Your product", "Captions", "Music", "B-roll"] },
+      { title: "Review + Publish", lead: "Happy with it? It's ready to post.", body: "Watch each video and tell us what to change. You get 2 revision rounds, with no re-shoot. We then send the final files in 9:16, 1:1 and 16:9, for you to publish or for us to post for you.", panel: ["9:16 · TikTok, Reels, Shorts", "1:1 · Feed", "16:9 · YouTube, PMax"] },
     ],
   },
 
@@ -281,17 +265,19 @@ export const aiUgcVideoAds = {
     titleAccent: "Meta, TikTok & YouTube Shorts",
     body: "Every video is cut to the specs, safe zones and lengths of the placement it runs in, from UGC Facebook ads and UGC Meta ads to TikTok UGC ads.",
     canvas: { name: "Your campaign", hint: ["Drag", "to look around"] as [string, string] }, // phones show only "Drag"
-    /* One phone each, left to right; TikTok sits in the middle, where the canvas opens. `screen` is the app drawn round
-       the clip: "full" is a full-screen 9:16 app, the others are pages with the clip in them at `ratio`. */
-    placements: [
-      { name: "Amazon Sponsored Brand Video", clip: 41173, screen: "shop", bar: "Search", ratio: "16/9", button: "Add to basket", body: "Short product videos for Sponsored Brands placements.", chips: ["16:9", "Product first"] },
-      { name: "YouTube Shorts", clip: 52079, screen: "full", bar: "Shorts", ratio: "9/16", button: "Visit site", body: "Vertical cuts with a hook in the first second.", chips: ["9:16", "Hook in 1 second"] },
-      { name: "Instagram Reels", clip: 41491, screen: "full", bar: "Reels", ratio: "9/16", button: "Shop now", body: "Your product is in shot early, and key text stays clear of the lower third, where Reels puts the caption and buttons.", chips: ["9:16", "Product early", "Clear lower third"] },
-      { name: "TikTok", clip: 42323, screen: "full", bar: "For You", ratio: "9/16", button: "Shop now", body: "Native, full-screen TikTok UGC ads. The hook lands in the first seconds, and talking to camera feels at home in the feed.", chips: ["9:16", "Hook first", "Captions on"] },
-      { name: "Facebook & Instagram feeds", clip: 51186, screen: "feed", bar: "Feed", ratio: "4/5", button: "Shop now", body: "Square and portrait cuts for the feed, vertical for Stories. Burned-in captions carry the message when the sound is off.", chips: ["4:5 and 1:1", "9:16 for Stories", "Works on mute"] },
-      { name: "Google PMax", clip: 50782, screen: "search", bar: "Search", ratio: "1/1", button: "Learn more", body: "Video assets sized for Performance Max campaigns.", chips: ["16:9, 1:1 and 9:16"] },
-      { name: "Shopify product pages", clip: 42135, screen: "store", bar: "Your store", ratio: "4/5", button: "Add to basket", body: "Product-page video that answers questions before checkout.", chips: ["Fits your theme"] },
-    ].map((item) => ({ ...item, clip: mixkit(item.clip, 720) })),
+    /* One phone each, left to right; TikTok sits in the middle, where the canvas opens. `app` picks the screen drawn round
+       the clip (AiUgcPhones.tsx); `tag` is the label over the phone, `caption` and `button` are the sample ad's words, `next`
+       the picture of the story after it.
+       The captions speak as the brand, never as a customer (see `compliance`). */
+    placements: ([
+      { name: "Amazon Sponsored Brand Video", tag: "Amazon", app: "amazon", clip: 39832, search: "smart watch", caption: "The watch that keeps up with your day", button: "Add to basket", body: "Short product videos for Sponsored Brands placements.", chips: ["16:9", "Product first"] },
+      { name: "YouTube Shorts", tag: "YouTube Shorts", app: "shorts", clip: 52079, caption: "One rope. Full-body workout.", button: "Visit site", body: "Vertical cuts with a hook in the first second.", chips: ["9:16", "Hook in 1 second"] },
+      { name: "Instagram Reels", tag: "Instagram Reels", app: "reels", clip: 51772, caption: "Turn it up. The new colours are here.", button: "Shop now", body: "Your product is in shot early, and key text stays clear of the lower third, where Reels puts the caption and buttons.", chips: ["9:16", "Product early", "Clear lower third"] },
+      { name: "TikTok", tag: "TikTok", app: "tiktok", clip: 42323, caption: "Stop scrolling if you have curly hair", button: "Shop now", body: "Native, full-screen TikTok UGC ads. The hook lands in the first seconds, and talking to camera feels at home in the feed.", chips: ["9:16", "Hook first", "Captions on"] },
+      { name: "Facebook & Instagram feeds", tag: "Facebook feed", app: "facebook", clip: 51186, caption: "Ten quiet minutes for your skin tonight.", button: "Shop now", body: "Square and portrait cuts for the feed, vertical for Stories. Burned-in captions carry the message when the sound is off.", chips: ["4:5 and 1:1", "9:16 for Stories", "Works on mute"] },
+      { name: "Google PMax", tag: "Google Discover", app: "google", clip: 50782, next: 49939, caption: "Statement jewellery for the big day", button: "Shop now", body: "Video assets sized for Performance Max campaigns.", chips: ["16:9, 1:1 and 9:16"] },
+      { name: "Shopify product pages", tag: "Shopify store", app: "store", clip: 51187, caption: "Clay face mask", button: "Add to basket", body: "Product-page video that answers questions before checkout.", chips: ["Fits your theme"] },
+    ] as { name: string; tag: string; app: "amazon" | "shorts" | "reels" | "tiktok" | "facebook" | "google" | "store"; clip: number; next?: number; search?: string; caption: string; button: string; body: string; chips: string[] }[]).map((item) => ({ ...item, clip: mixkit(item.clip, 720), next: item.next ? mixkit(item.next).poster : undefined })),
   },
 
   compliance: {
@@ -326,7 +312,7 @@ export const aiUgcVideoAds = {
       { q: "Can I use these in paid ads (Meta, TikTok)?", a: "Yes. Every video is made for paid placements on Meta (Facebook and Instagram), TikTok, YouTube Shorts, Google PMax and Amazon, and carries the AI disclosure those platforms require." },
       { q: "Can I get product-in-hand videos?", a: "Yes. Want a product holding UGC video ad? AI makes it possible. We build product-in-hand scenes from your product photos or samples, so the real product, label and packaging appear on screen." },
       { q: "Do you write the scripts?", a: "Yes. As a UGC video agency, we write 5–10 script variations per product using tested hook structures, and nothing goes into production until you've approved them." },
-      { q: "What do I need to provide to start?", a: "A product URL or product photos, and a short note on your target audience. If you have brand guidelines, past winning ads or claims you can and can't make, send those too." },
+      { q: "What do I need to provide to start?", a: "A product URL or product photos, and a short note on your target audience. If you have brand guidelines, past winning ads or claims you can and can't make, send those too. As your UGC production agency, we handle the rest." },
       { q: "Can I get multilingual versions?", a: "Yes. We can produce the same ad in 29+ languages, which is far quicker than hiring a creator for each market. Multilingual work is scoped and quoted with your batch." },
       { q: "Do I own the videos? (Rights)", a: "Yes. Every batch comes with full commercial rights, so you can run the videos as ads, on product pages and on social for as long as you like." },
       { q: "How many revisions do I get?", a: "Every batch includes 2 revision rounds. Because nothing needs re-filming, changes are re-rendered quickly." },

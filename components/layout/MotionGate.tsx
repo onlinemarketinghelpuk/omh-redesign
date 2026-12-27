@@ -10,8 +10,29 @@ import { usePathname } from "next/navigation";
 export function MotionGate() {
   const pathname = usePathname();
   useEffect(() => {
+    // Pausing restyles everything in the band. All bands at once, as the page opened, held up a phone for ~400ms
+    // (27 Dec 2026), so they are paused one by one. Starting again is immediate.
+    const leaving = new Set<Element>();
+    let timer = 0;
+    const pauseNext = () => {
+      const [el] = leaving;
+      timer = 0;
+      if (!el) return;
+      leaving.delete(el);
+      el.classList.add("motion-off");
+      timer = window.setTimeout(pauseNext, 32);
+    };
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.target.classList.toggle("motion-off", !e.isIntersecting)),
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) leaving.add(target);
+          else {
+            leaving.delete(target);
+            target.classList.remove("motion-off");
+          }
+        }
+        if (!timer && leaving.size) timer = window.setTimeout(pauseNext, 32);
+      },
       { rootMargin: "200px 0px" },
     );
     const watch = () => document.querySelectorAll("main section, body > footer, footer").forEach((el) => io.observe(el));
@@ -22,6 +43,7 @@ export function MotionGate() {
     if (main) mo.observe(main, { childList: true, subtree: false });
     return () => {
       io.disconnect();
+      clearTimeout(timer);
       mo.disconnect();
     };
   }, [pathname]);

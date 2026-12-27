@@ -47,7 +47,30 @@ export function AiUgcVideo({ src, poster, label, muted = true, className = "", h
   return <video ref={ref} src={src} poster={near ? poster : undefined} muted={muted} loop playsInline preload="none" aria-label={label || undefined} aria-hidden={label ? undefined : true} className={`size-full object-cover ${className}`} />;
 }
 
-/* "How it works" path: the law firm ring's dashed line, arrow and card states (client, 22 Dec 2026), bent through the
+/* The lit cards inside (.ugc-glow): their light follows the mouse as one light moving across all of them, and goes back to
+   each card's own corner when the mouse leaves (client, 27 Dec 2026). Mouse only; still for reduced motion. */
+export function AiUgcGlow({ children }: { children: ReactNode }) {
+  const cards = (e: PointerEvent<HTMLDivElement>) => Array.from(e.currentTarget.querySelectorAll<HTMLElement>(".ugc-glow"));
+  return (
+    <div
+      className="ugc-lit"
+      onPointerMove={(e) => {
+        if (e.pointerType !== "mouse" || reducedMotion()) return;
+        const all = cards(e);
+        const boxes = all.map((card) => card.getBoundingClientRect());
+        all.forEach((card, i) => {
+          card.style.setProperty("--gx", `${Math.round(e.clientX - boxes[i].left)}px`);
+          card.style.setProperty("--gy", `${Math.round(e.clientY - boxes[i].top)}px`);
+        });
+      }}
+      onPointerLeave={(e) => cards(e).forEach((card) => ["--gx", "--gy"].forEach((name) => card.style.removeProperty(name)))}
+    >
+      {children}
+    </div>
+  );
+}
+
+/* "How we work" path: the law firm ring's dashed line, arrow and card states (client, 22 Dec 2026), bent through the
    zig-zag of step cards. Children are the <li> rows; in each, [data-stop] marks the card the line runs to, and the row
    gets `data-on` while its step is lit (style it with group-data-on/step).
    The arrow follows the scroll, never the mouse (client, 22 Dec 2026): it keeps to a line 60% of the way down the
@@ -335,11 +358,11 @@ export function AiUgcIndustryReel({ groups }: { groups: readonly { name: string;
 
 /* Every ad placement on one canvas (client, 23 Dec 2026): a row of phones on a dotted plane that is dragged like a map and
    zoomed with the buttons. The placement nearest the middle is the chosen one: its tab is on and its words show below. A
-   tab, or a click on a phone, glides to it. Panels are hidden, not unmounted, so every word stays in the HTML. */
-const PHONE_PITCH = 326; // px from one phone's middle to the next (270 wide, 56 apart)
-const ZOOM = { min: 60, max: 120, step: 10, start: 80 }; // percent
+   tab, or a click on a phone, glides to it. The canvas comes first and the tabs under it, as on vibiz.ai (27 Dec 2026). Panels are hidden, not unmounted, so every word stays in the HTML. */
+const PHONE_PITCH = 510; // px from one phone's middle to the next (434 wide, 76 apart)
+const ZOOM = { min: 40, max: 100, step: 10, start: 60 }; // percent of a phone's real size
 
-export function AiUgcCanvas({ label, name, hint, items }: { label: string; name: string; hint: readonly [drag: string, rest: string]; items: readonly { name: string; phone: ReactNode; panel: ReactNode }[] }) {
+export function AiUgcCanvas({ label, name, hint, items }: { label: string; name: string; hint: readonly [drag: string, rest: string]; items: readonly { name: string; tag: string; phone: ReactNode; panel: ReactNode }[] }) {
   const middle = (items.length - 1) / 2;
   const [active, setActive] = useState(Math.round(middle));
   const [zoom, setZoom] = useState(ZOOM.start);
@@ -381,7 +404,7 @@ export function AiUgcCanvas({ label, name, hint, items }: { label: string; name:
     }
     const edge = middle * PHONE_PITCH;
     v.x = Math.max(-edge, Math.min(edge, v.x - ((e.clientX - d.x) * 100) / v.zoom));
-    v.y = Math.max(-140, Math.min(140, v.y - ((e.clientY - d.y) * 100) / v.zoom));
+    v.y = Math.max(-240, Math.min(240, v.y - ((e.clientY - d.y) * 100) / v.zoom));
     d.x = e.clientX;
     d.y = e.clientY;
     paint(false);
@@ -399,7 +422,37 @@ export function AiUgcCanvas({ label, name, hint, items }: { label: string; name:
   const zoomButton = "flex size-11 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-ink/8 disabled:cursor-default disabled:opacity-35";
   return (
     <div className="mt-header">
-      <div role="tablist" aria-label={label} className="flex flex-wrap justify-center gap-2">
+      <div className="relative">
+        <div
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerEnd}
+          onPointerCancel={onPointerEnd}
+          onDragStart={(e) => e.preventDefault()}
+          className="ugc-canvas relative h-[720px] max-sm:h-[660px] cursor-grab touch-pan-y select-none overflow-hidden rounded-card border border-line active:cursor-grabbing"
+        >
+          {/* The style is the starting place only: it never changes between renders, so React leaves paint()'s values alone. */}
+          <div ref={plane} data-mock aria-hidden className="absolute left-1/2 top-1/2 flex gap-[76px]" style={{ transform: `translate(-50%, -50%) scale(${ZOOM.start / 100})` }}>
+            {items.map((item, i) => (
+              <div key={item.name} data-i={i} className="flex w-[434px] shrink-0 flex-col items-center gap-6">
+                <span className={`whitespace-nowrap rounded-full border px-6 py-2 font-sans text-h4 font-semibold transition-colors duration-300 ${active === i ? "border-amber bg-amber text-white" : "border-line bg-surface text-ink/75"}`}>{item.tag}</span>
+                {item.phone}
+              </div>
+            ))}
+          </div>
+        </div>
+        <p aria-hidden className={`${pill} pointer-events-none left-4 top-4 gap-2.5 py-1.5 pl-4 pr-1.5 max-sm:hidden`}>
+          {name}<span className="rounded-full bg-inverse px-3 py-1 text-oninverse">{items.length} placements</span>
+        </p>
+        <p aria-hidden className={`${pill} pointer-events-none bottom-4 left-4 min-h-11 gap-2 px-4`}><Hand className="size-4 text-amber-deep" /><span>{hint[0]}<span className="max-sm:hidden"> {hint[1]}</span></span></p>
+        <div role="group" aria-label="Zoom" className={`${pill} bottom-4 right-4`}>
+          <button type="button" className={zoomButton} disabled={zoom <= ZOOM.min} onClick={() => zoomBy(-ZOOM.step)} aria-label="Zoom out"><Minus className="size-4" /></button>
+          <span aria-live="polite" className="w-11 text-center tabular-nums">{zoom}%</span>
+          <button type="button" className={zoomButton} disabled={zoom >= ZOOM.max} onClick={() => zoomBy(ZOOM.step)} aria-label="Zoom in"><Plus className="size-4" /></button>
+        </div>
+      </div>
+
+      <div role="tablist" aria-label={label} className="mt-6 flex flex-wrap justify-center gap-2">
         {items.map((item, i) => (
           <button
             key={item.name}
@@ -417,36 +470,6 @@ export function AiUgcCanvas({ label, name, hint, items }: { label: string; name:
             {item.name}
           </button>
         ))}
-      </div>
-
-      <div className="relative mt-6">
-        <div
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerEnd}
-          onPointerCancel={onPointerEnd}
-          onDragStart={(e) => e.preventDefault()}
-          className="ugc-canvas relative h-[640px] cursor-grab touch-pan-y select-none overflow-hidden rounded-card border border-line active:cursor-grabbing"
-        >
-          {/* The style is the starting place only: it never changes between renders, so React leaves paint()'s values alone. */}
-          <div ref={plane} data-mock aria-hidden className="absolute left-1/2 top-1/2 flex gap-14" style={{ transform: `translate(-50%, -50%) scale(${ZOOM.start / 100})` }}>
-            {items.map((item, i) => (
-              <div key={item.name} data-i={i} className="flex w-[270px] shrink-0 flex-col items-center gap-4">
-                <span className={`whitespace-nowrap rounded-full border px-4 py-1.5 font-sans text-sm font-semibold transition-colors duration-300 ${active === i ? "border-amber bg-amber text-white" : "border-line bg-surface text-ink/75"}`}>{item.name}</span>
-                {item.phone}
-              </div>
-            ))}
-          </div>
-        </div>
-        <p aria-hidden className={`${pill} pointer-events-none left-4 top-4 gap-2.5 py-1.5 pl-4 pr-1.5 max-sm:hidden`}>
-          {name}<span className="rounded-full bg-inverse px-3 py-1 text-oninverse">{items.length} placements</span>
-        </p>
-        <p aria-hidden className={`${pill} pointer-events-none bottom-4 left-4 min-h-11 gap-2 px-4`}><Hand className="size-4 text-amber-deep" /><span>{hint[0]}<span className="max-sm:hidden"> {hint[1]}</span></span></p>
-        <div role="group" aria-label="Zoom" className={`${pill} bottom-4 right-4`}>
-          <button type="button" className={zoomButton} disabled={zoom <= ZOOM.min} onClick={() => zoomBy(-ZOOM.step)} aria-label="Zoom out"><Minus className="size-4" /></button>
-          <span aria-live="polite" className="w-11 text-center tabular-nums">{zoom}%</span>
-          <button type="button" className={zoomButton} disabled={zoom >= ZOOM.max} onClick={() => zoomBy(ZOOM.step)} aria-label="Zoom in"><Plus className="size-4" /></button>
-        </div>
       </div>
 
       {/* All panels share one grid cell, so the section keeps its height as the words change. */}

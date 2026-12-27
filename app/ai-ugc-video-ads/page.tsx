@@ -3,7 +3,6 @@ import {
   AiUgcComparison,
   AiUgcCompliance,
   AiUgcFAQ,
-  AiUgcFormats,
   AiUgcFreeVideo,
   AiUgcHero,
   AiUgcIndustries,
@@ -46,7 +45,6 @@ export default function AiUgcVideoAdsPage() {
       <AiUgcProblems />
       <AiUgcIndustries />
       <AiUgcOffer />
-      <AiUgcFormats />
       <AiUgcProcess />
       <AiUgcLaunch />
       <AiUgcPlatforms />

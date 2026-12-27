@@ -1405,6 +1405,7 @@ function init(page: HTMLElement, navigate: (href: string) => void) {
     function sync() {
       const show = pastHero && !nearEnd;
       bar.classList.toggle("is-visible", show);
+      document.documentElement.toggleAttribute("data-booking-bar", show); // lifts the chat button (voice-agents.css)
       bar.inert = !show;
     }
     observe((entries) => {
