@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight, Hand, Minus, Plus, Volume2, VolumeX } from "lucide-react";
+import { ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
 import { JourneyMark } from "@/components/services/LawFirmPpcInteractive";
 import type { UgcClip } from "@/lib/content/ai-ugc-video-ads";
 
@@ -47,23 +47,26 @@ export function AiUgcVideo({ src, poster, label, muted = true, className = "", h
   return <video ref={ref} src={src} poster={near ? poster : undefined} muted={muted} loop playsInline preload="none" aria-label={label || undefined} aria-hidden={label ? undefined : true} className={`size-full object-cover ${className}`} />;
 }
 
-/* The lit cards inside (.ugc-glow): their light follows the mouse as one light moving across all of them, and goes back to
-   each card's own corner when the mouse leaves (client, 27 Dec 2026). Mouse only; still for reduced motion. */
+/* The lit cards inside (.ugc-glow): the light of the card under the mouse follows it, and goes back to that card's own corner
+   when the mouse leaves it. The other cards stay as they are (client, 27 Dec 2026). Mouse only; still for reduced motion. */
 export function AiUgcGlow({ children }: { children: ReactNode }) {
-  const cards = (e: PointerEvent<HTMLDivElement>) => Array.from(e.currentTarget.querySelectorAll<HTMLElement>(".ugc-glow"));
+  const lit = useRef<HTMLElement | null>(null);
+  const light = (card: HTMLElement | null) => {
+    if (lit.current !== card) ["--gx", "--gy"].forEach((name) => lit.current?.style.removeProperty(name));
+    lit.current = card;
+  };
   return (
     <div
-      className="ugc-lit"
       onPointerMove={(e) => {
         if (e.pointerType !== "mouse" || reducedMotion()) return;
-        const all = cards(e);
-        const boxes = all.map((card) => card.getBoundingClientRect());
-        all.forEach((card, i) => {
-          card.style.setProperty("--gx", `${Math.round(e.clientX - boxes[i].left)}px`);
-          card.style.setProperty("--gy", `${Math.round(e.clientY - boxes[i].top)}px`);
-        });
+        const card = (e.target as HTMLElement).closest<HTMLElement>(".ugc-glow");
+        light(card);
+        if (!card) return;
+        const box = card.getBoundingClientRect();
+        card.style.setProperty("--gx", `${Math.round(e.clientX - box.left)}px`);
+        card.style.setProperty("--gy", `${Math.round(e.clientY - box.top)}px`);
       }}
-      onPointerLeave={(e) => cards(e).forEach((card) => ["--gx", "--gy"].forEach((name) => card.style.removeProperty(name)))}
+      onPointerLeave={() => light(null)}
     >
       {children}
     </div>
@@ -279,7 +282,7 @@ export function AiUgcIndustryReel({ groups }: { groups: readonly { name: string;
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
     const d = drag.current;
     const m = move.current;
-    if (!d || d.id !== e.pointerId) return;
+    if (!d || d.id !== e.pointerId || !e.buttons) return; // no button: it was let go outside
     if (!d.moved) {
       if (Math.abs(e.clientX - d.from) < 6) return;
       d.moved = true;
@@ -356,128 +359,93 @@ export function AiUgcIndustryReel({ groups }: { groups: readonly { name: string;
   );
 }
 
-/* Every ad placement on one canvas (client, 23 Dec 2026): a row of phones on a dotted plane that is dragged like a map and
-   zoomed with the buttons. The placement nearest the middle is the chosen one: its tab is on and its words show below. A
-   tab, or a click on a phone, glides to it. The canvas comes first and the tabs under it, as on vibiz.ai (27 Dec 2026). Panels are hidden, not unmounted, so every word stays in the HTML. */
-const PHONE_PITCH = 510; // px from one phone's middle to the next (434 wide, 76 apart)
-const ZOOM = { min: 40, max: 100, step: 10, start: 60 }; // percent of a phone's real size
+/* The placements' phones in a row with no end: it moves by itself from right to left, and a drag or a swipe moves it by
+   hand and lets it carry on from there (client, 27 Dec 2026). Each phone's place is worked out from one distance, and one
+   that leaves on the left joins again on the right, so there are no copies. It rests while off screen. Reduced motion: it
+   only moves by hand. */
+const PHONE_SCALE = 0.6; // of a phone's real size, as on vibiz.ai
+const PHONE_PITCH = 306; // px from one phone to the next (260 wide, 46 apart)
+const SLIDE_SPEED = 45; // px per second
 
-export function AiUgcCanvas({ label, name, hint, items }: { label: string; name: string; hint: readonly [drag: string, rest: string]; items: readonly { name: string; tag: string; phone: ReactNode; panel: ReactNode }[] }) {
-  const middle = (items.length - 1) / 2;
-  const [active, setActive] = useState(Math.round(middle));
-  const [zoom, setZoom] = useState(ZOOM.start);
-  const plane = useRef<HTMLDivElement>(null);
-  const view = useRef({ x: 0, y: 0, zoom: ZOOM.start }); // the point of the plane, from its middle, at the canvas's middle
-  const drag = useRef<{ id: number; x: number; y: number; moved: boolean } | null>(null);
+export function AiUgcPhoneSlider({ phones }: { phones: readonly { tag: string; phone: ReactNode }[] }) {
+  const row = useRef<HTMLDivElement>(null);
+  const move = useRef({ pos: PHONE_PITCH / 2, speed: SLIDE_SPEED, held: false });
+  const drag = useRef<{ id: number; x: number; t: number; from: number } | null>(null);
+  const total = phones.length * PHONE_PITCH;
+  const place = (i: number, pos: number) => `translateX(${((((i + 1) * PHONE_PITCH - pos) % total) + total) % total - PHONE_PITCH}px)`;
+  const paint = () => Array.from(row.current!.children, (el, i) => { (el as HTMLElement).style.transform = place(i, move.current.pos); });
 
-  const paint = (glide: boolean) => {
-    const el = plane.current!;
-    const v = view.current;
-    el.style.transition = glide && !reducedMotion() ? "transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1)" : "none";
-    el.style.transform = `translate(-50%, -50%) scale(${v.zoom / 100}) translate(${-v.x}px, ${-v.y}px)`;
-  };
-  const show = (i: number) => {
-    view.current.x = (i - middle) * PHONE_PITCH;
-    view.current.y = 0;
-    setActive(i);
-    paint(true);
-  };
-  const zoomBy = (step: number) => {
-    const next = Math.min(ZOOM.max, Math.max(ZOOM.min, zoom + step));
-    view.current.zoom = next;
-    setZoom(next);
-    paint(true);
-  };
+  useEffect(() => {
+    const m = move.current;
+    const cruise = reducedMotion() ? 0 : SLIDE_SPEED;
+    m.speed = cruise;
+    let raf = 0;
+    let last = 0;
+    const tick = (now: number) => {
+      const dt = last ? Math.min(now - last, 50) / 1000 : 0;
+      last = now;
+      if (!m.held) {
+        m.speed += (cruise - m.speed) * (1 - Math.exp(-dt * 2.5)); // a flick slows down to the usual pace
+        m.pos += m.speed * dt;
+        paint();
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(raf);
+      last = 0;
+      if (entry.isIntersecting) raf = requestAnimationFrame(tick);
+    });
+    io.observe(row.current!);
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the phones never change
+  }, []);
 
-  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === "mouse" && e.button !== 0) return;
-    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
-  };
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
     const d = drag.current;
-    const v = view.current;
-    if (!d || d.id !== e.pointerId) return;
-    if (!d.moved) {
-      if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) return;
-      d.moved = true;
+    const m = move.current;
+    if (!d || d.id !== e.pointerId || !e.buttons) return; // no button: it was let go outside
+    if (!m.held) {
+      if (Math.abs(e.clientX - d.from) < 6) return;
+      m.held = true;
       e.currentTarget.setPointerCapture(e.pointerId);
     }
-    const edge = middle * PHONE_PITCH;
-    v.x = Math.max(-edge, Math.min(edge, v.x - ((e.clientX - d.x) * 100) / v.zoom));
-    v.y = Math.max(-240, Math.min(240, v.y - ((e.clientY - d.y) * 100) / v.zoom));
+    const by = d.x - e.clientX;
+    m.pos += by;
+    m.speed = Math.max(-2500, Math.min(2500, (by * 1000) / Math.max(e.timeStamp - d.t, 8)));
     d.x = e.clientX;
-    d.y = e.clientY;
-    paint(false);
-    setActive(Math.round(v.x / PHONE_PITCH + middle));
+    d.t = e.timeStamp;
+    paint();
   };
   const onPointerEnd = (e: PointerEvent<HTMLDivElement>) => {
-    const d = drag.current;
+    if (move.current.held && drag.current && e.timeStamp - drag.current.t > 100) move.current.speed = 0; // held still before letting go
     drag.current = null;
-    if (!d || d.moved || e.type !== "pointerup") return;
-    const phone = (e.target as HTMLElement).closest<HTMLElement>("[data-i]");
-    if (phone) show(Number(phone.dataset.i));
+    move.current.held = false;
   };
 
-  const pill = "absolute flex items-center rounded-full border border-line bg-surface font-sans text-sm font-semibold shadow-[0_10px_24px_-14px_rgb(0_0_0/0.4)]";
-  const zoomButton = "flex size-11 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-ink/8 disabled:cursor-default disabled:opacity-35";
   return (
-    <div className="mt-header">
-      <div className="relative">
-        <div
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerEnd}
-          onPointerCancel={onPointerEnd}
-          onDragStart={(e) => e.preventDefault()}
-          className="ugc-canvas relative h-[720px] max-sm:h-[660px] cursor-grab touch-pan-y select-none overflow-hidden rounded-card border border-line active:cursor-grabbing"
-        >
-          {/* The style is the starting place only: it never changes between renders, so React leaves paint()'s values alone. */}
-          <div ref={plane} data-mock aria-hidden className="absolute left-1/2 top-1/2 flex gap-[76px]" style={{ transform: `translate(-50%, -50%) scale(${ZOOM.start / 100})` }}>
-            {items.map((item, i) => (
-              <div key={item.name} data-i={i} className="flex w-[434px] shrink-0 flex-col items-center gap-6">
-                <span className={`whitespace-nowrap rounded-full border px-6 py-2 font-sans text-h4 font-semibold transition-colors duration-300 ${active === i ? "border-amber bg-amber text-white" : "border-line bg-surface text-ink/75"}`}>{item.tag}</span>
-                {item.phone}
-              </div>
-            ))}
-          </div>
-        </div>
-        <p aria-hidden className={`${pill} pointer-events-none left-4 top-4 gap-2.5 py-1.5 pl-4 pr-1.5 max-sm:hidden`}>
-          {name}<span className="rounded-full bg-inverse px-3 py-1 text-oninverse">{items.length} placements</span>
-        </p>
-        <p aria-hidden className={`${pill} pointer-events-none bottom-4 left-4 min-h-11 gap-2 px-4`}><Hand className="size-4 text-amber-deep" /><span>{hint[0]}<span className="max-sm:hidden"> {hint[1]}</span></span></p>
-        <div role="group" aria-label="Zoom" className={`${pill} bottom-4 right-4`}>
-          <button type="button" className={zoomButton} disabled={zoom <= ZOOM.min} onClick={() => zoomBy(-ZOOM.step)} aria-label="Zoom out"><Minus className="size-4" /></button>
-          <span aria-live="polite" className="w-11 text-center tabular-nums">{zoom}%</span>
-          <button type="button" className={zoomButton} disabled={zoom >= ZOOM.max} onClick={() => zoomBy(ZOOM.step)} aria-label="Zoom in"><Plus className="size-4" /></button>
-        </div>
-      </div>
-
-      <div role="tablist" aria-label={label} className="mt-6 flex flex-wrap justify-center gap-2">
-        {items.map((item, i) => (
-          <button
-            key={item.name}
-            type="button"
-            role="tab"
-            id={`ugc-place-${i}`}
-            aria-selected={active === i}
-            aria-controls={`ugc-place-panel-${i}`}
-            onClick={() => show(i)}
-            data-event="ai_ugc_placement_tab"
-            className={`min-h-11 cursor-pointer rounded-full border px-4 font-sans text-base font-semibold transition-colors duration-300 max-sm:px-3 max-sm:text-sm ${
-              active === i ? "border-inverse bg-inverse text-oninverse dark:border-oninverse dark:bg-oninverse dark:text-inverse" : "border-line bg-surface hover:border-ink/40"
-            }`}
-          >
-            {item.name}
-          </button>
-        ))}
-      </div>
-
-      {/* All panels share one grid cell, so the section keeps its height as the words change. */}
-      <div className="mt-8 grid text-center">
-        {items.map((item, i) => (
-          <div key={item.name} role="tabpanel" id={`ugc-place-panel-${i}`} aria-labelledby={`ugc-place-${i}`} className={`[grid-area:1/1] transition-opacity duration-300 ${active === i ? "" : "invisible opacity-0"}`}>
-            <h3 className="mb-2 font-sans text-h4 font-semibold">{item.name}</h3>
-            {item.panel}
+    <div
+      aria-hidden
+      data-mock
+      className="ugc-phones mt-header cursor-grab touch-pan-y select-none active:cursor-grabbing"
+      onPointerDown={(e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        drag.current = { id: e.pointerId, x: e.clientX, t: e.timeStamp, from: e.clientX };
+      }}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerEnd}
+      onPointerCancel={onPointerEnd}
+      onDragStart={(e) => e.preventDefault()}
+    >
+      <div ref={row} className="relative h-full">
+        {phones.map((item, i) => (
+          // The style is the starting place only: it never changes between renders, so React leaves the loop's values alone.
+          <div key={item.tag} className="absolute left-0 top-0 flex w-[260px] flex-col items-center gap-3.5 will-change-transform" style={{ transform: place(i, PHONE_PITCH / 2) }}>
+            <span className="whitespace-nowrap rounded-full border border-line bg-surface px-3.5 py-1 font-sans text-sm font-semibold text-ink/80">{item.tag}</span>
+            <div className="w-full"><div className="origin-top-left" style={{ transform: `scale(${PHONE_SCALE})` }}>{item.phone}</div></div>
           </div>
         ))}
       </div>

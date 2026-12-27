@@ -1,20 +1,20 @@
 import type { ReactNode } from "react";
 import {
   Bell, Bookmark, Camera, ChevronDown, ChevronLeft, ChevronRight, CircleUserRound, Clapperboard, Compass, Ellipsis, EllipsisVertical, FlaskConical, Forward, Globe,
-  Heart, House, MapPin, Menu, MessageCircle, MessageSquareText, Mic, Plus, Repeat2, RotateCw, ScanLine, Search, Send, ShoppingBag, ShoppingCart, Store,
+  Heart, House, Link2, MapPin, Menu, MessageCircle, MessageSquareText, Mic, Plus, Repeat2, RotateCw, ScanLine, Search, Send, ShoppingBag, ShoppingCart, SkipForward, Store,
   ThumbsDown, ThumbsUp, Tv, TvMinimalPlay, UserRound, UsersRound, VolumeX, X, Zap,
 } from "lucide-react";
 import { AiUgcVideo } from "@/components/services/AiUgcVideo";
 import type { aiUgcVideoAds } from "@/lib/content/ai-ugc-video-ads";
 
-/* The phones on the placements canvas (client, 27 Dec 2026: "like vibiz.ai, with proper app and latest device mockup").
+/* The phones of the placements slider (client, 27 Dec 2026: "like vibiz.ai, with proper app and latest device mockup").
    A current iPhone Pro drawn in CSS (.ugc-phone in globals.css) around each app's own screen. Everything is in the
-   phone's real units (a 402 x 874 screen, iOS text sizes) and the canvas shows it at 60%, so proportions are true.
-   Mock-ups: hidden from screen readers; the words about each placement are in the panel under the canvas. The apps stay
+   phone's real units (a 402 x 874 screen, iOS text sizes) and the slider shows it at 60%, so proportions are true.
+   Mock-ups: hidden from screen readers, who get the list of placements instead. The apps stay
    in their own colours in both themes. No like or view counts: where an app shows a number, its button's name stands. */
 export type Placement = (typeof aiUgcVideoAds)["platforms"]["placements"][number];
 
-const APP = { facebook: "#0866ff", instagram: "#4a5df9", tiktok: "#fe2c55", cyan: "#25f4ee", shorts: "#f03", sky: "#3ea6ff", basket: "#ffd814", teal: "#007185", shop: "#5a31f4" };
+const APP = { facebook: "#0866ff", instagram: "#4a5df9", tiktok: "#fe2c55", cyan: "#25f4ee", shorts: "#f03", sky: "#3ea6ff", basket: "#ffd814", teal: "#007185", shop: "#5a31f4", ytDark: "#0f0f0f", ytAd: "#fc0", ring: "linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf)" };
 export const SHORTS_MARK = "m18.931 9.99-1.441-.601 1.717-.913a4.48 4.48 0 0 0 1.874-6.078 4.506 4.506 0 0 0-6.09-1.874L4.792 5.929a4.504 4.504 0 0 0-2.402 4.193 4.521 4.521 0 0 0 2.666 3.904c.036.012 1.442.6 1.442.6l-1.706.901a4.51 4.51 0 0 0-2.369 3.967A4.528 4.528 0 0 0 6.93 24c.725 0 1.437-.174 2.08-.508l10.21-5.406a4.494 4.494 0 0 0 2.39-4.192 4.525 4.525 0 0 0-2.678-3.904ZM9.597 15.19V8.824l6.007 3.184z";
 const col = "flex flex-col items-center gap-1 text-xs font-medium";
 
@@ -143,6 +143,57 @@ const screens: Record<Placement["app"], (item: Placement) => ReactNode> = {
     </div>
   ),
 
+  instagram: (item) => (
+    <div className="flex h-full flex-col bg-white text-black">
+      <Status />
+      <div className="flex shrink-0 items-center gap-2.5 px-3.5 pb-2.5 pt-1">
+        <span className="rounded-full p-[2.5px]" style={{ background: APP.ring }}><Avatar className="size-10 border-2 border-white text-lg" /></span>
+        <span className="flex-1 text-base font-semibold leading-tight">yourbrand<span className="block text-xs font-normal text-black/60">Ad · AI info</span></span>
+        <span className="rounded-lg bg-black/[0.07] px-4 py-1.5 text-sm font-semibold">Follow</span><Ellipsis className="size-6" />
+      </div>
+      <div className="relative aspect-[4/5] shrink-0 overflow-hidden"><AiUgcVideo {...item.clip} label="" className="object-[50%_35%]" /><Mute className="bottom-3 right-3" /></div>
+      <p className="flex shrink-0 items-center justify-between px-4 py-3 text-base font-semibold text-white" style={{ background: APP.instagram }}>{item.button}<ChevronRight className="size-5" /></p>
+      <div className="flex shrink-0 items-center gap-4 px-4 pt-3.5"><Heart className="size-7" /><MessageCircle className="size-7 -scale-x-100" /><Repeat2 className="size-7" /><Send className="size-7" /><Bookmark className="ml-auto size-7" /></div>
+      <p className="shrink-0 px-4 pt-2.5 text-base leading-snug"><b className="font-semibold">yourbrand</b> {item.caption}</p>
+      <div className="absolute inset-x-4 bottom-7 flex h-14 items-center justify-around rounded-full border border-black/5 bg-white/80 px-2 shadow-[0_6px_24px_rgb(0_0_0/0.16)] backdrop-blur-xl">
+        <span className="rounded-full bg-black/[0.08] px-4 py-2"><House className="size-6" /></span><Clapperboard className="size-6" /><Send className="size-6" /><Search className="size-6" /><Avatar className="size-7 text-sm" />
+      </div>
+    </div>
+  ),
+
+  story: (item) => (
+    <div className="flex h-full flex-col bg-black text-white">
+      <Status />
+      <div className="relative flex-1 overflow-hidden rounded-2xl">
+        <div className="absolute inset-0"><AiUgcVideo {...item.clip} label="" /><span className="absolute inset-0 bg-[linear-gradient(rgb(0_0_0/0.45),transparent_20%,transparent_75%,rgb(0_0_0/0.45))]" /></div>
+        <div className="relative px-3 pt-2.5">
+          <span className="block h-[3px] rounded-full bg-white/35"><span className="block h-full w-1/2 rounded-full bg-white" /></span>
+          <div className="mt-3 flex items-center gap-2.5"><Avatar /><span className="flex-1 text-base font-semibold leading-tight">yourbrand<span className="block text-xs font-normal">Ad · AI info</span></span><Ellipsis className="size-6" /><X className="size-7" /></div>
+        </div>
+        <span className="absolute bottom-7 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-white px-6 py-3 text-base font-semibold text-black"><Link2 className="size-5" />{item.button}</span>
+      </div>
+      <div className="flex h-[92px] shrink-0 items-start gap-4 px-4 pt-3.5"><span className="flex h-11 flex-1 items-center rounded-full border border-white/40 px-5 text-base text-white/80">Send message</span><Heart className="mt-2 size-7" /><Send className="mt-2 size-7" /></div>
+    </div>
+  ),
+
+  youtube: (item) => (
+    <div className="flex h-full flex-col text-white" style={{ background: APP.ytDark }}>
+      <Status />
+      <div className="relative aspect-video shrink-0 overflow-hidden bg-black">
+        <AiUgcVideo {...item.clip} label="" className="object-[50%_60%]" />
+        <span className="absolute bottom-3.5 left-3 rounded bg-black/70 px-2 py-1 text-xs font-medium">Sponsored 1 of 1</span>
+        <span className="absolute bottom-3.5 right-3 flex items-center gap-1.5 rounded-full bg-black/70 px-4 py-2 text-sm font-semibold">Skip<SkipForward className="size-4" fill="currentColor" /></span>
+        <span className="absolute inset-x-0 bottom-0 h-[3px] bg-white/30"><span className="block h-full w-1/3" style={{ background: APP.ytAd }} /></span>
+      </div>
+      <div className="flex shrink-0 items-center gap-3 border-b border-white/15 px-3.5 py-3.5"><Avatar className="size-11 text-lg" /><span className="min-w-0 flex-1 text-base font-semibold leading-tight">{item.caption}<span className="mt-0.5 block text-xs font-normal text-white/65">Sponsored · yourbrand.co.uk</span></span><span className="shrink-0 rounded-full px-4 py-2 text-sm font-semibold text-black" style={{ background: APP.sky }}>{item.button}</span></div>
+      <p className="shrink-0 px-3.5 pt-3.5 text-xl font-semibold leading-snug">Evening routine, step by step</p>
+      <div className="flex shrink-0 items-center gap-2.5 px-3.5 pt-3.5"><span className="size-9 rounded-full bg-white/25" /><span className="flex-1 text-base font-semibold">Channel</span><span className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-black">Subscribe</span></div>
+      <div className="flex shrink-0 gap-2 px-3.5 pt-3.5 text-sm font-medium">{([[ThumbsUp, "Like"], [Forward, "Share"], [Repeat2, "Remix"], [Bookmark, "Save"]] as const).map(([Icon, name]) => <span key={name} className="flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-2"><Icon className="size-4" />{name}</span>)}</div>
+      <p className="mx-3.5 mt-3.5 shrink-0 rounded-xl bg-white/10 p-3.5 text-sm"><b className="text-base font-semibold">Comments</b><span className="mt-1.5 flex items-center gap-2.5 text-white/70"><span className="size-6 rounded-full bg-white/25" />Add a comment...</span></p>
+      <Shot src={item.next} className="mt-4 min-h-0 w-full flex-1 object-[50%_30%]" />
+    </div>
+  ),
+
   facebook: (item) => (
     <div className="flex h-full flex-col bg-white text-black">
       <Status />
@@ -227,7 +278,7 @@ const screens: Record<Placement["app"], (item: Placement) => ReactNode> = {
   ),
 };
 
-const LIGHT = ["facebook", "amazon", "google", "store"];
+const LIGHT = ["instagram", "facebook", "amazon", "google", "store"];
 
 export function PlacementPhone({ item }: { item: Placement }) {
   return (

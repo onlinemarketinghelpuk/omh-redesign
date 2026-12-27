@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import {
   AiUgcComparison,
-  AiUgcCompliance,
   AiUgcFAQ,
   AiUgcFreeVideo,
   AiUgcHero,
@@ -49,11 +48,10 @@ export default function AiUgcVideoAdsPage() {
       <AiUgcLaunch />
       <AiUgcPlatforms />
       <AiUgcWays />
+      <AiUgcFreeVideo />
       <AiUgcComparison />
-      <AiUgcCompliance />
       <AiUgcTestimonials />
       <AiUgcFAQ />
-      <AiUgcFreeVideo />
     </div>
   );
 }

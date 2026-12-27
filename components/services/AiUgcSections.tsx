@@ -1,17 +1,16 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import Image from "@/components/ui/SiteImage";
 import {
-  AppWindow, ArrowRight, Check, Clapperboard, Cpu, Dumbbell, Gem, LayoutGrid, Link2, MicVocal, Package, Plus, ShieldCheck, Shirt, Sparkles, type LucideIcon,
+  AppWindow, ArrowRight, Check, Clapperboard, Cpu, Dumbbell, Gem, LayoutGrid, Link2, MicVocal, Package, Plus, Shirt, Sparkles, type LucideIcon,
 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { PlacementPhone, SHORTS_MARK } from "@/components/services/AiUgcPhones";
-import { AiUgcCanvas, AiUgcGlow, AiUgcIndustryReel, AiUgcPath, AiUgcShowcaseVideo, AiUgcTrail, AiUgcVideo } from "@/components/services/AiUgcVideo";
+import { AiUgcGlow, AiUgcIndustryReel, AiUgcPath, AiUgcPhoneSlider, AiUgcShowcaseVideo, AiUgcTrail, AiUgcVideo } from "@/components/services/AiUgcVideo";
 import { ServiceBand as Band } from "@/components/services/ServiceBand";
 import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
 import { ServiceSectionIntro as Intro } from "@/components/services/ServicePrimitives";
 import { SiteTestimonials } from "@/components/Testimonials";
 import { Button, TextLink } from "@/components/ui/Button";
-import { CheckList } from "@/components/ui/CheckList";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LawPpcTrustStrip } from "@/components/services/LawFirmPpcSections";
 import { Split } from "@/components/ui/Split";
@@ -28,21 +27,10 @@ const event = "ai_ugc";
 const reel = page.reel;
 const L = "dot" as const;
 
-/* A 9:16 clip with its format chip. */
-function Clip({ index, hd = false, chip = true, className = "" }: { index: number; hd?: boolean; chip?: boolean | string; className?: string }) {
-  const item = reel[index % reel.length];
-  return (
-    <div className={`relative aspect-[9/16] overflow-hidden bg-inverse ${className}`}>
-      <AiUgcVideo src={hd ? item.hd : item.src} poster={item.poster} label={`Sample ${item.tag.toLowerCase()} video ad`} />
-      {chip && <span className="absolute left-3 top-3 rounded-full bg-black/65 px-3 py-1 text-sm font-semibold text-white backdrop-blur-sm">{chip === true ? item.tag : chip}</span>}
-    </div>
-  );
-}
-
 /* Hero: words over a wall of silent clips, as on yulivanai.com (client, 22 Dec 2026). The wall is never narrower than
    1200px, so phones see the middle of it at a readable size; clips cut off by the hero never load.
-   Above the title, "Experts in" and the platforms' marks, as on billo.app (client, 23 Dec 2026), small and on frosted
-   glass (client, 27 Dec 2026).
+   Above the title, "Experts in" and the platforms' marks, as on billo.app (client, 23 Dec 2026), small and on glossy
+   glass like the trust strip (.ugc-glass; client, 27 Dec 2026).
    The title's last words change one by one, as on convrt.studio (client, 23 Dec 2026).
    The changing words are drawn by CSS (.ugc-words); the one real copy, all three in a row, is for screen readers and
    search engines, and is what people who ask for reduced motion see. */
@@ -72,7 +60,7 @@ export function AiUgcHero() {
           rules reorder and reset the direct children of .hero-in. */}
       <div className="section-hero" style={{ paddingTop: "calc(var(--hero-pt) + 85px)" }}>
         <div className="container-omh text-center"><div className="hero-in"><div>
-          <p className="mx-auto flex w-fit items-center justify-center gap-x-3.5 whitespace-nowrap rounded-full border border-white/15 bg-black/30 px-4 py-2 font-sans text-sm font-semibold backdrop-blur-md max-sm:gap-x-2.5 max-sm:px-3 max-[359px]:text-xs">
+          <p className="mx-auto flex w-fit items-center justify-center gap-x-3.5 whitespace-nowrap ugc-glass rounded-full px-4 py-2 font-sans text-sm font-semibold max-sm:gap-x-2.5 max-sm:px-3 max-[359px]:text-xs">
             <span className="font-normal text-ink/90">{h.expertsIn}</span>
             {h.platforms.map((name) => <span key={name} className="inline-flex items-center gap-1.5"><PlatformLogo name={name} />{name}</span>)}
           </p>
@@ -92,7 +80,7 @@ export function AiUgcHero() {
             <Button href={h.secondary.href} variant="secondary" data-event={`${event}_explore_videos_click`}>{h.secondary.label}</Button>
           </div>
           {/* The law firm page's trust strip (client, 22 Dec 2026), both rows centred here (client, 23 Dec 2026). */}
-          <LawPpcTrustStrip className="mx-auto mt-10 max-w-3xl text-left [&>div]:justify-center [&>div>span:last-child]:justify-center max-sm:[&>div>span:last-child>*]:w-22! [&>ul]:flex [&>ul]:justify-center [&>ul]:gap-x-12 max-sm:[&>ul]:mx-auto max-sm:[&>ul]:w-fit max-sm:[&>ul]:flex-col" />
+          <LawPpcTrustStrip className="ugc-glass mx-auto mt-10 max-w-3xl text-left [&>div]:justify-center [&>div>span:last-child]:justify-center max-sm:[&>div>span:last-child>*]:w-22! [&>ul]:flex [&>ul]:justify-center [&>ul]:gap-x-12 max-sm:[&>ul]:mx-auto max-sm:[&>ul]:w-fit max-sm:[&>ul]:flex-col" />
         </div></div></div>
       </div>
     </section>
@@ -147,10 +135,7 @@ export function AiUgcOffer() {
   return (
     <Band label={o.eyebrow} tone="white" labelStyle={L} id="services">
       <Reveal>
-        <div className="flex items-end justify-between gap-12 max-lg:flex-col max-lg:items-start max-lg:gap-5">
-          <Intro title={o.title} accent={o.titleAccent} />
-          <p className="text-lead leading-relaxed text-ink/75 lg:max-w-md lg:text-right">{o.body}</p>
-        </div>
+        <Intro title={o.title} accent={o.titleAccent} />
         <AiUgcGlow><ul className="ugc-stagger mt-header grid gap-grid md:grid-cols-2">
           {o.cards.map((card, i) => {
             const Icon = OFFER_CARD_ICONS[card.icon];
@@ -420,31 +405,21 @@ export function AiUgcIndustries() {
   );
 }
 
-/* Where it runs: every placement on one canvas you can drag and zoom (client's PDF, 23 Dec 2026; reference: vibiz's
-   "Every ad, on one canvas"). */
+/* Where it runs: ten phones on an endless, self-moving slider the full width of the screen (client, 27 Dec 2026; the
+   phones are vibiz's idea). The phones are pictures, so screen readers get the list of placements instead. */
 export function AiUgcPlatforms() {
   const p = page.platforms;
   return (
-    <Band label={p.eyebrow} tone="white" labelStyle="centered" id="platforms">
-      <Reveal>
-        <Intro title={p.title} accent={p.titleAccent} body={p.body} align="center" className="mx-auto" />
-        <AiUgcCanvas
-          label="Ad placements"
-          {...p.canvas}
-          items={p.placements.map((item) => ({
-            name: item.name,
-            tag: item.tag,
-            phone: <PlacementPhone item={item} />,
-            panel: (
-              <>
-                <p className="mx-auto max-w-3xl text-lead leading-relaxed text-ink/75">{item.body}</p>
-                <ul className="mt-4 flex flex-wrap justify-center gap-2">{item.chips.map((t) => <li key={t} className={chip}>{t}</li>)}</ul>
-              </>
-            ),
-          }))}
-        />
-      </Reveal>
-    </Band>
+    <section id="platforms" suppressHydrationWarning className="overflow-x-clip bg-surface">
+      <div className="section-md">
+        <div className="container-omh text-center">
+          <Eyebrow>{p.eyebrow}</Eyebrow>
+          <Intro title={p.title} accent={p.titleAccent} body={p.body} align="center" className="mx-auto mt-label" />
+          <ul className="sr-only">{p.placements.map((item) => <li key={item.name}>{item.name}</li>)}</ul>
+        </div>
+        <AiUgcPhoneSlider phones={p.placements.map((item) => ({ tag: item.tag, phone: <PlacementPhone item={item} /> }))} />
+      </div>
+    </section>
   );
 }
 
@@ -510,38 +485,6 @@ export function AiUgcComparison() {
   );
 }
 
-/* "Is AI UGC allowed in ads?" (client's PDF) on black: the two rules, then what is covered, beside a clip wearing its
-   AI labels. */
-export function AiUgcCompliance() {
-  const c = page.compliance;
-  return (
-    <Band label={c.eyebrow} tone="dark" labelStyle={L}>
-      <Reveal>
-        <Split ratio="7/5" gap={10} align="center">
-          <div>
-            <Intro title={c.title} accent={c.titleAccent} body={c.body} inverse accentClassName="text-amber" />
-            <ol className="ugc-stagger mt-8 grid gap-5 sm:grid-cols-2">
-              {c.rules.map(([title, body], i) => (
-                <li key={title} className="rounded-card border border-oninverse/15 bg-oninverse/[0.06] p-6">
-                  <span className="flex size-9 items-center justify-center rounded-full bg-amber font-sans text-base font-semibold text-white" aria-hidden>{i + 1}</span>
-                  <h3 className="mt-4 font-sans text-h4 font-semibold">{title}</h3>
-                  <p className="mt-2 text-body leading-relaxed text-oninverse/80">{body}</p>
-                </li>
-              ))}
-            </ol>
-            <CheckList items={c.points} inverse cols={2} className="mt-8" />
-          </div>
-          <div className="relative mx-auto w-full max-w-[300px]">
-            <Clip index={0} hd chip={false} className="rounded-card border border-oninverse/15" />
-            <span className="ugc-float absolute left-4 top-4 flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 font-sans text-sm font-semibold text-black shadow-lg"><Sparkles className="size-3.5" aria-hidden />AI spokesperson</span>
-            <span className="ugc-float absolute -right-6 bottom-10 flex items-center gap-2 rounded-full bg-amber px-4 py-2 font-sans text-sm font-semibold text-white shadow-lg max-sm:right-2" style={{ animationDelay: "-3s" }}><ShieldCheck className="size-4" aria-hidden />Disclosure built in</span>
-          </div>
-        </Split>
-      </Reveal>
-    </Band>
-  );
-}
-
 export function AiUgcTestimonials() {
   return <SiteTestimonials eventPrefix={event} labelStyle={L} />;
 }
@@ -551,7 +494,7 @@ export function AiUgcFAQ() {
   return <ServiceFaqSection label={f.eyebrow} title={f.title} titleAccent={f.titleAccent} items={f.items} group="ai-ugc-faq" labelStyle={L} />;
 }
 
-/* Last section before the footer (client's PDF, 23 Dec 2026): the avatar pictures that follow the mouse, now behind the
+/* After "What we do" (client, 27 Dec 2026; it was the last section before): the avatar pictures that follow the mouse, now behind the
    free-video offer. */
 export function AiUgcFreeVideo() {
   const a = media.avatars;
