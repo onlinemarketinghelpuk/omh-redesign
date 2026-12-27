@@ -7,9 +7,9 @@ import {
 import { AiUgcVideo } from "@/components/services/AiUgcVideo";
 import type { aiUgcVideoAds } from "@/lib/content/ai-ugc-video-ads";
 
-/* The phones of the placements slider (client, 27 Dec 2026: "like vibiz.ai, with proper app and latest device mockup").
+/* The phones on the placements canvas (client, 27 Dec 2026: "like vibiz.ai, with proper app and latest device mockup").
    A current iPhone Pro drawn in CSS (.ugc-phone in globals.css) around each app's own screen. Everything is in the
-   phone's real units (a 402 x 874 screen, iOS text sizes) and the slider shows it at 60%, so proportions are true.
+   phone's real units (a 402 x 874 screen, iOS text sizes) and the canvas scales it, so proportions are true.
    Mock-ups: hidden from screen readers, who get the list of placements instead. The apps stay
    in their own colours in both themes. No like or view counts: where an app shows a number, its button's name stands. */
 export type Placement = (typeof aiUgcVideoAds)["platforms"]["placements"][number];

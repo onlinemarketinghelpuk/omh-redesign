@@ -2340,10 +2340,10 @@ a.law-trust__logo:hover {
    - .ugc-hero__scrim: darkens the hero's video wall, most behind the words, and fades it to black at the bottom.
    - .ugc-words: the hero's last words, one at a time (three words, 2.6s each).
    - .ugc-grow: the service video, small at first and full width by the time it is a third of the way down the screen.
-   - .ugc-glow: a card lit in the brand brown from its own corner (--from-x, --from-y); AiUgcGlow moves the light to the mouse.
+   - .ugc-glow: a card lit in the brand brown from its own corner (--from-x, --from-y); under the mouse the light is at the mouse (AiUgcGlow).
    - .ugc-wires: the launch diagram's lines, with a light running along each.  .ugc-bar: its result bars, growing.
    - .ugc-glass: the hero's glossy white glass (chip and trust strip).
-   - .ugc-phones: the endless slider of phones, fading out at both edges.  .ugc-phone: an iPhone Pro in its real units (402 x 874
+   - .ugc-canvas: the dotted frame the placements' phones slide through.  .ugc-phone: an iPhone Pro in its real units (402 x 874
      screen): metal edge with its buttons, black bezel, screen, camera island.
    - .ugc-ring, .ugc-panel, .ugc-pulse: used only by the frozen /ai-ugc-video-ads-oldv1 (its curved slider, tab panels and
      winning hook). AiUgcRing sets --k from the number of cards and each card's --a (its angle) as it turns; --w is the
@@ -2390,20 +2390,19 @@ a.law-trust__logo:hover {
   background: currentColor;
 }
 /* Registered, so that a change of place glides. */
-@property --gx { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
-@property --gy { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
 @property --glow { syntax: "<number>"; inherits: false; initial-value: 0.42; }
+@property --lit { syntax: "<number>"; inherits: false; initial-value: 0; }
 .ugc-glow {
-  --gx: var(--from-x, 0%);
-  --gy: var(--from-y, 0%);
-  transition: --gx 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), --gy 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), --glow 0.5s;
+  transition: --glow 0.35s, --lit 0.35s;
   background-image:
-    radial-gradient(90% 110% at var(--gx) var(--gy), rgb(var(--accent-rgb) / var(--glow)), transparent 68%),
+    radial-gradient(circle 18rem at var(--mx, 50%) var(--my, 50%), rgb(var(--accent-rgb) / var(--lit)), transparent),
+    radial-gradient(90% 110% at var(--from-x, 0%) var(--from-y, 0%), rgb(var(--accent-rgb) / var(--glow)), transparent 68%),
     linear-gradient(rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.045));
 }
-/* Brighter while it follows the mouse: in the middle of a card the same light looks weaker than in a corner. */
+/* Two lights that fade over: the corner's at rest, the mouse's under it. Neither moves by transition, so the light is never
+   behind the mouse (client, 27 Dec 2026). */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .ugc-glow:hover { --glow: 0.7; }
+  .ugc-glow:hover { --glow: 0; --lit: 0.75; }
 }
 .ugc-wires path {
   stroke: var(--accent);
@@ -2415,17 +2414,17 @@ a.law-trust__logo:hover {
   stroke-dasharray: 34 2000;
   stroke-dashoffset: 36;
 }
-/* 46px of label and gap, 544 of phone, 60 for its shadow. No wider than nine of the ten phones, or the row would show its end. */
-.ugc-phones {
-  max-width: 2750px;
-  height: 650px;
-  margin-inline: auto;
-  margin-bottom: -40px;
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+/* The frame: 1.5px dots on a 20px grid, as on vibiz.ai. */
+.ugc-canvas {
+  height: 660px;
+  border-radius: 28px;
+  background: radial-gradient(var(--color-line) 1.5px, transparent 1.5px) 0 0 / 20px 20px var(--color-surface);
+  box-shadow: 0 40px 80px -48px rgb(0 0 0 / 0.35);
 }
+/* A label and its phone, centred on their place and scaled by the zoom. */
+.ugc-canvas__ad { transform: translate(-50%, -50%) scale(var(--s)); transform-origin: 50% 50%; }
 .ugc-phone {
-  --metal: #d3d5d8, #7d8187 12%, #b9bcc0 28%, #eceded 48%, #83878d 70%, #c3c6c9 86%, #6f7379;
+  --metal: #c3d6ef, #7f98ba 12%, #abc4e6 28%, #dce9f9 48%, #86a0c4 70%, #b4cbea 86%, #728aab;
   position: relative;
   width: 434px;
   height: 906px;
@@ -2443,7 +2442,7 @@ a.law-trust__logo:hover {
   top: 168px;
   width: 8px;
   height: 420px;
-  --key: linear-gradient(90deg, #5f6368, #b4b7bb 50%, #74787d);
+  --key: linear-gradient(90deg, #6580a4, #a9c3e6 50%, #7a94b8);
 }
 .ugc-phone::before { left: -4px; background: var(--key) 0 0 / 100% 34px no-repeat, var(--key) 0 66px / 100% 64px no-repeat, var(--key) 0 146px / 100% 64px no-repeat; }
 .ugc-phone::after { right: -4px; background: var(--key) 0 88px / 100% 104px no-repeat, var(--key) 0 320px / 100% 68px no-repeat; }

@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { ChevronLeft, ChevronRight, Hand, Minus, Plus, Volume2, VolumeX } from "lucide-react";
 import { JourneyMark } from "@/components/services/LawFirmPpcInteractive";
 import type { UgcClip } from "@/lib/content/ai-ugc-video-ads";
 
@@ -47,26 +47,18 @@ export function AiUgcVideo({ src, poster, label, muted = true, className = "", h
   return <video ref={ref} src={src} poster={near ? poster : undefined} muted={muted} loop playsInline preload="none" aria-label={label || undefined} aria-hidden={label ? undefined : true} className={`size-full object-cover ${className}`} />;
 }
 
-/* The lit cards inside (.ugc-glow): the light of the card under the mouse follows it, and goes back to that card's own corner
-   when the mouse leaves it. The other cards stay as they are (client, 27 Dec 2026). Mouse only; still for reduced motion. */
+/* The lit cards inside (.ugc-glow): the card under the mouse is lit exactly where the mouse is; the others keep the light of
+   their own corner (client, 27 Dec 2026). The CSS fades the two lights over, so nothing glides behind the mouse. */
 export function AiUgcGlow({ children }: { children: ReactNode }) {
-  const lit = useRef<HTMLElement | null>(null);
-  const light = (card: HTMLElement | null) => {
-    if (lit.current !== card) ["--gx", "--gy"].forEach((name) => lit.current?.style.removeProperty(name));
-    lit.current = card;
-  };
   return (
     <div
       onPointerMove={(e) => {
-        if (e.pointerType !== "mouse" || reducedMotion()) return;
         const card = (e.target as HTMLElement).closest<HTMLElement>(".ugc-glow");
-        light(card);
-        if (!card) return;
+        if (!card || e.pointerType !== "mouse") return;
         const box = card.getBoundingClientRect();
-        card.style.setProperty("--gx", `${Math.round(e.clientX - box.left)}px`);
-        card.style.setProperty("--gy", `${Math.round(e.clientY - box.top)}px`);
+        card.style.setProperty("--mx", `${e.clientX - box.left}px`);
+        card.style.setProperty("--my", `${e.clientY - box.top}px`);
       }}
-      onPointerLeave={() => light(null)}
     >
       {children}
     </div>
@@ -359,36 +351,49 @@ export function AiUgcIndustryReel({ groups }: { groups: readonly { name: string;
   );
 }
 
-/* The placements' phones in a row with no end: it moves by itself from right to left, and a drag or a swipe moves it by
-   hand and lets it carry on from there (client, 27 Dec 2026). Each phone's place is worked out from one distance, and one
-   that leaves on the left joins again on the right, so there are no copies. It rests while off screen. Reduced motion: it
-   only moves by hand. */
-const PHONE_SCALE = 0.6; // of a phone's real size, as on vibiz.ai
-const PHONE_PITCH = 306; // px from one phone to the next (260 wide, 46 apart)
+/* Every ad on one canvas, laid out and sized as on vibiz.ai (client, 27 Dec 2026: "markup exactly the same, the only
+   difference is it slides infinitely"): a dotted frame with the campaign's name, a drag hint and the zoom buttons in its
+   corners, and the phones moving through it by themselves from right to left. A drag or a swipe moves them by hand and lets
+   them carry on from there. Each phone's place is worked out from one distance, and one that leaves on the left joins again
+   on the right, so there are no copies. It rests while off screen. Reduced motion: it only moves by hand. */
+const PHONE_PITCH = 490; // px of a real-size phone's canvas from one phone to the next (434 wide, 56 apart)
+const PHONE_FULL = 0.714; // a phone's scale at 100% zoom, so that 80% shows it 248px wide
+const ZOOM = { min: 60, max: 100, step: 10, start: 80 }; // percent; ten phones fill a 1344px frame down to 45%
 const SLIDE_SPEED = 45; // px per second
 
-export function AiUgcPhoneSlider({ phones }: { phones: readonly { tag: string; phone: ReactNode }[] }) {
+export function AiUgcCanvas({ campaign, hint, items }: { campaign: string; hint: readonly [drag: string, rest: string]; items: readonly { tag: string; phone: ReactNode }[] }) {
+  const start = (ZOOM.start / 100) * PHONE_FULL;
+  const [zoom, setZoom] = useState(ZOOM.start);
   const row = useRef<HTMLDivElement>(null);
-  const move = useRef({ pos: PHONE_PITCH / 2, speed: SLIDE_SPEED, held: false });
-  const drag = useRef<{ id: number; x: number; t: number; from: number } | null>(null);
-  const total = phones.length * PHONE_PITCH;
-  const place = (i: number, pos: number) => `translateX(${((((i + 1) * PHONE_PITCH - pos) % total) + total) % total - PHONE_PITCH}px)`;
-  const paint = () => Array.from(row.current!.children, (el, i) => { (el as HTMLElement).style.transform = place(i, move.current.pos); });
+  const view = useRef({ x: 0, y: 0, scale: start, goal: start, speed: SLIDE_SPEED, held: false }); // x, y: the point of the canvas in the middle of the frame
+  const drag = useRef<{ id: number; x: number; y: number; t: number } | null>(null);
+  const total = items.length * PHONE_PITCH;
+  const place = (i: number, x: number, y: number, scale: number) => {
+    const from = (((i * PHONE_PITCH - x + total / 2) % total) + total) % total;
+    return `translate(${((from - total / 2) * scale).toFixed(2)}px, ${(-y * scale).toFixed(2)}px)`;
+  };
+  const paint = () => {
+    const v = view.current;
+    row.current!.style.setProperty("--s", String(v.scale));
+    Array.from(row.current!.children, (el, i) => { (el as HTMLElement).style.transform = place(i, v.x, v.y, v.scale); });
+  };
 
   useEffect(() => {
-    const m = move.current;
-    const cruise = reducedMotion() ? 0 : SLIDE_SPEED;
-    m.speed = cruise;
+    const v = view.current;
+    const still = reducedMotion();
+    const cruise = still ? 0 : SLIDE_SPEED;
+    v.speed = cruise;
     let raf = 0;
     let last = 0;
     const tick = (now: number) => {
       const dt = last ? Math.min(now - last, 50) / 1000 : 0;
       last = now;
-      if (!m.held) {
-        m.speed += (cruise - m.speed) * (1 - Math.exp(-dt * 2.5)); // a flick slows down to the usual pace
-        m.pos += m.speed * dt;
-        paint();
+      v.scale = still || Math.abs(v.goal - v.scale) < 0.001 ? v.goal : v.scale + (v.goal - v.scale) * (1 - Math.exp(-dt * 9));
+      if (!v.held) {
+        v.speed += (cruise - v.speed) * (1 - Math.exp(-dt * 2.5)); // a flick slows down to the usual pace
+        v.x += (v.speed * dt) / v.scale;
       }
+      paint();
       raf = requestAnimationFrame(tick);
     };
     const io = new IntersectionObserver(([entry]) => {
@@ -396,7 +401,7 @@ export function AiUgcPhoneSlider({ phones }: { phones: readonly { tag: string; p
       last = 0;
       if (entry.isIntersecting) raf = requestAnimationFrame(tick);
     });
-    io.observe(row.current!);
+    io.observe(row.current!.parentElement!);
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
@@ -404,50 +409,71 @@ export function AiUgcPhoneSlider({ phones }: { phones: readonly { tag: string; p
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the phones never change
   }, []);
 
+  const zoomBy = (step: number) => {
+    const next = Math.min(ZOOM.max, Math.max(ZOOM.min, zoom + step));
+    view.current.goal = (next / 100) * PHONE_FULL;
+    setZoom(next);
+  };
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
     const d = drag.current;
-    const m = move.current;
+    const v = view.current;
     if (!d || d.id !== e.pointerId || !e.buttons) return; // no button: it was let go outside
-    if (!m.held) {
-      if (Math.abs(e.clientX - d.from) < 6) return;
-      m.held = true;
+    if (!v.held) {
+      if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) return;
+      v.held = true;
       e.currentTarget.setPointerCapture(e.pointerId);
     }
     const by = d.x - e.clientX;
-    m.pos += by;
-    m.speed = Math.max(-2500, Math.min(2500, (by * 1000) / Math.max(e.timeStamp - d.t, 8)));
-    d.x = e.clientX;
-    d.t = e.timeStamp;
-    paint();
+    v.x += by / v.scale;
+    // Up and down with the mouse only: a finger's up and down scrolls the page.
+    if (e.pointerType === "mouse") v.y = Math.max(-240, Math.min(240, v.y + (d.y - e.clientY) / v.scale));
+    v.speed = Math.max(-2500, Math.min(2500, (by * 1000) / Math.max(e.timeStamp - d.t, 8)));
+    drag.current = { id: d.id, x: e.clientX, y: e.clientY, t: e.timeStamp };
   };
   const onPointerEnd = (e: PointerEvent<HTMLDivElement>) => {
-    if (move.current.held && drag.current && e.timeStamp - drag.current.t > 100) move.current.speed = 0; // held still before letting go
+    const v = view.current;
+    if (v.held && drag.current && e.timeStamp - drag.current.t > 100) v.speed = 0; // held still before letting go
     drag.current = null;
-    move.current.held = false;
+    v.held = false;
   };
 
+  const pill = "absolute flex h-11 items-center rounded-full border border-line bg-surface font-sans text-sm font-medium shadow-[0_1px_1px_rgb(0_0_0/0.08),0_4px_5px_rgb(0_0_0/0.08)]";
+  const zoomButton = "flex size-11 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-ink/8 disabled:cursor-default disabled:opacity-35";
   return (
-    <div
-      aria-hidden
-      data-mock
-      className="ugc-phones mt-header cursor-grab touch-pan-y select-none active:cursor-grabbing"
-      onPointerDown={(e) => {
-        if (e.pointerType === "mouse" && e.button !== 0) return;
-        drag.current = { id: e.pointerId, x: e.clientX, t: e.timeStamp, from: e.clientX };
-      }}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerEnd}
-      onPointerCancel={onPointerEnd}
-      onDragStart={(e) => e.preventDefault()}
-    >
-      <div ref={row} className="relative h-full">
-        {phones.map((item, i) => (
-          // The style is the starting place only: it never changes between renders, so React leaves the loop's values alone.
-          <div key={item.tag} className="absolute left-0 top-0 flex w-[260px] flex-col items-center gap-3.5 will-change-transform" style={{ transform: place(i, PHONE_PITCH / 2) }}>
-            <span className="whitespace-nowrap rounded-full border border-line bg-surface px-3.5 py-1 font-sans text-sm font-semibold text-ink/80">{item.tag}</span>
-            <div className="w-full"><div className="origin-top-left" style={{ transform: `scale(${PHONE_SCALE})` }}>{item.phone}</div></div>
-          </div>
-        ))}
+    <div className="ugc-canvas relative mt-header overflow-hidden border border-line">
+      <div
+        aria-hidden
+        data-mock
+        className="absolute inset-0 cursor-grab touch-pan-y select-none active:cursor-grabbing"
+        onPointerDown={(e) => {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp };
+        }}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
+        onDragStart={(e) => e.preventDefault()}
+      >
+        {/* The styles are the starting place only: they never change between renders, so React leaves paint()'s values alone. */}
+        <div ref={row} className="absolute left-1/2 top-[calc(50%+19px)]" style={{ "--s": start } as CSSProperties}>
+          {items.map((item, i) => (
+            <div key={item.tag} className="absolute size-0 will-change-transform" style={{ transform: place(i, 0, 0, start) }}>
+              <div className="ugc-canvas__ad flex w-[434px] flex-col items-center gap-[17px]">
+                <span className="flex h-10 items-center gap-2.5 whitespace-nowrap rounded-full border-2 border-line bg-surface px-5 font-sans text-h4 font-medium shadow-[0_4px_10px_rgb(0_0_0/0.15)]">Your brand <span className="text-ink/70">· {item.tag}</span></span>
+                {item.phone}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <p aria-hidden className={`${pill} pointer-events-none left-4 top-4 gap-1 px-1.5`}>
+        <span className="px-2.5 text-ink/70">{campaign}</span><ChevronRight className="size-3.5 text-ink/70" /><span className="ml-1 flex h-8 items-center rounded-full bg-inverse px-3 text-oninverse dark:bg-oninverse dark:text-inverse">{items.length} ads</span>
+      </p>
+      <p aria-hidden className={`${pill} pointer-events-none bottom-4 left-4 gap-2 px-3.5 text-ink/70 max-sm:left-3`}><Hand className="size-4" /><span>{hint[0]}<span className="max-[389px]:hidden"> {hint[1]}</span></span></p>
+      <div role="group" aria-label="Zoom" className={`${pill} bottom-4 right-4 max-sm:right-3`}>
+        <button type="button" className={zoomButton} disabled={zoom <= ZOOM.min} onClick={() => zoomBy(-ZOOM.step)} aria-label="Zoom out"><Minus className="size-4" /></button>
+        <span aria-live="polite" className="w-11 text-center tabular-nums">{zoom}%</span>
+        <button type="button" className={zoomButton} disabled={zoom >= ZOOM.max} onClick={() => zoomBy(ZOOM.step)} aria-label="Zoom in"><Plus className="size-4" /></button>
       </div>
     </div>
   );

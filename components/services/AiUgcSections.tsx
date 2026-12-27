@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { PlacementPhone, SHORTS_MARK } from "@/components/services/AiUgcPhones";
-import { AiUgcGlow, AiUgcIndustryReel, AiUgcPath, AiUgcPhoneSlider, AiUgcShowcaseVideo, AiUgcTrail, AiUgcVideo } from "@/components/services/AiUgcVideo";
+import { AiUgcCanvas, AiUgcGlow, AiUgcIndustryReel, AiUgcPath, AiUgcShowcaseVideo, AiUgcTrail, AiUgcVideo } from "@/components/services/AiUgcVideo";
 import { ServiceBand as Band } from "@/components/services/ServiceBand";
 import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
 import { ServiceSectionIntro as Intro } from "@/components/services/ServicePrimitives";
@@ -405,21 +405,18 @@ export function AiUgcIndustries() {
   );
 }
 
-/* Where it runs: ten phones on an endless, self-moving slider the full width of the screen (client, 27 Dec 2026; the
-   phones are vibiz's idea). The phones are pictures, so screen readers get the list of placements instead. */
+/* Where it runs: ten ads on vibiz's canvas, sliding without end (client, 27 Dec 2026). The phones are pictures, so screen
+   readers get the list of placements instead. */
 export function AiUgcPlatforms() {
   const p = page.platforms;
   return (
-    <section id="platforms" suppressHydrationWarning className="overflow-x-clip bg-surface">
-      <div className="section-md">
-        <div className="container-omh text-center">
-          <Eyebrow>{p.eyebrow}</Eyebrow>
-          <Intro title={p.title} accent={p.titleAccent} body={p.body} align="center" className="mx-auto mt-label" />
-          <ul className="sr-only">{p.placements.map((item) => <li key={item.name}>{item.name}</li>)}</ul>
-        </div>
-        <AiUgcPhoneSlider phones={p.placements.map((item) => ({ tag: item.tag, phone: <PlacementPhone item={item} /> }))} />
-      </div>
-    </section>
+    <Band label={p.eyebrow} tone="white" labelStyle="centered" id="platforms">
+      <Reveal>
+        <Intro title={p.title} accent={p.titleAccent} body={p.body} align="center" className="mx-auto" />
+        <ul className="sr-only">{p.placements.map((item) => <li key={item.name}>{item.name}</li>)}</ul>
+        <AiUgcCanvas {...p.canvas} items={p.placements.map((item) => ({ tag: item.tag, phone: <PlacementPhone item={item} /> }))} />
+      </Reveal>
+    </Band>
   );
 }
 

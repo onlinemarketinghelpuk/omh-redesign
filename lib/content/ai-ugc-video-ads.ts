@@ -33,7 +33,7 @@
   - 27 Dec 2026: the client removed the ten ad formats ("UGC ad creatives") and the timing chips over the steps, and
     rewrote `process`; "ugc production agency" moved from its text to the FAQ answer on what we need to start.
   - 27 Dec 2026, second round: NO FULL STOPS ON ANY HEADING of this page, step lines included. The compliance section
-    became one FAQ answer, `platforms` an endless slider of ten phones, and the free-video section sits after "What we do".
+    became one FAQ answer, `platforms` ten phones sliding without end through vibiz's canvas, and the free-video section sits after "What we do".
   - Free offers (5 ads in the hero, 1 video in the closing section) are the client's; the terms (who qualifies, how long) are not agreed yet, so
     the page states none. Each link carries ?offer=…, which the enquiry email shows in its "page" line.
 */
@@ -264,7 +264,8 @@ export const aiUgcVideoAds = {
     title: "Built for Meta, TikTok & YouTube Shorts",
     titleAccent: "Meta, TikTok & YouTube Shorts",
     body: "Every video is cut to the specs, safe zones and lengths of the placement it runs in, from UGC Facebook ads and UGC Meta ads to TikTok UGC ads.",
-    /* The endless slider's phones (client, 27 Dec 2026: ten, as on vibiz.ai), dark and light screens in turn. `app` picks
+    canvas: { campaign: "Your campaign", hint: ["Drag", "to look around"] as [string, string] }, // small phones show only "Drag"
+    /* The canvas's phones (client, 27 Dec 2026: ten, as on vibiz.ai), dark and light screens in turn. `app` picks
        the screen drawn round the clip (AiUgcPhones.tsx); `tag` is the label over the phone, `name` what screen readers
        hear, `caption` and `button` the sample ad's words, `next` the picture of what comes after it in the app.
        The captions speak as the brand, never as a customer. */
