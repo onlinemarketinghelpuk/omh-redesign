@@ -250,14 +250,14 @@ export const aiUgcVideoAds = {
     ] as [string, string, string][],
   },
 
-  // The client's copy, word for word (it replaced the table comparing us with other agencies). They struck out "per video"
+  // The client's copy, word for word (it replaced the table comparing us with other agencies). They struck out "From £29"
   // and the delivery time on 28 Dec 2026.
   ways: {
     eyebrow: "What we do",
     title: "Three ways we help you sell",
     titleAccent: "help you sell",
     cards: [
-      ["AI UGC video ads", ["Scroll-stopping UGC-style videos", "AI avatars with your real product", "5 to 10 hook variations per product", "From £29"]],
+      ["AI UGC video ads", ["Scroll-stopping UGC-style videos", "AI avatars with your real product", "5 to 10 hook variations per product"]],
       ["Multilingual at scale", ["Same ad in 29+ languages, lip-synced", "10 to 100 videos per batch", "2 revision rounds, re-rendered not re-shot"]],
       ["AI UGC social ads", ["Native content for TikTok, Reels and Shorts", "Organic and paid formats in one brief", "Platform-ready, no editing needed"]],
     ] as [string, string[]][],
