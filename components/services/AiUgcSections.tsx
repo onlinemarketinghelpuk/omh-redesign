@@ -1,7 +1,7 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import Image from "@/components/ui/SiteImage";
 import {
-  AppWindow, ArrowRight, Check, Clapperboard, Cpu, Dumbbell, Gem, LayoutGrid, Link2, MicVocal, Package, Plus, Shirt, Sparkles, type LucideIcon,
+  AppWindow, ArrowRight, Check, Clapperboard, Cpu, Dumbbell, Gem, LayoutGrid, Link2, MicVocal, Package, Plus, Shirt, Sparkles, Trophy, type LucideIcon,
 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { PlacementPhone, SHORTS_MARK } from "@/components/services/AiUgcPhones";
@@ -356,15 +356,23 @@ export function AiUgcLaunch() {
           </div>
           <Wires from={[25, 75]} to={[50]} delay={1.8} />
           <div className={column}>
-            <div className={`${node} w-64 flex-col items-stretch! gap-3.5 p-5`}>
-              <p className="font-sans text-body font-semibold">{l.results.title}</p>
+            {/* Read top to bottom: which ad sold most, and that ad three times over in the next batch. Every bar has the same
+                track (the old "Winner" pill shortened the winner's, so it looked like the loser; client, 28 Dec 2026). */}
+            <div className={`${node} w-64 flex-col items-stretch! gap-2.5 p-5`}>
+              <p className="flex items-baseline justify-between font-sans text-body font-semibold">{l.results.title}<span className="text-sm font-normal text-inverse/70">{l.results.measure}</span></p>
               {faces.map((src, i) => (
-                <div key={src} className="flex items-center gap-3">
-                  <Still src={src} className="size-8 shrink-0 rounded-full object-[50%_20%]" />
-                  <span className="h-2 flex-1 overflow-hidden rounded-full bg-inverse/10"><span className="ugc-bar block h-full rounded-full bg-amber" style={{ width: ["100%", "62%", "38%"][i], opacity: [1, 0.7, 0.45][i] }} /></span>
-                  {i === 0 && <span className="rounded-full bg-amber px-2.5 py-0.5 text-sm font-semibold text-white">{l.results.winner}</span>}
+                <div key={src} className={`-mx-2 flex items-center gap-3 rounded-[10px] px-2 ${i === 0 ? "bg-amber/[0.12] py-2.5" : "py-0.5"}`}>
+                  <Still src={src} className={`shrink-0 rounded-full object-[50%_20%] ${i === 0 ? "size-10" : "size-8 mx-1 opacity-60"}`} />
+                  <span className="grow">
+                    {i === 0 && <span className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold leading-none text-amber"><Trophy className="size-3.5" strokeWidth={2.25} />{l.results.winner}</span>}
+                    <span className="block h-2 overflow-hidden rounded-full bg-inverse/10"><span className={`ugc-bar block h-full rounded-full ${i === 0 ? "bg-amber" : "bg-inverse/30"}`} style={{ width: ["100%", "45%", "25%"][i] }} /></span>
+                  </span>
                 </div>
               ))}
+              <p className="mt-1 flex items-center justify-between border-t border-inverse/15 pt-3.5 font-sans text-body font-semibold">
+                {l.results.next}
+                <span className="flex items-center"><ArrowRight className="mr-2.5 size-4 text-amber" />{[0, 1, 2].map((i) => <Still key={i} src={faces[0]} className="-ml-1.5 size-8 rounded-full border-2 border-oninverse object-[50%_20%]" />)}</span>
+              </p>
             </div>
           </div>
         </div></AiUgcGlow>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ServiceBand } from "@/components/services/ServiceBand";
 import { Button } from "@/components/ui/Button";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { company } from "@/lib/content/nav";
 import { subscriptionThankYou, type ThankYouPage as PageData } from "@/lib/content/thank-you";
 import { AccentTitle } from "@/components/services/ServicePrimitives";
@@ -129,9 +130,10 @@ export function SubscriptionThankYouPage() {
         </ul>
       </ServiceBand>
 
-      <ServiceBand label={page.resourcesHeading} tone="mist" accent="bg-teal" labelStyle="underline">
-        <div className="rounded-card border border-line bg-surface p-9 max-sm:p-6">
-          <h2 className="font-sans text-h3 font-semibold text-balance">{page.resource.title}</h2>
+      <ServiceBand label={page.resourcesHeading} tone="mist" accent="bg-teal" labelStyle="none">
+        <div className="rounded-card border border-line bg-surface p-9 max-sm:p-5">
+          <Eyebrow className="max-sm:tracking-normal">{page.resourcesHeading}</Eyebrow>
+          <h2 className="mt-label font-sans text-h3 font-semibold text-balance">{page.resource.title}</h2>
           <p className="mt-5 text-body leading-relaxed text-ink/75">{page.resource.body}</p>
           {/* The live page's three download buttons all point at `href="#"` — no
               file exists. Shipping a dead link is worse than saying so. */}

@@ -104,7 +104,7 @@ export const aiUgcVideoAds = {
     platforms: ["Meta", "TikTok", "Shorts"] as const,
     // The title ends in one of `titleWords`, which change one by one (client, 23 Dec 2026; reference: convrt.studio).
     title: ["AI UGC video ads that", "convert for"], // two lines from 640px up (client, 27 Dec 2026)
-    titleWords: ["ecommerce", "DTC brands", "SaaS & apps"],
+    titleWords: ["Ecommerce", "DTC Brands", "SaaS & Apps"], // capitals: client, 28 Dec 2026
     body: "10–100 ad-ready videos in 3–7 days. No creators. No cameras. No delays. We script, produce and deliver UGC style ads with AI spokespeople, built to test fast on Meta, TikTok and YouTube Shorts.",
     primary: { label: "Get 5 free UGC ads", href: "/book-a-consultation?offer=5-free-ugc-ads" },
     secondary: { label: "Explore videos", href: "#industries" },
@@ -203,7 +203,7 @@ export const aiUgcVideoAds = {
     title: "From approved video to live on Meta and TikTok",
     titleAccent: "live on Meta and TikTok",
     body: "The last step is optional: we can put your finished ads live in your own ad account, then use what sells to plan the next batch.",
-    results: { title: "Ad results", winner: "Winner" },
+    results: { title: "Ad results", measure: "Sales", winner: "Winner", next: "Next batch" },
     steps: [
       ["You approve", "Watch every video and ask for changes. Nothing goes live until you say yes."],
       ["We launch", "We load the ads into your Meta or TikTok ad account. Rather do it yourself? The files are ready to upload."],

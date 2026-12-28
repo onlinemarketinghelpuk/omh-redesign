@@ -406,12 +406,14 @@ const INCLUDED_ICONS = [SlidersHorizontal, LayoutTemplate, PhoneCall, SearchX, S
 export function LawPpcPricing() {
   const p = c.pricing;
   return (
-    <Band label={p.label} labelStyle={L}>
+    <Band label={p.label} labelStyle="none">
       <Reveal>
         <div className="rounded-card border border-line bg-surface p-10 max-sm:p-5">
           <Split ratio="5/7" gap={10}>
             <div>
-              <p className="flex flex-wrap items-baseline gap-2">
+              {/* Inside the card, over the price it names (client, 28 Dec 2026). Closer letters keep it on one line on phones. */}
+              <Eyebrow className="max-sm:tracking-normal">{p.label}</Eyebrow>
+              <p className="mt-label flex flex-wrap items-baseline gap-2">
                 {/* "From" in ink, the amount in the brand brown (client, 14 Dec 2026). */}
                 <span className="font-sans text-display font-semibold leading-none">
                   {p.from.replace(/\s*£.*$/, "")}{" "}

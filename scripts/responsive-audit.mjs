@@ -404,24 +404,35 @@ if (mode === "diff-rects") {
 }
 
 // ------------------------------------------------------------------ labels (section label to heading)
-// The gap from every section label chip to the heading under it (design rule 27b). Lists each one that is not --gap-label.
-//   node scripts/responsive-audit.mjs labels [--pages ...] [--widths 1440,390]
+// The gap from every section label (the chip, and the AI voice pages' own label) to the first text after it, whatever that
+// text sits in (design rule 27b). Lists each one that is not --gap-label.
+//   node scripts/responsive-audit.mjs labels [--pages ...|--routes] [--widths 1440,390]      --routes: every built page
 function labels() {
   const want = parseFloat(getComputedStyle(Object.assign(document.body.appendChild(document.createElement("i")), { style: "position:absolute;height:var(--gap-label)" })).height);
-  const heads = [...document.querySelectorAll("h1,h2,h3")].filter((h) => h.getClientRects().length && h.getBoundingClientRect().width > 2);
+  const shown = (e) => { const r = e.getBoundingClientRect(); return e.getClientRects().length && r.width > 2 && r.height > 2 && getComputedStyle(e).visibility !== "hidden"; };
   const out = [];
-  for (const chip of document.querySelectorAll(".eyebrow-chip")) {
-    if (!chip.getClientRects().length) continue;
-    const c = chip.getBoundingClientRect(), sec = chip.closest("section, header, main");
-    const h = heads.find((x) => chip.compareDocumentPosition(x) & 4 && sec.contains(x));
-    const gap = h ? Math.round((h.getBoundingClientRect().top - c.bottom) * 10) / 10 : null;
-    out.push({ label: chip.textContent.trim(), head: h ? h.tagName + " " + h.textContent.trim().slice(0, 50) : "none", gap, want, ok: h ? Math.abs(gap - want) <= 1 : null });
+  for (const label of document.querySelectorAll(".eyebrow-chip, :is(.v4l, .va-page) .eyebrow")) {
+    if (!shown(label)) continue;
+    const c = label.getBoundingClientRect(), sec = label.closest("section, header, main");
+    if (!sec) continue;
+    const tw = document.createTreeWalker(sec, 4); tw.currentNode = label;
+    let next = null;
+    for (let n; (n = tw.nextNode()) && !next; ) {
+      let e = n.parentElement;
+      if (label.contains(n) || !n.textContent.trim() || !shown(e) || e.closest("[aria-hidden=true], .sr-only, svg")) continue;
+      while (getComputedStyle(e).display.startsWith("inline") && e.parentElement !== sec) e = e.parentElement;
+      next = e;
+    }
+    const gap = next ? Math.round((next.getBoundingClientRect().top - c.bottom) * 10) / 10 : null;
+    out.push({ label: label.textContent.trim().slice(0, 50), head: next ? next.tagName + " " + next.textContent.trim().slice(0, 50) : "none", gap, want, ok: gap !== null && Math.abs(gap - want) <= 1 });
   }
   return out;
 }
+// Every page the last build made, except the frozen -old backups and the lead dashboard.
+const routes = () => [...new Set([...Object.keys(JSON.parse(readFileSync(".next/prerender-manifest.json", "utf8")).routes), ...Object.entries(JSON.parse(readFileSync(".next/app-path-routes-manifest.json", "utf8"))).filter(([k]) => k.endsWith("/page")).map(([, v]) => v)])].filter((p) => !/\[|^\/_|\/api\/|\.\w+$|-image|studio|dashboard|^\/(content|enquiries)|-old/.test(p));
 if (mode === "labels") {
   const widths = flag("widths") ? flag("widths").split(",").map(Number) : [1440, 390];
-  let total = 0, bad = 0, failed = 0; const seen = {}, queue = await pageList(), count = queue.length;
+  let total = 0, bad = 0, failed = 0; const seen = {}, queue = has("routes") ? routes() : await pageList(), count = queue.length;
   // Six browsers share the page list, so the whole site takes about a minute.
   await Promise.all(Array.from({ length: Math.min(6, count) }, async () => {
     const c = await openChrome();

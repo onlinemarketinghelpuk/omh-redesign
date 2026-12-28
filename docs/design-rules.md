@@ -143,7 +143,8 @@ Agreed with the user when planning the responsive rebuild; the full plan and its
     same. Labels inside cards, stats and tables keep the plain `eyebrow` utility. AI pages are excluded.
     The gap to the heading is `--gap-label` everywhere (28 Dec 2026). In a two-column row centred with `align="center"`, put the
     `Eyebrow` in the text column (band `labelStyle="none"`): above the row, the heading drifts away from its label.
-    Check: `node scripts/responsive-audit.mjs labels`.
+    A label that names a card's content goes inside the card. The AI voice pages keep their own label but use the same gap.
+    Check: `node scripts/responsive-audit.mjs labels --routes` (every built page).
 28. **Hover effects need a touch equivalent.** Anything that only happens on hover (the portfolio page
     previews) also happens on focus, so a tap starts it on a phone and Tab starts it on a keyboard.
 29. **One section spacing, no lines** (client, 17 Nov 2026, `docs/section-rhythm-plan.md`). Every band,
