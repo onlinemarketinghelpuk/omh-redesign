@@ -197,7 +197,7 @@ export async function InsightArticle({ post }: { post: InsightPost }) {
               <div className="max-lg:mt-5">
                 {/* Opens the archive filtered to this post's topic, the topic the related posts come from first. */}
                 <TextLink href={post.topic ? `${archiveHref({ topic: post.topic.slug })}#archive` : "/insights"}>
-                  {post.topic ? `Browse all ${post.topic.name} articles` : "Browse the full archive"}
+                  {post.topic ? `Browse all ${post.topic.name} articles` : "Browse all articles"}
                 </TextLink>
               </div>
             </div>

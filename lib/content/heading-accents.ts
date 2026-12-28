@@ -128,7 +128,7 @@ export const headingAccents: Record<string, string> = {
   // Company and utility pages
   "Built after struggling to find a transparent agency": "a transparent agency",
   "Now is time to act, not tomorrow": "not tomorrow",
-  "Browse the archive": "the archive",
+  "Browse the articles": "the articles",
   "Send us a message": "a message",
   "Book a growth consultation instead": "growth consultation",
   "Need help choosing a service?": "choosing a service",

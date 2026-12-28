@@ -2207,54 +2207,45 @@ a.law-trust__logo:hover {
   margin-top: -85px;
 }
 
+/* /insights hero: the slider's cards by their place in the deck (InsightsSlider). 0 is in front, 1 and 2 show their right
+   edge behind it, 3 waits unseen, "gone" has just left to the left. The bar fills in seven seconds, then the next card comes. */
+.ins-deck {
+  --peek: 12px;
+}
+@media (min-width: 640px) {
+  .ins-deck { --peek: 24px; }
+}
+.ins-deck > * {
+  padding-right: calc(var(--peek) * 2);
+}
+.ins-deck li[data-at] {
+  transform-origin: right center;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s ease;
+}
+.ins-deck li[data-at="0"] { z-index: 3; }
+.ins-deck li[data-at="1"] { z-index: 2; transform: translateX(var(--peek)) scale(0.93); opacity: 0.7; }
+.ins-deck li[data-at="2"] { z-index: 1; transform: translateX(calc(var(--peek) * 2)) scale(0.86); opacity: 0.4; }
+.ins-deck li[data-at="3"] { transform: translateX(calc(var(--peek) * 2)) scale(0.8); opacity: 0; }
+.ins-deck li[data-at="gone"] { z-index: 4; transform: translateX(-10%) rotate(-3deg) scale(0.96); opacity: 0; }
+/* Behind the front card only plain edges show, no scraps of picture or text; they fade in as the card comes forward. */
+.ins-deck li[data-at] > a > * { transition: opacity 0.4s ease; }
+.ins-deck li:is([data-at="1"], [data-at="2"], [data-at="3"]) > a > * { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .ins-deck__fill { animation: ins-fill 7s linear both; transform-origin: left; }
+  .ins-deck:has(:focus-visible) .ins-deck__fill { animation-play-state: paused; }
+}
+@media (hover: hover) {
+  .ins-deck:hover .ins-deck__fill { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ins-deck li[data-at] { transition: none; }
+}
+@keyframes ins-fill {
+  from { transform: scaleX(0); }
+}
+
 /* Chrome's blue clear cross in search boxes, in grey. */
 input[type="search"]::-webkit-search-cancel-button { filter: grayscale(1); cursor: pointer; }
-
-/* /insights: a black hero lit in the brand brown from behind its wall of article covers. The wall is the inside of a
-   turning cylinder with --n covers, --w wide: --r is the radius that leaves a small gap between them. The reader stands
-   three covers away, so the ones at the sides come forward and look bigger. One turn takes four minutes; it stops under
-   the mouse, off screen (MotionGate) and for reduced motion. */
-.ins-hero {
-  background:
-    radial-gradient(58% 46% at 50% 100%, rgb(var(--accent-rgb) / 0.62), transparent 72%),
-    #000;
-}
-.ins-wall {
-  position: relative;
-  --w: clamp(230px, 24vw, 430px);
-  --r: calc(var(--w) * 2.68);
-  height: calc(var(--w) * 0.76);
-  margin-top: clamp(20px, 2.4vw, 36px);
-  overflow-x: clip;
-  perspective: calc(var(--w) * 3);
-  mask-image: linear-gradient(90deg, transparent, #000 9% 91%, transparent);
-}
-.ins-wall__ring {
-  position: absolute;
-  inset: 50% auto auto 50%;
-  transform-style: preserve-3d;
-  transform: translateZ(var(--r));
-}
-.ins-wall__card {
-  position: absolute;
-  width: var(--w);
-  aspect-ratio: 40 / 21;
-  overflow: hidden;
-  border-radius: var(--radius-card);
-  background: #000;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2), 0 30px 60px -20px #000;
-  backface-visibility: hidden;
-  translate: -50% -50%;
-  transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(calc(var(--r) * -1));
-}
-@media (prefers-reduced-motion: no-preference) {
-  .ins-wall__ring { animation: ins-turn 240s linear infinite; }
-  .ins-wall:hover .ins-wall__ring { animation-play-state: paused; }
-}
-@keyframes ins-turn {
-  from { transform: translateZ(var(--r)) rotateY(0deg); }
-  to { transform: translateZ(var(--r)) rotateY(360deg); }
-}
 
 .law-hero > .container-omh {
   padding-top: calc(var(--hero-pt) + 85px);
