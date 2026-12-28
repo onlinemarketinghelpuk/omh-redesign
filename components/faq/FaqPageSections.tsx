@@ -21,9 +21,9 @@ export function FaqHero() {
         {/* First screen: the same fade as <Reveal>, played by CSS on first paint. <Reveal> waits for the JavaScript,
             which kept the headline and photo invisible and made them the slow "largest paint". */}
         <div className="rv in rv-now">
-          <Eyebrow>{faqPage.eyebrow}</Eyebrow>
-          <Split ratio="7/5" align="center" className="mt-8">
+          <Split ratio="7/5" align="center">
             <div>
+              <Eyebrow>{faqPage.eyebrow}</Eyebrow>
               <h1 className="font-sans text-display font-semibold text-balance">
                 Most Common <span className="text-amber-deep">Questions</span>
               </h1>
@@ -104,10 +104,11 @@ export function FaqGroups() {
 
 function FaqMediaBreak() {
   return (
-    <ServiceBand label="How we work" tone="dark" accent="bg-amber" labelStyle="pill">
+    <ServiceBand label="How we work" tone="dark" accent="bg-amber" labelStyle="none">
       <Reveal>
         <Split ratio="5/7" align="center">
           <div>
+            <Eyebrow light>How we work</Eyebrow>
             <h2 className="font-sans text-h2 font-semibold text-balance">
               <HighlightedText text="Rather see it than read it?" />
             </h2>

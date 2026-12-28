@@ -18,9 +18,9 @@ export function WarrantyHero() {
         {/* First screen: the same fade as <Reveal>, played by CSS on first paint. <Reveal> waits for the JavaScript,
             which kept the headline and photo invisible and made them the slow "largest paint". */}
         <div className="rv in rv-now">
-          <Eyebrow>{warranty.eyebrow}</Eyebrow>
-          <Split ratio="6/6" from="lg" align="center" className="mt-9">
+          <Split ratio="6/6" from="lg" align="center">
             <div>
+              <Eyebrow>{warranty.eyebrow}</Eyebrow>
               <h1 className="font-sans text-display font-semibold text-balance">
                 Dedicated to <span className="text-amber-deep">Customer Care</span>
               </h1>

@@ -90,14 +90,14 @@ function FacebookReporting() {
 function InstagramCreative() {
   const creative = instagramLanding.creative;
   return (
-    <Band label="Creative" tone="navy">
+    <Band label="Creative" tone="navy" labelStyle="none">
       <Reveal>
         <Split ratio="4/8" from="lg" align="center">
           <div className="max-lg:max-w-xs">
             <MediaFrame kind="image" theme="amazon" ratio="9/16" title="Vertical creative in the feed" note="Add a Reel or Story cut from a real campaign." source="/images/Services/social media marketing 1(2).webp" alt="Instagram and social media apps on a phone" />
           </div>
           <div>
-            <SectionHeader inverse title={creative.title} body={creative.body} />
+            <SectionHeader inverse kicker="Creative" kickerOnPhones title={creative.title} body={creative.body} />
             <div className="mt-10 grid grid-cols-2 gap-6 max-sm:grid-cols-1">
               <MediaFrame kind="image" theme="amazon" ratio="16/10" title="Carousel frames" note="Approved multi-slide creative." source="/images/Services/social media paid advertising.webp" alt="A marketing team reviewing paid social campaign results on a tablet, with performance charts on the table." />
               <MediaFrame kind="screen" theme="amazon" ratio="16/10" title="Engagement report" note="Anonymised monthly analytics screen." source="/images/Services/social media marketing 1(1).webp" alt="Social media team reviewing campaign charts" />

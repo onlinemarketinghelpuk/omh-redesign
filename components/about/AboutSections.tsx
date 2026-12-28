@@ -26,10 +26,9 @@ export function AboutHero() {
     <section className="hero-grid relative overflow-hidden bg-warm">
       <div className="container-omh section-md">
         <Reveal>
-          <Eyebrow>{about.hero.eyebrow}</Eyebrow>
-
-          <Split ratio="7/5" align="center" className="mt-9">
+          <Split ratio="7/5" align="center">
             <div>
+              <Eyebrow>{about.hero.eyebrow}</Eyebrow>
               <h1 className="font-sans text-display font-semibold text-balance">
                 <span className="text-amber-deep">{about.hero.titleLead}</span>{" "}
                 {about.hero.titleRest}

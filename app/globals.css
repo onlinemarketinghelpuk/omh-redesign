@@ -118,6 +118,7 @@
   text-transform: uppercase;
   letter-spacing: 0.12em;
   text-wrap: balance;
+  vertical-align: top; /* no stray 2px under the chip from the line it sits on */
 }
 
 /* `wide` (1152px) sits between lg and xl: rows with a narrow 4/12 column go side by side from here. */
@@ -1574,10 +1575,10 @@ select:focus-visible {
 @media (prefers-reduced-motion: no-preference) {
   [data-js] .rv {
     opacity: 0;
-    translate: 0 14px;
+    translate: 0 24px;
     transition:
-      opacity 0.55s cubic-bezier(0.2, 0.6, 0.2, 1),
-      translate 0.55s cubic-bezier(0.2, 0.6, 0.2, 1);
+      opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      translate 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .rv.in {
     opacity: 1;
@@ -2399,10 +2400,12 @@ a.law-trust__logo:hover {
     radial-gradient(90% 110% at var(--from-x, 0%) var(--from-y, 0%), rgb(var(--accent-rgb) / var(--glow)), transparent 68%),
     linear-gradient(rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.045));
 }
+.ugc-glow--soft { --glow: 0.3; } /* on a beige card */
 /* Two lights that fade over: the corner's at rest, the mouse's under it. Neither moves by transition, so the light is never
    behind the mouse (client, 27 Dec 2026). */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .ugc-glow:hover { --glow: 0; --lit: 0.75; }
+  .ugc-glow--soft:hover { --lit: 0.4; } /* on beige: the words under it are black */
 }
 .ugc-wires path {
   stroke: var(--accent);
@@ -2414,6 +2417,33 @@ a.law-trust__logo:hover {
   stroke-dasharray: 34 2000;
   stroke-dashoffset: 36;
 }
+/* A corner cut out of a card (the comparison): page-coloured, with the card's own radius on its inner corner and a small
+   square at each end that rounds the card's edge where the cut meets it. --end is the bottom right corner. The 1px outset
+   hides the card's edge under it. */
+.ugc-notch {
+  --at: 100% 100%;
+  margin-top: -1px;
+  background: var(--color-surface);
+  border-bottom-right-radius: var(--radius-card);
+}
+.ugc-notch::before,
+.ugc-notch::after {
+  content: "";
+  position: absolute;
+  width: var(--radius-card);
+  height: var(--radius-card);
+  background: radial-gradient(circle at var(--at), transparent calc(var(--radius-card) - 0.5px), var(--color-surface) var(--radius-card));
+}
+.ugc-notch::before { left: 100%; top: 0; }
+.ugc-notch::after { left: 0; top: 100%; }
+.ugc-notch--end {
+  --at: 0 0;
+  margin: 0 -1px -1px 0;
+  padding: 14px 1px 1px 14px;
+  border-radius: var(--radius-card) 0 0;
+}
+.ugc-notch--end::before { left: auto; right: 100%; top: auto; bottom: 0; }
+.ugc-notch--end::after { left: auto; right: 0; top: auto; bottom: 100%; }
 /* The frame: 1.5px dots on a 20px grid, as on vibiz.ai. */
 .ugc-canvas {
   height: 660px;
@@ -2590,15 +2620,10 @@ a.law-trust__logo:hover {
 
 /* Smoother scroll entrances, site-wide (client, 22 Dec 2026). A revealed block now rises a little further on a softer
    curve, and the items of any grid or list inside it follow one after another. The item animation sits in :where(),
-   so any component's own animation still wins, and it only runs once the block is on screen. */
+   so any component's own animation still wins, and it only runs once the block is on screen. The block's own rise is
+   set once, in the "Entry reveal" rule above: a second copy here outranked .rv.in and left every revealed block 24px
+   too low, 22-28 Dec 2026. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-js] .rv {
-    translate: 0 24px;
-    transition:
-      opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-      translate 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
   /* A first-screen block, rendered with .in already on it: the same fade, from first paint, with no JS. */
   .rv-now {
     animation: rv-now 0.8s cubic-bezier(0.16, 1, 0.3, 1);

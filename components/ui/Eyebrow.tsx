@@ -26,14 +26,21 @@ export function Eyebrow({
     <Tag
       className={`eyebrow-chip inline-flex max-w-full items-center gap-1.5 rounded-full border px-3 py-1 leading-snug ${tone} ${className ?? ""}`}
     >
-      {/* Orbit mark (client's pick, 21 Dec 2026): a dashed ring round a solid core, always-on support.
-          The ring's dots pulse as they travel round and a copy of the core pings outwards (.eyebrow-pulse in globals.css; off for reduced motion). */}
-      <svg aria-hidden viewBox="0 0 16 16" className={`size-3.5 shrink-0 overflow-visible ${light ? "text-oninverse/80" : "text-amber dark:text-ink/80"}`}>
-        <circle className="eyebrow-orbit" cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 2.2" />
-        <circle className="eyebrow-pulse" cx="8" cy="8" r="2.4" fill="currentColor" />
-        <circle cx="8" cy="8" r="2.4" fill="currentColor" />
-      </svg>
+      <OrbitMark className={`size-3.5 ${light ? "text-oninverse/80" : "text-amber dark:text-ink/80"}`} />
       <span className="min-w-0">{children}</span>
     </Tag>
+  );
+}
+
+/* Orbit mark (client's pick, 21 Dec 2026): a dashed ring round a solid core, always-on support.
+   The ring's dots pulse as they travel round and a copy of the core pings outwards (.eyebrow-pulse in globals.css; off for
+   reduced motion). `still` draws it without the motion, for list bullets. */
+export function OrbitMark({ className = "", still = false }: { className?: string; still?: boolean }) {
+  return (
+    <svg aria-hidden viewBox="0 0 16 16" className={`shrink-0 overflow-visible ${className}`}>
+      <circle className={still ? undefined : "eyebrow-orbit"} cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 2.2" />
+      {!still && <circle className="eyebrow-pulse" cx="8" cy="8" r="2.4" fill="currentColor" />}
+      <circle cx="8" cy="8" r="2.4" fill="currentColor" />
+    </svg>
   );
 }

@@ -141,6 +141,9 @@ Agreed with the user when planning the responsive rebuild; the full plan and its
     `Eyebrow` chip (`components/ui/Eyebrow.tsx`): tinted pill, the orbit mark (dashed ring round a solid dot, inline SVG), Instrument Sans small caps 13px (the client chose it below the 14px floor).
     Pass `light` on black bands. `ServiceBand` and `SectionHeader` render it; every `labelStyle` but `none` looks the
     same. Labels inside cards, stats and tables keep the plain `eyebrow` utility. AI pages are excluded.
+    The gap to the heading is `--gap-label` everywhere (28 Dec 2026). In a two-column row centred with `align="center"`, put the
+    `Eyebrow` in the text column (band `labelStyle="none"`): above the row, the heading drifts away from its label.
+    Check: `node scripts/responsive-audit.mjs labels`.
 28. **Hover effects need a touch equivalent.** Anything that only happens on hover (the portfolio page
     previews) also happens on focus, so a tap starts it on a phone and Tab starts it on a keyboard.
 29. **One section spacing, no lines** (client, 17 Nov 2026, `docs/section-rhythm-plan.md`). Every band,

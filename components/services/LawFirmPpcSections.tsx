@@ -214,10 +214,11 @@ function LawPpcPartnerBadge({ logo, name, label }: (typeof c.hero.badges)[number
 export function LawPpcProblem() {
   const p = c.problem;
   return (
-    <Band label={p.label} labelStyle={L}>
+    <Band label={p.label} labelStyle="none">
       <Reveal>
         <Split ratio="6/6" align="center" gap={10}>
           <div>
+            <Eyebrow>{p.label}</Eyebrow>
             <Intro title={p.title} accent={p.accent} />
             {p.body.map((t) => (
               <p key={t} className="mt-5 text-body leading-relaxed text-ink/75">{t}</p>

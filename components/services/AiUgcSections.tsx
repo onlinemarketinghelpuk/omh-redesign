@@ -10,8 +10,8 @@ import { ServiceBand as Band } from "@/components/services/ServiceBand";
 import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
 import { ServiceSectionIntro as Intro } from "@/components/services/ServicePrimitives";
 import { SiteTestimonials } from "@/components/Testimonials";
-import { Button, TextLink } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Button } from "@/components/ui/Button";
+import { Eyebrow, OrbitMark } from "@/components/ui/Eyebrow";
 import { LawPpcTrustStrip } from "@/components/services/LawFirmPpcSections";
 import { Split } from "@/components/ui/Split";
 import { aiUgcMedia as media, aiUgcVideoAds as page } from "@/lib/content/ai-ugc-video-ads";
@@ -106,10 +106,11 @@ const bold = (text: string) => text.split("**").map((part, i) => (i % 2 ? <stron
 export function AiUgcProblems() {
   const p = page.problems;
   return (
-    <Band label={p.eyebrow} labelStyle={L}>
+    <Band label={p.eyebrow} labelStyle="none">
       <Reveal>
         <Split ratio="6/6" align="center" gap={10}>
           <div>
+            <Eyebrow>{p.eyebrow}</Eyebrow>
             <Intro title={p.title} accent={p.titleAccent} />
             <div className="mt-6 grid gap-5 text-lead leading-relaxed text-ink/75">
               {p.body.map((text) => <p key={text}>{bold(text)}</p>)}
@@ -444,39 +445,51 @@ export function AiUgcWays() {
   );
 }
 
-/* AI or a human creator: the draft's own table, back on the page in the shape of the client's PDF (creatify.ai). */
+/* AI or a human creator: the draft's own comparison, word for word, as two cards in the shape of the client's reference
+   (28 Dec 2026; it was a table). The name sits in a corner cut out of the card, and our card has the button in a second one
+   (.ugc-notch). "Best for" leads, the cost closes, and the other rows are the bullet list between them. */
 export function AiUgcComparison() {
   const c = page.comparison;
+  const [, theirName, ourName] = c.columns;
+  const cost = c.rows[0], bestFor = c.rows[c.rows.length - 1], rest = c.rows.slice(1, -1);
   return (
-    <Band label={c.eyebrow} tone="white" labelStyle={L}>
+    <Band label={c.eyebrow} tone="white" labelStyle="centered">
       <Reveal>
-        <Split ratio="5/7" gap={12} align="center">
-          <div>
-            <Intro title={c.title} accent={c.titleAccent} body={c.body} />
-            <div className="mt-7"><TextLink href="/book-a-consultation" data-event={`${event}_comparison_click`}>Book a call</TextLink></div>
-          </div>
-          <div className="overflow-hidden rounded-card border-[6px] border-soft">
-            <table className="w-full table-fixed border-collapse text-center text-body leading-snug max-sm:text-bsm">
-              <caption className="sr-only">{c.title}</caption>
-              <thead>
-                <tr className="font-sans max-sm:text-sm">
-                  <td className="w-[28%] max-sm:w-[34%]" />
-                  <th scope="col" className="bg-inverse px-3 py-5 font-semibold text-oninverse max-sm:px-1.5">{c.columns[2]}</th>
-                  <th scope="col" className="px-3 py-5 font-semibold max-sm:px-1.5">{c.columns[1]}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {c.rows.map(([label, theirs, ours]) => (
-                  <tr key={label} className="border-t border-line">
-                    <th scope="row" className="px-5 py-4 text-left font-semibold max-sm:px-2.5">{label}</th>
-                    <td className="bg-soft px-3 py-4 font-semibold">{ours}</td>
-                    <td className="px-3 py-4 text-ink/70">{theirs}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Split>
+        <Intro title={c.title} accent={c.titleAccent} body={c.body} align="center" className="mx-auto" bodyClassName="text-balance" />
+        <AiUgcGlow><ul className="ugc-stagger mt-header grid gap-grid max-lg:gap-y-10 lg:grid-cols-2">
+          {([[ourName, 2], [theirName, 1]] as const).map(([name, col]) => {
+            const ours = col === 2;
+            const [title, note] = name.replace(")", "").split(" (");
+            const label = `text-sm font-normal ${ours ? "text-oninverse/70" : "text-ink/70"}`;
+            return (
+              <li key={name}>
+                <div className={`ugc-glow relative flex h-full flex-col rounded-card p-card-lg pt-0 outline-none! ${ours ? "bg-inverse text-oninverse" : "ugc-glow--soft bg-soft"}`} style={glowFrom("100%")}>
+                  <h3 className="ugc-notch relative -ml-[var(--card-pad-lg)] flex min-h-14 w-fit items-center gap-3 whitespace-nowrap pb-4 pl-[var(--card-pad-lg)] pr-5 font-sans text-h3 font-semibold text-ink max-sm:min-h-12 max-sm:gap-2 max-sm:pr-4 max-sm:pb-3">
+                    {title}
+                    {note && <span className="rounded-full border border-ink/25 px-3.5 py-1 text-body font-medium max-sm:px-2.5 max-sm:text-sm">{note}</span>}
+                  </h3>
+                  <dl className="mb-9 mt-7 grid gap-3.5 max-sm:mt-5 max-sm:gap-3">
+                    <div className="mb-3">
+                      <dt className={label}>{bestFor[0]}</dt>
+                      <dd className="mt-1 text-balance font-sans text-h4 font-semibold">{bestFor[col]}</dd>
+                    </div>
+                    {rest.map((row) => (
+                      <div key={row[0]} className="flex text-body leading-snug">
+                        <dt className={`flex w-36 shrink-0 items-start gap-3 max-sm:w-32 max-sm:gap-2.5 ${ours ? "text-oninverse/70" : "text-ink/70"}`}><OrbitMark still className={`mt-[0.2em] size-4 ${ours ? "text-oninverse/80" : "text-amber"}`} />{row[0]}</dt>
+                        <dd className="text-balance font-semibold">{row[col]}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <dl className={`mt-auto ${ours ? "max-[374px]:mb-12" : ""}`}>
+                    <dt className={label}>{cost[0]}</dt>
+                    <dd className="mt-2 font-sans text-h2 font-semibold leading-none">{cost[col]}</dd>
+                  </dl>
+                  {ours && <div className="ugc-notch ugc-notch--end absolute bottom-0 right-0"><Button href="/book-a-consultation" className="max-sm:px-4!" data-event={`${event}_comparison_click`}>Book a call</Button></div>}
+                </div>
+              </li>
+            );
+          })}
+        </ul></AiUgcGlow>
       </Reveal>
     </Band>
   );
@@ -502,7 +515,7 @@ export function AiUgcFreeVideo() {
           <div className="ugc-halo px-20 py-12 max-md:-mx-12 max-md:px-12 max-md:py-6">
             {/* The chip's tint is see-through; the solid ground keeps it readable over the pictures. */}
             <span className="inline-block rounded-full bg-surface"><Eyebrow as="span">{a.eyebrow}</Eyebrow></span>
-            <h2 className="mt-6 font-sans text-h1 font-semibold">
+            <h2 className="mt-label font-sans text-h1 font-semibold">
               {a.title}{" "}
               <span className="mt-2 block w-fit rounded-[10px] bg-inverse px-5 pb-2.5 pt-1.5 text-oninverse max-sm:px-4 mx-auto">{a.titleAccent}</span>
             </h2>

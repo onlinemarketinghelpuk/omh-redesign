@@ -402,3 +402,43 @@ if (mode === "diff-rects") {
   console.log(`pages-widths with layout changes: ${moved}; text changes: ${textChanged}; missing: ${missing}`);
   process.exit(moved || textChanged || missing ? 1 : 0);
 }
+
+// ------------------------------------------------------------------ labels (section label to heading)
+// The gap from every section label chip to the heading under it (design rule 27b). Lists each one that is not --gap-label.
+//   node scripts/responsive-audit.mjs labels [--pages ...] [--widths 1440,390]
+function labels() {
+  const want = parseFloat(getComputedStyle(Object.assign(document.body.appendChild(document.createElement("i")), { style: "position:absolute;height:var(--gap-label)" })).height);
+  const heads = [...document.querySelectorAll("h1,h2,h3")].filter((h) => h.getClientRects().length && h.getBoundingClientRect().width > 2);
+  const out = [];
+  for (const chip of document.querySelectorAll(".eyebrow-chip")) {
+    if (!chip.getClientRects().length) continue;
+    const c = chip.getBoundingClientRect(), sec = chip.closest("section, header, main");
+    const h = heads.find((x) => chip.compareDocumentPosition(x) & 4 && sec.contains(x));
+    const gap = h ? Math.round((h.getBoundingClientRect().top - c.bottom) * 10) / 10 : null;
+    out.push({ label: chip.textContent.trim(), head: h ? h.tagName + " " + h.textContent.trim().slice(0, 50) : "none", gap, want, ok: h ? Math.abs(gap - want) <= 1 : null });
+  }
+  return out;
+}
+if (mode === "labels") {
+  const widths = flag("widths") ? flag("widths").split(",").map(Number) : [1440, 390];
+  let total = 0, bad = 0, failed = 0; const seen = {}, queue = await pageList(), count = queue.length;
+  // Six browsers share the page list, so the whole site takes about a minute.
+  await Promise.all(Array.from({ length: Math.min(6, count) }, async () => {
+    const c = await openChrome();
+    // Normal motion, unlike the other modes: a scroll reveal that never settles moves the heading (28 Dec 2026).
+    await c.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
+    await c.send("Network.enable"); await c.send("Network.setBlockedURLs", { urls: ["*.mp4"] }); // clips hold up the load event and set no sizes
+    for (let p; (p = queue.shift()); ) {
+      try {
+        await c.open(BASE + p, widths[0]);
+        for (const w of widths) {
+          await c.setWidth(w, w < 1024 ? 844 : 900); await sleep(150);
+          for (const r of await c.evaluate(`(${labels.toString()})()`)) { total++; if (r.ok) continue; bad++; const k = `@${w} gap=${r.gap} want=${r.want} | ${r.label} -> ${r.head}`; (seen[k] ??= []).push(p); }
+        }
+      } catch (e) { failed++; console.log(`${p} FAILED ${e.message}`); }
+    }
+    c.close();
+  }));
+  for (const [k, ps] of Object.entries(seen).sort()) console.log(`${k} | ${ps.length > 3 ? ps.length + " pages, e.g. " + ps[0] : ps.join(" ")}`);
+  console.log(`${count} pages (${failed} failed), ${total} labels measured, ${bad} off`);
+}

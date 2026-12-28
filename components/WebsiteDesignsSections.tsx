@@ -326,9 +326,10 @@ export function WebsiteDesignsPage() {
       </ServiceBand>
       )}
 
-      <ServiceBand label={page.contact.eyebrow} tone="navy" accent={ACCENT} labelStyle={LABEL}>
+      <ServiceBand label={page.contact.eyebrow} tone="navy" accent={ACCENT} labelStyle="none">
         <Split ratio="6/5" align="center">
           <div>
+            <Eyebrow light>{page.contact.eyebrow}</Eyebrow>
             <h2 className="font-sans text-h2 font-semibold text-balance"><HighlightedText text={page.contact.heading} /></h2>
             <p className="mt-5 text-body leading-relaxed text-oninverse/70">{page.contact.body}</p>
             <div className="mt-8 flex flex-wrap gap-3.5 max-sm:flex-col">
@@ -366,12 +367,13 @@ export function WebsiteDesignsPage() {
         </Split>
       </ServiceBand>
 
-      <ServiceBand label={page.guarantee.eyebrow} tone="warm" accent={ACCENT} labelStyle={LABEL}>
+      <ServiceBand label={page.guarantee.eyebrow} tone="warm" accent={ACCENT} labelStyle="none">
         <div className="grid overflow-hidden rounded-card border border-line bg-surface lg:grid-cols-12">
           <div className="flex items-center lg:col-span-5 bg-[radial-gradient(circle_at_50%_30%,#262626_0%,#000_70%)] p-10 max-sm:p-7">
             <GuaranteeBadge />
           </div>
           <div className="p-10 max-sm:p-6 lg:col-span-7">
+            <Eyebrow>{page.guarantee.eyebrow}</Eyebrow>
             <h2 className="font-sans text-h2 font-semibold text-balance"><HighlightedText text={page.guarantee.heading} /></h2>
             <p className="mt-5 text-body leading-relaxed text-ink/75">{page.guarantee.body[0]}</p>
             <ul className="mt-7 grid gap-3">
