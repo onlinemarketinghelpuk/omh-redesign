@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import {
-  PriceListFinalCta,
-  PriceListHero,
-  PriceTables,
-} from "@/components/PriceListSections";
-import { voicePricingCards } from "@/lib/content/ai-voice-agents-markup";
+import { PriceListFinalCta, PriceListHero } from "@/components/PriceListSections";
+import { PricingExplorer } from "@/components/pricing/PricingExplorer";
+import { mainPagePricing } from "@/lib/content/voice-pricing";
 
 export const metadata: Metadata = {
   title: "All Services Price List",
@@ -17,7 +14,7 @@ export default function PriceListPage() {
   return (
     <main>
       <PriceListHero />
-      <PriceTables voicePricingHtml={voicePricingCards} />
+      <PricingExplorer voice={{ plans: mainPagePricing.plans, notes: mainPagePricing.notes }} />
       <PriceListFinalCta />
     </main>
   );

@@ -455,6 +455,8 @@ body {
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(circle at 80% 42%, rgb(var(--accent-rgb) / 0.12), transparent 30%);
+  /* On a short hero the light reached the bottom and stopped in a hard line (client, 28 Dec 2026, /pricing). */
+  mask-image: linear-gradient(#000 45%, transparent);
 }
 
 .image-hover-frame > img {
@@ -2208,7 +2210,7 @@ a.law-trust__logo:hover {
 }
 
 /* /insights hero: the slider's cards by their place in the deck (InsightsSlider). 0 is in front, 1 and 2 show their right
-   edge behind it, 3 waits unseen, "gone" has just left to the left. The bar fills in seven seconds, then the next card comes. */
+   edge behind it, 3 waits unseen, "gone" has just left to the left. The bar fills in 3.5 seconds, then the next card comes. */
 .ins-deck {
   --peek: 12px;
 }
@@ -2220,7 +2222,7 @@ a.law-trust__logo:hover {
 }
 .ins-deck li[data-at] {
   transform-origin: right center;
-  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s ease;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
 }
 .ins-deck li[data-at="0"] { z-index: 3; }
 .ins-deck li[data-at="1"] { z-index: 2; transform: translateX(var(--peek)) scale(0.93); opacity: 0.7; }
@@ -2228,10 +2230,10 @@ a.law-trust__logo:hover {
 .ins-deck li[data-at="3"] { transform: translateX(calc(var(--peek) * 2)) scale(0.8); opacity: 0; }
 .ins-deck li[data-at="gone"] { z-index: 4; transform: translateX(-10%) rotate(-3deg) scale(0.96); opacity: 0; }
 /* Behind the front card only plain edges show, no scraps of picture or text; they fade in as the card comes forward. */
-.ins-deck li[data-at] > a > * { transition: opacity 0.4s ease; }
+.ins-deck li[data-at] > a > * { transition: opacity 0.25s ease; }
 .ins-deck li:is([data-at="1"], [data-at="2"], [data-at="3"]) > a > * { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .ins-deck__fill { animation: ins-fill 7s linear both; transform-origin: left; }
+  .ins-deck__fill { animation: ins-fill 3.5s linear both; transform-origin: left; }
   .ins-deck:has(:focus-visible) .ins-deck__fill { animation-play-state: paused; }
 }
 @media (hover: hover) {
@@ -2694,3 +2696,42 @@ input[type="search"]::-webkit-search-cancel-button { filter: grayscale(1); curso
   }
 }
 
+/* /pricing (28 Dec 2026). Phones: the package cards are a row of buttons, and each feature is one line with the chosen
+   package's value at its end. */
+@media (width < 48rem) {
+  .price-table,
+  .price-table :is(thead, tbody) { display: block; }
+  .price-table thead tr { display: grid; grid-template-columns: repeat(var(--per-line), minmax(0, 1fr)); gap: 1px; background: var(--color-line); }
+  .price-table tbody tr { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .price-table tbody td:only-child { flex: 1; }
+}
+/* The package under the mouse, down its whole column. */
+@media (hover: hover) and (width >= 48rem) {
+  .price-table:has(:is(th, td):nth-child(2):hover) td:nth-child(2),
+  .price-table:has(:is(th, td):nth-child(3):hover) td:nth-child(3),
+  .price-table:has(:is(th, td):nth-child(4):hover) td:nth-child(4),
+  .price-table:has(:is(th, td):nth-child(5):hover) td:nth-child(5) { background: rgb(var(--accent-rgb) / 0.08); }
+}
+/* The recommended package (client's sample, 28 Dec 2026): a strip with the badge on top of the card, and a frame of the same
+   soft brown round all of it. Drawn with shadows, so the card itself does not move; in the table each cell of the column
+   draws its own piece. --band-h is raised where the badge needs two lines. */
+.price-best { --band: color-mix(in srgb, var(--accent) 18%, var(--color-surface)); --strip: 0 calc(var(--band-h, 2.25rem) * -1) 0 5px var(--band); }
+:root[data-theme="dark"] .price-best { --band: color-mix(in srgb, var(--accent) 45%, var(--color-surface)); }
+div.price-best { box-shadow: 0 0 0 5px var(--band), var(--strip), 0 24px 50px -30px rgb(0 0 0 / 0.55); }
+/* The badge's words, centred on that strip. */
+.price-badge { position: absolute; inset: auto -5px 100%; height: calc(var(--band-h, 2.25rem) + 5px); }
+@media (width >= 48rem) {
+  th.price-best { box-shadow: 0 0 0 5px var(--band), var(--strip); clip-path: inset(calc(var(--band-h, 2.25rem) * -1 - 5px) -5px 0); }
+  tbody td.price-best { box-shadow: -5px 0 var(--band), 5px 0 var(--band), inset 0 1px 0 var(--rule, var(--color-line)); }
+  tfoot td.price-best { box-shadow: 0 0 0 5px var(--band); clip-path: inset(0 -5px -5px); }
+}
+/* A package card's head: one line on phones, stacked from 768px. */
+.price-card__top { display: grid; grid-template: "icon name price radio" / auto minmax(0, 1fr) auto auto; column-gap: 0.75rem; align-items: center; }
+@media (width >= 48rem) {
+  .price-card__top { grid-template: "icon radio" "name name" "price price" / auto minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .price-panel { animation: price-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .price-card { animation: price-in 0.45s calc(var(--i) * 70ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+}
+@keyframes price-in { from { opacity: 0; translate: 0 10px; } }

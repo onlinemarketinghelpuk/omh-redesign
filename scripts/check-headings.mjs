@@ -31,13 +31,13 @@ await Promise.all(Array.from({ length: 8 }, async () => {
       const words = text(m[2]);
       // "P.S." and "..." keep theirs.
       if (/\.$/.test(words) && !/(\.\.|\b[A-Z]\.[A-Z]\.)$/.test(words)) add(stops, `${m[1]} ${words}`, route);
-      if (m[1] > "h2") continue;
+      if (m[1] > "h2" || /^<h\d[^>]*sr-only(?!:)[^>]*>/.test(m[0]) && !/max-\w+:sr-only/.test(m[0])) continue; // a title only screen readers get has no label above it
       // Two sentences in one of our own headings (Sanity's titles are the author's).
       if (/[a-z]\. ?[A-Z]/.test(words) && /class=|hl/.test(m[0]) && !/insight-prose/.test(html)) add(stops, `${m[1]} (inside) ${words}`, route);
       // The short line right before the heading, with nothing but closing and opening tags between.
       const before = html.slice(Math.max(0, m.index - 1500), m.index).match(/<(p|span|div)\b([^>]*)>((?:(?!<\/?(?:p|div|h\d|ul|section|nav)\b)[\s\S])*)<\/\1>(?:\s|<\/?div[^>]*>)*$/);
       // Article paragraphs carry no class; an article's chip has its reading time beside it.
-      if (before && /class=/.test(before[2]) && !/eyebrow/.test(before[0])) { const label = text(before[3]); if (words && label && label.length < 60 && !/^\d+ min read$/.test(label)) add(labels, `"${label}" above "${words}"`, route); }
+      if (before && /class=/.test(before[2]) && !/eyebrow|btn-(primary|secondary)/.test(before[0])) { const label = text(before[3]); if (words && label && label.length < 60 && !/^\d+ min read$/.test(label)) add(labels, `"${label}" above "${words}"`, route); }
     }
   }
 }));

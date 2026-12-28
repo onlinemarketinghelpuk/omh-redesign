@@ -84,6 +84,11 @@ function ReviewLogos() {
 
 const pill = "inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-2 font-sans text-[16px] font-semibold text-ink";
 
+/** The review count on its own, where a page is not about one service (/pricing). */
+export function ReviewPill() {
+  return <p className={`${pill} max-sm:px-3 max-sm:tracking-tight`}><ReviewLogos />{REVIEW_PROOF}</p>;
+}
+
 export function ReviewProof({ heading, serviceId, className = "" }: { heading: string; serviceId: ServiceProofId; className?: string }) {
   const { study, fact, review } = resolveProof(serviceId);
   return (

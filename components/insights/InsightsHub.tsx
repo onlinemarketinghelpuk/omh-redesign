@@ -17,9 +17,9 @@ export async function InsightsHub({ topic = "", query = "", page = 1 }: { topic?
       <section className="hero-grid overflow-x-clip bg-warm">
         <div className="container-omh section-hero">
           {/* The first screen: the same fade as <Reveal>, but from the first paint instead of after the JavaScript. */}
-          <div className="rv in rv-now grid items-center gap-x-16 gap-y-10 lg:grid-cols-2">
+          <div className="rv in rv-now grid items-center gap-x-12 gap-y-10 lg:grid-cols-[3fr_2fr]">
             <div>
-              <Heading as="h1" label="Insights" title="Practical thinking for better marketing decisions" accent="better marketing decisions" />
+              <Heading as="h1" label="Insights" title="Practical thinking for better marketing decisions" accent="better marketing decisions" accentClassName="block text-amber-deep" />
               <p className="mt-6 max-w-2xl text-lead leading-relaxed text-ink/75">
                 Plain-English guidance on websites, SEO, paid media and digital growth, written to help you judge options, ask
                 better questions and choose the clearest next step.
