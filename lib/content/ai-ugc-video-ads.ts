@@ -34,7 +34,7 @@
     rewrote `process`; "ugc production agency" moved from its text to the FAQ answer on what we need to start.
   - 27 Dec 2026, second round: NO FULL STOPS ON ANY HEADING of this page, step lines included. The compliance section
     became one FAQ answer, `platforms` ten phones sliding without end through vibiz's canvas, and the free-video section sits after "What we do".
-  - Free offers (5 ads in the hero, 1 video in the closing section) are the client's; the terms (who qualifies, how long) are not agreed yet, so
+  - Free offers (1 ad in the hero, it was 5 until 28 Dec 2026, and 1 video in the free-video section) are the client's; the terms (who qualifies, how long) are not agreed yet, so
     the page states none. Each link carries ?offer=…, which the enquiry email shows in its "page" line.
 */
 
@@ -106,7 +106,7 @@ export const aiUgcVideoAds = {
     title: ["AI UGC video ads that", "convert for"], // two lines from 640px up (client, 27 Dec 2026)
     titleWords: ["Ecommerce", "DTC Brands", "SaaS & Apps"], // capitals: client, 28 Dec 2026
     body: "10–100 ad-ready videos in 3–7 days. No creators. No cameras. No delays. We script, produce and deliver UGC style ads with AI spokespeople, built to test fast on Meta, TikTok and YouTube Shorts.",
-    primary: { label: "Get 5 free UGC ads", href: "/book-a-consultation?offer=5-free-ugc-ads" },
+    primary: { label: "Get 1 free UGC ad", href: "/book-a-consultation?offer=1-free-ugc-ad" },
     secondary: { label: "Explore videos", href: "#industries" },
   },
 
@@ -140,10 +140,31 @@ export const aiUgcVideoAds = {
     body: [
       "Most ecommerce brands are stuck paying **£200 to £500 per UGC video**, waiting **2 to 3 weeks per round**, and hoping the hook works. It rarely does on the first try.",
       "Winning ads fatigue in **about 2 weeks**. You need fresh creatives constantly. Your creator pipeline can't keep up.",
-      "We script, produce, and deliver AI UGC video ads **from £29**. **3 to 7 day turnaround**. **5 to 10 hook variations** per product. **29+ languages**. **2 revision rounds**, re-rendered in hours, not re-shot in weeks.",
       "You focus on scaling. We'll handle the creatives.",
     ],
-    image: { src: "/images/ai-ugc/creator-problem.webp", alt: "A tired marketer at a laptop late at night, with invoices, overdue brief reminders, ad alerts and creator videos piling up around the desk" },
+    image: { src: "/images/ai-ugc/creator-late-night.webp", alt: "A tired marketer at a laptop late at night, with ad alerts, overdue briefs, urgent messages, unpaid creator invoices and creator videos crowding in around the desk" },
+    /* What piles up on her (client, 28 Dec 2026: "it should feel like she is in very stress"), in the words of their own SVGs.
+       Each place is a CSS inset (top right bottom left): over the wide picture, then over the tall one phones get. */
+    alerts: [
+      { icon: "gmail", title: "Gmail", text: "Urgent revision required", at: "3% auto auto 7%", phone: "1.5% auto auto -2%", size: 0.94 },
+      { icon: "facebook", title: "Facebook Ads", text: "Campaign performance alert", at: "17% auto auto -2%", phone: "14% auto auto -2%", size: 1.06 },
+      { icon: "tiktok", title: "TikTok Ads", text: "Ad review required", at: "32.5% auto auto 12%", phone: "75% -2% auto auto", size: 0.9 },
+      { icon: "saas", title: "SaaS Products", text: "New customer feedback", at: "46% auto auto -2%", phone: "71% auto auto -2%", size: 0.98 },
+      { icon: "overdue", title: "Overdue brief", text: "Winter campaign launch", at: "7% -2% auto auto", phone: "1.5% -2% auto auto", size: 1.06, urgent: true },
+      { icon: "reminder", title: "Reminder", text: "Creator brief past due", at: "22.5% 7% auto auto", phone: "14.5% -2% auto auto", size: 0.94, urgent: true },
+      { icon: "slack", title: "#creator-campaigns", text: "We need approval on the draft ASAP", at: "38% -2% auto auto", phone: "57.5% -2% auto auto", size: 1.06, count: 1 },
+      { icon: "invoice", title: "Creator invoice", text: "Past due", at: "auto auto 7% -2%", phone: "auto auto 2% -2%", size: 1.02, urgent: true },
+    ] as { icon: string; title: string; text: string; at: string; phone: string; size: number; urgent?: boolean; count?: number }[],
+    // Behind them, a little out of focus: the client's own invoices, brief and creator videos. `w` is percent of the picture.
+    behind: [
+      { file: "creator-invoice", at: "2% auto auto 30%", w: 15, tilt: 9 },
+      { file: "invoice-deliverables", at: "28% auto auto -4%", w: 15, tilt: -10 },
+      { file: "reel-1", at: "-5% auto auto 49%", w: 11.5, tilt: 4 },
+      { file: "creator-brief", at: "-4% 15% auto auto", w: 15, tilt: -8 },
+      { file: "reel-2", at: "17% -3% auto auto", w: 12.5, tilt: 7 },
+      { file: "invoice-overdue", at: "56% 5% auto auto", w: 16, tilt: 10 },
+      { file: "reel-3", at: "52% 20% auto auto", w: 11.5, tilt: -6 },
+    ],
   },
 
   industries: {
@@ -197,16 +218,17 @@ export const aiUgcVideoAds = {
   },
 
   /* From an approved video to a live ad (client's PDF, "Process Ads (After How it works)"; layout reference: noovid's
-     integrations section). The wording is ours. No results figures: there are none to show yet. */
+     integrations section). The title, the body and "We launch" are the client's words (28 Dec 2026), the rest ours. No results figures:
+     there are none to show yet. */
   launch: {
     eyebrow: "Ad launch process",
-    title: "From approved video to live on Meta and TikTok",
-    titleAccent: "live on Meta and TikTok",
-    body: "The last step is optional: we can put your finished ads live in your own ad account, then use what sells to plan the next batch.",
+    title: "From approved video to live on Meta and TikTok Ads",
+    titleAccent: "live on Meta and TikTok Ads",
+    body: "Your AI UGC videos are ready to post. Share them yourself, or let us launch them in your own Meta or TikTok ad account.",
     results: { title: "Ad results", measure: "Sales", winner: "Winner", next: "Next batch" },
     steps: [
       ["You approve", "Watch every video and ask for changes. Nothing goes live until you say yes."],
-      ["We launch", "We load the ads into your Meta or TikTok ad account. Rather do it yourself? The files are ready to upload."],
+      ["We launch", "We load your videos into your Meta or TikTok account. You keep control of the account and the ad spend."],
       ["Winners shape the next batch", "We see which hooks and avatars bring in sales, and make more of those."],
     ] as [string, string][],
     cta: { label: "Plan your first launch", href: "/book-a-consultation" },
@@ -230,14 +252,15 @@ export const aiUgcVideoAds = {
     ] as [string, string, string][],
   },
 
-  // The client's copy, word for word (it replaced the table comparing us with other agencies).
+  // The client's copy, word for word (it replaced the table comparing us with other agencies). They struck out "per video"
+  // and the delivery time on 28 Dec 2026.
   ways: {
     eyebrow: "What we do",
     title: "Three ways we help you sell",
     titleAccent: "help you sell",
     cards: [
-      ["AI UGC video ads", ["Scroll-stopping UGC-style videos", "AI avatars with your real product", "5 to 10 hook variations per product", "From £29 per video"]],
-      ["Multilingual at scale", ["Same ad in 29+ languages, lip-synced", "10 to 100 videos per batch", "Delivered in 3 to 7 days", "2 revision rounds, re-rendered not re-shot"]],
+      ["AI UGC video ads", ["Scroll-stopping UGC-style videos", "AI avatars with your real product", "5 to 10 hook variations per product", "From £29"]],
+      ["Multilingual at scale", ["Same ad in 29+ languages, lip-synced", "10 to 100 videos per batch", "2 revision rounds, re-rendered not re-shot"]],
       ["AI UGC social ads", ["Native content for TikTok, Reels and Shorts", "Organic and paid formats in one brief", "Platform-ready, no editing needed"]],
     ] as [string, string[]][],
   },

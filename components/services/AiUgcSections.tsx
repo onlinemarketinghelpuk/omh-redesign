@@ -1,11 +1,12 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import Image from "@/components/ui/SiteImage";
 import {
-  AppWindow, ArrowRight, Check, Clapperboard, Cpu, Dumbbell, Gem, LayoutGrid, Link2, MicVocal, Package, Plus, Shirt, Sparkles, Trophy, type LucideIcon,
+  AppWindow, ArrowRight, CalendarX2, Check, Clapperboard, ClipboardList, Cpu, Dumbbell, Gem, LayoutGrid, Link2, MicVocal, Package, PenLine, Plus, ReceiptText, Send, Shirt, Sparkles, TriangleAlert, Trophy, UserCheck,
+  type LucideIcon,
 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { PlacementPhone, SHORTS_MARK } from "@/components/services/AiUgcPhones";
-import { AiUgcCanvas, AiUgcGlow, AiUgcIndustryReel, AiUgcPath, AiUgcShowcaseVideo, AiUgcTrail, AiUgcVideo } from "@/components/services/AiUgcVideo";
+import { AiUgcCanvas, AiUgcGlow, AiUgcIndustryReel, AiUgcShowcaseVideo, AiUgcSteps, AiUgcTrail, AiUgcVideo } from "@/components/services/AiUgcVideo";
 import { ServiceBand as Band } from "@/components/services/ServiceBand";
 import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
 import { ServiceSectionIntro as Intro } from "@/components/services/ServicePrimitives";
@@ -27,6 +28,13 @@ import { Heading } from "@/components/ui/Heading";
 const event = "ai_ugc";
 const reel = page.reel;
 const L = "dot" as const;
+
+// The platforms' marks, drawn from their owners' own shapes: they name where the ads run.
+const PLATFORM_MARKS = {
+  Meta: "M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z",
+  TikTok: "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z",
+  Shorts: SHORTS_MARK,
+};
 
 /* Hero: words over a wall of silent clips, as on yulivanai.com (client, 22 Dec 2026). The wall is never narrower than
    1200px, so phones see the middle of it at a readable size; clips cut off by the hero never load.
@@ -98,8 +106,29 @@ export function AiUgcShowcase() {
   );
 }
 
-/* The creator problem: the client's copy beside the client's picture (23 Dec 2026; it replaced a "creator quote" card).
-   The picture has lettering in it, so it is never cropped. */
+/* The creator problem: the client's copy beside the client's picture, with everything that is piling up on her floating round
+   it (28 Dec 2026). All fifteen of the client's SVGs as they came looked a mess, four alerts too calm: so two layers. In front
+   the alerts, one card shape in the site's own type, red where it is urgent; behind them the papers and videos, tilted and
+   out of focus. Sizes are in em of --u (globals.css), so the crowd shrinks with the picture. None is over her face. */
+const alertMark = "size-[2.5em] shrink-0";
+const alertTile = `${alertMark} flex items-center justify-center rounded-full text-white`;
+const ALERT_ICONS: Record<string, ReactNode> = {
+  facebook: <svg viewBox="0 0 24 24" className={alertMark}><circle cx="12" cy="12" r="12" fill="#1877f2" /><path fill="#fff" d="M16.67 15.47 17.2 12h-3.33V9.75c0-.95.47-1.87 1.96-1.87h1.51V4.93s-1.37-.24-2.68-.24c-2.74 0-4.53 1.66-4.53 4.67V12H7.08v3.47h3.05v8.38a12.1 12.1 0 0 0 3.74 0v-8.38z" /></svg>,
+  slack: <svg viewBox="-4 -4 32 32" className={alertMark}>
+    <path fill="#e01e5a" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z" />
+    <path fill="#36c5f0" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z" />
+    <path fill="#2eb67d" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z" />
+    <path fill="#ecb22e" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z" />
+  </svg>,
+  gmail: <svg viewBox="-7 -10 60 60" className={alertMark} fill="none" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round"><path stroke="#ea4335" d="M5 9l18 13L41 9" /><path stroke="#4285f4" d="M5 32V9" /><path stroke="#34a853" d="M41 32V9" /><path stroke="#fbbc05" d="M41 9l-7 5" /></svg>,
+  tiktok: <span className={`${alertTile} bg-inverse`}><svg viewBox="0 0 24 24" className="size-[1.25em]" fill="currentColor"><path d={PLATFORM_MARKS.TikTok} /></svg></span>,
+  saas: <span className={`${alertTile} bg-amber`}><AppWindow className="size-[1.25em]" strokeWidth={1.75} /></span>,
+  overdue: <span className={`${alertTile} bg-error`}><CalendarX2 className="size-[1.25em]" strokeWidth={1.75} /></span>,
+  reminder: <span className={`${alertTile} bg-error`}><TriangleAlert className="size-[1.25em]" strokeWidth={1.75} /></span>,
+  invoice: <span className={`${alertTile} bg-error`}><ReceiptText className="size-[1.25em]" strokeWidth={1.75} /></span>,
+};
+// Each piece bobs at its own speed, already under way, so no two move together.
+const bob = (i: number) => ({ animationDuration: `${4.5 + ((i * 7) % 5) * 0.6}s`, animationDelay: `${-i * 1.3}s` });
 const bold = (text: string) => text.split("**").map((part, i) => (i % 2 ? <strong key={i} className="font-semibold text-ink">{part}</strong> : part));
 
 export function AiUgcProblems() {
@@ -107,7 +136,7 @@ export function AiUgcProblems() {
   return (
     <Band label={p.eyebrow} labelStyle="none">
       <Reveal>
-        <Split ratio="6/6" align="center" gap={10}>
+        <Split ratio="5/7" align="center" gap={12}>
           <div>
             <Eyebrow>{p.eyebrow}</Eyebrow>
             <Intro title={p.title} accent={p.titleAccent} />
@@ -116,7 +145,31 @@ export function AiUgcProblems() {
             </div>
           </div>
 
-          <Image src={p.image.src} alt={p.image.alt} width={1400} height={1050} sizes="(min-width: 768px) 50vw, 100vw" className="h-auto w-full rounded-card" />
+          <div className="ugc-desk relative">
+            <Image src={p.image.src} alt={p.image.alt} width={2304} height={1728} sizes="(min-width: 1024px) 58vw, (min-width: 640px) 100vw, 150vw" className="aspect-[4/3] w-full rounded-card object-cover object-[56%_50%] max-sm:aspect-[4/5]" />
+            <span aria-hidden className="ugc-desk__shade absolute inset-0 rounded-card" />
+            <ul aria-hidden className="max-sm:hidden">
+              {p.behind.map(({ file, at, w, tilt }, i) => (
+                <li key={file} className="absolute blur-[1.5px] brightness-[0.72]" style={{ inset: at, width: `${w}%`, rotate: `${tilt}deg` }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/images/ai-ugc/floating/${file}.svg`} alt="" loading="lazy" decoding="async" className="ugc-float w-full" style={bob(i + 3)} />
+                </li>
+              ))}
+            </ul>
+            <ul aria-hidden className="ugc-stagger">
+              {p.alerts.map(({ icon, title, text, at, phone, size, urgent, count }, i) => (
+                <li key={title} className="ugc-alert absolute" style={{ "--at": at, "--phone": phone, "--size": size } as CSSProperties}>
+                  <div className="ugc-float" style={bob(i)}>
+                    <div className={`relative flex items-center gap-[0.75em] rounded-[0.9em] bg-oninverse py-[0.7em] pl-[0.75em] pr-[1.2em] text-inverse shadow-[0_1.2em_2.6em_-0.9em_rgb(0_0_0/0.7)] ${urgent ? "ugc-buzz" : ""}`} style={{ animationDelay: `${i * 0.9}s` }}>
+                      {ALERT_ICONS[icon]}
+                      <span className="whitespace-nowrap leading-snug"><span className={`block font-sans text-[1.06em] font-semibold ${urgent ? "text-error" : ""}`}>{title}</span><span className="block text-[0.9em] text-inverse/75">{text}</span></span>
+                      {count && <span className="absolute -right-[0.55em] -top-[0.55em] flex size-[1.55em] items-center justify-center rounded-full bg-error text-[0.85em] font-semibold text-white">{count}</span>}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Split>
       </Reveal>
     </Band>
@@ -165,9 +218,8 @@ export function AiUgcOffer() {
   );
 }
 
-/* How we work (client's PDF, 22 Dec 2026, their own words since 27 Dec; references: sparkugc.com/how-it-works and the dentist page's step path).
-   Five steps zig-zag down the page, each a text card beside a picture of what happens in it, joined by the law firm
-   page's dashed line and travelling arrow (AiUgcPath), which light each card as the scroll brings them to it. The pictures are small mock-ups made of the step's own `panel` words. */
+/* How we work: the client's own five steps, in the panels of the law firm page's "Call scenarios" (28 Dec 2026; it was a
+   zig-zag path). Beside the words, a picture of what happens in the step: a small mock-up made of its own `panel` words. */
 const chip = "rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-semibold";
 const doc = "rounded-[14px] border border-line bg-surface p-5 shadow-[0_24px_48px_-30px_rgb(0_0_0/0.4)] max-sm:p-4";
 
@@ -258,32 +310,23 @@ const stepPictures: ((panel: string[]) => ReactNode)[] = [
   ),
 ];
 
+const STEP_ICONS = [ClipboardList, PenLine, UserCheck, Clapperboard, Send];
+const STEP_STILLS = [media.productPhotos[2], reel[3].poster, media.avatars.images[0], reel[2].poster, reel[7].poster];
+
 export function AiUgcProcess() {
   const p = page.process;
   return (
     <Band label={p.eyebrow} labelStyle="centered" id="how-it-works">
       <Reveal>
         <Intro title={p.title} accent={p.titleAccent} accentClassName="text-amber-deep sm:whitespace-nowrap" body={p.body} align="center" className="mx-auto" />
+        <AiUgcSteps
+          steps={p.steps.map((step, i) => {
+            const Icon = STEP_ICONS[i];
+            return { ...step, still: STEP_STILLS[i], icon: <Icon className="size-5" strokeWidth={1.75} />, picture: stepPictures[i](step.panel) };
+          })}
+        />
+        <div className="mt-10 text-center"><Button href="/book-a-consultation" data-event={`${event}_process_click`}>{p.cta}</Button></div>
       </Reveal>
-      <AiUgcPath>
-        {p.steps.map((step, i) => (
-          <li key={step.title} className="group/step not-first:mt-20 lg:not-first:mt-28">
-            <Reveal>
-              <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-12">
-                <div data-stop className={`group/card flex flex-col justify-center rounded-card border-2 border-line bg-surface p-10 shadow-[0_24px_60px_-36px_rgb(0_0_0/0.35)] transition-[border-color,box-shadow] duration-500 ease-out hover:border-amber group-data-on/step:border-amber group-data-on/step:shadow-[0_24px_60px_-30px_color-mix(in_srgb,var(--accent)_55%,transparent)] max-lg:p-8 max-sm:p-6 lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}>
-                  <h3 className="flex items-center gap-4 font-sans text-h2 font-semibold leading-tight">
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-inverse text-h4 text-oninverse transition-colors duration-500 ease-out group-hover/card:bg-amber group-hover/card:text-white group-data-on/step:bg-amber group-data-on/step:text-white">0{i + 1}</span>{step.title}
-                  </h3>
-                  <p className="mt-5 font-sans text-h4 font-semibold">{step.lead}</p>
-                  <p className="mt-2 text-body leading-relaxed text-ink/75">{step.body}</p>
-                </div>
-                <div data-mock aria-hidden className="flex min-h-[360px] items-center justify-center rounded-card bg-soft p-8 max-sm:min-h-0 max-sm:p-5 lg:col-span-5">{stepPictures[i](step.panel)}</div>
-              </div>
-            </Reveal>
-          </li>
-        ))}
-      </AiUgcPath>
-      <div className="mt-12 text-center"><Button href="/book-a-consultation" data-event={`${event}_process_click`}>{p.cta}</Button></div>
     </Band>
   );
 }
@@ -303,13 +346,6 @@ function Wires({ from, to, delay }: { from: number[]; to: number[]; delay: numbe
     </svg>
   );
 }
-
-// The platforms' marks, drawn from their owners' own shapes: they name where the ads run.
-const PLATFORM_MARKS = {
-  Meta: "M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z",
-  TikTok: "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z",
-  Shorts: SHORTS_MARK,
-};
 
 // The same marks in their owners' colours, for the black hero.
 function PlatformLogo({ name }: { name: keyof typeof PLATFORM_MARKS }) {

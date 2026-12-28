@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight, Hand, Minus, Plus, Volume2, VolumeX } from "lucide-react";
-import { JourneyMark } from "@/components/services/LawFirmPpcInteractive";
+import { ChevronDown, ChevronLeft, ChevronRight, Hand, Minus, Plus, Volume2, VolumeX } from "lucide-react";
+import { flushSync } from "react-dom";
 import type { UgcClip } from "@/lib/content/ai-ugc-video-ads";
 
 /* Client pieces of /ai-ugc-video-ads. */
@@ -65,131 +65,60 @@ export function AiUgcGlow({ children }: { children: ReactNode }) {
   );
 }
 
-/* "How we work" path: the law firm ring's dashed line, arrow and card states (client, 22 Dec 2026), bent through the
-   zig-zag of step cards. Children are the <li> rows; in each, [data-stop] marks the card the line runs to, and the row
-   gets `data-on` while its step is lit (style it with group-data-on/step).
-   The arrow follows the scroll, never the mouse (client, 22 Dec 2026): it keeps to a line 60% of the way down the
-   screen, down the path and back up it, and the solid line marks the way from step 1. It runs behind the cards; so that
-   it spends little of the scroll hidden there, a stretch between two cards starts a third of a card early and ends a
-   third late (PATH_REACH). Reduced motion: it keeps up without gliding. */
-const PATH_CORNER = 18;
-const PATH_REACH = 0.35;
+/* "How we work" in the panels of the law firm page's Call scenarios (client, 28 Dec 2026; lib/content/video-steps.ts draws
+   those). From 1280px a row of tall panels: the one under the mouse or keyboard focus, or tapped, opens. Below that, rows that
+   open downwards. Each title is in the HTML once for readers; the open tall panel shows a copy of it. */
+type UgcStep = { title: string; lead: string; body: string; still?: string; icon: ReactNode; picture: ReactNode };
 
-export function AiUgcPath({ children }: { children: ReactNode }) {
-  const box = useRef<HTMLDivElement>(null);
-  const list = useRef<HTMLOListElement>(null);
-  const trackRef = useRef<SVGPathElement>(null);
-  const lineRef = useRef<SVGPathElement>(null);
-  const markRef = useRef<SVGGElement>(null);
-
-  useEffect(() => {
-    const frame = box.current;
-    const track = trackRef.current;
-    const line = lineRef.current;
-    const mark = markRef.current;
-    if (!frame || !list.current || !track || !line || !mark) return;
-    const glide = !reducedMotion();
-    const rows = Array.from(list.current.children) as HTMLElement[];
-    const cards = rows.map((row) => row.querySelector<HTMLElement>("[data-stop]")!);
-    let keys: [height: number, along: number][] = []; // screen line's height in the frame -> place along the path
-    let stops: number[] = []; // where the arrow touches each card, along the path
-    let pos = 0; // the arrow's place along the path, px
-    let turn = 0;
-    let facing = 0; // 180 once it runs back up the path
-    let lit = -1;
-    let raf = 0;
-    let last = 0;
-
-    const paint = () => {
-      const p = line.getPointAtLength(pos);
-      const q = line.getPointAtLength(pos + 1);
-      const deg = (Math.atan2(q.y - p.y, q.x - p.x) * 180) / Math.PI + turn;
-      line.style.strokeDasharray = `${pos} 99999`;
-      mark.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${deg}) scale(7)`);
-    };
-    // offsetTop/Left, not getBoundingClientRect: the rows slide in, and the line must fit where they end up.
-    const measure = () => {
-      const at = cards.map((card, i) => {
-        let x = card.offsetWidth / 2;
-        let top = 0;
-        for (let el: HTMLElement | null = card; el && el !== frame; el = el.offsetParent as HTMLElement | null) {
-          x += el.offsetLeft;
-          top += el.offsetTop;
-        }
-        // The row, not the card: on phones the picture sits under its card, and the arrow must clear both.
-        const height = rows[i].offsetHeight;
-        return { x, top, bottom: top + height, reach: height * PATH_REACH };
-      });
-      const start = at[0].top + cards[0].offsetHeight;
-      let d = `M${at[0].x} ${start}V${at[0].bottom}`;
-      keys = [[at[0].bottom - at[0].reach, at[0].bottom - start + 26]]; // it starts just below the first row
-      stops = at.map(({ x, top, bottom, reach }, i) => {
-        if (i === 0) return 0;
-        const before = at[i - 1];
-        const mid = (before.bottom + top) / 2;
-        const r = PATH_CORNER * Math.sign(x - before.x);
-        if (r) d += `V${mid - PATH_CORNER}Q${before.x} ${mid} ${before.x + r} ${mid}H${x - r}Q${x} ${mid} ${x} ${mid + PATH_CORNER}`;
-        d += `V${top}`;
-        track.setAttribute("d", d);
-        const stop = track.getTotalLength() - 18;
-        keys.push([top + reach, stop]);
-        if (i < at.length - 1) {
-          keys.push([bottom - reach, stop + 18 + bottom - top]);
-          d += `V${bottom}`;
-        }
-        return stop;
-      });
-      line.setAttribute("d", d);
-      pos = Math.min(Math.max(pos, keys[0][1]), keys[keys.length - 1][1]);
-      paint();
-    };
-    const tick = (now: number) => {
-      const dt = last ? Math.min(now - last, 50) / 1000 : 0;
-      last = now;
-      const height = window.innerHeight * 0.6 - frame.getBoundingClientRect().top;
-      const next = keys.findIndex(([h]) => h > height);
-      const k = next < 0 ? keys.length - 1 : Math.max(next, 1);
-      const [h0, a0] = keys[k - 1];
-      const [h1, a1] = keys[k];
-      const way = a0 + (a1 - a0) * Math.min(Math.max((height - h0) / (h1 - h0), 0), 1) - pos;
-      if (Math.abs(way) > 4) facing = way < 0 ? 180 : 0;
-      if (Math.abs(way) > 0.1 || Math.abs(facing - turn) > 0.5) {
-        pos += way * (glide ? 1 - Math.exp(-dt * 7) : 1);
-        turn += (facing - turn) * (glide ? 1 - Math.exp(-dt * 12) : 1);
-        paint();
-      }
-      const on = stops.findLastIndex((stop) => pos >= stop - 1);
-      if (on !== lit) {
-        lit = on;
-        rows.forEach((row, i) => row.toggleAttribute("data-on", i === on));
-      }
-      raf = requestAnimationFrame(tick);
-    };
-
-    const ro = new ResizeObserver(measure);
-    ro.observe(frame);
-    const io = new IntersectionObserver(([entry]) => {
-      cancelAnimationFrame(raf);
-      last = 0;
-      if (entry.isIntersecting) raf = requestAnimationFrame(tick);
-    });
-    io.observe(frame);
-    return () => {
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-      io.disconnect();
-    };
-  }, []);
-
+export function AiUgcSteps({ steps }: { steps: UgcStep[] }) {
+  const [open, setOpen] = useState(0);
   return (
-    <div ref={box} className="relative mt-header">
-      <svg className="absolute inset-0 size-full overflow-visible" fill="none" aria-hidden>
-        <path ref={trackRef} stroke="currentColor" strokeWidth="1.75" strokeDasharray="7 10" className="text-ink/30" />
-        <path ref={lineRef} stroke="var(--accent)" strokeWidth="2.5" style={{ strokeDasharray: "0 99999" }} />
-        <g ref={markRef} transform="scale(0)"><JourneyMark id="ugc-path-mark" /></g>
-      </svg>
-      <ol ref={list} className="relative">{children}</ol>
-    </div>
+    <ol className="mt-header flex flex-col gap-2.5 xl:h-[560px] xl:flex-row">
+      {steps.map((step, i) => (
+        <li
+          key={step.title}
+          data-on={open === i ? "" : undefined}
+          onPointerEnter={(e) => { if (e.pointerType === "mouse" && window.matchMedia("(min-width: 80rem)").matches) setOpen(i); }}
+          className="group/p relative overflow-hidden rounded-card border border-oninverse/15 bg-inverse text-oninverse transition-[flex-grow,border-color] duration-700 ease-[cubic-bezier(.16,1,.3,1)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-amber data-on:border-amber motion-reduce:transition-none xl:min-w-0 xl:flex-1 xl:data-on:flex-[7]"
+        >
+          <span data-backdrop className="absolute inset-0 opacity-60 transition-[filter,scale] duration-700 group-data-on/p:scale-125 group-data-on/p:blur-3xl" aria-hidden>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={step.still} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
+          </span>
+          <span className="absolute inset-0 bg-linear-to-t from-inverse via-inverse/55 to-inverse/30" aria-hidden />
+          <h3 className="relative xl:static">
+            <button
+              type="button"
+              aria-expanded={open === i}
+              onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) setOpen(i); }}
+              onClick={({ currentTarget }) => {
+                // The open row above closes as this one opens: keep the pressed row where the finger is.
+                const top = currentTarget.getBoundingClientRect().top;
+                flushSync(() => setOpen(i));
+                window.scrollBy({ top: currentTarget.getBoundingClientRect().top - top, behavior: "instant" });
+              }}
+              className="flex min-h-19 w-full cursor-pointer items-center gap-4 px-5 py-4 text-left font-sans text-h4 font-semibold outline-none! transition-opacity duration-300 xl:absolute xl:inset-0 xl:z-10 xl:flex-col xl:gap-5 xl:px-0 xl:py-7 xl:group-data-on/p:pointer-events-none xl:group-data-on/p:opacity-0"
+            >
+              <span className="text-body text-oninverse/70 tabular-nums" aria-hidden>0{i + 1}</span>
+              <span className="flex-1 xl:[writing-mode:vertical-rl]">{step.title}</span>
+              <span className="hidden xl:block" aria-hidden>{step.icon}</span>
+              <ChevronDown className="size-5 shrink-0 transition-transform duration-300 group-data-on/p:rotate-180 xl:hidden" aria-hidden />
+            </button>
+          </h3>
+          <div className="relative hidden gap-6 px-5 pb-5 group-data-on/p:grid md:grid-cols-2 xl:invisible xl:absolute xl:inset-0 xl:grid xl:p-7 xl:opacity-0 xl:transition-opacity xl:duration-300 xl:group-data-on/p:visible xl:group-data-on/p:opacity-100 xl:group-data-on/p:delay-300">
+            <div className="flex min-w-0 flex-col">
+              <p className="hidden items-center gap-3 text-body font-semibold text-oninverse/80 xl:flex" aria-hidden>
+                <span className="flex size-12 items-center justify-center rounded-full bg-amber text-white">{step.icon}</span>Step {i + 1} of {steps.length}
+              </p>
+              <p className="mt-auto hidden font-sans text-h3 font-semibold leading-tight xl:block" aria-hidden>{step.title}</p>
+              <p className="font-sans text-h4 font-semibold xl:mt-4">{step.lead}</p>
+              <p className="mt-2 text-body leading-relaxed text-oninverse/80">{step.body}</p>
+            </div>
+            <div data-mock aria-hidden className="flex min-w-0 items-center justify-center rounded-card bg-soft p-5 text-ink max-sm:p-4">{step.picture}</div>
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }
 
