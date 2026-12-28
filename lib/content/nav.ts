@@ -1,9 +1,8 @@
 import { CASE_STUDIES_LIVE } from "@/lib/flags";
 // Navigation and company facts, kept out of layout code (brief §21/§22).
 // IA matches the master brief §7. `ready: true` marks pages that are actually
-// designed in this preview; every other route falls through to the coming-soon
-// page (app/[...slug]), so the client can walk the full planned structure
-// without hitting a 404.
+// built. Any other address is a real 404, so never link to a page before it exists
+// (redirect sheet, 28 Dec 2026).
 
 /** `desc`: one-line note under the label. `sub`: small child links shown inline under it (Trades → plumbers…). */
 export type NavLink = { label: string; href: string; ready?: boolean; desc?: string; sub?: NavLink[] };
@@ -175,6 +174,7 @@ export const readyPages: NavLink[] = [
   { label: "Privacy Policy", href: "/privacy", ready: true },
   { label: "Cookie Policy", href: "/cookies", ready: true },
   { label: "Terms & Conditions", href: "/terms", ready: true },
+  { label: "Write for Us", href: "/write-for-us", ready: true },
   { label: "SEO Services", href: "/seo-services", ready: true },
   { label: "Ecommerce SEO", href: "/ecommerce-seo-services", ready: true },
   { label: "AI Services", href: "/ai-services", ready: true },

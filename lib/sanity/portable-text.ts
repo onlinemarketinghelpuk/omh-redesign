@@ -1,4 +1,5 @@
 import { toHTML, type PortableTextHtmlComponents } from "@portabletext/to-html";
+import { liveHref } from "@/lib/redirects";
 
 // Serialises a post body to the bare tags .insight-prose styles, matching the
 // markup the site rendered before Sanity so article pages are unchanged.
@@ -80,5 +81,9 @@ const webp = (html: string) =>
 const noHeadingStops = (html: string) =>
   html.replace(/(?<![.…]|\b[A-Z]\.[A-Z])\.((?:\s|&nbsp;|<\/(?!h[1-6]>)[a-z]+>)*<\/h[1-6]>)/g, "$1");
 
+// Links to our own pages go straight to the final address, whatever the post was written with (225 old links, redirect
+// sheet, 28 Dec 2026).
+const liveLinks = (html: string) => html.replace(/(<a\b[^>]*?\shref=")([^"]+)"/g, (_, tag: string, href: string) => `${tag}${liveHref(href)}"`);
+
 export const toArticleHtml = (blocks: unknown) =>
-  Array.isArray(blocks) ? webp(noHeadingStops(toHTML(blocks, { components }))) : "";
+  Array.isArray(blocks) ? liveLinks(webp(noHeadingStops(toHTML(blocks, { components })))) : "";

@@ -3,7 +3,7 @@
    This switch is only for the OLDER client-named pages (case-study-pages.ts, case-studies.ts) and the sections that
    showcase them by name (home success stories, service-page proof, search, footer). While false those pages 404,
    stay out of the sitemap and search, links to /case-studies from those sections are dropped, and the sections are
-   hidden. Flip to true only if the client wants named studies back. */
+   hidden, and the named addresses redirect to the hub (lib/redirects.ts). Flip to true only if the client wants named studies back. */
 export const CASE_STUDIES_LIVE = false;
 
 export const isHiddenHref = (href: string) =>

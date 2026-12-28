@@ -16,7 +16,7 @@ import { industryPaths } from "@/lib/content/voice-industry";
 type Props = { params: Promise<{ industry: string }> };
 
 // Not `dynamicParams = false`: once revalidateTag("posts") expires this page, Next 16
-// treats the path as unknown and app/[...slug] caches "Coming soon" in its place.
+// treats the path as unknown and answers 404 in its place.
 // Unknown industries still 404 through notFound() in IndustryPage.
 
 // Industries rebuilt on the /ai-voice-agents layout with their own content (21 Oct 2026); the others use IndustryPage.
