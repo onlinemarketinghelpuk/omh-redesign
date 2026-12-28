@@ -2588,21 +2588,14 @@ input[type="search"]::-webkit-search-cancel-button { filter: grayscale(1); curso
   aspect-ratio: 9 / 16;
   will-change: transform, opacity;
 }
-/* The creator-problem picture and what floats over it (AiUgcProblems). --u is the alerts' type size: a share of the picture. */
-.ugc-desk { container-type: inline-size; }
-.ugc-desk__shade { background: radial-gradient(60% 70% at 53% 52%, transparent 45%, rgb(0 0 0 / 0.5)); }
-.ugc-alert { --u: 3.3cqw; inset: var(--phone); font-size: calc(var(--u) * var(--size)); }
-@media (width >= 40rem) {
-  .ugc-alert { --u: 2cqw; inset: var(--at); }
-}
-@keyframes ugc-buzz {
-  0%, 90%, 100% { rotate: 0deg; }
-  91.5%, 94.5%, 97.5% { rotate: -1.6deg; }
-  93%, 96% { rotate: 1.6deg; }
+/* The loose papers in the creator-problem picture (AiUgcProblems) also turn a little as they float. */
+@keyframes ugc-sway {
+  0%, 100% { rotate: -1.5deg; }
+  50% { rotate: 1.5deg; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ugc-buzz { animation: ugc-buzz 5s linear infinite; }
   .ugc-float { animation: cs-drift 6s ease-in-out infinite; }
+  .ugc-float.ugc-sway { animation-name: cs-drift, ugc-sway; }
   .rv .ugc-stagger > * {
     opacity: 0;
     transform: translateY(28px);

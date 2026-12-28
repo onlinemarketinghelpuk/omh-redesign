@@ -1,7 +1,7 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import Image from "@/components/ui/SiteImage";
 import {
-  AppWindow, ArrowRight, CalendarX2, Check, Clapperboard, ClipboardList, Cpu, Dumbbell, Gem, LayoutGrid, Link2, MicVocal, Package, PenLine, Plus, ReceiptText, Send, Shirt, Sparkles, TriangleAlert, Trophy, UserCheck,
+  AppWindow, ArrowRight, Check, Clapperboard, ClipboardList, Cpu, Dumbbell, Gem, LayoutGrid, Link2, MicVocal, Package, PenLine, Plus, Send, Shirt, Sparkles, Trophy, UserCheck,
   type LucideIcon,
 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
@@ -106,27 +106,8 @@ export function AiUgcShowcase() {
   );
 }
 
-/* The creator problem: the client's copy beside the client's picture, with everything that is piling up on her floating round
-   it (28 Dec 2026). All fifteen of the client's SVGs as they came looked a mess, four alerts too calm: so two layers. In front
-   the alerts, one card shape in the site's own type, red where it is urgent; behind them the papers and videos, tilted and
-   out of focus. Sizes are in em of --u (globals.css), so the crowd shrinks with the picture. None is over her face. */
-const alertMark = "size-[2.5em] shrink-0";
-const alertTile = `${alertMark} flex items-center justify-center rounded-full text-white`;
-const ALERT_ICONS: Record<string, ReactNode> = {
-  facebook: <svg viewBox="0 0 24 24" className={alertMark}><circle cx="12" cy="12" r="12" fill="#1877f2" /><path fill="#fff" d="M16.67 15.47 17.2 12h-3.33V9.75c0-.95.47-1.87 1.96-1.87h1.51V4.93s-1.37-.24-2.68-.24c-2.74 0-4.53 1.66-4.53 4.67V12H7.08v3.47h3.05v8.38a12.1 12.1 0 0 0 3.74 0v-8.38z" /></svg>,
-  slack: <svg viewBox="-4 -4 32 32" className={alertMark}>
-    <path fill="#e01e5a" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z" />
-    <path fill="#36c5f0" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z" />
-    <path fill="#2eb67d" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z" />
-    <path fill="#ecb22e" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z" />
-  </svg>,
-  gmail: <svg viewBox="-7 -10 60 60" className={alertMark} fill="none" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round"><path stroke="#ea4335" d="M5 9l18 13L41 9" /><path stroke="#4285f4" d="M5 32V9" /><path stroke="#34a853" d="M41 32V9" /><path stroke="#fbbc05" d="M41 9l-7 5" /></svg>,
-  tiktok: <span className={`${alertTile} bg-inverse`}><svg viewBox="0 0 24 24" className="size-[1.25em]" fill="currentColor"><path d={PLATFORM_MARKS.TikTok} /></svg></span>,
-  saas: <span className={`${alertTile} bg-amber`}><AppWindow className="size-[1.25em]" strokeWidth={1.75} /></span>,
-  overdue: <span className={`${alertTile} bg-error`}><CalendarX2 className="size-[1.25em]" strokeWidth={1.75} /></span>,
-  reminder: <span className={`${alertTile} bg-error`}><TriangleAlert className="size-[1.25em]" strokeWidth={1.75} /></span>,
-  invoice: <span className={`${alertTile} bg-error`}><ReceiptText className="size-[1.25em]" strokeWidth={1.75} /></span>,
-};
+/* The creator problem: the client's copy beside the client's picture of everything piling up on her (28 Dec 2026). Phones get
+   the picture, still. From 640px the same picture is laid out in pieces that float; at rest the two are the same. */
 // Each piece bobs at its own speed, already under way, so no two move together.
 const bob = (i: number) => ({ animationDuration: `${4.5 + ((i * 7) % 5) * 0.6}s`, animationDelay: `${-i * 1.3}s` });
 const bold = (text: string) => text.split("**").map((part, i) => (i % 2 ? <strong key={i} className="font-semibold text-ink">{part}</strong> : part));
@@ -145,30 +126,15 @@ export function AiUgcProblems() {
             </div>
           </div>
 
-          <div className="ugc-desk relative">
-            <Image src={p.image.src} alt={p.image.alt} width={2304} height={1728} sizes="(min-width: 1024px) 58vw, (min-width: 640px) 100vw, 150vw" className="aspect-[4/3] w-full rounded-card object-cover object-[56%_50%] max-sm:aspect-[4/5]" />
-            <span aria-hidden className="ugc-desk__shade absolute inset-0 rounded-card" />
-            <ul aria-hidden className="max-sm:hidden">
-              {p.behind.map(({ file, at, w, tilt }, i) => (
-                <li key={file} className="absolute blur-[1.5px] brightness-[0.72]" style={{ inset: at, width: `${w}%`, rotate: `${tilt}deg` }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/images/ai-ugc/floating/${file}.svg`} alt="" loading="lazy" decoding="async" className="ugc-float w-full" style={bob(i + 3)} />
-                </li>
+          <div className="ugc-desk relative overflow-hidden rounded-card">
+            <Image src={p.image.src} alt={p.image.alt} width={2304} height={1728} sizes="100vw" className="w-full sm:hidden" />
+            <div className="max-sm:hidden">
+              <Image src={p.room} alt={p.image.alt} width={2304} height={1728} sizes="(min-width: 1024px) 58vw, 100vw" className="w-full" />
+              {p.floating.map(({ file, x, y, w, sway }, i) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={file} src={`/images/ai-ugc/floating/${file}.webp`} alt="" loading="lazy" decoding="async" className={`ugc-float absolute ${sway ? "ugc-sway" : ""}`} style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, ...bob(i) }} />
               ))}
-            </ul>
-            <ul aria-hidden className="ugc-stagger">
-              {p.alerts.map(({ icon, title, text, at, phone, size, urgent, count }, i) => (
-                <li key={title} className="ugc-alert absolute" style={{ "--at": at, "--phone": phone, "--size": size } as CSSProperties}>
-                  <div className="ugc-float" style={bob(i)}>
-                    <div className={`relative flex items-center gap-[0.75em] rounded-[0.9em] bg-oninverse py-[0.7em] pl-[0.75em] pr-[1.2em] text-inverse shadow-[0_1.2em_2.6em_-0.9em_rgb(0_0_0/0.7)] ${urgent ? "ugc-buzz" : ""}`} style={{ animationDelay: `${i * 0.9}s` }}>
-                      {ALERT_ICONS[icon]}
-                      <span className="whitespace-nowrap leading-snug"><span className={`block font-sans text-[1.06em] font-semibold ${urgent ? "text-error" : ""}`}>{title}</span><span className="block text-[0.9em] text-inverse/75">{text}</span></span>
-                      {count && <span className="absolute -right-[0.55em] -top-[0.55em] flex size-[1.55em] items-center justify-center rounded-full bg-error text-[0.85em] font-semibold text-white">{count}</span>}
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            </div>
           </div>
         </Split>
       </Reveal>

@@ -142,29 +142,27 @@ export const aiUgcVideoAds = {
       "Winning ads fatigue in **about 2 weeks**. You need fresh creatives constantly. Your creator pipeline can't keep up.",
       "You focus on scaling. We'll handle the creatives.",
     ],
-    image: { src: "/images/ai-ugc/creator-late-night.webp", alt: "A tired marketer at a laptop late at night, with ad alerts, overdue briefs, urgent messages, unpaid creator invoices and creator videos crowding in around the desk" },
-    /* What piles up on her (client, 28 Dec 2026: "it should feel like she is in very stress"), in the words of their own SVGs.
-       Each place is a CSS inset (top right bottom left): over the wide picture, then over the tall one phones get. */
-    alerts: [
-      { icon: "gmail", title: "Gmail", text: "Urgent revision required", at: "3% auto auto 7%", phone: "1.5% auto auto -2%", size: 0.94 },
-      { icon: "facebook", title: "Facebook Ads", text: "Campaign performance alert", at: "17% auto auto -2%", phone: "14% auto auto -2%", size: 1.06 },
-      { icon: "tiktok", title: "TikTok Ads", text: "Ad review required", at: "32.5% auto auto 12%", phone: "75% -2% auto auto", size: 0.9 },
-      { icon: "saas", title: "SaaS Products", text: "New customer feedback", at: "46% auto auto -2%", phone: "71% auto auto -2%", size: 0.98 },
-      { icon: "overdue", title: "Overdue brief", text: "Winter campaign launch", at: "7% -2% auto auto", phone: "1.5% -2% auto auto", size: 1.06, urgent: true },
-      { icon: "reminder", title: "Reminder", text: "Creator brief past due", at: "22.5% 7% auto auto", phone: "14.5% -2% auto auto", size: 0.94, urgent: true },
-      { icon: "slack", title: "#creator-campaigns", text: "We need approval on the draft ASAP", at: "38% -2% auto auto", phone: "57.5% -2% auto auto", size: 1.06, count: 1 },
-      { icon: "invoice", title: "Creator invoice", text: "Past due", at: "auto auto 7% -2%", phone: "auto auto 2% -2%", size: 1.02, urgent: true },
-    ] as { icon: string; title: string; text: string; at: string; phone: string; size: number; urgent?: boolean; count?: number }[],
-    // Behind them, a little out of focus: the client's own invoices, brief and creator videos. `w` is percent of the picture.
-    behind: [
-      { file: "creator-invoice", at: "2% auto auto 30%", w: 15, tilt: 9 },
-      { file: "invoice-deliverables", at: "28% auto auto -4%", w: 15, tilt: -10 },
-      { file: "reel-1", at: "-5% auto auto 49%", w: 11.5, tilt: 4 },
-      { file: "creator-brief", at: "-4% 15% auto auto", w: 15, tilt: -8 },
-      { file: "reel-2", at: "17% -3% auto auto", w: 12.5, tilt: 7 },
-      { file: "invoice-overdue", at: "56% 5% auto auto", w: 16, tilt: 10 },
-      { file: "reel-3", at: "52% 20% auto auto", w: 11.5, tilt: -6 },
-    ],
+    image: { src: "/images/ai-ugc/creator-late-night-phone.webp", alt: "A tired marketer at a laptop late at night, with ad alerts, overdue briefs, urgent messages, unpaid creator invoices and creator videos crowding in around the desk" },
+    /* That is the client's finished picture (28 Dec 2026: "it should match exactly same"), with only its misspelled words put
+       right. Phones show it still. From 640px it is taken apart so it can move: the empty room, and every card, paper and
+       video cut out of the picture and laid back on its own spot. x, y and w are percent of the picture. */
+    room: "/images/ai-ugc/creator-late-night-room.webp",
+    floating: [
+      { file: "invoice", x: 7.031, y: 7.292, w: 16.406, sway: true },
+      { file: "sheet-left-top", x: 0.0, y: 26.389, w: 10.417 },
+      { file: "deliverables", x: 9.115, y: 38.194, w: 16.406, sway: true },
+      { file: "sheet-left-low", x: 0.0, y: 51.042, w: 9.375 },
+      { file: "gmail-facebook", x: 25.26, y: 10.764, w: 25.26 },
+      { file: "tiktok-saas", x: 23.698, y: 35.417, w: 21.615 },
+      { file: "reel-1", x: 51.562, y: 8.333, w: 6.771 },
+      { file: "overdue", x: 58.854, y: 10.417, w: 16.146 },
+      { file: "reel-2", x: 76.042, y: 1.736, w: 17.448 },
+      { file: "reel-3", x: 85.156, y: 21.181, w: 8.854 },
+      { file: "reminder-slack", x: 63.542, y: 27.778, w: 21.354 },
+      { file: "app-review", x: 71.875, y: 51.042, w: 19.792 },
+      { file: "sheet-right", x: 90.104, y: 47.917, w: 9.896 },
+      { file: "sheet-right-low", x: 82.552, y: 70.486, w: 11.719, sway: true },
+    ] as { file: string; x: number; y: number; w: number; sway?: boolean }[],
   },
 
   industries: {

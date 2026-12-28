@@ -3,7 +3,7 @@
 // 2. Every /images/ picture the code names gets <name>-384.webp ... <name>-1920.webp, cut straight from the original.
 //    SiteImage picks the size, so nothing is resized or compressed a second time on the server. At quality 90 they are
 //    closer to the original than what the server used to send ("do not reduce any quality", client, 27 Dec 2026).
-// Left out: public/email (Outlook cannot show WebP), the favicon, and public/portfolio (portfolio-shots.mjs makes those).
+// Left out: public/email (Outlook cannot show WebP), the favicon, ai-ugc/floating (cut to size already), and public/portfolio (portfolio-shots.mjs makes those).
 import fs from "node:fs";
 import sharp from "sharp";
 
@@ -35,7 +35,7 @@ async function write(from, width, to) {
 }
 
 const jobs = [];
-const all = files("public").filter((f) => !/^public\/(email|portfolio)\/|\/favicon\.png$/.test(f));
+const all = files("public").filter((f) => !/^public\/(email|portfolio|images\/ai-ugc\/floating)\/|\/favicon\.png$/.test(f));
 const originals = new Map(all.filter((f) => /\.(png|jpe?g)$/i.test(f)).map((f) => [f.replace(/\.\w+$/, ".webp"), f]));
 for (const [webp, original] of originals) jobs.push(() => write(original, 3840, webp));
 for (const webp of new Set([...originals.keys(), ...all.filter((f) => f.endsWith(".webp") && !isSize.test(f))])) {
