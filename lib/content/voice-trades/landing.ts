@@ -57,7 +57,7 @@ export const tradesLandingMarkup = String.raw`
 
 <section id="top" class="hero4 hero-grid" aria-labelledby="hero-title">
   <div class="container-omh pt-12 text-center md:pt-16 lg:pt-20">
-    <span class="badge"><span class="voice-mark" aria-hidden="true"><i></i><i></i><i></i></span>AI voice agents · Trades</span>
+    <p class="eyebrow justify-center">AI voice agents · Trades</p>
     <h1 class="h1-c mx-auto mt-6" id="hero-title">AI Voice Agent for Trades<span class="sr-only">:</span> <br class="max-md:hidden"><span class="hl">Every Job Call Answered</span></h1>
     <p class="lead mx-auto mt-6">Our AI voice agent answers every call on the first ring while you're up a ladder, under a floor or driving to the next job. It takes quote requests, books site visits, sends urgent jobs to whoever is on call and texts you a summary. It never gives technical advice. We build it around your trade and manage it every month.</p>
     <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" id="hero-form">
@@ -111,7 +111,7 @@ export const tradesLandingMarkup = String.raw`
   <div class="container-omh">
     <div class="head-c">
       <p class="eyebrow"><span class="voice-mark" aria-hidden="true"><i></i><i></i><i></i></span>Local cover</p>
-      <h2 class="h2 mt-3" id="city-title">Trades across the UK.<br class="hidden md:block"> <span class="hl">A local number for each area.</span></h2>
+      <h2 class="h2 mt-3" id="city-title">Trades across the UK:<br class="hidden md:block"> <span class="hl">a local number for each area</span></h2>
       <p class="lead mt-4">Customers trust a local number. Your agent answers on your existing line, or on a new one with your city's code. We set trades businesses up by video call and phone from Hullbridge, Essex.</p>
     </div>
     <div class="va-car mt-12" data-carousel data-autoplay>
@@ -245,7 +245,7 @@ export const tradesLandingMarkup = String.raw`
   <div class="container-omh">
     <div class="head-c">
       <p class="eyebrow"><span class="voice-mark" aria-hidden="true"><i></i><i></i><i></i></span>How it works</p>
-      <h2 class="h2 mt-3" id="how-title">Live in 3 to 15 working days.<br class="hidden md:block"> <span class="hl">Answering every caller after that.</span></h2>
+      <h2 class="h2 mt-3" id="how-title">Live in 3 to 15 working days,<br class="hidden md:block"> <span class="hl">answering every caller after that</span></h2>
     </div>
 
     <ol class="tl mt-14">

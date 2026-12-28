@@ -16,7 +16,7 @@ import { useEffect } from "react";
 // Each kind has its own entrance (voice-agents.css): rise, slide in from either side, scale up, sharpen from a
 // blur, pop, or unclip. Kept to one kind per group so a section reads as one gesture, not a medley.
 const REVEAL = [
-  ["section .eyebrow", "eyebrow"],
+  ["section:not(#top) .eyebrow", "eyebrow"],
   ["section > .container-omh > p.text-muted, section > .container-omh > p.text-band-muted, section .head-c > p, #what-is p.text-band-muted, #right-fit p.text-muted, #features > .container-omh > p", "blur"],
   ["[data-industry], #features ol > li, .tl-card, [data-reel-flow] > li", "up"],
   [".cap-tab, [data-brand-step], [data-fit-form]", "left"],
@@ -116,7 +116,7 @@ export function VoiceMotion() {
     /* -------- Hero intro: badge, headline words, lead, buttons, strip and video arrive in sequence on load */
     const heroTop = root.querySelector<HTMLElement>("#top");
     const heroParts = heroTop && heroTop.getBoundingClientRect().bottom > 0
-      ? Array.from(heroTop.querySelectorAll<HTMLElement>(".badge, h1, .lead, #hero-form, #hero-form + p, #industries-strip, .hero-video"))
+      ? Array.from(heroTop.querySelectorAll<HTMLElement>(".badge, .eyebrow, h1, .lead, #hero-form, #hero-form + p, #industries-strip, .hero-video"))
       : [];
     const heroWords = heroTop?.querySelector<HTMLElement>("h1.m-words");
     heroParts.forEach((el, k) => {

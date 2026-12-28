@@ -86,12 +86,12 @@ ${f.bullets ? `        <ul class="mt-4 space-y-2 text-[16px] leading-snug">\n${f
 /* -------------------------------------------------------- Regulated firms */
 // Section 5 of the brief: the page's one angle, OMH's experience with FCA-regulated firms. Six rules, one card each.
 const rules: [string, string, string][] = [
-  ["shield", "No advice, ever.", "The agent never gives financial, tax, mortgage or insurance advice and never recommends a product. Anything that needs advice goes to a qualified person."],
-  ["book", "Approved wording only.", "It reads out only the information and wording you have signed off, word for word."],
-  ["mic", "It says it is an AI.", "Every call starts with the agent saying it is an AI assistant."],
-  ["clock", "Recording to your rules.", "If your firm needs calls recorded and kept, we agree the recording and retention setup with your compliance team before go-live."],
-  ["phone", "Call-backs with consent.", "It only calls people who have asked to hear from you or are existing clients. We follow UK PECR rules and screen against the Telephone Preference Service where required."],
-  ["key", "Your data, your control.", "You remain the data controller and OMH acts as your processor under a written data processing agreement, in line with UK GDPR."],
+  ["shield", "No advice, ever", "The agent never gives financial, tax, mortgage or insurance advice and never recommends a product. Anything that needs advice goes to a qualified person."],
+  ["book", "Approved wording only", "It reads out only the information and wording you have signed off, word for word."],
+  ["mic", "It says it is an AI", "Every call starts with the agent saying it is an AI assistant."],
+  ["clock", "Recording to your rules", "If your firm needs calls recorded and kept, we agree the recording and retention setup with your compliance team before go-live."],
+  ["phone", "Call-backs with consent", "It only calls people who have asked to hear from you or are existing clients. We follow UK PECR rules and screen against the Telephone Preference Service where required."],
+  ["key", "Your data, your control", "You remain the data controller and OMH acts as your processor under a written data processing agreement, in line with UK GDPR."],
 ];
 
 const ruleCard = ([ico, title, text]: (typeof rules)[number]) => `      <li class="hover-card rounded-[16px] border border-line bg-paper p-5 sm:p-6">
@@ -279,10 +279,10 @@ export const accountantsMarkup = String.raw`
       <h3 class="!text-[22px]">How a call goes</h3>
       <p class="mt-1 text-[16px] text-band-muted">Watch the phone. Each step lights up as the call reaches it.</p>
       <ol class="mt-5 space-y-2.5" aria-live="off">
-        <li class="flex gap-4 rounded-[14px] border border-band-line p-4" data-brand-step="1"><span class="step-num" aria-hidden="true">1</span><span class="text-[16px] leading-snug"><strong class="block font-display text-[17.5px] font-semibold">It listens.</strong><span class="text-band-muted">It hears whether it's a new enquiry, a meeting request, a question about a deadline or a message for someone.</span></span></li>
-        <li class="flex gap-4 rounded-[14px] border border-band-line p-4" data-brand-step="2"><span class="step-num" aria-hidden="true">2</span><span class="text-[16px] leading-snug"><strong class="block font-display text-[17.5px] font-semibold">It works out the answer.</strong><span class="text-band-muted">It checks the request against your services, fees, team and booking rules.</span></span></li>
-        <li class="flex gap-4 rounded-[14px] border border-band-line p-4" data-brand-step="3"><span class="step-num" aria-hidden="true">3</span><span class="text-[16px] leading-snug"><strong class="block font-display text-[17.5px] font-semibold">It replies and acts.</strong><span class="text-band-muted">It answers in a natural voice, books the meeting or puts the call through.</span></span></li>
-        <li class="flex gap-4 rounded-[14px] border border-band-line p-4" data-brand-step="4"><span class="step-num" aria-hidden="true">4</span><span class="text-[16px] leading-snug"><strong class="block font-display text-[17.5px] font-semibold">It reports back.</strong><span class="text-band-muted">Your team gets a summary of every call, with name, number and what the caller needs.</span></span></li>
+        <li class="flex gap-4 rounded-[14px] border border-band-line p-4" data-brand-step="1"><span class="step-num" aria-hidden="true">1</span><span class="text-[16px] leading-snug"><strong class="block font-display text-[17.5px] font-semibold">It listens</strong><span class="text-band-muted">It hears whether it's a new enquiry, a meeting request, a question about a deadline or a message for someone.</span></span></li>
+        <li class="flex gap-4 rounded-[14px] border border-band-line p-4" data-brand-step="2"><span class="step-num" aria-hidden="true">2</span><span class="text-[16px] leading-snug"><strong class="block font-display text-[17.5px] font-semibold">It works out the answer</strong><span class="text-band-muted">It checks the request against your services, fees, team and booking rules.</span></span></li>
+        <li class="flex gap-4 rounded-[14px] border border-band-line p-4" data-brand-step="3"><span class="step-num" aria-hidden="true">3</span><span class="text-[16px] leading-snug"><strong class="block font-display text-[17.5px] font-semibold">It replies and acts</strong><span class="text-band-muted">It answers in a natural voice, books the meeting or puts the call through.</span></span></li>
+        <li class="flex gap-4 rounded-[14px] border border-band-line p-4" data-brand-step="4"><span class="step-num" aria-hidden="true">4</span><span class="text-[16px] leading-snug"><strong class="block font-display text-[17.5px] font-semibold">It reports back</strong><span class="text-band-muted">Your team gets a summary of every call, with name, number and what the caller needs.</span></span></li>
       </ol>
     </div>
 

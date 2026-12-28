@@ -140,11 +140,19 @@ Agreed with the user when planning the responsive rebuild; the full plan and its
 27b. **One section label** (client, 21 Dec 2026). Every section subheading, hero eyebrow and band label is the
     `Eyebrow` chip (`components/ui/Eyebrow.tsx`): tinted pill, the orbit mark (dashed ring round a solid dot, inline SVG), Instrument Sans small caps 13px (the client chose it below the 14px floor).
     Pass `light` on black bands. `ServiceBand` and `SectionHeader` render it; every `labelStyle` but `none` looks the
-    same. Labels inside cards, stats and tables keep the plain `eyebrow` utility. AI pages are excluded.
+    same. Labels inside cards, stats and tables keep the plain `eyebrow` utility. The AI pages draw the same chip in CSS (27c).
     The gap to the heading is `--gap-label` everywhere (28 Dec 2026). In a two-column row centred with `align="center"`, put the
     `Eyebrow` in the text column (band `labelStyle="none"`): above the row, the heading drifts away from its label.
-    A label that names a card's content goes inside the card. The AI voice pages keep their own label but use the same gap.
+    A label that names a card's content goes inside the card.
     Check: `node scripts/responsive-audit.mjs labels --routes` (every built page).
+27c. **One heading, and never a full stop** (client, 28 Dec 2026). Every h1 and h2 is `components/ui/Heading.tsx`: the
+    label chip (`label`), the one gap, then the title with its accented phrase. `SectionHeader`, `PageHero` and `FinalCta`
+    use it too, so never write a bare `<h1>` or `<h2>` in a component. A heading never ends in a full stop, and never holds
+    two sentences ("You run the business, we fill the diary"). `Heading` drops a last full stop, and
+    `lib/sanity/portable-text.ts` does the same inside blog articles. The AI pages are HTML strings, so their `.eyebrow` is
+    the same chip drawn in `voice-agents.css`; that ends the 21 Dec exception for them.
+    The embedded ROI calculators are generated files: `fitRoiFrames.ts` hands them the same chip, h2 size and fonts.
+    Check: `node scripts/check-headings.mjs` (every built page, a few seconds; exits 1 on any miss).
 28. **Hover effects need a touch equivalent.** Anything that only happens on hover (the portfolio page
     previews) also happens on focus, so a tap starts it on a phone and Tab starts it on a keyboard.
 29. **One section spacing, no lines** (client, 17 Nov 2026, `docs/section-rhythm-plan.md`). Every band,

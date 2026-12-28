@@ -56,7 +56,7 @@ export const salonsLandingMarkup = String.raw`
 
 <section id="top" class="hero4 hero-grid" aria-labelledby="hero-title">
   <div class="container-omh pt-12 text-center md:pt-16 lg:pt-20">
-    <span class="badge"><span class="voice-mark" aria-hidden="true"><i></i><i></i><i></i></span>AI voice agents · Salons &amp; beauty</span>
+    <p class="eyebrow justify-center">AI voice agents · Salons &amp; beauty</p>
     <h1 class="h1-c mx-auto mt-6" id="hero-title">AI Voice Agent for Salons &amp; Beauty<span class="sr-only">:</span> <br class="max-md:hidden"><span class="hl">Every Booking Call Answered</span></h1>
     <p class="lead mx-auto mt-6">Our AI voice agent works as an AI receptionist for salons. It answers every call on the first ring while you're with a client, books and moves appointments, fills cancellations from your waitlist and answers price questions from your list. It never gives skin or medical advice. We build it around your salon and manage it every month.</p>
     <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" id="hero-form">
@@ -110,7 +110,7 @@ export const salonsLandingMarkup = String.raw`
   <div class="container-omh">
     <div class="head-c">
       <p class="eyebrow"><span class="voice-mark" aria-hidden="true"><i></i><i></i><i></i></span>Local cover</p>
-      <h2 class="h2 mt-3" id="city-title">Salons across the UK.<br class="hidden md:block"> <span class="hl">A local number for each salon.</span></h2>
+      <h2 class="h2 mt-3" id="city-title">Salons across the UK:<br class="hidden md:block"> <span class="hl">a local number for each salon</span></h2>
       <p class="lead mt-4">Clients trust a local number. Your agent answers on your existing line, or on a new one with your city's code. We set up our AI receptionist for salons across the UK by video call and phone from Hullbridge, Essex.</p>
     </div>
     <div class="va-car mt-12" data-carousel data-autoplay>
@@ -244,7 +244,7 @@ export const salonsLandingMarkup = String.raw`
   <div class="container-omh">
     <div class="head-c">
       <p class="eyebrow"><span class="voice-mark" aria-hidden="true"><i></i><i></i><i></i></span>How it works</p>
-      <h2 class="h2 mt-3" id="how-title">Live in 3 to 15 working days.<br class="hidden md:block"> <span class="hl">Answering every client after that.</span></h2>
+      <h2 class="h2 mt-3" id="how-title">Live in 3 to 15 working days,<br class="hidden md:block"> <span class="hl">answering every client after that</span></h2>
     </div>
 
     <ol class="tl mt-14">

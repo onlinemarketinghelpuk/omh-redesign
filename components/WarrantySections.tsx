@@ -3,11 +3,10 @@ import { MediaFrame } from "@/components/ServiceMedia";
 import { ServiceBand } from "@/components/services/ServiceBand";
 import { Button } from "@/components/ui/Button";
 import { FinalCta } from "@/components/ui/FinalCta";
-import { Eyebrow } from "@/components/ui/Proof";
 import { CardGrid } from "@/components/ui/CardGrid";
 import { Split } from "@/components/ui/Split";
 import { warranty } from "@/lib/content/warranty";
-import { HighlightedText } from "@/components/ui/SectionHeader";
+import { Heading } from "@/components/ui/Heading";
 
 export function WarrantyHero() {
   const [lead] = warranty.intro;
@@ -20,10 +19,7 @@ export function WarrantyHero() {
         <div className="rv in rv-now">
           <Split ratio="6/6" from="lg" align="center">
             <div>
-              <Eyebrow>{warranty.eyebrow}</Eyebrow>
-              <h1 className="font-sans text-display font-semibold text-balance">
-                Dedicated to <span className="text-amber-deep">Customer Care</span>
-              </h1>
+              <Heading as="h1" size="display" label={warranty.eyebrow} title="Dedicated to Customer Care" accent="Customer Care" />
               <p className="mt-7 text-body leading-relaxed text-ink/85">
                 {lead}
               </p>
@@ -81,9 +77,7 @@ export function WarrantyCoverage() {
       <Reveal>
         <Split ratio="5/7" sticky>
           <div>
-            <h2 className="font-sans text-h2 font-semibold text-balance">
-              <HighlightedText text="The warranty covers the following aspects" />
-            </h2>
+            <Heading title="The warranty covers the following aspects" />
               <MediaFrame
                 kind="screen"
                 theme="seo"
@@ -117,9 +111,7 @@ export function WarrantyPricing() {
   return (
     <ServiceBand label="Warranty pricing" tone="navy" accent="bg-amber" labelStyle="underline">
       <Reveal>
-        <h2 className="font-sans text-h2 font-semibold text-balance">
-          <HighlightedText text="Choose the term that fits how you use your website" />
-        </h2>
+        <Heading title="Choose the term that fits how you use your website" />
         <CardGrid cols={3} className="mt-header">
           {warranty.pricing.map((plan, index) => (
             <div
@@ -167,10 +159,7 @@ export function WarrantyGuarantee() {
         <Reveal>
           <Split ratio="7/5" align="center">
             <div>
-              <Eyebrow>Guarantee</Eyebrow>
-              <h2 className="mt-6 font-sans text-h2 font-semibold text-balance">
-                <HighlightedText text={warranty.guarantee.heading} />
-              </h2>
+              <Heading label="Guarantee" title={warranty.guarantee.heading} />
               <p className="mt-6 text-lead leading-relaxed text-ink/75">
                 {warranty.guarantee.body}
               </p>

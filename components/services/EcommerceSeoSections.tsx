@@ -134,7 +134,7 @@ export function EcommerceSeoServices() {
 export function EcommerceSeoPlatforms() {
   const p = page.platforms;
   return (
-    <Band label={p.eyebrow} tone="white">
+    <Band label={p.eyebrow} tone="white" labelStyle="centered">
       <Reveal>
         <SectionHeader align="center" title={p.title} accent={p.titleAccent} body={p.body} />
         <CardGrid cols={3} className="mt-header">

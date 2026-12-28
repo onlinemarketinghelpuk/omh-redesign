@@ -15,6 +15,7 @@ import { Eyebrow, OrbitMark } from "@/components/ui/Eyebrow";
 import { LawPpcTrustStrip } from "@/components/services/LawFirmPpcSections";
 import { Split } from "@/components/ui/Split";
 import { aiUgcMedia as media, aiUgcVideoAds as page } from "@/lib/content/ai-ugc-video-ads";
+import { Heading } from "@/components/ui/Heading";
 
 /* /ai-ugc-video-ads. Rebuilt section by section with the client in Dec 2026; the last pass is their "AI ugc draft V2" PDF
    (23 Dec 2026), and the page before it is at /ai-ugc-video-ads-oldv1. The client asked for the look of /law-firm-ppc:
@@ -64,16 +65,14 @@ export function AiUgcHero() {
             <span className="font-normal text-ink/90">{h.expertsIn}</span>
             {h.platforms.map((name) => <span key={name} className="inline-flex items-center gap-1.5"><PlatformLogo name={name} />{name}</span>)}
           </p>
-          <h1 className="mx-auto mt-6 max-w-4xl font-sans text-h1 font-semibold">
-            {h.title[0]}{" "}
+          <Heading as="h1" className="mx-auto mt-6 max-w-4xl" title={<>{h.title[0]}{" "}
             <span className="sm:block">
               {h.title[1]}{" "}
               <span className="text-amber-deep motion-safe:sr-only">{h.titleWords.map((word, i) => <Fragment key={word}>{i > 0 && ", "}<span className="whitespace-nowrap">{word}</span></Fragment>)}</span>
               <span className="text-amber-deep max-sm:block motion-reduce:hidden" aria-hidden>
                 <span className="ugc-words">{h.titleWords.map((word, i) => <span key={word} data-word={word} style={{ "--i": i } as CSSProperties} />)}</span>
               </span>
-            </span>
-          </h1>
+            </span></>} />
           <p className="mx-auto mt-6 max-w-3xl text-lead leading-relaxed text-ink/90">{h.body}</p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5 max-sm:flex-col max-sm:items-stretch">
             <Button href={h.primary.href} data-event={`${event}_hero_cta_click`}>{h.primary.label}</Button>
@@ -523,10 +522,7 @@ export function AiUgcFreeVideo() {
           <div className="ugc-halo px-20 py-12 max-md:-mx-12 max-md:px-12 max-md:py-6">
             {/* The chip's tint is see-through; the solid ground keeps it readable over the pictures. */}
             <span className="inline-block rounded-full bg-surface"><Eyebrow as="span">{a.eyebrow}</Eyebrow></span>
-            <h2 className="mt-label font-sans text-h1 font-semibold">
-              {a.title}{" "}
-              <span className="mt-2 block w-fit rounded-[10px] bg-inverse px-5 pb-2.5 pt-1.5 text-oninverse max-sm:px-4 mx-auto">{a.titleAccent}</span>
-            </h2>
+            <Heading size="h1" title={`${a.title} ${a.titleAccent}`} accent={a.titleAccent} accentClassName="mt-2 block w-fit rounded-[10px] bg-inverse px-5 pb-2.5 pt-1.5 text-oninverse max-sm:px-4 mx-auto" className="mt-label" />
             <p className="mx-auto mt-6 max-w-xl text-lead leading-relaxed text-ink/80">{a.body}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 max-sm:flex-col max-sm:items-stretch">
               <Button href={a.primary.href} data-event={`${event}_free_video_click`}>{a.primary.label}</Button>

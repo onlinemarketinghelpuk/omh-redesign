@@ -638,7 +638,7 @@ ${aiServices.map(serviceArticle).join("\n")}
     <div>
       <div>
         <p class="eyebrow">${mark}Why choose OMH</p>
-        <h2>AI tools are easy to buy. <span class="hl">Making them work</span> is the job.</h2>
+        <h2>AI tools are easy to buy: <span class="hl">making them work</span> is the job</h2>
       </div>
       <p class="mt-5 text-muted">Anyone can sign up for an AI tool. Whether it helps your business depends on choosing the right job, setting it up properly and checking it every month. That's the part we do.</p>
     </div>

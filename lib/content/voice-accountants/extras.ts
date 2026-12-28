@@ -17,7 +17,7 @@ const steps: VideoStep[] = [
 export const accountantsExtrasMarkup = videoPath({ steps, h2: `Accountancy firm calls, <span class="hl">step by step</span>`, track: "Accountants" }) + extrasMarkup({
   day: {
     eyebrow: "A year at your firm",
-    h2: `Calls don't spread out evenly.<br class="max-sm:hidden"> <span class="hl">Neither does the tax year.</span>`,
+    h2: `Calls don't spread out evenly,<br class="max-sm:hidden"> <span class="hl">neither does the tax year</span>`,
     intro: "An illustrative week at a firm with six fee earners. Most missed calls land first thing, over lunch and after 5pm. Then January arrives, and the phone doesn't stop until the 31st. A missed new enquiry rarely leaves a voicemail. They ring the next firm on the list.",
     // Hour, calls, answered by the team, closed (illustrative, a six-person firm): 230 calls, 86 missed.
     hours: [

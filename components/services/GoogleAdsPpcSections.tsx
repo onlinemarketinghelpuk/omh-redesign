@@ -10,13 +10,14 @@ import { Button, TextLink } from "@/components/ui/Button";
 import { CheckList } from "@/components/ui/CheckList";
 import { NumberedList } from "@/components/ui/NumberedList";
 import { PageHero } from "@/components/ui/PageHero";
-import { Eyebrow, Fpo, ReviewProof } from "@/components/ui/Proof";
+import { Fpo, ReviewProof } from "@/components/ui/Proof";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Split } from "@/components/ui/Split";
 import { MediaFrame } from "@/components/ServiceMedia";
 import { ServiceBand as Band } from "@/components/services/ServiceBand";
 import { googleAdsPpc as content } from "@/lib/content/google-ads-ppc";
 import { CASE_STUDIES_LIVE } from "@/lib/flags";
+import { Heading } from "@/components/ui/Heading";
 
 // Pilot of the responsive rebuild (docs/responsive-plan.md, Phase 3): every section is built from the shared
 // components, so phone, tablet and laptop behaviour comes from them and this file only carries content.
@@ -129,8 +130,7 @@ export function PpcProofSection() {
     <Band label="Proof" tone="white">
       <Reveal>
         <div className="overflow-hidden rounded-card border border-soft-dark bg-soft/60 p-card-lg">
-          <Eyebrow>Client work</Eyebrow>
-          <h2 className="mb-5 mt-6 font-sans text-h3 font-semibold text-balance">Show spend, measurement and the <span className="text-amber-deep">verified commercial outcome</span></h2>
+          <Heading size="h3" label="Client work" title="Show spend, measurement and the verified commercial outcome" accent="verified commercial outcome" className="mb-5" />
           <p className="text-body leading-relaxed text-ink/75">Every Google Ads case study we publish includes the date range and what counted as a conversion, so the result can actually be evaluated.</p>
           <ul className="mt-7 border-t border-soft-dark">{["Starting account and business goal", "Campaign and landing-page work", "Spend and measurement period", "Verified lead, sale or efficiency outcome"].map((field) => <li key={field} className="border-b border-soft-dark py-3 text-body text-ink/70">{field}</li>)}</ul>
           <div className="mt-7"><TextLink href="/case-studies" data-event="ppc_case_study_click">View case studies</TextLink></div>

@@ -94,7 +94,7 @@ export const leadDemo = (key: keyof typeof leadDemos) => {
   <div class="container-omh relative py-20 lg:py-28">
     <div class="mx-auto text-center">
       <p class="eyebrow justify-center eyebrow-band"><span class="eyebrow-mark" aria-hidden="true"><i></i><i></i><i></i></span>Live demo</p>
-      <h2>Be the caller. <span class="hl">Hear it answer.</span></h2>
+      <h2>Be the caller, <span class="hl">hear it answer</span></h2>
       <p class="mx-auto mt-5 text-band-muted">
         A working agent, not a recording. Give it your name and ask it what one
         of your own leads would ask, by typing or out loud. It answers as

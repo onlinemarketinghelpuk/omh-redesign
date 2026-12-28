@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
 import { GeneralContactForm } from "@/components/forms/GeneralContactForm";
 import { Button } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Proof";
 import { company } from "@/lib/content/nav";
-import { HighlightedText } from "@/components/ui/SectionHeader";
+import { Heading } from "@/components/ui/Heading";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -26,10 +25,7 @@ export default function ContactUsPage() {
     <>
       <section className="hero-grid overflow-x-clip bg-warm">
         <div className="container-omh section-hero">
-          <Eyebrow>Contact Us</Eyebrow>
-          <h1 className="mt-7 font-sans text-display font-semibold text-balance">
-            Get in touch with <span className="text-amber-deep">Online Marketing Help</span>
-          </h1>
+          <Heading as="h1" size="display" label="Contact Us" title="Get in touch with Online Marketing Help" accent="Online Marketing Help" />
           <p className="mt-6 text-lead leading-relaxed text-ink/75">
             A question, help with an existing project or something else: call, email or send us a message and a real
             person will reply.
@@ -67,15 +63,14 @@ export default function ContactUsPage() {
       <section className="bg-surface">
         <div className="container-omh section-md grid gap-12 lg:grid-cols-12 lg:gap-x-14">
           <div className="lg:col-span-7">
-            <h2 className="font-sans text-h2 font-semibold"><HighlightedText text="Send us a message" /></h2>
+            <Heading title="Send us a message" />
             <p className="mb-8 mt-4 text-body leading-relaxed text-ink/75">Tell us what it&apos;s about and how to reach you.</p>
             <GeneralContactForm />
           </div>
 
           <aside className="grid content-start gap-6 lg:col-span-5">
             <div className="rounded-card bg-inverse p-8 text-oninverse max-sm:p-6">
-              <Eyebrow light>Planning your growth?</Eyebrow>
-              <h2 className="mt-4 font-sans text-h3 font-semibold"><HighlightedText text="Book a growth consultation instead" /></h2>
+              <Heading size="h3" label="Planning your growth?" light title="Book a growth consultation instead" />
               <p className="mt-4 text-body leading-relaxed text-oninverse/75">
                 For advice on your website, ads or SEO, book a free 30-minute consultation and we&apos;ll come back
                 with a practical recommendation.

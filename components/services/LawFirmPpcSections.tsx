@@ -2,7 +2,7 @@ import { Fragment, type CSSProperties } from "react";
 import { Reveal } from "@/components/Reveal";
 import Image from "@/components/ui/SiteImage";
 import { ServiceBand as Band } from "@/components/services/ServiceBand";
-import { HighlightedText, ServiceSectionIntro as Intro } from "@/components/services/ServicePrimitives";
+import { ServiceSectionIntro as Intro } from "@/components/services/ServicePrimitives";
 import { Split } from "@/components/ui/Split";
 import { PageHero } from "@/components/ui/PageHero";
 import Link from "next/link";
@@ -25,6 +25,7 @@ import {
 import { getInsightsIndex } from "@/lib/sanity/insights";
 import { archiveHref, insightHref } from "@/lib/content/insights-types";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Heading } from "@/components/ui/Heading";
 
 /* Sections of /law-firm-ppc v2 in the order of the client's second draft. One label style on the page: "dot".
    The page as it was is at /law-firm-ppc-oldv1 (LawFirmPpcSectionsOldv1.tsx). */
@@ -369,8 +370,7 @@ export function LawPpcLead() {
             </p>
           </div>
           <div className="min-w-0">
-            <Eyebrow>{p.label}</Eyebrow>
-            <h2 className="mt-3 font-sans text-h2 font-semibold"><HighlightedText text={p.title} highlight={p.accent} /></h2>
+            <Heading label={p.label} title={p.title} accent={p.accent} />
             {p.body.map((t) => (
               <p key={t} className="mt-5 text-body leading-relaxed text-ink/75">{t}</p>
             ))}
@@ -439,7 +439,7 @@ export function LawPpcPricing() {
               </div>
             </div>
             <div className="lg:border-l lg:border-line lg:pl-10">
-              <h2 className="font-sans text-h3 font-semibold">{p.includedTitle}</h2>
+              <Heading size="h3" title={p.includedTitle} />
               {/* One Lucide icon per item (client, 20 Dec 2026). */}
               <ul className="mt-6 grid gap-x-5 gap-y-4 sm:grid-cols-2">
                 {p.included.map((item, i) => {

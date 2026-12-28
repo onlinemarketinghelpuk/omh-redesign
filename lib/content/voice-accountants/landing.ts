@@ -56,7 +56,7 @@ export const accountantsLandingMarkup = String.raw`
 </svg>
 <section id="top" class="hero4 hero-grid" aria-labelledby="hero-title">
   <div class="container-omh pt-12 text-center md:pt-16 lg:pt-20">
-    <span class="badge"><span class="voice-mark" aria-hidden="true"><i></i><i></i><i></i></span>AI voice agents · Accountants &amp; financial advisers</span>
+    <p class="eyebrow justify-center">AI voice agents · Accountants &amp; financial advisers</p>
     <h1 class="h1-c mx-auto mt-6" id="hero-title">AI Voice Agent for Accountants &amp; Financial Advisers<span class="sr-only">:</span> <br class="max-md:hidden"><span class="hl">Every Client Call Answered</span></h1>
     <p class="lead mx-auto mt-6">Our AI voice agent works as an AI receptionist for accountants, financial advisers and brokers. It answers every call on the first ring, books meetings, takes new enquiries and puts existing clients through to the right person, even in the January self-assessment rush. It never gives financial, tax or mortgage advice. We build it around your firm and manage it every month.</p>
     <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" id="hero-form">
@@ -110,7 +110,7 @@ export const accountantsLandingMarkup = String.raw`
   <div class="container-omh">
     <div class="head-c">
       <p class="eyebrow"><span class="voice-mark" aria-hidden="true"><i></i><i></i><i></i></span>Local cover</p>
-      <h2 class="h2 mt-3" id="city-title">Accountants and advisers across the UK.<br class="hidden md:block"> <span class="hl">A local number for each office.</span></h2>
+      <h2 class="h2 mt-3" id="city-title">Accountants and advisers across the UK:<br class="hidden md:block"> <span class="hl">a local number for each office</span></h2>
       <p class="lead mt-4">Clients trust a local number. Your agent answers on your existing line, or on a new one with your city's code. We set up our AI receptionist for accountants and advisers across the UK by video call and phone from Hullbridge, Essex.</p>
     </div>
     <div class="va-car mt-12" data-carousel data-autoplay>
@@ -244,7 +244,7 @@ export const accountantsLandingMarkup = String.raw`
   <div class="container-omh">
     <div class="head-c">
       <p class="eyebrow"><span class="voice-mark" aria-hidden="true"><i></i><i></i><i></i></span>How it works</p>
-      <h2 class="h2 mt-3" id="how-title">Live in 3 to 15 working days.<br class="hidden md:block"> <span class="hl">Answering every client after that.</span></h2>
+      <h2 class="h2 mt-3" id="how-title">Live in 3 to 15 working days,<br class="hidden md:block"> <span class="hl">answering every client after that</span></h2>
     </div>
 
     <ol class="tl mt-14">

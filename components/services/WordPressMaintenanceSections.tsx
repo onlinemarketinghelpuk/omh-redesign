@@ -14,10 +14,11 @@ import { NumberedList } from "@/components/ui/NumberedList";
 import { PageHero } from "@/components/ui/PageHero";
 import { Split } from "@/components/ui/Split";
 import { Button, TextLink } from "@/components/ui/Button";
-import { Eyebrow, Fpo, ReviewProof } from "@/components/ui/Proof";
+import { Fpo, ReviewProof } from "@/components/ui/Proof";
 import { ServiceBand as Band } from "@/components/services/ServiceBand";
 import { wordpressMaintenance as content } from "@/lib/content/wordpress-maintenance";
 import { CASE_STUDIES_LIVE } from "@/lib/flags";
+import { Heading } from "@/components/ui/Heading";
 
 export function MaintenanceHero() {
   return (
@@ -170,11 +171,7 @@ export function MaintenanceProofSection() {
         <div className="overflow-hidden rounded-card border border-soft-dark bg-soft/60">
           <div className="grid grid-cols-12 gap-x-10 gap-y-8 p-10 max-lg:block max-sm:p-6">
             <div className="col-span-12">
-              <Eyebrow>Client work</Eyebrow>
-              <h2 className="mb-5 mt-6 font-sans text-h3 font-semibold text-balance">
-                Show the problem, the WordPress maintenance work and{" "}
-                <span className="text-amber-deep">the verified outcome</span>
-              </h2>
+              <Heading size="h3" label="Client work" title="Show the problem, the WordPress maintenance work and the verified outcome" accent="the verified outcome" className="mb-5" />
               <p className="text-body leading-relaxed text-ink/75">
                 Every maintenance case study covers the same ground: what was breaking, what
                 routine we introduced, what was fixed, and how the client experienced the support.

@@ -5,7 +5,7 @@ import { extrasMarkup } from "@/lib/content/voice-extras";
 export const hvacExtrasMarkup = extrasMarkup({
   day: {
     eyebrow: "A day at your firm",
-    h2: `Calls don't arrive evenly.<br class="max-sm:hidden"> <span class="hl">Neither do the misses.</span>`,
+    h2: `Calls don't arrive evenly,<br class="max-sm:hidden"> <span class="hl">neither do the misses</span>`,
     intro: "An illustrative winter weekday at a heating firm with one office and four engineers. Most missed calls land first thing, over lunch and after the office closes, which is exactly when nobody is free to pick up.",
     // Hour, calls, answered by the team, closed (illustrative winter weekday): 218 calls, 90 missed.
     hours: [

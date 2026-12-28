@@ -55,7 +55,7 @@ function breadcrumbHtml(graph: object | undefined, page: string) {
   return `<nav aria-label="Breadcrumb" class="pb-6 text-[14px] leading-6"><ol class="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-muted">${items.join("")}</ol></nav>`;
 }
 
-/** `breadcrumb`: show the graph's BreadcrumbList above the hero badge (industry pages, per the October briefs). */
+/** `breadcrumb`: show the graph's BreadcrumbList above the hero label (industry pages, per the October briefs). */
 export function VoiceLanding({ runs, graph, page, demoTitle, demoAccent, thingsToTry, breadcrumb, children }: { runs: Runs; graph?: object; page: string; demoTitle: string; demoAccent: string; thingsToTry?: readonly string[]; breadcrumb?: boolean; children?: ReactNode }) {
   const placed = runs.flatMap(([, keys]) => keys);
   for (const src of new Set(runs.map(([s]) => s)))
@@ -65,8 +65,10 @@ export function VoiceLanding({ runs, graph, page, demoTitle, demoAccent, thingsT
       const part = src.byKey.get(k);
       if (!part) throw new Error(`${page}: no section "${k}"`);
       if (breadcrumb && k === "top") {
-        if (!part.includes('<span class="badge">')) throw new Error(`${page}: no hero badge to put the breadcrumb above`);
-        return part.replace('<span class="badge">', () => breadcrumbHtml(graph, page) + '<span class="badge">');
+        // The hero's label; the frozen -oldv3 copy still has its old badge.
+        const label = /<p class="eyebrow|<span class="badge">/;
+        if (!label.test(part)) throw new Error(`${page}: no hero label to put the breadcrumb above`);
+        return part.replace(label, (tag) => breadcrumbHtml(graph, page) + tag);
       }
       return part;
     });

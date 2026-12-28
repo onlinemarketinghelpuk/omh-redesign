@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { noStop } from "@/lib/content/heading-accents";
 import { X } from "lucide-react";
 import { isHiddenHref } from "@/lib/flags";
 import { HighlightedText, SectionHeader } from "@/components/ui/SectionHeader";
@@ -13,6 +14,7 @@ export { HighlightedText, SectionHeader as ServiceSectionIntro };
  * title, with any closing punctuation left outside the accent.
  */
 export function AccentTitle({ text }: { text: string }) {
+  text = noStop(text);
   const body = text.replace(/[.!?:]+$/, "");
   const words = body.split(" ");
   if (words.length < 2) return <>{text}</>;

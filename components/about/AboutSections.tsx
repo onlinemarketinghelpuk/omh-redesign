@@ -4,11 +4,10 @@ import { Reveal } from "@/components/Reveal";
 import { AboutTabs } from "@/components/about/AboutTabs";
 import { Button } from "@/components/ui/Button";
 import { FinalCta } from "@/components/ui/FinalCta";
-import { Eyebrow } from "@/components/ui/Proof";
 import { ShowMore } from "@/components/ui/ShowMore";
 import { Split } from "@/components/ui/Split";
 import { about, type TeamMember } from "@/lib/content/about";
-import { HighlightedText } from "@/components/ui/SectionHeader";
+import { Heading } from "@/components/ui/Heading";
 
 /*
   About page. Copy is verbatim from the live site; the structure alternates
@@ -28,11 +27,7 @@ export function AboutHero() {
         <Reveal>
           <Split ratio="7/5" align="center">
             <div>
-              <Eyebrow>{about.hero.eyebrow}</Eyebrow>
-              <h1 className="font-sans text-display font-semibold text-balance">
-                <span className="text-amber-deep">{about.hero.titleLead}</span>{" "}
-                {about.hero.titleRest}
-              </h1>
+              <Heading as="h1" size="display" label={about.hero.eyebrow} title={`${about.hero.titleLead} ${about.hero.titleRest}`} accent={about.hero.titleLead} />
               {/* Tied to the headline with a rule — on its own it read as a
                   stray serif line floating between the h1 and the copy. */}
               <p className="mt-6 flex items-center gap-4 font-body text-h3 text-ink/75">
@@ -136,10 +131,7 @@ export function AboutStory() {
             </div>
 
             <div>
-              <Eyebrow>Our story</Eyebrow>
-              <h2 className="mt-6 font-sans text-h2 font-semibold text-balance">
-                <HighlightedText text="Built after struggling to find a transparent agency." />
-              </h2>
+              <Heading label="Our story" title="Built after struggling to find a transparent agency" />
               <div className="mt-7 grid gap-5">
                 {rest.map((paragraph) => (
                   <p key={paragraph} className="text-body leading-relaxed text-ink/75">
@@ -162,11 +154,7 @@ export function AboutAwards() {
         <Reveal>
           <Split ratio="6/5" align="center">
             <div>
-              <Eyebrow light>{about.awards.label}</Eyebrow>
-              <h2 className="mt-6 font-sans text-h2 font-semibold text-balance">
-                <span className="text-amber">{about.awards.titleLead}</span>{" "}
-                {about.awards.titleRest}
-              </h2>
+              <Heading label={about.awards.label} light title={`${about.awards.titleLead} ${about.awards.titleRest}`} accent={about.awards.titleLead} accentClassName="text-amber" />
               <div className="mt-7 grid gap-5">
                 {about.awards.body.map((paragraph) => (
                   <p
@@ -214,10 +202,7 @@ export function AboutSustainability() {
               empty column beside the copy. */}
           <Split ratio="5/6" align="start">
             <div>
-              <Eyebrow>{about.sustainability.label}</Eyebrow>
-              <h2 className="mt-6 font-sans text-h2 font-semibold text-balance">
-                <HighlightedText text={about.sustainability.title} />
-              </h2>
+              <Heading label={about.sustainability.label} title={about.sustainability.title} />
             </div>
             <div>
               <div className="grid gap-5">
@@ -248,11 +233,7 @@ export function AboutCharity() {
         <Reveal>
           <Split ratio="6/6" from="lg" align="start">
             <div>
-              <Eyebrow>{about.charity.label}</Eyebrow>
-              <h2 className="mt-6 font-sans text-h2 font-semibold text-balance">
-                <span className="text-amber-deep">{about.charity.titleLead}</span>{" "}
-                {about.charity.titleRest}
-              </h2>
+              <Heading label={about.charity.label} title={`${about.charity.titleLead} ${about.charity.titleRest}`} accent={about.charity.titleLead} />
               <p className="mt-7 text-lead leading-relaxed text-ink/75">{lead}</p>
 
               <ul className="mt-10 grid gap-4">
@@ -303,11 +284,7 @@ export function AboutTeam() {
         <Reveal>
           <Split ratio="5/6" align="start">
             <div>
-              <Eyebrow>{about.team.label}</Eyebrow>
-              <h2 className="mt-6 font-sans text-h2 font-semibold text-balance">
-                <span className="text-amber-deep">{about.team.titleLead}</span>{" "}
-                {about.team.titleRest}
-              </h2>
+              <Heading label={about.team.label} title={`${about.team.titleLead} ${about.team.titleRest}`} accent={about.team.titleLead} />
             </div>
             <div>
               {about.team.body.map((paragraph) => (
@@ -366,7 +343,7 @@ export function AboutFinalCTA() {
   return (
     <>
       <FinalCta
-        title="Bring the right specialists into your next stage of growth."
+        title="Bring the right specialists into your next stage of growth"
         titleAccent="next stage of growth."
       />
     </>

@@ -1,6 +1,7 @@
 import { InstagramCarousel } from "@/components/InstagramCarousel";
 import { getInstagramReels } from "@/lib/instagram";
 import { company } from "@/lib/content/nav";
+import { Heading } from "@/components/ui/Heading";
 
 const profileUrl = company.socials.find((s) => s.label === "Instagram")!.href;
 const handle = new URL(profileUrl).pathname.replaceAll("/", "");
@@ -11,9 +12,7 @@ export async function InstagramFeed() {
 
   return (
     <section className="section-md bg-inverse text-oninverse">
-      <h2 className="container-omh text-center font-sans text-h2 font-semibold">
-        Latest reels from <span className="text-amber">our Instagram</span>
-      </h2>
+      <Heading title="Latest reels from our Instagram" accent="our Instagram" accentClassName="text-amber" className="container-omh text-center" />
       {/* Outside the container, so on phones the side cards run to the screen edge instead of being cut at the gutter. */}
       <InstagramCarousel reels={reels} profileUrl={profileUrl} handle={handle} />
     </section>

@@ -3,7 +3,7 @@ import { siteTestimonials } from "@/lib/content/testimonials";
 export const socialMediaPaidAdvertising = {
   hero: {
     eyebrow: "Social media paid advertising for UK businesses",
-    title: "Paid social media advertising agency built for visibility and conversions.",
+    title: "Paid social media advertising agency built for visibility and conversions",
     body: "We are a UK paid social media advertising agency based in Essex, working with businesses across the country. Our specialists plan and manage paid campaigns across Facebook, Instagram, TikTok and LinkedIn that expand reach, bring in relevant website traffic and work towards a clear return on ad spend.",
   },
   strategyQuestions: [
@@ -26,11 +26,11 @@ export const socialMediaPaidAdvertising = {
   ],
   reviews: siteTestimonials,
   guarantee: {
-    title: "A money-back promise, once final terms are confirmed.",
+    title: "A money-back promise, once final terms are confirmed",
     body: "Our experience gives us confidence in the work we deliver.",
   },
   faq: {
-    title: "Paid social media advertising, answered.",
+    title: "Paid social media advertising, answered",
     description: "The questions we are asked most often before starting a campaign.",
   },
   finalCta: {

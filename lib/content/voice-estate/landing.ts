@@ -60,7 +60,7 @@ export const estateLandingMarkup = String.raw`
 
 <section id="top" class="hero4 hero-grid" aria-labelledby="hero-title">
   <div class="container-omh pt-12 text-center md:pt-16 lg:pt-20">
-    <span class="badge"><span class="voice-mark" aria-hidden="true"><i></i><i></i><i></i></span>AI voice agents · Estate agents</span>
+    <p class="eyebrow justify-center">AI voice agents · Estate agents</p>
     <h1 class="h1-c mx-auto mt-6" id="hero-title">AI Voice Agent for Estate Agents<span class="sr-only">:</span> <br class="max-md:hidden"><span class="hl">Book Viewings Day or Night</span></h1>
     <p class="lead mx-auto mt-6">Our AI voice agent for estate agents and letting agents answers every property enquiry on the first ring, books viewings and valuations and qualifies buyers and tenants, even when the whole team is out on viewings. We build it around your agency, test it with you and manage it every month.</p>
     <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" id="hero-form">
@@ -114,7 +114,7 @@ export const estateLandingMarkup = String.raw`
   <div class="container-omh">
     <div class="head-c">
       <p class="eyebrow"><span class="voice-mark" aria-hidden="true"><i></i><i></i><i></i></span>Local cover</p>
-      <h2 class="h2 mt-3" id="city-title">Estate agents across the UK.<br class="hidden md:block"> <span class="hl">A local number for each branch.</span></h2>
+      <h2 class="h2 mt-3" id="city-title">Estate agents across the UK:<br class="hidden md:block"> <span class="hl">a local number for each branch</span></h2>
       <p class="lead mt-4">Buyers and tenants trust a local number. Your agent answers on your existing line, or on a new one with your city's code. We set branches up by video call and phone from Hullbridge, Essex.</p>
     </div>
     <div class="va-car mt-12" data-carousel data-autoplay>
@@ -249,7 +249,7 @@ export const estateLandingMarkup = String.raw`
   <div class="container-omh">
     <div class="head-c">
       <p class="eyebrow"><span class="voice-mark" aria-hidden="true"><i></i><i></i><i></i></span>How it works</p>
-      <h2 class="h2 mt-3" id="how-title">Live in 3 to 15 working days.<br class="hidden md:block"> <span class="hl">Answering every enquiry after that.</span></h2>
+      <h2 class="h2 mt-3" id="how-title">Live in 3 to 15 working days,<br class="hidden md:block"> <span class="hl">answering every enquiry after that</span></h2>
     </div>
 
     <h3 class="smallcaps mt-14 text-muted">Part 1: Setup, done for you</h3>
@@ -275,7 +275,7 @@ export const estateLandingMarkup = String.raw`
 
     <div class="flow-panel on-band mt-14">
       <h3 class="smallcaps text-muted">Part 2: What happens to a new buyer enquiry (Growth and Scale)</h3>
-      <p class="h3 mt-3">From listing enquiry to a call back in under a minute.</p>
+      <p class="h3 mt-3">From listing enquiry to a call back in under a minute</p>
     <div class="lf mt-8" data-lf-flow role="group" aria-label="How a buyer enquiry moves from your listing to your viewing diary" data-lf-routes='["Route 1 of 3: the buyer books a viewing","Route 2 of 3: the buyer asks for a negotiator and is put through","Route 3 of 3: not ready yet, so the buyer goes into follow-up"]'>
       <div data-lf="n1" class="lf-node"><span class="lf-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-home"/></svg></span><span class="lf-txt"><b><span class="sr-only">Step 1: </span>Your listing goes live On a portal or website</b></span></div>
       <span class="lf-arrow" data-lf="a1" aria-hidden="true"></span>

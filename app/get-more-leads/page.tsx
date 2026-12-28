@@ -10,6 +10,7 @@ import Image from "@/components/ui/SiteImage";
 import { caseStudies } from "@/lib/content/case-studies";
 import { finalCta, hero, stats } from "@/lib/content/home";
 import { CASE_STUDIES_LIVE } from "@/lib/flags";
+import { Heading } from "@/components/ui/Heading";
 
 export const metadata: Metadata = {
   title: "Free Growth Review for UK Businesses",
@@ -65,13 +66,7 @@ export default function GetMoreLeadsPage() {
             stack in the left column and the form spans both rows on the right. */}
         <div className="grid gap-y-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(440px,0.78fr)] lg:gap-x-[clamp(48px,7vw,116px)] lg:gap-y-0">
           <div className="hero-in lg:self-end">
-            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-body font-semibold text-ink shadow-[0_12px_28px_-24px_rgb(0_0_0/0.55)]">
-              <span className="size-1.5 rounded-full bg-amber" aria-hidden />
-              {hero.eyebrow}
-            </p>
-            <h1 className="mt-8 font-sans text-display font-semibold">
-              More enquiries for UK businesses, <span className="text-amber-deep">from one joined-up team.</span>
-            </h1>
+            <Heading as="h1" size="display" label={hero.eyebrow} title="More enquiries for UK businesses, from one joined-up team" accent="from one joined-up team" />
           </div>
           <div id="free-review" className="hero-in hero-in-2 scroll-mt-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
             <GrowthReviewForm />
@@ -114,9 +109,7 @@ export default function GetMoreLeadsPage() {
 
       <ServiceBand label="See it in action" labelStyle="dot" tone="dark" className="dark-grid">
         <Reveal>
-          <h2 className="font-sans text-h2 font-semibold">
-            You run the business. <span className="text-amber">We fill the diary.</span>
-          </h2>
+          <Heading title="You run the business, we fill the diary" accent="we fill the diary" accentClassName="text-amber" />
           <p className="mt-5 text-body leading-relaxed text-oninverse/70">
             We plan, build and run your Google Ads, Meta Ads, SEO and website under one roof, then show you clearly what
             each pound brings back.
@@ -134,7 +127,7 @@ export default function GetMoreLeadsPage() {
               <Image src="/images/logo-white.webp" alt="" width={140} height={36} className="h-auto w-[140px]" />
               <div>
                 <span className="inline-flex rounded-full bg-teal px-3 py-1.5 text-[14px] font-semibold text-white">Free growth review</span>
-                <span className="mt-4 block font-sans text-h2 font-semibold">More enquiries. One joined-up team.</span>
+                <span className="mt-4 block font-sans text-h2 font-semibold">More enquiries, one joined-up team</span>
               </div>
             </figcaption>
           </figure>
@@ -143,9 +136,7 @@ export default function GetMoreLeadsPage() {
 
       <ServiceBand label="Our services" labelStyle="dot" tone="mist">
         <Reveal>
-          <h2 className="font-sans text-h2 font-semibold text-balance">
-            Everything you need to grow, <span className="text-amber-deep">under one roof</span>
-          </h2>
+          <Heading title="Everything you need to grow, under one roof" accent="under one roof" />
           <div className="mt-10 grid grid-cols-4 gap-5 max-xl:grid-cols-2 max-sm:grid-cols-1">
             {offers.map((offer) => (
               <Link key={offer.title} href={offer.href} className="surface-card group flex flex-col rounded-card border border-line bg-surface p-card">

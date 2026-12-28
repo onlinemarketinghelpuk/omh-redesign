@@ -5,10 +5,9 @@ import { withLinks } from "@/components/services/ServicePrimitives";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
 import { FinalCta } from "@/components/ui/FinalCta";
-import { Eyebrow } from "@/components/ui/Proof";
 import { Split } from "@/components/ui/Split";
 import { faqPage } from "@/lib/content/faq-page";
-import { HighlightedText } from "@/components/ui/SectionHeader";
+import { Heading } from "@/components/ui/Heading";
 
 function slug(heading: string) {
   return heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -23,10 +22,7 @@ export function FaqHero() {
         <div className="rv in rv-now">
           <Split ratio="7/5" align="center">
             <div>
-              <Eyebrow>{faqPage.eyebrow}</Eyebrow>
-              <h1 className="font-sans text-display font-semibold text-balance">
-                Most Common <span className="text-amber-deep">Questions</span>
-              </h1>
+              <Heading as="h1" size="display" label={faqPage.eyebrow} title="Most Common Questions" accent="Questions" />
               {/* A contents list, not a stock paragraph — on a page this long the
                   useful thing at the top is a way to reach the right group. */}
               <nav aria-label="Question categories" className="mt-9">
@@ -77,9 +73,7 @@ export function FaqGroups() {
           >
             <Reveal>
               <Split ratio="4/8" sticky>
-                <h2 className="font-sans text-h2 font-semibold text-balance">
-                  <HighlightedText text={group.heading} />
-                </h2>
+                <Heading title={group.heading} />
                 <div>
                   <Accordion
                     group={slug(group.heading)}
@@ -108,10 +102,7 @@ function FaqMediaBreak() {
       <Reveal>
         <Split ratio="5/7" align="center">
           <div>
-            <Eyebrow light>How we work</Eyebrow>
-            <h2 className="font-sans text-h2 font-semibold text-balance">
-              <HighlightedText text="Rather see it than read it?" />
-            </h2>
+            <Heading label="How we work" light title="Rather see it than read it?" />
             <p className="mt-6 text-body leading-relaxed text-oninverse/70">
               A walkthrough of a project from first consultation to launch, and the reporting that
               follows it.
@@ -136,9 +127,7 @@ export function FaqPricingLink() {
       <div className="container-omh section-md">
         <Split ratio="7/5" align="center">
           <div>
-            <h2 className="font-sans text-h2 font-semibold">
-              <HighlightedText text="Prefer to see the numbers before you ask?" />
-            </h2>
+            <Heading title="Prefer to see the numbers before you ask?" />
             <p className="mt-5 text-body leading-relaxed text-ink/75">
               Every package and price we quote is published in full, service by service.
             </p>

@@ -421,10 +421,13 @@ function labels() {
       let e = n.parentElement;
       if (label.contains(n) || !n.textContent.trim() || !shown(e) || e.closest("[aria-hidden=true], .sr-only, svg")) continue;
       while (getComputedStyle(e).display.startsWith("inline") && e.parentElement !== sec) e = e.parentElement;
+      if (e.getBoundingClientRect().left >= c.right) continue; // beside the label (a reading time), not under it
       next = e;
     }
     const gap = next ? Math.round((next.getBoundingClientRect().top - c.bottom) * 10) / 10 : null;
-    out.push({ label: label.textContent.trim().slice(0, 50), head: next ? next.tagName + " " + next.textContent.trim().slice(0, 50) : "none", gap, want, ok: gap !== null && Math.abs(gap - want) <= 1 });
+    // Above a centred heading the label is centred too (the AI pages' labels slide in from 16px to the left).
+    const mid = (r) => r.left + r.width / 2, off = next && getComputedStyle(next).textAlign === "center" ? Math.abs(mid(next.getBoundingClientRect()) - mid(c)) > 20 : false;
+    out.push({ label: label.textContent.trim().slice(0, 50), head: next ? next.tagName + " " + next.textContent.trim().slice(0, 50) : "none", gap: off ? gap + " off-centre" : gap, want, ok: !off && gap !== null && Math.abs(gap - want) <= 1 });
   }
   return out;
 }

@@ -17,7 +17,7 @@ const steps: VideoStep[] = [
 export const plumbersExtrasMarkup = videoPanels({ steps, h2: `Plumbing calls, <span class="hl">step by step</span>`, track: "Plumbers" }) + extrasMarkup({
   day: {
     eyebrow: "A day at your business",
-    h2: `Calls don't arrive evenly.<br class="max-sm:hidden"> <span class="hl">Neither do the misses.</span>`,
+    h2: `Calls don't arrive evenly,<br class="max-sm:hidden"> <span class="hl">neither do the misses</span>`,
     intro: "An illustrative weekday at a plumbing business with three plumbers on the road. Most missed calls land first thing, while everyone is on a job and after the office closes, which is exactly when nobody is free to pick up.",
     // Hour, calls, answered by the team, closed (illustrative): 187 calls, 80 missed.
     hours: [

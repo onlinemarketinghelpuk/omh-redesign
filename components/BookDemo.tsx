@@ -7,6 +7,7 @@ import { Calendar, Check, Clock, MapPin, Phone, PhoneIncoming } from "lucide-rea
 import { ArrowRight } from "@/components/ui/Button";
 import { demoTimes } from "@/lib/book-demo";
 import { Honeypot, sendEnquiry } from "@/lib/send-enquiry";
+import { Heading } from "@/components/ui/Heading";
 
 /*
   The three ways to start from the AI voice agents page (ai-voice-agents-v5.html
@@ -327,7 +328,7 @@ export function BookDemo({ id, heading, thingsToTry = defaultThingsToTry }: { id
     <section id={id} aria-label="Book a demo" className="scroll-mt-[85px] bg-inverse text-oninverse" suppressHydrationWarning>
       <div className="container-omh">
         <div className="section-sm">
-          {heading && <h2 className="mb-10 font-sans text-h2 font-semibold text-balance">{heading}</h2>}
+          {heading && <Heading title={heading} className="mb-10" />}
           <div role="tablist" aria-label="How would you like to start?" className="grid gap-3 md:grid-cols-2">
             {paths.map((p, i) => (
               <button

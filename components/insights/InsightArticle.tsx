@@ -14,6 +14,7 @@ import { getRelatedInsights } from "@/lib/sanity/insights";
 import { archiveHref, insightHref, type InsightPost } from "@/lib/content/insights-types";
 import { SITE } from "@/lib/schema";
 import { AccentTitle } from "@/components/services/ServicePrimitives";
+import { Heading } from "@/components/ui/Heading";
 
 function Byline({ post, className }: { post: InsightPost; className: string }) {
   const wasUpdated = post.modifiedAt.slice(0, 10) !== post.publishedAt.slice(0, 10);
@@ -83,21 +84,20 @@ export async function InsightArticle({ post }: { post: InsightPost }) {
               className="mb-[clamp(24px,7.4px+4.42vw,64px)]"
             />
 
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[14px] font-semibold uppercase tracking-[0.14em] text-muted">
-              {/* Topic and reading time only: the date sits once, in the byline (client, 2 Nov 2026). */}
-              {/* No "·" between the two: on a phone it was left dangling at the end of the first line. */}
-              <span className="text-amber-deep">{post.topic.name}</span>
-              <span className="inline-flex items-center gap-1.5 normal-case tracking-normal">
+            {/* Topic and reading time only: the date sits once, in the byline (client, 2 Nov 2026). */}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-label">
+              <Eyebrow as="span">{post.topic.name}</Eyebrow>
+              <span className="mt-0! inline-flex items-center gap-1.5 text-sm text-muted">
                 <Clock3 className="size-4" aria-hidden />
                 {post.readingTime} min read
               </span>
-            </p>
+            </div>
 
             {/* Title left, lead image right: the heading row used to leave the
                 whole right-hand half of the hero empty. */}
-            <div className="mt-6 grid grid-cols-12 items-center gap-x-12 gap-y-9 max-lg:block">
+            <div className="mt-label grid grid-cols-12 items-start gap-x-12 gap-y-9 max-lg:block">
               <div className={post.featuredImage ? "col-span-6" : "col-span-9"}>
-                <h1 className="font-sans text-h1 font-semibold text-balance"><AccentTitle text={post.title} /></h1>
+                <Heading as="h1" title={<AccentTitle text={post.title} />} />
                 <p className="mt-7 text-lead leading-relaxed text-ink/72">
                   {post.summary}
                 </p>
@@ -168,7 +168,7 @@ export async function InsightArticle({ post }: { post: InsightPost }) {
                 <>
                   <aside className="my-14 rounded-card bg-inverse p-9 text-oninverse max-sm:p-6" aria-label="Talk to the team">
                     <p className="text-[14px] font-semibold uppercase tracking-[0.15em] text-oninverse/55">Need a hand with {post.topic.name}?</p>
-                    <p className="mt-4 font-sans text-h3 font-semibold text-balance">Talk it through with the team before you change anything.</p>
+                    <p className="mt-4 font-sans text-h3 font-semibold text-balance">Talk it through with the team before you change anything</p>
                     <p className="mt-4 text-body leading-relaxed text-oninverse/72">A free consultation call. We look at what you have in place now and suggest the clearest next step, whether or not you work with us.</p>
                     <div className="mt-7 flex flex-wrap items-center gap-4">
                       <Button href="/book-a-consultation" data-event="insight_inline_cta_click">Book a growth consultation</Button>
@@ -192,8 +192,7 @@ export async function InsightArticle({ post }: { post: InsightPost }) {
           <Reveal>
             <div className="flex items-end justify-between gap-8 max-lg:block">
               <div>
-                <Eyebrow>Keep reading</Eyebrow>
-                <h2 className="mt-5 font-sans text-h2 font-semibold">Related insights</h2>
+                <Heading label="Keep reading" title="Related insights" />
               </div>
               <div className="max-lg:mt-5">
                 {/* Opens the archive filtered to this post's topic, the topic the related posts come from first. */}
@@ -245,7 +244,7 @@ export async function InsightArticle({ post }: { post: InsightPost }) {
       </section>
 
       <FinalCta
-        title="Turn useful ideas into a practical growth plan."
+        title="Turn useful ideas into a practical growth plan"
         titleAccent="a practical growth plan."
       />
     </article>

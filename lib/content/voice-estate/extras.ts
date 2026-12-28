@@ -17,7 +17,7 @@ const steps: VideoStep[] = [
 export const estateExtrasMarkup = videoPath({ steps, h2: `Estate agency calls, <span class="hl">step by step</span>`, track: "Estate agents" }) + extrasMarkup({
   day: {
     eyebrow: "A day at your branch",
-    h2: `Calls don't arrive evenly.<br class="max-sm:hidden"> <span class="hl">Neither do the misses.</span>`,
+    h2: `Calls don't arrive evenly,<br class="max-sm:hidden"> <span class="hl">neither do the misses</span>`,
     intro: "An illustrative weekday at a busy sales and lettings branch. Calls go unanswered while negotiators are out on viewings, over lunch and after the branch closes, which is exactly when buyers and tenants ring.",
     // Hour, calls, answered by the team, closed (previous estate page): 221 calls, 89 missed.
     hours: [

@@ -1,3 +1,4 @@
+import { noStop } from "@/lib/content/heading-accents";
 import { groq } from "next-sanity";
 import { cacheOptions, client } from "@/lib/sanity/client";
 import { readToken } from "@/lib/sanity/token";
@@ -48,6 +49,7 @@ const readingTime = (characters: number | null) =>
 
 const toEntry = (raw: RawEntry): InsightIndexEntry => ({
   ...raw,
+  title: noStop(raw.title),
   status: "published",
   excerpt: raw.summary,
   readingTime: readingTime(raw.wordCount),

@@ -5,6 +5,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { company } from "@/lib/content/nav";
 import { subscriptionThankYou, type ThankYouPage as PageData } from "@/lib/content/thank-you";
 import { AccentTitle } from "@/components/services/ServicePrimitives";
+import { Heading } from "@/components/ui/Heading";
 
 /*
   Phase 6 — one renderer for the seven confirmation pages, plus the subscription
@@ -40,7 +41,7 @@ export function ThankYouPage({ page }: { page: PageData }) {
     <main>
       <ServiceBand label={page.title} tone="warm" accent="bg-teal" labelStyle="plain" className="hero-grid">
         <div className="">
-          <h1 className="font-sans text-display font-semibold text-balance"><AccentTitle text={page.heading} /></h1>
+          <Heading as="h1" size="display" title={<AccentTitle text={page.heading} />} />
           {page.body.map((paragraph) => (
             <p key={paragraph} className="mt-6 text-lead leading-relaxed text-ink/75">
               {withContactLinks(paragraph)}
@@ -84,9 +85,7 @@ export function ThankYouPage({ page }: { page: PageData }) {
           labelStyle="underline"
         >
           <div className="">
-            <h2 className="font-sans text-h2 font-semibold text-balance">
-              Every starter package, side by side.
-            </h2>
+            <Heading title="Every starter package, side by side" />
             <p className="mt-5 text-body leading-relaxed text-ink/75">
               The live page repeats the package summaries here. They are the same figures as the
               full price list, so this links there instead of showing a shorter copy of it.
@@ -108,9 +107,7 @@ export function SubscriptionThankYouPage() {
   return (
     <main>
       <ServiceBand label={page.title} tone="warm" accent="bg-teal" labelStyle="plain" className="hero-grid">
-        <h1 className="font-sans text-display font-semibold text-balance">
-          <AccentTitle text={page.heading} />
-        </h1>
+        <Heading as="h1" size="display" title={<AccentTitle text={page.heading} />} />
       </ServiceBand>
 
       <ServiceBand label={page.socialHeading} tone="white" accent="bg-teal" labelStyle="underline">
@@ -133,7 +130,7 @@ export function SubscriptionThankYouPage() {
       <ServiceBand label={page.resourcesHeading} tone="mist" accent="bg-teal" labelStyle="none">
         <div className="rounded-card border border-line bg-surface p-9 max-sm:p-5">
           <Eyebrow className="max-sm:tracking-normal">{page.resourcesHeading}</Eyebrow>
-          <h2 className="mt-label font-sans text-h3 font-semibold text-balance">{page.resource.title}</h2>
+          <Heading size="h3" title={page.resource.title} className="mt-label" />
           <p className="mt-5 text-body leading-relaxed text-ink/75">{page.resource.body}</p>
           {/* The live page's three download buttons all point at `href="#"` — no
               file exists. Shipping a dead link is worse than saying so. */}

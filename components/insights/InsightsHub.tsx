@@ -1,191 +1,172 @@
+import type { CSSProperties } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { Building2, ChartNoAxesCombined, FileText, MessagesSquare, MonitorSmartphone, MousePointerClick, TextSearch, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
-import { ArrowRight } from "@/components/ui/Button";
-import { FinalCta } from "@/components/ui/FinalCta";
-import { Eyebrow } from "@/components/ui/Proof";
+import { coverFrame, InsightImage } from "@/components/insights/ArchiveCard";
 import { InsightMeta } from "@/components/insights/InsightMeta";
-import { InsightImage } from "@/components/insights/ArchiveRow";
 import { InsightsArchive } from "@/components/insights/InsightsArchive";
+import { AiUgcGlow } from "@/components/services/AiUgcVideo";
+import { ServiceBand as Band } from "@/components/services/ServiceBand";
+import { ArrowRight } from "@/components/ui/Button";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { FinalCta } from "@/components/ui/FinalCta";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { getFeaturedInsights, getInsightTopics, getInsightsIndex } from "@/lib/sanity/insights";
-import { archiveHref, imageRatio, insightHref, type InsightIndexEntry } from "@/lib/content/insights-types";
+import { archiveHref, insightHref, type InsightIndexEntry, type InsightTopic } from "@/lib/content/insights-types";
 
-const pageSize = 12;
+/* The page (client, 28 Dec 2026, in the spirit of /ai-ugc-video-ads but with its own layout): a black hero built round the
+   search, one lead story, topics sized by how much we have written on each, then the archive. The article covers all look
+   alike, so they show in three places only: the hero's wall, the lead story and the archive. */
 
+/* The newest covers on the inside of a slowly turning cylinder (.ins-wall in globals.css). Decoration for sighted mouse
+   users: every article in it is also in the archive below, so it is hidden from screen readers and the Tab order. */
+function CoverWall({ posts }: { posts: InsightIndexEntry[] }) {
+  return (
+    <div className="ins-wall" style={{ "--n": posts.length } as CSSProperties} aria-hidden>
+      <div className="ins-wall__ring">
+        {posts.map((post, i) => (
+          <Link key={post.slug} href={insightHref(post)} tabIndex={-1} className="ins-wall__card" style={{ "--i": i } as CSSProperties}>
+            {post.featuredImage && (
+              // The ones in view first: number 0 faces the reader, the rest go round both ways.
+              <Image src={post.featuredImage.src} alt="" fill sizes="(max-width: 640px) 320px, 480px" loading={Math.min(i, posts.length - i) < 3 ? "eager" : "lazy"} className="object-cover" />
+            )}
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
 
-
+/* One wide lead story, then the other featured posts as words only. */
 function FeaturedStories({ posts }: { posts: InsightIndexEntry[] }) {
   const [lead, ...picks] = posts;
   if (!lead) return null;
 
   return (
-    <section className="bg-surface">
-      <div className="container-omh section-md">
-        <Reveal>
-          <div className="mb-10 flex items-center gap-4 text-[14px] font-semibold uppercase tracking-[0.17em] text-muted">
-            <span className="h-0.5 w-7 bg-amber" />
-            Featured insight
-          </div>
+    <Band label="Featured insights" tone="white">
+      <Reveal>
+        <SectionHeader title="Guides worth reading first" accent="reading first" body="Useful when you are planning the work, and when you need to challenge it." />
+        <AiUgcGlow>
           <Link
             href={insightHref(lead)}
-            className="group grid grid-cols-12 items-center gap-x-12 gap-y-8 max-lg:block"
+            className="ugc-glow group mt-header grid items-center gap-x-10 rounded-card bg-inverse p-3 text-oninverse [--from-x:0%] [--from-y:100%] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
           >
-            <span className="relative col-span-7 block aspect-[16/10] overflow-hidden rounded-media border border-line bg-soft max-lg:mb-8" style={imageRatio(lead)}>
-              <InsightImage post={lead} priority />
+            <span className={`${coverFrame} rounded-[10px] border border-oninverse/12 lg:order-2`}>
+              <InsightImage post={lead} />
             </span>
-            <span className="col-span-5 block">
-              <InsightMeta post={lead} />
-              <span className="mt-6 block font-sans text-[clamp(32px,26px+1.45vw,50px)] font-semibold leading-[1.08] text-balance">
-                {lead.title}
-              </span>
-              <span className="mt-5 block text-body leading-relaxed text-ink/70">{lead.summary}</span>
-              <span className="mt-7 inline-flex items-center gap-2 font-semibold text-amber-deep">
+            <span className="block p-card-lg max-lg:px-3 max-lg:pb-4 lg:pr-0">
+              <InsightMeta post={lead} inverse />
+              <h3 className="mt-5 text-balance font-sans text-h3 font-semibold">{lead.title}</h3>
+              <span className="mt-4 block text-body leading-relaxed text-oninverse/75">{lead.summary}</span>
+              <span className="mt-7 inline-flex items-center gap-2 font-semibold">
                 Read the insight
-                <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-1" />
+                <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
               </span>
             </span>
           </Link>
-
-          {/* Three cards with their lead images (client, 3 Nov 2026): the old two-column list left the third pick
-              alone with an empty half beside it. Each image keeps its own proportions, as on the home page. */}
-          <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {picks.map((post) => (
-              <Link
-                key={post.slug}
-                href={insightHref(post)}
-                className="surface-card group flex flex-col overflow-hidden rounded-card border border-line bg-warm"
-              >
-                <span className="relative block aspect-[16/10] overflow-hidden border-b border-line bg-soft" style={imageRatio(post)}>
-                  <InsightImage post={post} />
-                </span>
-                <span className="flex flex-1 flex-col p-7">
-                  <InsightMeta post={post} />
-                  <span className="mt-4 block font-sans text-[clamp(21px,19px+0.45vw,25px)] font-semibold leading-snug">
-                    {post.title}
-                  </span>
-                  <span className="mt-4 block text-body leading-relaxed text-ink/68">{post.summary}</span>
-                  <span className="mt-auto flex items-center justify-between gap-6 pt-7 font-semibold text-amber-deep">
-                    Read the insight
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-surface transition-colors group-hover:border-teal group-hover:bg-teal group-hover:text-white">
-                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-                    </span>
-                  </span>
+        </AiUgcGlow>
+        <ul className="mt-(--gap-grid) grid gap-grid lg:grid-cols-3">
+          {picks.map((post) => (
+            <li key={post.slug}>
+              <Link href={insightHref(post)} className="group flex h-full flex-col rounded-card border border-line p-card-lg transition-colors duration-300 hover:border-amber">
+                <InsightMeta post={post} />
+                <h3 className="mt-4 text-balance font-sans text-h4 font-semibold transition-colors duration-300 group-hover:text-amber-deep">{post.title}</h3>
+                <span className="mt-3 block text-body leading-relaxed text-ink/70">{post.summary}</span>
+                <span className="mt-auto inline-flex items-center gap-2 pt-6 font-semibold text-amber-deep">
+                  Read the insight
+                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </span>
               </Link>
-            ))}
-          </div>
-        </Reveal>
-      </div>
-    </section>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+    </Band>
   );
 }
 
+const topicIcons: Record<string, LucideIcon> = {
+  "websites-ecommerce": MonitorSmartphone,
+  seo: TextSearch,
+  "paid-advertising": MousePointerClick,
+  "strategy-measurement": ChartNoAxesCombined,
+  "social-content": MessagesSquare,
+  "agency-news": Building2,
+};
 
-
+/* The way into the archive by topic. Topics come biggest first: the two we have written most about get wide cards with
+   three newest titles, the rest one. The whole card filters the archive; each title opens its article. */
+function TopicCards({ topics, posts }: { topics: Array<InsightTopic & { postCount: number }>; posts: InsightIndexEntry[] }) {
+  return (
+    <Band label="Topics" tone="dark" labelStyle="centered">
+      <Reveal>
+        <SectionHeader title="Browse by topic" accent="by topic" align="center" inverse accentClassName="text-amber" className="mx-auto" />
+        <AiUgcGlow>
+          <ul className="mt-header grid gap-grid sm:grid-cols-2 lg:grid-cols-4">
+            {topics.map((topic, i) => {
+              const Icon = topicIcons[topic.slug] ?? FileText;
+              const wide = i < 2;
+              return (
+                <li key={topic.slug} className={wide ? "sm:col-span-2" : ""}>
+                  <div className={`ugc-glow group relative flex h-full flex-col rounded-card border border-oninverse/15 p-card-lg ${wide ? "" : "[--from-x:100%] [--from-y:100%]"}`}>
+                    <div className="flex items-center gap-4">
+                      <span className="flex size-12 shrink-0 items-center justify-center rounded-[12px] bg-amber text-white"><Icon className="size-5" aria-hidden /></span>
+                      <h3 className={`font-sans font-semibold leading-tight ${wide ? "text-h3" : "text-h4"}`}>
+                        <Link href={`${archiveHref({ topic: topic.slug })}#archive`} className="after:absolute after:inset-0 after:rounded-card">{topic.name}</Link>
+                      </h3>
+                    </div>
+                    <ul className="mt-6 grid gap-1">
+                      {posts.filter((post) => post.topic.slug === topic.slug).slice(0, wide ? 3 : 1).map((post) => (
+                        <li key={post.slug}>
+                          <Link href={insightHref(post)} className="relative z-10 -mx-2 flex min-h-11 items-center rounded-lg px-2 py-2 text-body leading-snug text-oninverse/75 transition-colors duration-200 hover:bg-oninverse/10 hover:text-oninverse">{post.title}</Link>
+                        </li>
+                      ))}
+                    </ul>
+                    <span className="mt-auto inline-flex items-center gap-2 pt-5 font-semibold" aria-hidden>
+                      {topic.postCount === 1 ? "See 1 article" : `See all ${topic.postCount} articles`}
+                      <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </AiUgcGlow>
+      </Reveal>
+    </Band>
+  );
+}
 
 export async function InsightsHub({ topic = "", query = "", page = 1 }: { topic?: string; query?: string; page?: number }) {
-  const [insightsIndex, insightTopics, featuredInsights] = await Promise.all([
-    getInsightsIndex(),
-    getInsightTopics(),
-    getFeaturedInsights(),
-  ]);
-
-  const activeTopic = insightTopics.some((candidate) => candidate.slug === topic) ? topic : "";
-  const cleanQuery = query.trim();
-  const needle = cleanQuery.toLocaleLowerCase("en-GB");
-  const showingCurated = !activeTopic && !needle;
-  const archiveSource = showingCurated ? insightsIndex.filter((post) => !post.featured) : insightsIndex;
-  const filtered = archiveSource.filter((post) => {
-    if (activeTopic && post.topic.slug !== activeTopic) return false;
-    if (!needle) return true;
-    return [post.title, post.summary, post.topic.name, ...post.categories.map((category) => category.name)]
-      .join(" ")
-      .toLocaleLowerCase("en-GB")
-      .includes(needle);
-  });
-  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
-  const currentPage = Math.min(Math.max(1, Number.isFinite(page) ? Math.floor(page) : 1), pageCount);
+  const [posts, topics, featured] = await Promise.all([getInsightsIndex(), getInsightTopics(), getFeaturedInsights()]);
 
   return (
     <>
-      <section className="hero-grid relative overflow-hidden bg-warm">
-        <div className="container-omh section-md">
-          {/* The first screen: the same fade as <Reveal>, but from the first paint instead of after the JavaScript. */}
-          <div className="rv in rv-now">
-            <Eyebrow>Insights</Eyebrow>
-            <div className="mt-8 grid grid-cols-12 items-start gap-x-12 gap-y-10 max-lg:block">
-              <div className="col-span-7">
-                <h1 className="font-sans text-display font-semibold text-balance">
-                  Practical thinking for <span className="text-amber-deep">better marketing decisions</span>.
-                </h1>
-                <p className="mt-7 text-lead leading-relaxed text-ink/72">
-                  Plain-English guidance on websites, SEO, paid media and digital growth, written
-                  to help you judge options, ask better questions and choose the clearest next step.
-                </p>
-                <p className="mt-8 flex items-center gap-4 text-body leading-relaxed text-ink/75">
-                  <span aria-hidden className="h-px w-10 shrink-0 bg-amber" />
-                  Useful when you are planning the work, and when you need to challenge it.
-                </p>
-              </div>
-
-              {/* The right half used to be empty. It now carries the fastest
-                  route into the archive: the shape of it, and a way in. */}
-              <div className="col-span-5 max-lg:mt-10">
-                <div className="rounded-card border border-line bg-surface p-8 max-sm:p-6">
-                  <dl className="grid grid-cols-2 gap-x-8 gap-y-6">
-                    <div>
-                      <dt className="text-[14px] font-semibold uppercase tracking-[0.14em] text-muted">
-                        Articles
-                      </dt>
-                      <dd className="mt-2 font-sans text-h2 font-semibold leading-none">
-                        {insightsIndex.length}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-[14px] font-semibold uppercase tracking-[0.14em] text-muted">
-                        Topics
-                      </dt>
-                      <dd className="mt-2 font-sans text-h2 font-semibold leading-none">
-                        {insightTopics.length}
-                      </dd>
-                    </div>
-                  </dl>
-
-                  <p className="mt-8 border-t border-line pt-6 text-[14px] font-semibold uppercase tracking-[0.14em] text-muted">
-                    Browse by topic
-                  </p>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {insightTopics.slice(0, 8).map((item) => (
-                      <li key={item.slug}>
-                        <Link
-                          href={archiveHref({ topic: item.slug })}
-                          className="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-label text-ink/75 transition-colors hover:border-teal hover:text-amber-deep"
-                        >
-                          {item.name}
-                          <span className="text-body text-muted">{item.postCount}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <InsightsArchive
-          entries={insightsIndex}
-          topics={insightTopics}
-          activeTopic={activeTopic}
-          initialQuery={cleanQuery}
-          initialPage={currentPage}
-          featured={<FeaturedStories posts={featuredInsights} />}
-        />
-
-      <FinalCta
-        title="Need help applying this to your business?"
-        titleAccent="applying this to your business?"
+        entries={posts}
+        topics={topics}
+        activeTopic={topics.some((candidate) => candidate.slug === topic) ? topic : ""}
+        initialQuery={query.trim()}
+        initialPage={Math.max(1, Math.floor(page))}
+        intro={
+          <>
+            <Breadcrumbs center items={[{ name: "Home", href: "/" }, { name: "Insights" }]} className="mb-7" />
+            <Eyebrow light>Insights</Eyebrow>
+            <h1 className="mx-auto mt-label max-w-4xl text-balance font-sans text-h1 font-semibold">
+              Practical thinking for <span className="text-amber-deep">better marketing decisions</span>
+            </h1>
+            <p className="mx-auto mt-6 max-w-3xl text-balance text-lead leading-relaxed text-ink/85">
+              Plain-English guidance on websites, SEO, paid media and digital growth, written to help you judge options, ask
+              better questions and choose the clearest next step.
+            </p>
+          </>
+        }
+        wall={<CoverWall posts={posts.slice(0, 16)} />}
+        curated={<><FeaturedStories posts={featured} /><TopicCards topics={topics} posts={posts} /></>}
       />
+      <FinalCta title="Need help applying this to your business?" titleAccent="applying this to your business?" />
     </>
   );
 }

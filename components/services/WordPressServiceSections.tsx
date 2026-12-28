@@ -17,13 +17,14 @@ import {
   ServiceSectionIntro as SectionIntro,
 } from "@/components/services/ServicePrimitives";
 import { ArrowRight, Button, TextLink } from "@/components/ui/Button";
-import { Eyebrow, Fpo, ReviewProof } from "@/components/ui/Proof";
+import { Fpo, ReviewProof } from "@/components/ui/Proof";
 import { ServiceBand as Band } from "@/components/services/ServiceBand";
 import { PackageComparison } from "@/components/services/PackageComparison";
 import { PageHero } from "@/components/ui/PageHero";
 import { Split } from "@/components/ui/Split";
 import { wordpressDevelopment as content } from "@/lib/content/wordpress-development";
 import { CASE_STUDIES_LIVE } from "@/lib/flags";
+import { Heading } from "@/components/ui/Heading";
 
 /*
   Each section uses a different structural device on purpose — ruled editorial
@@ -278,10 +279,7 @@ export function CaseStudyFeature() {
         <div className="overflow-hidden rounded-card border border-soft-dark bg-soft/60">
           <div className="grid grid-cols-12 gap-x-10 gap-y-8 p-10 max-lg:block max-sm:p-6">
             <div className="col-span-12">
-              <Eyebrow>Case study placeholder</Eyebrow>
-              <h2 className="mb-5 mt-6 font-sans text-h3 font-semibold text-balance">
-                A real WordPress project, <span className="text-amber-deep">explained properly</span>
-              </h2>
+              <Heading size="h3" label="Case study placeholder" title="A real WordPress project, explained properly" accent="explained properly" className="mb-5" />
               <p className="text-body leading-relaxed text-ink/75">
                 This slot is built for the real client name or anonymised sector, business
                 type, location, original problem, website goal, scope, functionality,

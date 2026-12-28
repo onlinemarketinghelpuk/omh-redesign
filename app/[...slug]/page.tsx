@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/ui/Button";
 import { navLabels } from "@/lib/content/nav";
+import { Heading } from "@/components/ui/Heading";
 
 // One catch-all for every route that isn't designed yet. Explicit routes
 // (/, three explicit service routes, /contact, /design-system) take precedence, so this
@@ -28,7 +29,7 @@ export default async function ComingSoon({ params }: { params: Promise<{ slug: s
     <section className="hero-grid overflow-x-clip bg-warm">
       <div className="container-omh section-md text-center">
         <p className="font-sans text-[clamp(48px,24px+6.5vw,120px)] font-semibold leading-none text-amber-deep">Coming soon</p>
-        <h1 className="mt-6 font-sans text-h2 font-semibold">{titleFor(slug)}</h1>
+        <Heading as="h1" size="h2" title={titleFor(slug)} className="mt-6" />
         <p className="mb-9 mt-4 text-body text-ink/75">We&rsquo;re still working on this page. Please check back soon.</p>
         <Button href="/">
           Back to home

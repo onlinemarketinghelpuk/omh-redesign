@@ -250,7 +250,7 @@ export const markup = String.raw`
     </nav>
     <div class="mt-6 grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
       <div>
-        <p class="inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-[14.5px] font-semibold text-hl shadow-[0_8px_20px_-14px_rgb(0_0_0/0.5)]"><svg class="h-4 w-4 tooth-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5c1.5-1.5 4-2.5 6-1 2.5 1.8 2 5 1 7-1 2-1.5 4.5-2 8-.3 1.6-2 1.7-2.5.2L13.5 15c-.5-1.5-2.5-1.5-3 0l-1 4.7c-.5 1.5-2.2 1.4-2.5-.2-.5-3.5-1-6-2-8-1-2-1.5-5.2 1-7 2-1.5 4.5-.5 6 1z"/></svg>AI receptionist for dental practices</p>
+        <p class="eyebrow">AI receptionist for dental practices</p>
         <h1 class="mt-5">From the first ring <span class="hl">to the dentist's chair</span></h1>
         <p class="mt-6 text-body text-muted">It answers every patient call, books check-ups and fills cancellations, and leaves anything clinical to your team. Built and managed for your practice by OMH.</p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -1113,7 +1113,7 @@ export const markup = String.raw`
     <div class="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] lg:gap-14">
       <div>
         <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"><i></i><i></i><i></i></span>Your team</p>
-        <h2>Will it replace your receptionists? <span class="hl">No.</span></h2>
+        <h2>Will it replace your receptionists? <span class="hl">No</span></h2>
         <p class="mt-5 text-muted">It takes the overflow and the routine calls, so your team can look after the patients in front of them. You decide when it answers.</p>
         <p class="mt-8 font-display text-[16.5px] font-semibold" id="team-mode-label">When should it answer?</p>
         <div class="mt-3 grid gap-2 sm:grid-cols-3" role="radiogroup" aria-labelledby="team-mode-label">

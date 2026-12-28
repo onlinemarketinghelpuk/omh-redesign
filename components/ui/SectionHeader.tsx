@@ -1,32 +1,12 @@
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import type { ReactNode } from "react";
-import { headingAccents } from "@/lib/content/heading-accents";
+import { Heading, HighlightedText } from "@/components/ui/Heading";
 
 /* The section header: optional small-caps kicker, the h2 with an accented phrase, and a description stacked
    underneath (design rules 4 and 22). One component for every band; `ServiceSectionIntro` in
    ServicePrimitives is the same component under its old name. */
 
-export function HighlightedText({
-  text,
-  highlight = headingAccents[text],
-  highlightClassName = "text-amber-deep",
-}: {
-  text: string;
-  /** The accented phrase; defaults to the site-wide list in lib/content/heading-accents.ts. */
-  highlight?: string;
-  highlightClassName?: string;
-}) {
-  if (!highlight || !text.includes(highlight)) return <>{text}</>;
-
-  const start = text.indexOf(highlight);
-  return (
-    <>
-      {text.slice(0, start)}
-      <span className={highlightClassName}>{highlight}</span>
-      {text.slice(start + highlight.length)}
-    </>
-  );
-}
+export { HighlightedText };
 
 export function SectionHeader({
   title,
@@ -42,7 +22,7 @@ export function SectionHeader({
   headingMaxWidthClassName = "",
   headingClassName = "",
   bodyClassName = "",
-  accentClassName = "text-amber-deep",
+  accentClassName,
 }: {
   title: string;
   accent?: string;
@@ -69,14 +49,14 @@ export function SectionHeader({
       {kicker && kickerOnPhones && (
         <Eyebrow light={inverse} className="mb-5">{kicker}</Eyebrow>
       )}
-      <h2
+      <Heading
         id={id}
-        className={`${headingMaxWidthClassName} font-sans font-semibold text-balance ${
-          size === "md" ? "text-h2 lg:text-h3" : "text-h2"
-        } ${headingClassName}`}
-      >
-        <HighlightedText text={title} highlight={accent} highlightClassName={accentClassName} />
-      </h2>
+        size={size === "md" ? "h2-h3" : "h2"}
+        title={title}
+        accent={accent}
+        accentClassName={accentClassName}
+        className={`${headingMaxWidthClassName} ${headingClassName}`.trim()}
+      />
       {body && (
         <p className={`mt-5 text-lead leading-relaxed ${inverse ? "text-oninverse/72" : "text-ink/75"} ${bodyClassName}`}>
           {body}

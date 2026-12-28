@@ -1,7 +1,6 @@
 import { Reveal } from "@/components/Reveal";
 import { RelatedCarousel } from "@/components/RelatedCarousel";
-import { HighlightedText } from "@/components/ui/SectionHeader";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Heading } from "@/components/ui/Heading";
 
 // Global contextual-link section for any page that needs related routes. The cards are a slider (RelatedCarousel).
 
@@ -36,10 +35,7 @@ export function RelatedServices({
             links={links}
             header={
               <>
-                <Eyebrow>{label}</Eyebrow>
-                <h2 id={`${eventPrefix}-related-title`} className="mt-6 font-sans text-h3 font-semibold text-balance">
-                  <HighlightedText text={title} highlight={titleAccent} />
-                </h2>
+                <Heading size="h3" id={`${eventPrefix}-related-title`} label={label} title={title} accent={titleAccent} />
                 {body && <p className="mt-5 text-body leading-relaxed text-ink/70">{body}</p>}
               </>
             }

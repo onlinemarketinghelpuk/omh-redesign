@@ -60,7 +60,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
       ],
     ],
     solution: [
-      "A measured search programme, tied to real bookings from the start.",
+      "A measured search programme, tied to real bookings from the start",
       [
         "Built tracking from enquiry to booking with the client team",
         "SEO and link building focused on the most valuable pages",
@@ -69,7 +69,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
       ],
     ],
     results: [
-      "Six months on, more customers find the business through search, and every campaign is judged on bookings.",
+      "Six months on, more customers find the business through search, and every campaign is judged on bookings",
       [
         "Organic traffic up 59.5%, from about 4K to 6.4K",
         "Referring domains up 48%, from 366 to 542",
@@ -118,7 +118,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
       ],
     ],
     solution: [
-      "Local SEO built around the services families search for most.",
+      "Local SEO built around the services families search for most",
       [
         "On-page SEO on the main service pages, starting with care at home",
         "Authority building through quality referring domains",
@@ -127,7 +127,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
       ],
     ],
     results: [
-      "The site now reaches families in Google and in AI answers.",
+      "The site now reaches families in Google and in AI answers",
       [
         "784 organic visits a month",
         "Organic traffic up 5.8% month on month",
@@ -177,7 +177,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
       ],
     ],
     solution: [
-      "A full technical clean-up, then steady ongoing SEO.",
+      "A full technical clean-up, then steady ongoing SEO",
       [
         "Full crawl audit to find every technical issue",
         "Fixes made directly on the WordPress site",
@@ -186,7 +186,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
       ],
     ],
     results: [
-      "Stronger rankings and more enquiries, in the client's own words.",
+      "Stronger rankings and more enquiries, in the client's own words",
       [
         "585 organic visits a month",
         "Organic traffic higher in early 2026 than the same months in 2025",
@@ -237,7 +237,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
       ],
     ],
     solution: [
-      "A website structured around how specifiers actually search.",
+      "A website structured around how specifiers actually search",
       [
         "Site structure planned before design, around clear product categories",
         "A page for every product range",
@@ -246,7 +246,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
       ],
     ],
     results: [
-      "A site that works as hard as the sales team.",
+      "A site that works as hard as the sales team",
       [
         "Every product category reachable from the main menu",
         "Projects, downloads and knowledge hub one click away",
@@ -281,7 +281,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
       ],
     ],
     solution: [
-      "Page builds focused on the enquiries that matter most.",
+      "Page builds focused on the enquiries that matter most",
       [
         "A seasonal enquiry page, linked straight from the printed brochure",
         "Five menus rebuilt as mobile-friendly web pages",
@@ -290,7 +290,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
       ],
     ],
     results: [
-      "Ready for the busiest season of the year.",
+      "Ready for the busiest season of the year",
       [
         "Brochure readers land straight on the enquiry form",
         "Menus readable on any phone and visible to Google",
@@ -324,7 +324,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
       ],
     ],
     solution: [
-      "Search campaigns built around how homeowners buy worktops.",
+      "Search campaigns built around how homeowners buy worktops",
       [
         "Campaigns built around worktop materials and services",
         "Location targeting across four South East counties",
@@ -333,7 +333,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
       ],
     ],
     results: [
-      "Seen by local buyers who are ready to ask for a quote.",
+      "Seen by local buyers who are ready to ask for a quote",
       [
         "Ads shown across the full service area",
         "A clear route from ad to quote request",
@@ -372,7 +372,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
       ],
     ],
     solution: [
-      "Campaigns built for a long buying journey.",
+      "Campaigns built for a long buying journey",
       [
         "Campaigns covering three product ranges",
         "UK-wide targeting matched to the delivery area",
@@ -381,7 +381,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
       ],
     ],
     results: [
-      "Ads built to win enquiries, not just visits.",
+      "Ads built to win enquiries, not just visits",
       [
         "Every product range represented in search",
         "Campaigns judged on enquiries",
@@ -419,7 +419,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
       ],
     ],
     solution: [
-      "Product ads and a healthier store behind them.",
+      "Product ads and a healthier store behind them",
       [
         "Shopping and Performance Max campaigns built on the product feed",
         "Automated AI image changes switched off, so ads show real product photos",
@@ -428,7 +428,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
       ],
     ],
     results: [
-      "Ads and a store that buyers can trust.",
+      "Ads and a store that buyers can trust",
       [
         "Product ads that only show real product imagery",
         "A faster, healthier online store",

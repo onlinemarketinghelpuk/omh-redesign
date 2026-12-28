@@ -225,7 +225,7 @@ export const markup = String.raw`
     </nav>
     <div class="mt-6 grid items-center gap-10 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:gap-14">
       <div>
-        <p class="inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-[14.5px] font-semibold text-hl shadow-[0_8px_20px_-14px_rgb(0_0_0/0.5)]"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>London real estate and letting agents · 020</p>
+        <p class="eyebrow">London real estate and letting agents · 020</p>
         <h1 class="mt-5">AI Voice Agents for Real Estate <span class="hl">in London</span></h1>
         <p class="mt-6 text-body text-muted">Your branch closes at six. London keeps ringing. Your AI receptionist answers every enquiry, books viewings and valuations, and sends offers and tenant emergencies to your team.</p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -521,7 +521,7 @@ export const markup = String.raw`
 <section id="try" data-component="TryACall" class="bg-surface">
   <div class="container-omh py-20 lg:py-28" data-tc>
     <div>
-      <div><p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"><i></i><i></i><i></i></span>Try a call</p><h2>Pick a caller and a time. <span class="hl">See what happens.</span></h2></div>
+      <div><p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"><i></i><i></i><i></i></span>Try a call</p><h2>Pick a caller and a time, <span class="hl">see what happens</span></h2></div>
       <p class="mt-5 text-muted">Choose who is ringing and when. The path shows each step of the call, and the summary shows what your team finds afterwards.</p>
     </div>
     <div class="mt-10 grid gap-6 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">

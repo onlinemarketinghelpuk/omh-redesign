@@ -25,7 +25,6 @@ import {
 } from "lucide-react";
 import { InstagramFeed } from "@/components/InstagramFeed";
 import { Reveal } from "@/components/Reveal";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ReviewRotator } from "@/components/ReviewRotator";
 import { ShowMore } from "@/components/ui/ShowMore";
 import { Pointer } from "@/components/Pointer";
@@ -53,6 +52,7 @@ import {
 import { getFeaturedInsights } from "@/lib/sanity/insights";
 import { imageRatio, insightHref } from "@/lib/content/insights-types";
 import { CASE_STUDIES_LIVE } from "@/lib/flags";
+import { Heading } from "@/components/ui/Heading";
 
 export const metadata: Metadata = {
   title: { absolute: homeMeta.title },
@@ -75,12 +75,6 @@ function CardArrow({ className = "" }: { className?: string }) {
     <span className={`inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-warm text-amber-deep transition-[color,background-color,border-color,box-shadow,transform] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.035] group-hover:border-teal group-hover:bg-teal group-hover:text-white group-hover:shadow-[0_12px_26px_-18px_rgb(var(--accent-rgb)/0.8)] max-sm:size-10 ${className}`}>
       <ArrowRight className="size-5 transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:translate-x-0.5" />
     </span>
-  );
-}
-
-function SectionLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <Eyebrow>{children}</Eyebrow>
   );
 }
 
@@ -123,10 +117,7 @@ export default async function Home() {
           {/* Above the fold: a CSS entrance (.hero-in) rather than <Reveal>, which waits for JS and held the
               headline back from painting (PageSpeed, 21 Oct 2026). */}
           <div className="hero-in relative z-10">
-            <Eyebrow>{hero.eyebrow}</Eyebrow>
-            <h1 className="mb-7 mt-8 font-sans text-display font-semibold max-lg:max-w-none">
-              Full-service digital marketing agency for <span className="text-amber-deep">UK businesses</span>
-            </h1>
+            <Heading as="h1" size="display" label={hero.eyebrow} title="Full-service digital marketing agency for UK businesses" accent="UK businesses" className="mb-7 max-lg:max-w-none" />
             <p className="mb-10 text-body leading-relaxed text-ink/75 max-lg:max-w-none">
               {hero.standfirst}
             </p>
@@ -162,7 +153,7 @@ export default async function Home() {
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_48%,rgb(0_0_0/0.72)_100%)]" />
                 <p className="absolute bottom-36 left-7 right-7 font-sans text-[22px] font-semibold leading-snug text-oninverse max-sm:bottom-32 max-sm:text-body">
-                  Decisions grounded in the campaign, the website, and the numbers.
+                  Decisions grounded in the campaign, the website, and the numbers
                 </p>
               </div>
               <div className="absolute bottom-7 left-7 w-[250px] max-w-[calc(100%-3.5rem)] rounded-[8px] border border-oninverse/15 bg-inverse p-5 text-oninverse shadow-[0_24px_60px_-24px_rgb(0_0_0/0.65)] max-sm:bottom-5 max-sm:left-5">
@@ -183,10 +174,7 @@ export default async function Home() {
         <div className="container-omh">
           <Reveal>
             <div className="mx-auto max-w-[1120px] text-center">
-              <Eyebrow light>Our programs</Eyebrow>
-              <h2 className="mt-5 font-sans text-h2 font-semibold">
-                Digital marketing programs for <span className="text-amber">growing UK businesses</span>
-              </h2>
+              <Heading label="Our programs" light title="Digital marketing programs for growing UK businesses" accent="growing UK businesses" accentClassName="text-amber" />
               <p className="mx-auto mt-5 max-w-[850px] text-body leading-relaxed text-oninverse/68">
                 Pick the starting point that matches your goal. Each program brings paid ads, SEO,
                 website work and reporting together, so every channel pushes towards the same result.
@@ -244,10 +232,7 @@ export default async function Home() {
         <Reveal>
           <div className="grid grid-cols-[0.74fr_1.26fr] items-start gap-[clamp(48px,7vw,112px)] max-lg:grid-cols-1 max-sm:gap-10">
             <div className="lg:sticky lg:top-24">
-              <SectionLabel>Success stories</SectionLabel>
-              <h2 className="mt-6 font-sans text-h2 font-semibold">
-                Results from our <span className="text-amber-deep">digital marketing clients</span>
-              </h2>
+              <Heading label="Success stories" title="Results from our digital marketing clients" accent="digital marketing clients" />
               <p className="mt-5 text-body leading-relaxed text-ink/75">
                 Real projects across hospitality, retail, automotive and ecommerce, showing how SEO,
                 content and website work came together to grow traffic and enquiries for UK businesses.
@@ -339,10 +324,7 @@ export default async function Home() {
               </Pointer>
 
               <div>
-                <Eyebrow light>Why choose us</Eyebrow>
-                <h2 className="mt-6 font-sans text-h2 font-semibold">
-                  Why UK businesses choose <span className="text-amber">a full-service agency</span>
-                </h2>
+                <Heading label="Why choose us" light title="Why UK businesses choose a full-service agency" accent="a full-service agency" accentClassName="text-amber" />
                 <p className="mt-6 text-body leading-relaxed text-oninverse/70">
                   When strategy, ads, SEO, design and reporting sit with separate suppliers, things get
                   missed and budget gets wasted. With one senior team handling all of it, every channel
@@ -396,10 +378,7 @@ export default async function Home() {
               ))}
             </ShowMore>
             <div className="order-first lg:order-last lg:sticky lg:top-24 lg:self-start">
-              <SectionLabel>Services</SectionLabel>
-              <h2 className="mt-6 font-sans text-h2 font-semibold">
-                Our <span className="text-amber-deep">digital marketing services</span>
-              </h2>
+              <Heading label="Services" title="Our digital marketing services" accent="digital marketing services" />
               <p className="mt-5 text-body leading-relaxed text-ink/75">
                 Use one specialist service or combine several around a single commercial goal. The
                 same team delivers all of them, so your campaigns, website and reporting stay joined up.{" "}
@@ -420,10 +399,7 @@ export default async function Home() {
           <Reveal>
             <div className="mb-12">
               <div>
-                <Eyebrow>{CASE_STUDIES_LIVE ? "Client success stories" : "Client reviews"}</Eyebrow>
-                <h2 className="mt-6 font-sans text-h2 font-semibold">
-                  What our <span className="text-amber-deep">clients say</span>
-                </h2>
+                <Heading label={CASE_STUDIES_LIVE ? "Client success stories" : "Client reviews"} title="What our clients say" accent="clients say" />
               </div>
               <p className="mt-5 text-body leading-relaxed text-ink/70">
                 {CASE_STUDIES_LIVE
@@ -444,10 +420,7 @@ export default async function Home() {
           <Reveal>
             <div className="grid grid-cols-[0.7fr_1.3fr] items-center gap-[clamp(52px,8vw,124px)] max-lg:grid-cols-1">
               <div>
-                <SectionLabel>Capability map</SectionLabel>
-                <h2 className="mt-6 font-sans text-h2 font-semibold">
-                  The platforms we use to <span className="text-amber-deep">grow your business</span>
-                </h2>
+                <Heading label="Capability map" title="The platforms we use to grow your business" accent="grow your business" />
                 <p className="mt-5 text-body leading-relaxed text-ink/70">
                   Every channel we run shares the same commercial goal, and the reporting ties it all
                   together so you can act on it.
@@ -490,11 +463,7 @@ export default async function Home() {
           <Reveal>
             <div className="grid grid-cols-[0.95fr_1.05fr] items-start gap-[clamp(48px,7vw,112px)] max-lg:grid-cols-1">
               <div>
-                <Eyebrow light>{whoWeWorkWith.eyebrow}</Eyebrow>
-                <h2 className="mt-6 font-sans text-h2 font-semibold">
-                  A digital marketing agency for{" "}
-                  <span className="text-amber">small businesses and growing UK brands</span>
-                </h2>
+                <Heading label={whoWeWorkWith.eyebrow} light title="A digital marketing agency for small businesses and growing UK brands" accent="small businesses and growing UK brands" accentClassName="text-amber" />
                 <p className="mt-6 text-body leading-relaxed text-oninverse/70">{whoWeWorkWith.body}</p>
                 <p className="mt-6 border-l-2 border-amber pl-5 text-body leading-relaxed text-oninverse/85">
                   {whoWeWorkWith.closing}
@@ -531,10 +500,7 @@ export default async function Home() {
           <Reveal>
             <div className="grid grid-cols-[0.72fr_1.28fr] gap-[clamp(48px,7vw,112px)] max-lg:grid-cols-1">
               <div className="lg:sticky lg:top-24 lg:self-start">
-                <SectionLabel>FAQ</SectionLabel>
-                <h2 className="mt-6 font-sans text-h2 font-semibold">
-                  Frequently asked <span className="text-amber-deep">questions</span>
-                </h2>
+                <Heading label="FAQ" title="Frequently asked questions" accent="questions" />
                 <p className="mt-5 text-body leading-relaxed text-ink/70">
                   Still have a question? Call{" "}
                   <a href="tel:+442034893934" className="tap-target font-semibold text-amber-deep underline underline-offset-4" data-event="home_faq_phone_click">
@@ -554,8 +520,7 @@ export default async function Home() {
           <Reveal>
             <div className="mb-12 flex items-end justify-between gap-8 max-lg:block">
               <div>
-                <SectionLabel>Latest insights</SectionLabel>
-                <h2 className="mt-6 font-sans text-h2 font-semibold">Latest <span className="text-amber-deep">digital marketing insights</span></h2>
+                <Heading label="Latest insights" title="Latest digital marketing insights" accent="digital marketing insights" />
               </div>
               <Button href="/insights" variant="secondary" className="max-lg:mt-6">
                 View all articles

@@ -4,8 +4,8 @@ import { Check, Star } from "lucide-react";
 import { ArrowRight } from "@/components/ui/Button";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FinalCta } from "@/components/ui/FinalCta";
-import { Eyebrow } from "@/components/ui/Proof";
 import { serviceLinks, type CaseStudyPageData, type OutcomePanel } from "@/lib/content/case-study-pages";
+import { Heading } from "@/components/ui/Heading";
 
 // One case study, laid out as the client's PDF ("OMH-Case-Study-sub - Pages", 2 Nov 2026) in the site's colours and
 // type: dark hero with the at-a-glance card, the client's site in a browser frame across the seam, the figures band,
@@ -18,7 +18,6 @@ const caps = "text-[14px] font-semibold uppercase tracking-[0.16em]";
 const raised = "shadow-[0_36px_90px_-48px_rgb(0_0_0/0.55)]";
 const card = "rounded-card border border-line bg-surface";
 const band = "container-omh pt-[clamp(56px,44px+3vw,96px)]";
-const h2 = "mt-5 font-sans text-h2 font-semibold text-balance";
 
 function SiteFrame({ study }: { study: CaseStudyPageData }) {
   const { cover, shot = [1440, 900] } = study;
@@ -79,9 +78,7 @@ function Hero({ study }: { study: CaseStudyPageData }) {
                 </li>
               ))}
             </ul>
-            <h1 className="mt-7 font-sans text-[clamp(2.25rem,1.7rem+2vw,3.25rem)] font-semibold leading-[1.08] text-balance">
-              {study.h1}
-            </h1>
+            <Heading as="h1" title={study.h1} className="mt-7" />
             <p className="mt-6 text-body leading-relaxed text-oninverse/75">{study.lede}</p>
           </div>
           <aside aria-label="At a glance" className="rounded-card border border-oninverse/15 bg-oninverse/[0.05] p-7">
@@ -313,8 +310,7 @@ function Panel({ panel }: { panel: OutcomePanel }) {
 function Outcome({ outcome }: { outcome: NonNullable<CaseStudyPageData["outcome"]> }) {
   const head = (
     <>
-      <Eyebrow>{outcome.eyebrow}</Eyebrow>
-      <h2 className={h2}>{outcome.title}</h2>
+      <Heading label={outcome.eyebrow} title={outcome.title} />
     </>
   );
   if (!outcome.panel) {
@@ -401,8 +397,7 @@ export function CaseStudyPage({ study }: { study: CaseStudyPageData }) {
 
       <section className={`${band} grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]`}>
         <div>
-          <Eyebrow>The challenge</Eyebrow>
-          <h2 className={h2}>{study.challenge.title}</h2>
+          <Heading label="The challenge" title={study.challenge.title} />
         </div>
         <div className="grid content-start gap-5 text-body leading-relaxed text-ink/75 lg:pt-10">
           {study.challenge.body.map((p) => (
@@ -425,8 +420,7 @@ export function CaseStudyPage({ study }: { study: CaseStudyPageData }) {
       </section>
 
       <section className={band}>
-        <Eyebrow>What we did</Eyebrow>
-        <h2 className={h2}>Our approach</h2>
+        <Heading label="What we did" title="Our approach" />
         <ol className={`mt-8 grid gap-5 md:grid-cols-2 ${study.approach.length === 3 ? "lg:grid-cols-3" : ""}`}>
           {study.approach.map(([title, body], i) => (
             <li key={title} className={`${card} p-7`}>
@@ -457,8 +451,7 @@ export function CaseStudyPage({ study }: { study: CaseStudyPageData }) {
           className={`${band} grid items-start pb-[clamp(56px,44px+3vw,96px)] gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]`}
         >
           <div>
-            <Eyebrow>Services used</Eyebrow>
-            <h2 className={h2}>Want this for your business?</h2>
+            <Heading label="Services used" title="Want this for your business?" />
           </div>
           <ul className="grid gap-4 sm:grid-cols-2 lg:pt-10">
             {study.services.map((service) => (
@@ -483,9 +476,7 @@ export function CaseStudyPage({ study }: { study: CaseStudyPageData }) {
         className={`bg-soft/40 ${study.services.length ?"" : "mt-[clamp(56px,44px+3vw,96px)]"}`}
       >
         <div className="container-omh section-sm">
-          <h2 id="more-heading" className="font-sans text-h2 font-semibold">
-            More case studies
-          </h2>
+          <Heading id="more-heading" title="More case studies" />
           <ul className="mt-8 grid gap-5 md:grid-cols-3">
             {study.more.map((m) => (
               <li key={m.slug}>

@@ -209,7 +209,7 @@ export const markup = String.raw`
     </nav>
     <div class="mt-6 grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
       <div>
-        <p class="inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-[14.5px] font-semibold text-hl shadow-[0_8px_20px_-14px_rgb(0_0_0/0.5)]"><svg class="icon !h-4 !w-4" aria-hidden="true" focusable="false"><use href="#i-map-pin"/></svg>London · 020</p>
+        <p class="eyebrow">London · 020</p>
         <h1 class="mt-5">AI Voice Agents for Real Estate <span class="hl">in London</span></h1>
         <p class="mt-6 text-body text-muted">An AI receptionist for London real estate and letting agents. It answers every enquiry on the first ring, books viewings and valuations, and routes offers and tenant emergencies to your team, day and night.</p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">

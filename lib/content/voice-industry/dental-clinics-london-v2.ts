@@ -217,7 +217,7 @@ export const markup = String.raw`
     </nav>
     <div class="mt-6 grid items-center gap-10 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:gap-14">
       <div>
-        <p class="inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-[14.5px] font-semibold text-hl shadow-[0_8px_20px_-14px_rgb(0_0_0/0.5)]"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5.5c1.5-1.5 4-2.5 6-1 2.5 1.8 2 5 1 7-1 2-1.5 4.5-2 8-.3 1.6-2 1.7-2.5.2L13.5 15c-.5-1.5-2.5-1.5-3 0l-1 4.7c-.5 1.5-2.2 1.4-2.5-.2-.5-3.5-1-6-2-8-1-2-1.5-5.2 1-7 2-1.5 4.5-.5 6 1z"/></svg>London dental practices · 020</p>
+        <p class="eyebrow">London dental practices · 020</p>
         <h1 class="mt-5">AI Voice Agents for Dental Clinics <span class="hl">in London</span></h1>
         <p class="mt-6 text-body text-muted">Your practice closes at six. London keeps ringing. Your AI receptionist answers every call, books patients in and sends urgent calls to your team. It never gives clinical advice.</p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -464,7 +464,7 @@ export const markup = String.raw`
 <section id="try" data-component="TryACall" class="bg-surface">
   <div class="container-omh py-20 lg:py-28" data-tc>
     <div>
-      <div><p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"><i></i><i></i><i></i></span>Try a call</p><h2>Pick a caller and a time. <span class="hl">See what happens.</span></h2></div>
+      <div><p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"><i></i><i></i><i></i></span>Try a call</p><h2>Pick a caller and a time, <span class="hl">see what happens</span></h2></div>
       <p class="mt-5 text-muted">Choose who is ringing and when. The path shows each step of the call, and the summary shows what your team finds afterwards.</p>
     </div>
     <div class="mt-10 grid gap-6 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">

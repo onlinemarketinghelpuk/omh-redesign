@@ -9,12 +9,12 @@
 */
 export const headingAccents: Record<string, string> = {
   // Service pages
-  "See the thinking, the build and the editable result.": "the editable result",
-  "Let products and buying journeys do more of the explaining.": "do more of the explaining",
-  "Show the WordPress maintenance and support work that normally happens quietly.": "happens quietly",
-  "Watch how a search becomes a measured action.": "a measured action",
-  "See the listing, campaign and search term together.": "search term together",
-  "Make the route from search to useful page visible.": "useful page visible",
+  "See the thinking, the build and the editable result": "the editable result",
+  "Let products and buying journeys do more of the explaining": "do more of the explaining",
+  "Show the WordPress maintenance and support work that normally happens quietly": "happens quietly",
+  "Watch how a search becomes a measured action": "a measured action",
+  "See the listing, campaign and search term together": "search term together",
+  "Make the route from search to useful page visible": "useful page visible",
   "What customers said about working with OMH.": "working with OMH",
   "What customers say about working with OMH": "working with OMH",
   "Support the website after it launches": "after it launches",
@@ -31,7 +31,7 @@ export const headingAccents: Record<string, string> = {
   "The Amazon PPC campaign types we manage": "campaign types we manage",
   "How our Amazon PPC management works": "Amazon PPC management",
   "Amazon PPC management packages and pricing": "packages and pricing",
-  "Questions before appointing an Amazon PPC agency.": "an Amazon PPC agency",
+  "Questions before appointing an Amazon PPC agency": "an Amazon PPC agency",
   "Our SEO Services": "SEO Services",
   "Affordable SEO Services for UK Businesses": "for UK Businesses",
   "The Best SEO Company for Small Businesses in the UK": "Small Businesses in the UK",
@@ -46,20 +46,20 @@ export const headingAccents: Record<string, string> = {
   "Don't just take our word for it": "our word for it",
 
   // Social media marketing and paid social
-  "Start with the outcome, not the posting schedule.": "not the posting schedule",
-  "Creative, optimisation and account management in one joined-up social media marketing agency service.": "joined-up social media marketing agency service",
-  "Affordable social media marketing services packages for small businesses that want to grow.": "small businesses that want to grow",
-  "A published money-back promise, ready for final terms.": "money-back promise",
-  "Social media marketing services reporting tied to your goals.": "tied to your goals",
+  "Start with the outcome, not the posting schedule": "not the posting schedule",
+  "Creative, optimisation and account management in one joined-up social media marketing agency service": "joined-up social media marketing agency service",
+  "Affordable social media marketing services packages for small businesses that want to grow": "small businesses that want to grow",
+  "A published money-back promise, ready for final terms": "money-back promise",
+  "Social media marketing services reporting tied to your goals": "tied to your goals",
   "What customers say about our social media marketing services.": "social media marketing services",
-  "Common questions about our social media marketing services and packages.": "services and packages",
-  "Make the platform, audience and budget answer the business goal.": "answer the business goal",
-  "Six connected levers for better paid social advertising.": "better paid social advertising",
-  "Transparent paid social advertising packages for businesses ready to grow.": "businesses ready to grow",
-  "A money-back promise, once final terms are confirmed.": "money-back promise",
-  "Reporting that stays tied to your goals.": "tied to your goals",
+  "Common questions about our social media marketing services and packages": "services and packages",
+  "Make the platform, audience and budget answer the business goal": "answer the business goal",
+  "Six connected levers for better paid social advertising": "better paid social advertising",
+  "Transparent paid social advertising packages for businesses ready to grow": "businesses ready to grow",
+  "A money-back promise, once final terms are confirmed": "money-back promise",
+  "Reporting that stays tied to your goals": "tied to your goals",
   "What customers say.": "customers say",
-  "Paid social media advertising, answered.": "answered",
+  "Paid social media advertising, answered": "answered",
 
   // Facebook and Instagram
   "Defining Your Facebook Marketing Goals": "Facebook Marketing Goals",
@@ -126,7 +126,7 @@ export const headingAccents: Record<string, string> = {
   "Outsourced Digital Marketing Questions, Answered": "Answered",
 
   // Company and utility pages
-  "Built after struggling to find a transparent agency.": "a transparent agency",
+  "Built after struggling to find a transparent agency": "a transparent agency",
   "Now is time to act, not tomorrow": "not tomorrow",
   "Browse the archive": "the archive",
   "Send us a message": "a message",
@@ -138,3 +138,6 @@ export const headingAccents: Record<string, string> = {
   "Choose the term that fits how you use your website": "how you use your website",
   "Book your free review": "free review",
 };
+
+/** Drops a heading's last full stop. "P.S." and "..." keep theirs. */
+export const noStop = (text: string) => text.replace(/(?<![.…]|\b[A-Z]\.[A-Z])\.\s*$/, "");

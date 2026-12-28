@@ -22,6 +22,7 @@ import { SeoGroundworkPanels } from "@/components/services/SeoGroundworkPanels";
 import { bestSeoServices as page } from "@/lib/content/seo-landing";
 import { ComparisonTable } from "@/components/PriceListSections";
 import { seoPackages } from "@/lib/content/price-list";
+import { Heading } from "@/components/ui/Heading";
 
 /* /seo-services after the client's "Final SEO Service Page Design" brief (6 Dec 2026): new hero stats, no claims row,
    a dark "Our groundwork" band, About and Who we work with merged into Why OMH, a dark Affordable band with cards,
@@ -119,7 +120,7 @@ export function SeoMedia() {
   return (
     <Band label="Search landscape" tone="mist">
       <Reveal>
-        <SectionHeader title="Make the route from search to useful page visible." body="How a site is crawled, how it performs in search, and how its content is structured." />
+        <SectionHeader title="Make the route from search to useful page visible" body="How a site is crawled, how it performs in search, and how its content is structured." />
         {/* Every image at its own proportions, never cropped (client, 3 Nov 2026): the reports have lettering in them.
             Each row's columns are sized by the two images' width/height ratios, so both end on the same line. */}
         <div className="mt-header grid gap-6 md:grid-cols-[1.416fr_1.329fr]">
@@ -143,7 +144,7 @@ export function SeoAffordable() {
       <Reveal>
         <div className="flex items-end justify-between gap-8 max-md:block">
           <div>
-            <h2 className="font-sans text-h2 font-semibold text-balance"><HighlightedText text={a.title} /></h2>
+            <Heading title={a.title} />
             <p className="mt-5 text-body leading-relaxed text-oninverse/72">
               {a.paragraphs[0]} <strong className="font-semibold text-oninverse">{a.paragraphs[1]}</strong>
             </p>

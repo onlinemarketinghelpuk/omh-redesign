@@ -4,8 +4,8 @@ import { useEffect, useId, useState, type KeyboardEvent } from "react";
 import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { ServiceBand, type ServiceBandLabel, type ServiceBandTone } from "@/components/services/ServiceBand";
-import { HighlightedText } from "@/components/ui/SectionHeader";
 import { siteTestimonials } from "@/lib/content/testimonials";
+import { Heading } from "@/components/ui/Heading";
 
 export type Testimonial = {
   quote: string;
@@ -104,7 +104,7 @@ export function ServiceTestimonials({
           {/* Band label straight into the heading, like every other band: a second eyebrow here repeated it. Site
               accent only (client, 15 Nov 2026): the blue eyebrow, quote mark and dot were pre-monochrome leftovers. */}
           <div className="col-span-4 max-wide:mb-stack">
-            <h2 id={headingId} className="font-sans text-h2 font-semibold"><HighlightedText text={title} highlight={titleAccent} highlightClassName="text-amber" /></h2>
+            <Heading id={headingId} title={title} accent={titleAccent} accentClassName="text-amber" />
             <p className={`mt-5 text-body leading-relaxed ${secondary}`}>{body}</p>
             <div className="mt-8 flex items-center gap-3">
               <button

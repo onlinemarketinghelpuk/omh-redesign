@@ -2,10 +2,10 @@ import type { ReactNode } from "react";
 import { Star } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FinalCta } from "@/components/ui/FinalCta";
-import { Eyebrow } from "@/components/ui/Proof";
 import { StudyCard } from "@/components/case-studies/CaseStudyArchive";
 import { hubStudies } from "@/lib/content/case-studies-hub";
 import type { CaseStudyDetail as Detail, Evidence } from "@/lib/content/case-study-details";
+import { Heading } from "@/components/ui/Heading";
 
 // One anonymised case study, laid out as the client's sub-page briefs (2 Dec 2026) in the site's colours and type:
 // the dark overview card beside the title, a problem / solution / results timeline, the evidence panel (Semrush,
@@ -307,10 +307,7 @@ export function CaseStudyDetail({ study }: { study: Detail }) {
       {/* DOM order puts the title first on phones; from lg the overview card takes the left column. */}
       <div className="container-omh section-md grid items-start gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
         <header className="lg:col-start-2">
-          <Eyebrow>About the project</Eyebrow>
-          <h1 className="mt-6 font-sans text-h1 font-semibold">
-            {study.title[0]} <span className="block text-amber-deep">{study.title[1]}</span>
-          </h1>
+          <Heading as="h1" label="About the project" title={`${study.title[0]} ${study.title[1]}`} accent={study.title[1]} accentClassName="block text-amber-deep" />
           <p className="mt-6 text-body leading-relaxed text-ink/75">{study.lede}</p>
           <ul className="mt-6 flex flex-wrap gap-2.5">
             {study.pills.map((p) => (
@@ -366,9 +363,7 @@ export function CaseStudyDetail({ study }: { study: Detail }) {
       </div>
 
       <section aria-labelledby="more-heading" className="container-omh section-md">
-        <h2 id="more-heading" className="font-sans text-h2 font-semibold">
-          More case studies
-        </h2>
+        <Heading id="more-heading" title="More case studies" />
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {study.more.map((slug) => {
             const card = hubStudies.find((s) => s.slug === slug);

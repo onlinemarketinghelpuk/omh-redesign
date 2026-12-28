@@ -18,7 +18,7 @@ const steps: VideoStep[] = [
 export const clinicExtrasMarkup = videoPath({ steps, h2: `Clinic calls, <span class="hl">step by step</span>`, track: "Healthcare" }) + extrasMarkup({
   day: {
     eyebrow: "A day at your clinic",
-    h2: `Calls don't arrive evenly.<br class="max-sm:hidden"> <span class="hl">Neither do the misses.</span>`,
+    h2: `Calls don't arrive evenly,<br class="max-sm:hidden"> <span class="hl">neither do the misses</span>`,
     intro: "An illustrative weekday at a busy clinic with three consulting rooms. Most missed calls land in the 8am rush, over lunch and after closing, which is exactly when nobody is free to pick up.",
     // Hour, calls, answered by the team, closed (previous clinics page): 232 calls, 79 missed.
     hours: [

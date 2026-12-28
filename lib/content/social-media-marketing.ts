@@ -28,7 +28,7 @@ export const socialMediaMarketing = {
     body: "Our experience delivering social media marketing services for UK businesses gives us confidence in the work we deliver.",
   },
   reporting: {
-    title: "Social media marketing services reporting tied to your goals.",
+    title: "Social media marketing services reporting tied to your goals",
     body: [
       "Your account manager provides regular monthly updates and a consultation call covering what has been achieved, where your objectives stand and whether the campaign is meeting or exceeding them.",
       "Your social media marketing services report is tailored to the goals you set, without burying you in irrelevant detail. If you want to understand a specific part of the work, use the monthly call to ask. The purpose is to make achievements, results and month-on-month progress clear for your business.",
@@ -36,7 +36,7 @@ export const socialMediaMarketing = {
   },
   faq: {
     label: "Social Media Marketing Services FAQs",
-    title: "Common questions about our social media marketing services and packages.",
+    title: "Common questions about our social media marketing services and packages",
     description: "The fourteen questions we are asked most often.",
   },
   finalCta: {

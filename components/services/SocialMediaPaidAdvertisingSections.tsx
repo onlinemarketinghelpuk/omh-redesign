@@ -107,7 +107,7 @@ export function PaidSocialGoals() {
           <SectionHeader
             inverse
             kicker="Brand visibility, interaction, visits and conversions"
-            title="Make the platform, audience and budget answer the business goal."
+            title="Make the platform, audience and budget answer the business goal"
             body="We plan every paid social campaign around the platform where your buyers actually spend time, whether that is Facebook, Instagram, TikTok or LinkedIn, then build the targeting, creative and budget to match the goal. Getting paid advertising on social media right starts with three questions."
           />
           <div>
@@ -143,7 +143,7 @@ export function PaidSocialCapabilities() {
     <Band label="How we can help" tone="mist">
       <Reveal>
         <SectionHeader
-          title="Six connected levers for better paid social advertising."
+          title="Six connected levers for better paid social advertising"
           body="As a paid social marketing agency, we treat audience, creative, measurement, budget, testing and ongoing optimisation as one campaign system rather than six separate tasks."
         />
         <CardGrid cols={2} className="mt-header">
@@ -175,7 +175,7 @@ export function PaidSocialPricing() {
     <Band label="Published packages" id="packages">
       <Reveal>
         <SectionHeader
-          title="Transparent paid social advertising packages for businesses ready to grow."
+          title="Transparent paid social advertising packages for businesses ready to grow"
           body="Our paid social media marketing services come in three published packages. The management price, minimum ad spend and every inclusion are shown separately, so you can see exactly what you are paying for."
         />
         <PlanCards

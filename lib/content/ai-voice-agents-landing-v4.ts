@@ -55,7 +55,7 @@ export const landingV4Markup = String.raw`
 
 <section id="top" class="hero4 hero-grid" aria-labelledby="hero-title">
   <div class="container-omh pt-12 text-center md:pt-16 lg:pt-20">
-    <span class="badge"><span class="voice-mark" aria-hidden="true"><i></i><i></i><i></i></span>AI voice agents · 24/7</span>
+    <p class="eyebrow justify-center">AI voice agents · 24/7</p>
     <h1 class="h1-c mx-auto mt-6" id="hero-title">AI Voice Agent for UK Businesses<span class="sr-only">:</span> <br class="max-md:hidden"><span class="hl">Answer Every Call, Even at 2am</span></h1>
     <p class="lead mx-auto mt-6">Our AI voice agent answers on the first ring, qualifies the caller and books them into your calendar, day or night. We build it around your business, test it with you and manage it every month, so you never have to learn the software.</p>
     <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" id="hero-form">

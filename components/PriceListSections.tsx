@@ -5,7 +5,8 @@ import Link from "next/link";
 import { Check, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { priceList, type PriceCell, type PriceTable } from "@/lib/content/price-list";
-import { HighlightedText } from "@/components/ui/SectionHeader";
+import { Heading } from "@/components/ui/Heading";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 const groups = [
   { id: "websites", title: "Websites & maintenance", description: "Build a website, launch a store or look after the site you have.", services: ["wordpress", "Shopify", "maintenence", "website-designs"] },
@@ -87,10 +88,10 @@ export function PriceListHero() {
   return (
     <section className="hero-grid overflow-x-clip bg-warm">
       <div className="container-omh section-md">
-        <p className="text-body font-semibold text-muted">Services & pricing</p>
-        <div className="mt-5 flex items-end justify-between gap-8 max-md:block">
+        <Eyebrow>Services & pricing</Eyebrow>
+        <div className="flex items-end justify-between gap-8 max-md:block">
           <div>
-            <h1 className="font-sans text-display font-semibold text-balance">Choose the right service for <span className="text-amber-deep">your business</span>.</h1>
+            <Heading as="h1" size="display" title="Choose the right service for your business" accent="your business" />
             <p className="mt-5 text-lead leading-relaxed text-ink/70">Choose a service below to see its packages, prices and what’s included. Compare only what you need.</p>
           </div>
           <div className="shrink-0 max-md:mt-7">
@@ -132,7 +133,7 @@ export function PriceTables({ voicePricingHtml }: { voicePricingHtml: string }) 
         <div className="min-w-0 space-y-12">
           {groups.map(group => (
             <section key={group.id} id={group.id} aria-labelledby={`${group.id}-heading`} className="scroll-mt-28">
-              <h2 id={`${group.id}-heading`} className="font-sans text-h3 font-semibold text-ink"><HighlightedText text={group.title} /></h2>
+              <Heading size="h3" id={`${group.id}-heading`} title={group.title} className="text-ink" />
               <p className="mt-2 text-body text-muted">{group.description}</p>
               <div className="mt-6 border-t border-line">
                 {group.services.map(id => {
@@ -187,7 +188,7 @@ export function PriceListFinalCta() {
     <section className="bg-warm" suppressHydrationWarning>
       <div className="container-omh section-md flex items-center justify-between gap-8 max-md:flex-col max-md:items-start">
         <div>
-          <h2 className="font-sans text-h3 font-semibold"><HighlightedText text="Need help choosing a service?" /></h2>
+          <Heading size="h3" title="Need help choosing a service?" />
           <p className="mt-4 text-body leading-relaxed text-ink/75">Tell us what you want to achieve. We’ll explain the options and costs in a free 30-minute consultation.</p>
         </div>
         <Button href="/book-a-consultation" data-event="pricing_final_cta_click">Book a free consultation</Button>

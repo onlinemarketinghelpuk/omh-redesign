@@ -76,5 +76,9 @@ const components: Partial<PortableTextHtmlComponents> = {
 const webp = (html: string) =>
   html.replace(/(<img\b[^>]*?\ssrc=")https:\/\/cdn\.sanity\.io\/images\/[^"?/]+\/[^"?/]+\/([0-9a-f]{40}-\d+x\d+)\.png"/g, '$1/blog-image/$2.webp"');
 
+// No heading ends in a full stop, on the blog too (client, 28 Dec 2026). "P.S." and "..." keep theirs, as in noStop.
+const noHeadingStops = (html: string) =>
+  html.replace(/(?<![.…]|\b[A-Z]\.[A-Z])\.((?:\s|&nbsp;|<\/(?!h[1-6]>)[a-z]+>)*<\/h[1-6]>)/g, "$1");
+
 export const toArticleHtml = (blocks: unknown) =>
-  Array.isArray(blocks) ? webp(toHTML(blocks, { components })) : "";
+  Array.isArray(blocks) ? webp(noHeadingStops(toHTML(blocks, { components }))) : "";

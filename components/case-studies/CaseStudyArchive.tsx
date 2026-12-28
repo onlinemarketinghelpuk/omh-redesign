@@ -18,6 +18,7 @@ import {
   type HubService,
   type HubStudy,
 } from "@/lib/content/case-studies-hub";
+import { Heading } from "@/components/ui/Heading";
 
 // The /case-studies hub, laid out as the client's anonymised brief (v7, 2 Dec 2026) in the site's colours and type:
 // the brief's navy is the site's black (`inverse`), its gold is the one brown accent (`amber`).
@@ -41,9 +42,7 @@ function Hero() {
           <div>
             <Eyebrow>Client case studies</Eyebrow>
             {/* 56px at desktop (the brief's size), so each phrase holds one line beside the cards. */}
-            <h1 className="mt-7 font-sans text-[clamp(2.5rem,1.9rem+2.2vw,3.5rem)] font-semibold leading-[1.06]">
-              How we help UK businesses <span className="block text-amber-deep">win more customers online</span>
-            </h1>
+            <Heading as="h1" title="How we help UK businesses win more customers online" accent="win more customers online" accentClassName="block text-amber-deep" className="mt-7" />
             <p className="mt-6 text-body leading-relaxed text-ink/75">
               See the challenges we solved and the work we delivered with Google Ads, SEO and websites, across a range
               of UK industries.
@@ -101,11 +100,11 @@ function Featured() {
     <section aria-label="Featured case study" className="container-omh section-md">
       <div className="grid overflow-hidden rounded-card bg-inverse text-oninverse shadow-[0_36px_90px_-48px_rgb(0_0_0/0.6)] lg:grid-cols-2">
         <div className="p-[clamp(28px,4vw,56px)]">
-          <div className="flex flex-wrap gap-2.5">
-            <span className={`${pill} bg-amber text-white`}>Featured case study</span>
-            <span className={darkPill}>{f.tag}</span>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-label">
+            <Eyebrow as="span" light>Featured case study</Eyebrow>
+            <span className={`${darkPill} mt-0!`}>{f.tag}</span>
           </div>
-          <h2 className="mt-6 font-sans text-h2 font-semibold">{f.industry}</h2>
+          <Heading title={f.industry} className="mt-label" />
           <p className={`${caps} mt-6 text-oninverse/60`}>Challenge</p>
           <p className="mt-2 text-body leading-relaxed text-oninverse/85">{f.challenge}</p>
           <p className={`${caps} mt-6 text-oninverse/60`}>What we did</p>
@@ -262,9 +261,7 @@ function Browse() {
     <section id="projects" aria-labelledby="project-heading" className="container-omh section-md scroll-mt-24">
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
         <div>
-          <h2 id="project-heading" className="font-sans text-h2 font-semibold">
-            Browse by industry
-          </h2>
+          <Heading id="project-heading" title="Browse by industry" />
           <p className="mt-3 text-body text-ink/70">Find projects from businesses like yours.</p>
         </div>
         <p role="status" className="text-body font-semibold text-ink/80">
@@ -365,9 +362,7 @@ export function CaseStudyArchive() {
 
       <section aria-labelledby="goal-heading" className="bg-surface">
         <div className="container-omh section-md">
-          <h2 id="goal-heading" className="font-sans text-h2 font-semibold">
-            Explore results by <span className="text-amber-deep">business goal</span>
-          </h2>
+          <Heading id="goal-heading" title="Explore results by business goal" accent="business goal" />
           <ol className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             {hubGoals.map((goal, index) => (
               <li key={goal.title} className="flex flex-col rounded-card border border-line bg-surface p-7">
@@ -398,10 +393,7 @@ export function CaseStudyArchive() {
       <section aria-labelledby="reporting-heading" className="bg-surface">
         <div className="container-omh section-md grid items-start gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
           <div>
-            <Eyebrow>Our reporting promise</Eyebrow>
-            <h2 id="reporting-heading" className="mt-6 font-sans text-h2 font-semibold">
-              Every number comes with <span className="text-amber-deep">its context</span>
-            </h2>
+            <Heading id="reporting-heading" label="Our reporting promise" title="Every number comes with its context" accent="its context" />
             <p className="mt-6 text-body leading-relaxed text-ink/75">
               Where we share a figure, we show the timeframe and where the data came from, so you can judge it for
               yourself.

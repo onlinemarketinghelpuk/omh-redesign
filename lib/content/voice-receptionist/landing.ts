@@ -52,7 +52,7 @@ export const receptionistLandingMarkup = String.raw`
 
 <section id="top" class="hero4 hero-grid" aria-labelledby="hero-title">
   <div class="container-omh pt-12 text-center md:pt-16 lg:pt-20">
-    <span class="badge"><span class="voice-mark" aria-hidden="true"><i></i><i></i><i></i></span>AI receptionist · 24/7</span>
+    <p class="eyebrow justify-center">AI receptionist · 24/7</p>
     <h1 class="h1-c mx-auto mt-6" id="hero-title">AI Receptionist for UK Businesses<span class="sr-only">:</span> <br class="max-md:hidden"><span class="hl">Never Miss Another Call</span></h1>
     <p class="lead mx-auto mt-6">Our UK AI receptionist answers every call on the first ring, day or night. It answers questions from your approved information, books appointments into your calendar and takes a proper message when it can't help. We build it, test it with you and manage it every month.</p>
     <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" id="hero-form">
@@ -196,7 +196,7 @@ export const receptionistLandingMarkup = String.raw`
   <div class="container-omh">
     <div class="head-c">
       <p class="eyebrow"><span class="voice-mark" aria-hidden="true"><i></i><i></i><i></i></span>Setup and every call</p>
-      <h2 class="h2 mt-3" id="how-title">Live in as little as 3 working days.<br class="hidden md:block"> <span class="hl">Answering every call after that.</span></h2>
+      <h2 class="h2 mt-3" id="how-title">Live in as little as 3 working days,<br class="hidden md:block"> <span class="hl">answering every call after that</span></h2>
     </div>
 
     <h3 class="smallcaps mt-14 text-muted">Part 1: Setup, done for you</h3>
@@ -222,7 +222,7 @@ export const receptionistLandingMarkup = String.raw`
 
     <div class="flow-panel on-band mt-14">
       <h3 class="smallcaps text-muted">Part 2: What happens to a new web lead (Growth and Scale)</h3>
-      <p class="h3 mt-3">From ad click to a call back in under a minute.</p>
+      <p class="h3 mt-3">From ad click to a call back in under a minute</p>
     <div class="lf mt-8" data-lf-flow role="group" aria-label="How a lead moves from your ad to your calendar">
       <div data-lf="n1" class="lf-node"><span class="lf-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-megaphone"/></svg></span><span class="lf-txt"><b><span class="sr-only">Step 1: </span>Someone clicks your ad</b><small><a href="/google-adwords-ppc" class="underline decoration-gold decoration-2 underline-offset-4 hover:text-hl">Google</a> or Facebook</small></span></div>
       <span class="lf-arrow" data-lf="a1" aria-hidden="true"></span>

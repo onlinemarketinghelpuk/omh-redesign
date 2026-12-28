@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
-import { Eyebrow } from "@/components/ui/Proof";
 import { company } from "@/lib/content/nav";
+import { Heading } from "@/components/ui/Heading";
 
 export const metadata: Metadata = {
   title: "Book a Growth Consultation",
@@ -26,10 +26,7 @@ export default function BookConsultationPage() {
             column stacks the title over the rest and the form spans both rows on the right. */}
         <div className="grid gap-y-10 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-0">
           <div className="lg:col-span-5">
-            <Eyebrow>Book a growth consultation</Eyebrow>
-            <h1 className="mt-6 font-sans text-display font-semibold text-balance">
-              Tell us what you need and we&apos;ll recommend <span className="text-amber-deep">the next step</span>
-            </h1>
+            <Heading as="h1" size="display" label="Book a growth consultation" title="Tell us what you need and we&apos;ll recommend the next step" accent="the next step" />
           </div>
 
           <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">

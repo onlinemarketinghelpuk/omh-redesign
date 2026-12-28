@@ -134,7 +134,7 @@ export function SocialHero({
 export function SocialGoals({
   label = "Define the goal for your social media marketing services",
   eyebrow = "Need help?",
-  title = "Start with the outcome, not the posting schedule.",
+  title = "Start with the outcome, not the posting schedule",
   body = "Social media marketing services can include text, images, video, community activity and organic promotion. A clear strategy keeps those activities connected to the business goal and makes sure every post works toward a measurable result.",
   goals = content.goals,
   note = "Platform audiences shift constantly, so we work from current platform figures at the point of planning rather than quoting a fixed number here.",
@@ -173,7 +173,7 @@ export function SocialGoals({
 
 export function SocialSupport({
   label = "Social Media Marketing Management Services",
-  title = "Creative, optimisation and account management in one joined-up social media marketing agency service.",
+  title = "Creative, optimisation and account management in one joined-up social media marketing agency service",
   body = "From branded assets and profile design through to account refreshes and review management.",
   items = content.support,
 }: {
@@ -194,7 +194,7 @@ export function SocialSupport({
 
 export function SocialPricing({
   label = "Social Media Marketing Services Packages",
-  title = "Affordable social media marketing services packages for small businesses that want to grow.",
+  title = "Affordable social media marketing services packages for small businesses that want to grow",
   body = "Three packages with clear prices, channel volumes and inclusions, so you can compare them side by side.",
   notes = [
     "Our social media marketing services packages include copywriting and content creation aligned to your existing brand. If you do not have an established brand palette, we can discuss the options available.",
@@ -271,7 +271,7 @@ export function SocialGuaranteeAndReporting({
             <SectionHeader
               inverse
               kicker="Don’t just take our word for it"
-              title={guarantee?.title ?? "A published money-back promise, ready for final terms."}
+              title={guarantee?.title ?? "A published money-back promise, ready for final terms"}
             />
             <div>
               {guaranteeBody.map((paragraph, i) => (
@@ -288,7 +288,7 @@ export function SocialGuaranteeAndReporting({
           <Split ratio="4/8">
             <SectionHeader
               kicker={eyebrow}
-              title={reporting?.title ?? "Reporting that stays tied to your goals."}
+              title={reporting?.title ?? "Reporting that stays tied to your goals"}
               body={reporting?.intro}
             />
             <div className="space-y-5 text-body leading-relaxed text-ink/70">

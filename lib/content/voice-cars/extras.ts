@@ -18,7 +18,7 @@ const steps: VideoStep[] = [
 export const carsExtrasMarkup = videoPanels({ steps, h2: `Dealership calls, <span class="hl">step by step</span>`, track: "Car dealerships" }) + extrasMarkup({
   day: {
     eyebrow: "A Saturday at your dealership",
-    h2: `Calls don't arrive evenly.<br class="max-sm:hidden"> <span class="hl">Neither do the misses.</span>`,
+    h2: `Calls don't arrive evenly,<br class="max-sm:hidden"> <span class="hl">neither do the misses</span>`,
     intro: "An illustrative Saturday at a dealership with a showroom and a workshop. The phones are busiest when every sales executive is with a customer. A missed buyer rarely leaves a voicemail. They ring the next dealer selling the same car.",
     // Hour, calls, answered by the team, closed (illustrative): 238 calls, 86 missed.
     hours: [

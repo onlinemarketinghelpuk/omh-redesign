@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 /* The one section label on the site (client, 21 Dec 2026): every section subheading, hero eyebrow and band label
-   is this chip, on every page but the AI ones. A soft brand tint, the orbit mark, then the words in small caps
+   is this chip (the AI pages draw it in voice-agents.css, 28 Dec 2026). A soft brand tint, the orbit mark, then the words in small caps
    (Instrument Sans 13px). Same shape in both themes; only the colours change:
    - light ground: brown words on a pale brown tint
    - dark theme: light words (brown on black is too faint to read)

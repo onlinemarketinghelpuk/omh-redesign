@@ -1,7 +1,7 @@
 import { Reveal } from "@/components/Reveal";
-import { Eyebrow } from "@/components/ui/Proof";
 import type { LegalBlock, LegalDoc } from "@/lib/content/legal";
 import { AccentTitle } from "@/components/services/ServicePrimitives";
+import { Heading } from "@/components/ui/Heading";
 
 /*
   One layout for all three policy documents (user preference, 11 Aug 2026): split
@@ -47,10 +47,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
           <Reveal>
             <div className="grid grid-cols-12 items-end gap-x-12 gap-y-8 max-lg:block">
               <div className="col-span-12">
-                <Eyebrow>Policy</Eyebrow>
-                <h1 className="mt-7 font-sans text-display font-semibold text-balance">
-                  <AccentTitle text={doc.title} />
-                </h1>
+                <Heading as="h1" size="display" label="Policy" title={<AccentTitle text={doc.title} />} />
                 <p className="mt-6 text-lead leading-relaxed text-ink/75">
                   {doc.intro}
                 </p>
@@ -91,7 +88,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
               id={slug(section.heading)}
               className="mt-14 first:mt-0"
             >
-              <h2 className="mb-5 font-sans text-h3 font-semibold">{section.heading}</h2>
+              <Heading size="h3" title={section.heading} className="mb-5" />
               {section.body.map((block, index) => (
                 <Block key={index} block={block} />
               ))}

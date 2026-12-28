@@ -12,11 +12,12 @@ import { PackageComparison } from "@/components/services/PackageComparison";
 import { PageHero } from "@/components/ui/PageHero";
 import { Split } from "@/components/ui/Split";
 import { Button, TextLink } from "@/components/ui/Button";
-import { Eyebrow, ReviewProof } from "@/components/ui/Proof";
+import { ReviewProof } from "@/components/ui/Proof";
 import { MediaFrame } from "@/components/ServiceMedia";
 import { ServiceBand as Band } from "@/components/services/ServiceBand";
 import { shopifyDevelopment as content } from "@/lib/content/shopify-development";
 import { CASE_STUDIES_LIVE } from "@/lib/flags";
+import { Heading } from "@/components/ui/Heading";
 
 export function ShopifyHero() {
   return (
@@ -157,10 +158,7 @@ export function ShopifyCaseStudyFeature() {
         <div className="overflow-hidden rounded-card border border-soft-dark bg-soft/60">
           <div className="grid grid-cols-12 gap-x-10 gap-y-8 p-10 max-lg:block max-sm:p-6">
             <div className="col-span-12">
-              <Eyebrow>Client work</Eyebrow>
-              <h2 className="mb-5 mt-6 font-sans text-h3 font-semibold text-balance">
-                Show the store, the challenge and <span className="text-amber-deep">what changed</span>
-              </h2>
+              <Heading size="h3" label="Client work" title="Show the store, the challenge and what changed" accent="what changed" className="mb-5" />
               <p className="text-body leading-relaxed text-ink/75">
                 Every Shopify case study we publish covers the same ground: the starting problem, what we built, the timeline, and a result the client can stand behind.
               </p>

@@ -312,7 +312,7 @@ export const markup = String.raw`
 <section id="problem" data-component="FrontDeskDay" class="bg-surface">
   <div class="container-omh py-20 lg:py-28">
     <div>
-      <div><p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"><i></i><i></i><i></i></span>A day at your front desk</p><h2>Calls don't arrive evenly. <span class="hl">Neither do the misses.</span></h2></div>
+      <div><p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"><i></i><i></i><i></i></span>A day at your front desk</p><h2>Calls don't arrive evenly, <span class="hl">neither do the misses</span></h2></div>
       <p class="mt-5 text-muted">An illustrative weekday at a busy sales and lettings branch. Missed calls pile up while negotiators are out on viewings, over lunch and after work, exactly when buyers and tenants ring.</p>
     </div>
     <div class="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
@@ -1249,7 +1249,7 @@ ${leadDemo("real-estate")}
     <div class="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] lg:gap-14">
       <div>
         <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"><i></i><i></i><i></i></span>Your team</p>
-        <h2>Will it replace your negotiators? <span class="hl">No.</span></h2>
+        <h2>Will it replace your negotiators? <span class="hl">No</span></h2>
         <p class="mt-5 text-muted">It takes the overflow and the routine calls, so your team can focus on viewings, valuations and closing sales. You decide when it answers.</p>
         <p class="mt-8 font-display text-[16.5px] font-semibold" id="team-mode-label">When should it answer?</p>
         <div class="mt-3 grid gap-2 sm:grid-cols-3" role="radiogroup" aria-labelledby="team-mode-label">

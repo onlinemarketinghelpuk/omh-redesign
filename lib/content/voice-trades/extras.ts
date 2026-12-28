@@ -6,7 +6,7 @@ import { extrasMarkup } from "@/lib/content/voice-extras";
 export const tradesExtrasMarkup = extrasMarkup({
   day: {
     eyebrow: "A day on the tools",
-    h2: `Calls don't wait for a tea break.<br class="max-sm:hidden"> <span class="hl">Neither do your customers.</span>`,
+    h2: `Calls don't wait for a tea break,<br class="max-sm:hidden"> <span class="hl">neither do your customers</span>`,
     intro: "An illustrative weekday at a trades business with three people out on jobs. Most missed calls land early, at lunchtime and after 5pm, which is exactly when nobody can pick up. A missed caller rarely leaves a voicemail. They ring the next number on the list.",
     // Hour, calls, answered by the team, closed (illustrative, as the brief's chart note): 140 calls, 73 missed (52%).
     hours: [

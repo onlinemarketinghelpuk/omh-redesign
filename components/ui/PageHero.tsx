@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Eyebrow } from "@/components/ui/Proof";
+import { Heading } from "@/components/ui/Heading";
 import { Split } from "@/components/ui/Split";
 
 /* The service-page hero (10 near-identical copies before): eyebrow, h1, lead, buttons and a stat row on the left;
@@ -61,8 +61,7 @@ export function PageHero({
           {/* CSS-only entrance, not <Reveal>: the JS-gated reveal held the headline at opacity 0 until hydration
               and delayed the largest paint. */}
           <div className="hero-in">
-            {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-            <h1 className={`${eyebrow ? "mt-7" : ""} font-sans font-semibold text-balance ${subtitle ? "" : "mb-6"} ${titleSize === "h1" ? "text-h1" : "text-display"}`}>{title}</h1>
+            <Heading as="h1" size={titleSize} label={eyebrow} title={title} className={subtitle ? "" : "mb-6"} />
             {subtitle && <p className="mb-6 mt-4 font-sans text-h3 font-semibold text-balance">{subtitle}</p>}
             <div className="mb-9 text-lead leading-relaxed text-ink/75 [&>p+p]:mt-4">{typeof body === "string" ? <p>{body}</p> : body}</div>
             <div className="flex flex-wrap items-center gap-3.5 max-sm:flex-col max-sm:items-stretch">{actions}</div>
