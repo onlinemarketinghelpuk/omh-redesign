@@ -156,7 +156,7 @@ function PackageCard({ pkg, index }: { pkg: Package; index: number }) {
         <p className={`mt-4 text-body leading-relaxed ${index === 3 ? "text-oninverse/68" : "text-ink/68"}`}>{pkg.bestFor}</p>
       </div>
       <dl className="grid grid-cols-2 border-b border-line p-6 text-label">
-        <div><dt className="text-muted">Included hours*</dt><dd className="mt-1 font-semibold">{pkg.features.includedHours}</dd></div>
+        <div><dt className="text-muted">Included hours</dt><dd className="mt-1 font-semibold">{pkg.features.includedHours}</dd></div>
         <div><dt className="text-muted">Required ad spend</dt><dd className="mt-1 font-semibold">{pkg.features.requiredAdSpend}</dd></div>
       </dl>
       <details className="group flex-1 border-b border-line px-6 py-4">

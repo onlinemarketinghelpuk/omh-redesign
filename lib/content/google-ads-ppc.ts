@@ -157,7 +157,7 @@ export const googleAdsPpc = {
     {
       label: "Budget and account support",
       rows: [
-        ["Included hours*", "includedHours"],
+        ["Included hours", "includedHours"],
         ["Required ad spend", "requiredAdSpend"],
         ["Contract length (months)", "contractLength"],
         ["Set-up time", "setupTime"],
@@ -185,7 +185,6 @@ export const googleAdsPpc = {
     "Published package prices are £750, £850, £1,350 and £3,300. Advertising spend is additional.",
     "Required ad spend is £500, £1,500, £3,000 and £5,000 respectively.",
     "Contract lengths are three or six months, and a rolling monthly agreement may be available. Confirm the applicable term in writing.",
-    "*Confirm whether included hours and prices are monthly, whether unused time carries forward, and whether VAT is included before publication.",
     "Campaign work cannot guarantee sales, leads or a financial return. Results also depend on the offer, website, competition, budget and sales process.",
   ],
   warnings: [
