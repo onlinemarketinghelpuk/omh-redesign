@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import {
   AiUgcComparison,
   AiUgcFAQ,
+  AiUgcFinalCTA,
   AiUgcFreeVideo,
   AiUgcHero,
   AiUgcIndustries,
@@ -52,6 +53,7 @@ export default function AiUgcVideoAdsPage() {
       <AiUgcComparison />
       <AiUgcTestimonials />
       <AiUgcFAQ />
+      <AiUgcFinalCTA />
     </div>
   );
 }

@@ -1382,16 +1382,6 @@ function init(page: HTMLElement, navigate: (href: string) => void) {
     });
   }
 
-  /* ----------------------------------------- Plan interest for the form */
-  // A pricing button carries data-plan; the booking form's hidden "Plan interest" field picks it up.
-  function initPlanInterest() {
-    on(page, "click", (e) => {
-      const a = (e.target as Element).closest<HTMLElement>("[data-plan]");
-      const field = a && document.querySelector<HTMLInputElement>("[data-plan-field]");
-      if (field) field.value = a.dataset.plan!;
-    });
-  }
-
   /* --------------------------------------------------------- Sticky bar */
   function initStickyBar() {
     const bar = $("[data-sticky-bar]");
@@ -1467,7 +1457,6 @@ function init(page: HTMLElement, navigate: (href: string) => void) {
   initRelated();
   initDemoForm();
   initAreaMap();
-  initPlanInterest();
   initStickyBar();
   initReveal();
 

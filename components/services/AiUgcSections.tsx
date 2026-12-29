@@ -13,6 +13,7 @@ import { ServiceSectionIntro as Intro } from "@/components/services/ServicePrimi
 import { SiteTestimonials } from "@/components/Testimonials";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow, OrbitMark } from "@/components/ui/Eyebrow";
+import { FinalCta } from "@/components/ui/FinalCta";
 import { LawPpcTrustStrip } from "@/components/services/LawFirmPpcSections";
 import { Split } from "@/components/ui/Split";
 import { aiUgcMedia as media, aiUgcVideoAds as page } from "@/lib/content/ai-ugc-video-ads";
@@ -83,7 +84,7 @@ export function AiUgcHero() {
             </span></>} />
           <p className="mx-auto mt-6 max-w-3xl text-lead leading-relaxed text-ink/90">{h.body}</p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5 max-sm:flex-col max-sm:items-stretch">
-            <Button href={h.primary.href} data-event={`${event}_hero_cta_click`}>{h.primary.label}</Button>
+            <Button href={h.primary.href} data-plan={h.primary.label} data-event={`${event}_hero_cta_click`}>{h.primary.label}</Button>
             <Button href={h.secondary.href} variant="secondary" data-event={`${event}_explore_videos_click`}>{h.secondary.label}</Button>
           </div>
           {/* The law firm page's trust strip (client, 22 Dec 2026), both rows centred here (client, 23 Dec 2026). */}
@@ -291,7 +292,7 @@ export function AiUgcProcess() {
             return { ...step, still: STEP_STILLS[i], icon: <Icon className="size-5" strokeWidth={1.75} />, picture: stepPictures[i](step.panel) };
           })}
         />
-        <div className="mt-10 text-center"><Button href="/book-a-consultation" data-event={`${event}_process_click`}>{p.cta}</Button></div>
+        <div className="mt-10 text-center"><Button href="#enquire" data-event={`${event}_process_click`}>{p.cta}</Button></div>
       </Reveal>
     </Band>
   );
@@ -493,7 +494,7 @@ export function AiUgcComparison() {
                     <dt className={label}>{cost[0]}</dt>
                     <dd className="mt-2 font-sans text-h2 font-semibold leading-none">{cost[col]}</dd>
                   </dl>
-                  {ours && <div className="ugc-notch ugc-notch--end absolute bottom-0 right-0"><Button href="/book-a-consultation" className="max-sm:px-4!" data-event={`${event}_comparison_click`}>Book a call</Button></div>}
+                  {ours && <div className="ugc-notch ugc-notch--end absolute bottom-0 right-0"><Button href="#enquire" className="max-sm:px-4!" data-event={`${event}_comparison_click`}>Book a call</Button></div>}
                 </div>
               </li>
             );
@@ -513,6 +514,11 @@ export function AiUgcFAQ() {
   return <ServiceFaqSection label={f.eyebrow} title={f.title} titleAccent={f.titleAccent} items={f.items} group="ai-ugc-faq" labelStyle={L} />;
 }
 
+/* The booking form, last on the page (client, 29 Dec 2026). */
+export function AiUgcFinalCTA() {
+  return <FinalCta id="enquire" title={page.final.title} titleAccent={page.final.titleAccent} />;
+}
+
 /* After "What we do" (client, 27 Dec 2026; it was the last section before): the avatar pictures that follow the mouse, now behind the
    free-video offer. */
 export function AiUgcFreeVideo() {
@@ -527,7 +533,7 @@ export function AiUgcFreeVideo() {
             <Heading size="h1" title={`${a.title} ${a.titleAccent}`} accent={a.titleAccent} accentClassName="mt-2 block w-fit rounded-[10px] bg-inverse px-5 pb-2.5 pt-1.5 text-oninverse max-sm:px-4 mx-auto" className="mt-label" />
             <p className="mx-auto mt-6 max-w-xl text-lead leading-relaxed text-ink/80">{a.body}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 max-sm:flex-col max-sm:items-stretch">
-              <Button href={a.primary.href} data-event={`${event}_free_video_click`}>{a.primary.label}</Button>
+              <Button href={a.primary.href} data-plan={a.primary.label} data-event={`${event}_free_video_click`}>{a.primary.label}</Button>
               <Button href={a.secondary.href} variant="secondary" className="bg-surface!" data-event={`${event}_free_video_question_click`}>{a.secondary.label}</Button>
             </div>
           </div>

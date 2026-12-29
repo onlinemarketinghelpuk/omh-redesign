@@ -36,7 +36,7 @@ const paths = [
   { id: "call", icon: Calendar, badge: "Most popular", title: "Book a 30-minute demo", body: "Pick a time. We show you an agent set up for your calls." },
   { id: "ring", icon: PhoneIncoming, title: "Ring our demo agent now", body: "Hear one in action straight away, any time of day." },
 ];
-const industries = ["Estate & Letting Agents", "Dental Clinics", "Clinics & Healthcare", "Plumbers", "Heating Engineers", "Builders & Contractors", "Law Firms", "Car Dealerships"];
+const industries = ["Estate & Letting Agents", "Dental Clinics", "Clinics & Healthcare", "Plumbers", "Heating Engineers", "Builders & Contractors", "Law Firms", "Car Dealerships", "Another industry"];
 const cities = ["London", "Birmingham", "Manchester", "Leeds", "Liverpool", "Bristol", "Elsewhere in the UK"];
 const onTheCall = ["Ask who rings you and what gets missed", "Play you an agent set up for your type of business", "Follow up with a clear price in writing"];
 const defaultThingsToTry = ["Book a boiler service for next week.", "Ask to speak to a person.", "Ask something it can't know, and hear how it handles it."];
@@ -198,6 +198,17 @@ export function BookDemo({ id, heading, thingsToTry = defaultThingsToTry }: { id
      not state: nothing on screen depends on it, and it must survive the
      re-render that sending causes. */
   const leadSent = useRef(false);
+  // A pricing or offer button anywhere on the page carries data-plan; the hidden "Plan interest" field takes it, so the
+  // enquiry email says what they clicked. State, not a value written into the field: a redraw wiped that (29 Dec 2026).
+  const [plan, setPlan] = useState("");
+  useEffect(() => {
+    const pick = (e: MouseEvent) => {
+      const button = (e.target as Element).closest<HTMLElement>("[data-plan]");
+      if (button) setPlan(button.dataset.plan!);
+    };
+    document.addEventListener("click", pick);
+    return () => document.removeEventListener("click", pick);
+  }, []);
 
   /* What the calendar said about one day, carrying the date it was about.
      Holding the date alongside the answer is what lets everything below be
@@ -499,8 +510,7 @@ export function BookDemo({ id, heading, thingsToTry = defaultThingsToTry }: { id
                   )}
                   {/* What the enquiry email shows as the requested slot. */}
                   <input type="hidden" name="Demo time" value={slot ? `${slot} (UK time)` : ""} />
-                  {/* Filled by the page when a pricing button was the way in (components/voice-agents/VoiceAgentsScript.tsx). */}
-                  <input type="hidden" name="Plan interest" defaultValue="" data-plan-field />
+                  <input type="hidden" name="Plan interest" value={plan} />
                   <Honeypot />
                   {sendError && (
                     <p role="alert" className="mt-5 text-bsm font-semibold text-error">

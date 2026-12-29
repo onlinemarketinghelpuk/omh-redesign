@@ -35,7 +35,7 @@
   - 27 Dec 2026, second round: NO FULL STOPS ON ANY HEADING of this page, step lines included. The compliance section
     became one FAQ answer, `platforms` ten phones sliding without end through vibiz's canvas, and the free-video section sits after "What we do".
   - Free offers (1 ad in the hero, it was 5 until 28 Dec 2026, and 1 video in the free-video section) are the client's; the terms (who qualifies, how long) are not agreed yet, so
-    the page states none. Each link carries ?offer=…, which the enquiry email shows in its "page" line.
+    the page states none. The button they clicked reaches the enquiry email as "Plan interest" (data-plan, BookDemo.tsx).
 */
 
 /* One video. `poster` is the still shown until it plays (and instead of it for people who ask for reduced motion). */
@@ -75,7 +75,7 @@ export const aiUgcMedia = {
     title: "Your first AI UGC",
     titleAccent: "video is free",
     body: "Send us your product link. We'll write the script, match an AI avatar to your buyer and make one video, so you can judge us on the work.",
-    primary: { label: "Get your 1 free video", href: "/book-a-consultation?offer=1-free-video" },
+    primary: { label: "Get your 1 free video", href: "#enquire" },
     secondary: { label: "Ask a question first", href: "/contact-us" },
     images: [42323, 2963, 51183, 43270, 51252, 39813, 42306, 40028, 41290, 42308].map((id) => mixkit(id).poster!),
   },
@@ -91,7 +91,7 @@ export const aiUgcVideoAds = {
     description:
       "Get scroll-stopping AI UGC video ads built for ecommerce and DTC brands. Authentic, conversion-focused creatives for Meta, TikTok and YouTube Shorts ads.",
     ogTitle: "AI UGC Video Ads That Convert for Ecommerce & DTC Brands",
-    ogDescription: "10–100 ad-ready AI UGC videos in 3–7 days. No creators, no cameras, no delays. Built for Meta, TikTok and YouTube Shorts.",
+    ogDescription: "10–20 ad-ready AI UGC videos in 3–7 days. No creators, no cameras, no delays. Built for Meta, TikTok and YouTube Shorts.",
   },
   breadcrumb: [
     { name: "Home", href: "/" },
@@ -105,8 +105,8 @@ export const aiUgcVideoAds = {
     // The title ends in one of `titleWords`, which change one by one (client, 23 Dec 2026; reference: convrt.studio).
     title: ["AI UGC video ads that", "convert for"], // two lines from 640px up (client, 27 Dec 2026)
     titleWords: ["Ecommerce", "DTC Brands", "SaaS & Apps"], // capitals: client, 28 Dec 2026
-    body: "10–100 ad-ready videos in 3–7 days. No creators. No cameras. No delays. We script, produce and deliver UGC style ads with AI spokespeople, built to test fast on Meta, TikTok and YouTube Shorts.",
-    primary: { label: "Get 1 free UGC ad", href: "/book-a-consultation?offer=1-free-ugc-ad" },
+    body: "10–20 ad-ready videos in 3–7 days. No creators. No cameras. No delays. We script, produce and deliver UGC style ads with AI spokespeople, built to test fast on Meta, TikTok and YouTube Shorts.",
+    primary: { label: "Get 1 free UGC ad", href: "#enquire" },
     secondary: { label: "Explore videos", href: "#industries" },
   },
 
@@ -194,7 +194,7 @@ export const aiUgcVideoAds = {
       { icon: "presenter", title: "Spokesperson videos", body: "AI presenters for ads, demos and brand messages. Multilingual, on-brand, no scheduling.", tags: ["AI Presenters", "Multilingual", "Brand Messages"], cta: "See how it works", href: "#how-it-works" },
       { icon: "social", title: "Organic social video", body: "Scroll-stopping content for TikTok, Reels and Shorts. Planned, produced and delivered.", tags: ["Organic Video", "Short-Form", "Content Planning"], cta: "Explore social media", href: "/social-media-marketing-services" },
     ],
-    note: { title: "Not sure where to start?", body: "Tell us what you sell and we'll suggest the videos to make first.", cta: { label: "Book a call", href: "/book-a-consultation" } },
+    note: { title: "Not sure where to start?", body: "Tell us what you sell and we'll suggest the videos to make first.", cta: { label: "Book a call", href: "#enquire" } },
   },
 
   // The client's copy, word for word (27 Dec 2026).
@@ -229,7 +229,7 @@ export const aiUgcVideoAds = {
       ["We launch", "We load your videos into your Meta or TikTok account. You keep control of the account and the ad spend."],
       ["Winners shape the next batch", "We see which hooks and avatars bring in sales, and make more of those."],
     ] as [string, string][],
-    cta: { label: "Plan your first launch", href: "/book-a-consultation" },
+    cta: { label: "Plan your first launch", href: "#enquire" },
   },
 
   comparison: {
@@ -258,7 +258,7 @@ export const aiUgcVideoAds = {
     titleAccent: "help you sell",
     cards: [
       ["AI UGC video ads", ["Scroll-stopping UGC-style videos", "AI avatars with your real product", "5 to 10 hook variations per product"]],
-      ["Multilingual at scale", ["Same ad in 29+ languages, lip-synced", "10 to 100 videos per batch", "2 revision rounds, re-rendered not re-shot"]],
+      ["Multilingual at scale", ["Same ad in 29+ languages, lip-synced", "10 to 20 videos per batch", "2 revision rounds, re-rendered not re-shot"]],
       ["AI UGC social ads", ["Native content for TikTok, Reels and Shorts", "Organic and paid formats in one brief", "Platform-ready, no editing needed"]],
     ] as [string, string[]][],
   },
@@ -327,6 +327,9 @@ export const aiUgcVideoAds = {
       { q: "Do you run the ads too, or just make the videos?", a: "Both. We work as a UGC ads agency as well as a production team: most clients take the videos and run them in-house, but larger monthly batches (50–100 videos) come with an ad management option, and we can launch the videos directly in your Meta or TikTok ad account. See our [paid social advertising](/social-media-paid-advertising) service." },
     ],
   },
+
+  // The booking form that closes the page (client, 29 Dec 2026); every booking button above jumps to it (#enquire).
+  final: { title: "Let's make the AI UGC ads your brand actually needs", titleAccent: "your brand actually needs" },
 
   related: {
     title: "Services that pair with AI UGC",
