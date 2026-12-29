@@ -16,18 +16,14 @@ export type HubStudy = {
   image: string;
   alt: string;
   challenge: string;
-  did: [string, string];
+  did: string[];
   /** Each card shows either two sourced numbers or a one-line result. */
   stats?: [Stat, Stat];
   result?: string;
   note: string;
+  /** What the project's traffic chart shows, for screen readers. */
+  chartLabel?: string;
 };
-
-export const hubHeroCards = [
-  { industry: "Hospitality and Events", value: "+59.5%", label: "organic traffic in six months", tag: "SEO" },
-  { industry: "Health and Social Care", value: "2 pages", label: "cited by ChatGPT", tag: "AI search" },
-  { industry: "Professional Services", value: "585", label: "organic visits a month", tag: "SEO" },
-];
 
 export const hubProof = [
   { value: "49", label: "client reviews since 2020" },
@@ -36,30 +32,37 @@ export const hubProof = [
   { value: "4.7/5", label: "on Google, 12 reviews" },
 ];
 
+// The featured project's measured change; it is also the first of hubStudies.
 export const hubFeatured = {
   slug: "hospitality-and-events",
-  industry: "Hospitality and Events",
-  tag: "SEO and Google Ads",
-  services: ["SEO", "Google Ads"] as HubService[],
-  image: "hospitality-events-seo-ads",
-  alt: "A laptop, monitor and phone on a desk, each showing an events venue website with a candle-lit dining table",
-  challenge: "Old ad figures counted actions that never became bookings, so nobody could see which campaigns made money.",
-  did: "Rebuilt tracking from enquiry to booking, then grew search visibility with SEO and link building.",
-  stats: [
-    { value: "+59.5%", label: "organic traffic" },
-    { value: "+48%", label: "referring domains" },
-    { value: "+13.9%", label: "backlinks" },
-  ],
-  source: "Source: Semrush, June to November 2026 compared with December 2025 to May 2026.",
-  // Before and after values for the "Six months compared" bars; `share` is before ÷ after.
+  headline: { value: "+59.5%", label: "organic traffic", before: "4K", after: "6.4K" },
   compared: [
-    { label: "Organic traffic", change: "+59.5%", before: "4K", after: "6.4K", share: 0.625 },
-    { label: "Referring domains", change: "+48.1%", before: "366", after: "542", share: 0.675 },
-    { label: "Backlinks", change: "+13.9%", before: "1.6K", after: "1.8K", share: 0.89 },
+    { label: "Referring domains", before: "366", after: "542", change: "+48%" },
+    { label: "Backlinks", before: "1.6K", after: "1.8K", change: "+13.9%" },
   ],
 };
 
+// The hero's slider: three projects with a measured result.
+export const hubSlides = [
+  { slug: "hospitality-and-events", value: "+59.5%", label: "organic traffic in six months" },
+  { slug: "health-and-social-care", value: "2 pages", label: "cited by ChatGPT" },
+  { slug: "professional-services", value: "585", label: "organic visits a month" },
+];
+
 export const hubStudies: HubStudy[] = [
+  {
+    slug: "hospitality-and-events",
+    industry: "Hospitality and Events",
+    tag: "SEO and Google Ads",
+    area: "London",
+    services: ["SEO", "Google Ads"],
+    image: "hospitality-events-seo-ads",
+    alt: "A laptop, monitor and phone on a desk, each showing an events venue website with a candle-lit dining table",
+    challenge: "Old ad figures counted actions that never became bookings, so nobody could see which campaigns made money.",
+    did: ["Rebuilt tracking from enquiry to booking, then grew search visibility with SEO and link building."],
+    note: "Source: Semrush, June to November 2026 compared with December 2025 to May 2026.",
+    chartLabel: "Line chart: monthly organic traffic from June to November is well above December to May from the fourth month on",
+  },
   {
     slug: "health-and-social-care",
     industry: "Health and Social Care",
@@ -75,6 +78,7 @@ export const hubStudies: HubStudy[] = [
       { value: "2", label: "pages cited by ChatGPT" },
     ],
     note: "Source: Semrush, October 2026",
+    chartLabel: "Line chart: monthly organic traffic from May to November, dipping in June and then rising to its highest point",
   },
   {
     slug: "professional-services",
@@ -91,6 +95,7 @@ export const hubStudies: HubStudy[] = [
       { value: "5★", label: "Google review from the client" },
     ],
     note: "Source: Semrush, September 2026; Google review",
+    chartLabel: "Line chart: organic traffic from January to May 2026 is well above the same months in 2025",
   },
   {
     slug: "construction-and-building-products",

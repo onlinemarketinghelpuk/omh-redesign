@@ -14,6 +14,7 @@ import { SiteTestimonials } from "@/components/Testimonials";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow, OrbitMark } from "@/components/ui/Eyebrow";
 import { FinalCta } from "@/components/ui/FinalCta";
+import { GlowCard } from "@/components/ui/GlowCard";
 import { LawPpcTrustStrip } from "@/components/services/LawFirmPpcSections";
 import { Split } from "@/components/ui/Split";
 import { aiUgcMedia as media, aiUgcVideoAds as page } from "@/lib/content/ai-ugc-video-ads";
@@ -148,7 +149,6 @@ export function AiUgcProblems() {
    2026). The line under the title sits on the right from 1024px because the client's brief says so. */
 const OFFER_CARD_ICONS: Record<string, LucideIcon> = { ads: Clapperboard, app: AppWindow, presenter: MicVocal, social: LayoutGrid };
 const glowFrom = (x: string, y = "0%") => ({ "--from-x": x, "--from-y": y }) as CSSProperties;
-const GLOW_FROM = [glowFrom("0%"), glowFrom("100%"), glowFrom("0%", "100%"), glowFrom("100%", "100%")];
 
 export function AiUgcOffer() {
   const o = page.offer;
@@ -157,21 +157,13 @@ export function AiUgcOffer() {
       <Reveal>
         <Intro title={o.title} accent={o.titleAccent} />
         <AiUgcGlow><ul className="ugc-stagger mt-header grid gap-grid md:grid-cols-2">
-          {o.cards.map((card, i) => {
-            const Icon = OFFER_CARD_ICONS[card.icon];
-            return (
-              <li key={card.title}>
-                <div className="ugc-glow relative flex h-full flex-col overflow-hidden rounded-card border border-oninverse/15 bg-inverse p-card-lg text-oninverse" style={GLOW_FROM[i]}>
-                  <span className="pointer-events-none absolute -bottom-5 right-5 select-none font-sans text-9xl font-bold leading-none text-oninverse/[0.08]" aria-hidden>0{i + 1}</span>
-                  <span className="flex size-14 items-center justify-center rounded-card bg-amber text-white" aria-hidden><Icon className="size-6" strokeWidth={1.75} /></span>
-                  <h3 className="mt-7 font-sans text-h3 font-semibold">{card.title}</h3>
-                  <span className="mt-3 block max-w-lg text-body leading-relaxed text-oninverse/75">{card.body}</span>
-                  <span className="mt-5 flex flex-wrap gap-2">{card.tags.map((t) => <span key={t} className="rounded-full border border-oninverse/20 bg-oninverse/[0.07] px-3 py-1 text-sm font-semibold text-oninverse/90">{t}</span>)}</span>
-                  <div className="relative mt-auto pt-9"><Button href={card.href} variant="secondary" data-event={`${event}_offer_${card.icon}_card_click`}>{card.cta}</Button></div>
-                </div>
-              </li>
-            );
-          })}
+          {o.cards.map((card, i) => (
+            <li key={card.title}>
+              <GlowCard i={i} icon={OFFER_CARD_ICONS[card.icon]} title={card.title} body={card.body} tags={card.tags}>
+                <Button href={card.href} variant="secondary" data-event={`${event}_offer_${card.icon}_card_click`}>{card.cta}</Button>
+              </GlowCard>
+            </li>
+          ))}
         </ul></AiUgcGlow>
         <div className="mt-5 flex items-center justify-between gap-6 rounded-card border border-line p-card max-md:flex-col max-md:items-start">
           <div>

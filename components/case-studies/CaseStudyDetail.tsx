@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Star } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FinalCta } from "@/components/ui/FinalCta";
-import { StudyCard } from "@/components/case-studies/CaseStudyArchive";
+import { StudyCard } from "@/components/case-studies/CaseStudyProjects";
 import { hubStudies } from "@/lib/content/case-studies-hub";
 import type { CaseStudyDetail as Detail, Evidence } from "@/lib/content/case-study-details";
 import { Heading } from "@/components/ui/Heading";

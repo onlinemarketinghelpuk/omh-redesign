@@ -346,7 +346,8 @@ export function LawPpcPractice() {
 /* Everyone on the About page roster but Melissa, who has the big photo. */
 const TEAM = about.team.members.filter((m) => m.name !== "Melissa");
 
-export function LawPpcLead() {
+/** Also on /case-studies (client, 29 Dec 2026). */
+export function LawPpcLead({ event = "law_ppc" }: { event?: string }) {
   const p = c.lead;
   return (
     <Band label={p.label} labelStyle="none">
@@ -383,7 +384,7 @@ export function LawPpcLead() {
                 </span>
                 <span className="leading-tight">
                   <span className="block font-sans text-base font-semibold">{p.teamTitle}</span>
-                  <Link href="/about-us#team" data-event="law_ppc_about_team" className="mt-1 inline-flex items-center gap-1 text-sm font-medium text-amber-deep hover:underline">
+                  <Link href="/about-us#team" data-event={`${event}_about_team`} className="mt-1 inline-flex items-center gap-1 text-sm font-medium text-amber-deep hover:underline">
                     See everyone <ArrowRight className="size-3.5" aria-hidden />
                   </Link>
                 </span>

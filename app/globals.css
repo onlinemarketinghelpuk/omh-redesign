@@ -1594,49 +1594,25 @@ select:focus-visible {
     animation-delay: 0.1s;
   }
 }
-/* Case studies hero result cards: each rises in after the last, its chart draws, then the three drift gently
-   (transform, so the drift never fights the entrance's translate). Motion only when the visitor allows it. */
+/* The case studies hero: the traffic chart is drawn from left to right, once (29 Dec 2026). */
+.cs-line { stroke: color-mix(in srgb, var(--accent), #fff 38%); }
+.cs-area { fill: rgb(var(--accent-rgb) / 0.3); }
 @media (prefers-reduced-motion: no-preference) {
+  .cs-chart { animation: cs-wipe 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.4s both; }
+  /* Hero result cards: used only by the frozen /case-studies-oldv1. */
   .cs-card {
     animation:
       hero-in 0.7s cubic-bezier(0.2, 0.6, 0.2, 1) var(--d, 0s) both,
       cs-drift 7s ease-in-out calc(var(--d, 0s) + 0.8s) infinite;
   }
-  .cs-line {
-    stroke-dasharray: 320;
-    animation: cs-draw 1.4s cubic-bezier(0.4, 0, 0.2, 1) 0.6s both;
-  }
-  .cs-area {
-    animation: cs-fade 0.8s ease-out 1.2s both;
-  }
-  .cs-bar {
-    transform-origin: bottom;
-    animation: cs-grow 0.6s cubic-bezier(0.2, 0.6, 0.2, 1) calc(0.7s + var(--i) * 80ms) both;
-  }
 }
+@keyframes cs-wipe { from { clip-path: inset(-4px 100% -4px 0); } to { clip-path: inset(-4px -4px -4px 0); } }
 @keyframes cs-drift {
   50% {
     transform: translateY(-8px);
   }
 }
-@keyframes cs-draw {
-  from {
-    stroke-dashoffset: 320;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes cs-fade {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes cs-grow {
-  from {
-    transform: scaleY(0);
-  }
-}
+
 
 /* Starts at 1%, not 0: Chrome skips fully transparent elements when it picks the largest paint, so a 0 start
    made the header logo the LCP instead of the headline. 1% looks the same. */
@@ -2209,7 +2185,7 @@ a.law-trust__logo:hover {
   margin-top: -85px;
 }
 
-/* /insights hero: the slider's cards by their place in the deck (InsightsSlider). 0 is in front, 1 and 2 show their right
+/* /insights and /case-studies hero: the slider's cards by their place in the deck (DeckSlider). 0 is in front, 1 and 2 show their right
    edge behind it, 3 waits unseen, "gone" has just left to the left. The bar fills in 3.5 seconds, then the next card comes. */
 .ins-deck {
   --peek: 12px;
