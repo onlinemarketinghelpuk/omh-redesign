@@ -389,7 +389,7 @@ function PriceListPanel({ table, shown, pick, setPick, voice }: Picking & { tabl
             <p className="text-body leading-snug text-ink/75">{voice ? "See what it sounds like before choosing a plan." : "Discuss your requirements before choosing a package."}</p>
           </div>
         </div>
-        <Button href={voice ? "/ai-voice-agents" : "/book-a-consultation"} className="shrink-0" data-event="pricing_service_enquiry" data-service={table.id}>
+        <Button href={voice ? "/ai-voice-agents" : "/book-a-consultation"} className="shrink-0" data-event="pricing_service_enquiry" data-service={table.id} data-plan={prices ? table.tiers[pick] : table.title}>
           {voice ? "See AI voice agents" : prices ? "Discuss this service" : "Request a quote"}
         </Button>
       </div>

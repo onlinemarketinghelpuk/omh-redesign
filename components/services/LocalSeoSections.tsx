@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import { FinalCta } from "@/components/ui/FinalCta";
 import {
   ChartColumnIncreasing,
   Check,
@@ -346,21 +347,14 @@ export function LocalSeoFAQ() {
   );
 }
 
-/* Not the shared FinalCta: its demo form is for the AI voice agents (client brief, 29 Dec 2026). This page only. */
+/* Title, line and button label are the client's own (document of 29 Dec 2026). */
 export function LocalSeoFinalCTA() {
   return (
-    <section className="dark-grid bg-inverse text-oninverse">
-      <div className="container-omh section-md flex items-center justify-between gap-x-16 gap-y-8 max-lg:flex-col max-lg:items-start">
-        <SectionHeader
-          inverse
-          title="Check where your local SEO needs work"
-          accent="local SEO needs work"
-          accentClassName="text-amber"
-          body="Tell us about your business and the areas you serve. We will look at your Google Business Profile, website and business details, then tell you what to fix first."
-          bodyClassName="max-w-3xl"
-        />
-        <Button href="/book-a-consultation" data-event="local_seo_final_cta_click" className="shrink-0">Check my local visibility</Button>
-      </div>
-    </section>
+    <FinalCta
+      title="Check where your local SEO needs work"
+      titleAccent="local SEO needs work"
+      body="Tell us about your business and the areas you serve. We will look at your Google Business Profile, website and business details, then tell you what to fix first."
+      submitLabel="Check my local visibility"
+    />
   );
 }

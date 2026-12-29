@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Field } from "@/components/ui/Field";
 import { Honeypot, sendEnquiry } from "@/lib/send-enquiry";
 import { Heading } from "@/components/ui/Heading";
@@ -12,9 +12,14 @@ const needs = [
   "New website",
   "Website redesign",
   "WordPress support or fixes",
+  "Shopify store",
   "SEO",
+  "Local SEO",
   "Ecommerce SEO",
   "Google Ads",
+  "Amazon PPC",
+  "Social media marketing",
+  "AI services",
   "Something else",
 ];
 
@@ -24,7 +29,10 @@ const timings = ["As soon as possible", "Within 1 to 3 months", "Later this year
 // Posts to /api/enquiry, which emails the answers to support@. Field names are
 // the visible labels, so the email reads as the questions asked.
 // Future Elementor widget: "OMH Consultation Form".
-export function ContactForm() {
+/** `band`: the id of the closing section the form sits in (FinalCta). It lays the fields out wide, and every link to
+    the booking page inside <main> jumps to this form instead (client, 29 Dec 2026). Without JavaScript, in a new tab
+    and on pages with no form, those links still open the booking page, so they keep their href. */
+export function ContactForm({ band, submitLabel = "Send enquiry" }: { band?: string; submitLabel?: string }) {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -32,10 +40,27 @@ export function ContactForm() {
   const msgId = useId();
   const budgetId = useId();
   const timingId = useId();
+  const [plan, setPlan] = useState(""); // the package button they came from
+
+  useEffect(() => {
+    if (!band) return;
+    const jump = (e: MouseEvent) => {
+      if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      const link = (e.target as Element).closest<HTMLElement>('main a[href^="/book-a-consultation"]');
+      const section = document.getElementById(band);
+      if (!link || !section) return;
+      e.preventDefault(); // next/link stands down; the click itself carries on, so GTM still counts it
+      setPlan(link.dataset.plan ?? link.dataset.package ?? "");
+      section.scrollIntoView();
+      section.focus({ preventScroll: true });
+    };
+    document.addEventListener("click", jump, true);
+    return () => document.removeEventListener("click", jump, true);
+  }, [band]);
 
   if (sent) {
     return (
-      <div className="rounded-card border border-teal/25 bg-soft/50 p-8 max-sm:p-6" role="status">
+      <div className={`rounded-card border border-teal/25 p-8 text-ink max-sm:p-6 ${band ? "bg-surface" : "bg-soft/50"}`} role="status">
         <Heading size="h3" title="Thanks - that&apos;s with us" />
         <p className="mt-3 text-body leading-relaxed text-ink/75">
           A real person will review your enquiry and reply with a clear recommendation on the
@@ -63,21 +88,29 @@ export function ContactForm() {
         const result = await sendEnquiry(form, "Contact enquiry");
         setSending(false);
         if (!result.ok) return setError(result.message);
+        const w = window as Window & { dataLayer?: unknown[] };
+        (w.dataLayer ||= []).push({ event: "enquiry_submitted", page: window.location.pathname, plan });
         setSent(true);
       }}
       data-event="wpdev_form_submit"
       className="rounded-card border border-line bg-surface p-8 max-sm:p-6"
     >
-      <div className="grid grid-cols-2 gap-5 max-sm:grid-cols-1">
-        <Field label="Full name" required placeholder="Jane Smith" />
-        <Field label="Work email" type="email" required placeholder="jane@company.co.uk" />
-        <Field label="Phone" type="tel" placeholder="020 0000 0000" />
-        <Field label="Company" placeholder="Company name" />
-        <div className="col-span-2 max-sm:col-span-1">
-          <Field label="Website URL" placeholder="https://" help="If you have one already." />
+      {plan && (
+        <p className="mb-5 text-body text-ink" role="status">
+          You&apos;re asking about <strong className="font-semibold text-amber-deep">{plan}</strong>
+          <input type="hidden" name="Package" value={plan} />
+        </p>
+      )}
+      <div className={`grid grid-cols-2 gap-5 max-sm:grid-cols-1 ${band ? "xl:grid-cols-4" : ""}`}>
+        <Field label="Full name" required placeholder="Jane Smith" autoComplete="name" />
+        <Field label="Work email" type="email" required placeholder="jane@company.co.uk" autoComplete="email" />
+        <Field label="Phone" type="tel" placeholder="020 0000 0000" autoComplete="tel" />
+        <Field label="Company" placeholder="Company name" autoComplete="organization" />
+        <div className={band ? "" : "col-span-2 max-sm:col-span-1"}>
+          <Field label="Website URL" placeholder={band ? "https:// if you have one" : "https://"} help={band ? undefined : "If you have one already."} autoComplete="url" />
         </div>
 
-        <div className="col-span-2 flex flex-col gap-1.5 max-sm:col-span-1">
+        <div className={`flex flex-col gap-1.5 ${band ? "" : "col-span-2 max-sm:col-span-1"}`}>
           <label htmlFor={needId} className="text-label font-semibold text-ink">
             What do you need?
           </label>
@@ -123,7 +156,7 @@ export function ContactForm() {
           </select>
         </div>
 
-        <div className="col-span-2 flex flex-col gap-1.5 max-sm:col-span-1">
+        <div className="col-span-full flex flex-col gap-1.5">
           <label htmlFor={msgId} className="text-label font-semibold text-ink">
             What&apos;s the goal or problem?
             <span className="text-error" aria-hidden>
@@ -136,7 +169,7 @@ export function ContactForm() {
             name="What's the goal or problem?"
             required
             rows={4}
-            placeholder="Tell us what&apos;s not working now and what you want the website to do."
+            placeholder={`Tell us what's not working now and what you want ${band ? "to change" : "the website to do"}.`}
             className={`${controlCls} min-h-28 py-3 leading-relaxed`}
           />
         </div>
@@ -146,18 +179,15 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={sending}
-        className="button-motion btn-primary mt-7 max-sm:w-full"
+        className={`button-motion btn-primary max-sm:w-full ${band ? "mt-6" : "mt-7"}`}
       >
-        {sending ? "Sending…" : "Send enquiry"}
+        {sending ? "Sending…" : submitLabel}
       </button>
       {error && (
         <p role="alert" className="mt-4 text-body font-medium text-error">
           {error}
         </p>
       )}
-      <p className="mt-4 text-bsm text-muted">
-        We only use your details to respond to this enquiry.
-      </p>
     </form>
   );
 }

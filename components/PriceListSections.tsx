@@ -1,3 +1,4 @@
+import { FinalCta } from "@/components/ui/FinalCta";
 import { Check, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import type { PriceCell, PriceTable } from "@/lib/content/price-list";
@@ -99,16 +100,11 @@ export function PriceListHero() {
 
 export function PriceListFinalCta() {
   return (
-    <section className="bg-warm" suppressHydrationWarning>
-      <div className="container-omh section-md">
-        <div className="ugc-glow flex items-center justify-between gap-8 rounded-card bg-inverse p-6 text-oninverse max-lg:flex-col max-lg:items-start md:p-10 xl:p-12 dark:outline dark:outline-line">
-        <div>
-          <Heading size="h2" title="Need help choosing a service?" accentClassName="" />
-          <p className="mt-4 text-body leading-relaxed text-oninverse/75">Tell us what you want to achieve. We’ll explain the options and costs in a free 30-minute consultation.</p>
-        </div>
-        <Button href="/book-a-consultation" className="shrink-0" data-event="pricing_final_cta_click">Book a free consultation</Button>
-        </div>
-      </div>
-    </section>
+    <FinalCta
+      title="Need help choosing a service?"
+      titleAccent="choosing a service?"
+      body="Tell us what you want to achieve. We’ll explain the options and costs in a free 30-minute consultation."
+      submitLabel="Book a free consultation"
+    />
   );
 }

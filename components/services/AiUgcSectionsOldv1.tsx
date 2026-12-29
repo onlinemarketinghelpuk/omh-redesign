@@ -629,5 +629,5 @@ export function AiUgcFAQ() {
 
 export function AiUgcFinalCTA() {
   const f = page.final;
-  return <FinalCta title={f.title} titleAccent={f.titleAccent} />;
+  return <FinalCta demo title={f.title} titleAccent={f.titleAccent} />;
 }

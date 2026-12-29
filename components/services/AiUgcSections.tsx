@@ -508,7 +508,7 @@ export function AiUgcFAQ() {
 
 /* The booking form, last on the page (client, 29 Dec 2026). */
 export function AiUgcFinalCTA() {
-  return <FinalCta id="enquire" title={page.final.title} titleAccent={page.final.titleAccent} />;
+  return <FinalCta demo id="enquire" title={page.final.title} titleAccent={page.final.titleAccent} />;
 }
 
 /* After "What we do" (client, 27 Dec 2026; it was the last section before): the avatar pictures that follow the mouse, now behind the

@@ -55,7 +55,7 @@ export default function AiVoiceAgentsOldV2Page() {
         ))}
       </div>
       <LandingV4Script />
-      <FinalCta id="book-demo-form" title="Hear an AI voice agent answer as your business" titleAccent="as your business" />
+      <FinalCta demo id="book-demo-form" title="Hear an AI voice agent answer as your business" titleAccent="as your business" />
       <VoiceAgentsScript />
     </>
   );

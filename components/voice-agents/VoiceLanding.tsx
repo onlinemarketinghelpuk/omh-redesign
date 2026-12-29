@@ -89,7 +89,7 @@ export function VoiceLanding({ runs, graph, page, demoTitle, demoAccent, thingsT
       </div>
       <LandingV4Script />
       {/* The booking band every "Book a 30-minute demo" button on the page points at. */}
-      <FinalCta id="book-demo-form" title={demoTitle} titleAccent={demoAccent} thingsToTry={thingsToTry} />
+      <FinalCta demo id="book-demo-form" title={demoTitle} titleAccent={demoAccent} thingsToTry={thingsToTry} />
       <VoiceAgentsScript />
       {/* Popup for any [data-reel] video card (lib/content/sample-reels.ts); idle on pages without one. */}
       <ReelPlayer />
