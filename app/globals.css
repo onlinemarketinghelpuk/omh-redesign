@@ -2462,6 +2462,37 @@ input[type="search"]::-webkit-search-cancel-button { filter: grayscale(1); curso
 }
 .ugc-notch--end::before { left: auto; right: 100%; top: auto; bottom: 0; }
 .ugc-notch--end::after { left: auto; right: 0; top: auto; bottom: 100%; }
+/* The service tag cut into the corner of a case study photo (29 Dec 2026). The photo is cut away behind the tag, a
+   little inside its outline: while both reached the card's edge, a hairline of photo flashed there as the card lifted. */
+.cs-photo {
+  --r: var(--radius-card);
+  clip-path: polygon(
+    0 0, 100% 0,
+    100% calc(100% - 49px), calc(100% - 2px) calc(100% - 46px), calc(100% - 2px) calc(100% - 38px),
+    calc(100% - var(--tag-w) + var(--r)) calc(100% - 38px), calc(100% - var(--tag-w) + 2px) calc(100% - 40px + var(--r)),
+    calc(100% - var(--tag-w) + 2px) calc(100% - 2px), calc(100% - var(--tag-w) - 6px) calc(100% - 2px), calc(100% - var(--tag-w) - 9px) 100%,
+    0 100%
+  );
+}
+.cs-tag.cs-tag {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  width: var(--tag-w);
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 4px 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+/* Its two curves run 2px under the tag, so no seam opens between them. */
+.cs-tag.cs-tag::before { right: calc(100% - 2px); width: calc(var(--radius-card) + 2px); }
+.cs-tag.cs-tag::after { bottom: calc(100% - 2px); height: calc(var(--radius-card) + 2px); }
 /* The frame: 1.5px dots on a 20px grid, as on vibiz.ai. */
 .ugc-canvas {
   height: 660px;

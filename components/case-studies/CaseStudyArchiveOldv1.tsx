@@ -121,7 +121,7 @@ function Featured() {
           <p className={`mt-6 ${small} text-oninverse/60`}>{f.source}</p>
           <div className="mt-8">
             {/* ponytail: Link, not Button — Button drops /case-studies hrefs while CASE_STUDIES_LIVE is false. */}
-            <Link href={`/case-studies/${f.slug}`} data-event="case_studies_featured_click" className="button-motion btn-primary">
+            <Link href={`/case-studies-oldv1/${f.slug}`} data-event="case_studies_featured_click" className="button-motion btn-primary">
               Read the case study
             </Link>
           </div>
@@ -169,7 +169,7 @@ function Featured() {
   );
 }
 
-function StudyCard({ study }: { study: HubStudy }) {
+export function StudyCard({ study }: { study: HubStudy }) {
   return (
     <article className="relative flex flex-col overflow-hidden rounded-card border border-line bg-surface transition-colors hover:border-ink/40">
       <div className="relative aspect-[2/1] bg-warm">
@@ -217,7 +217,7 @@ function StudyCard({ study }: { study: HubStudy }) {
           </div>
           {/* The ::after stretches the link over the whole card. */}
           <Link
-            href={`/case-studies/${study.slug}`}
+            href={`/case-studies-oldv1/${study.slug}`}
             data-event="case_studies_card_click"
             aria-label={`Read the ${study.industry} case study`}
             className={`mt-5 flex min-h-11 items-center justify-between font-semibold after:absolute after:inset-0 hover:text-amber-deep ${ring}`}

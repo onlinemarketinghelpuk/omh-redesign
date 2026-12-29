@@ -137,6 +137,32 @@ export const headingAccents: Record<string, string> = {
   "The warranty covers the following aspects": "the following aspects",
   "Choose the term that fits how you use your website": "how you use your website",
   "Book your free review": "free review",
+
+  // The eight single case studies (Problem, Solution, Results)
+  "The business had demand, but no clear view of which marketing turned into bookings:": "turned into bookings",
+  "A measured search programme, tied to real bookings from the start": "real bookings",
+  "Six months on, more customers find the business through search, and every campaign is judged on bookings": "judged on bookings",
+  "Families searching for local care were not finding the right page quickly:": "the right page",
+  "Local SEO built around the services families search for most": "families search for most",
+  "The site now reaches families in Google and in AI answers": "in Google and in AI answers",
+  "A niche, technical service that was hard to find in Google:": "hard to find in Google",
+  "A full technical clean-up, then steady ongoing SEO": "steady ongoing SEO",
+  "Stronger rankings and more enquiries, in the client's own words": "more enquiries",
+  "A large, technical range that buyers need to compare before they enquire:": "before they enquire",
+  "A website structured around how specifiers actually search": "how specifiers actually search",
+  "A site that works as hard as the sales team": "as hard as the sales team",
+  "Peak season was coming, and the website was not ready:": "was not ready",
+  "Page builds focused on the enquiries that matter most": "enquiries that matter most",
+  "Ready for the busiest season of the year": "the busiest season",
+  "Homeowners compare a few suppliers before asking for quotes:": "before asking for quotes",
+  "Search campaigns built around how homeowners buy worktops": "how homeowners buy worktops",
+  "Seen by local buyers who are ready to ask for a quote": "ready to ask for a quote",
+  "A considered, high-value purchase with a long buying journey:": "a long buying journey",
+  "Campaigns built for a long buying journey": "a long buying journey",
+  "Ads built to win enquiries, not just visits": "win enquiries",
+  "Seasonal sales of technical products, bought after careful comparison:": "careful comparison",
+  "Product ads and a healthier store behind them": "a healthier store",
+  "Ads and a store that buyers can trust": "buyers can trust",
 };
 
 /** Drops a heading's last full stop. "P.S." and "..." keep theirs. */

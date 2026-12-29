@@ -2,7 +2,7 @@
 
 import { useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, BriefcaseBusiness, BrickWall, CalendarHeart, HeartHandshake, MapPin, PaintRoller, ShoppingBag, Trees, UtensilsCrossed, type LucideIcon } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { TrafficChart, type TrafficChartData } from "@/components/case-studies/TrafficChart";
 import { AiUgcGlow } from "@/components/services/AiUgcVideo";
 import { Button } from "@/components/ui/Button";
@@ -11,78 +11,66 @@ import { Heading } from "@/components/ui/Heading";
 import Image from "@/components/ui/SiteImage";
 import { hubFeatured, hubServices, hubStudies, type HubService, type HubStudy } from "@/lib/content/case-studies-hub";
 
-const ICONS: Record<string, LucideIcon> = {
-  "hospitality-and-events": CalendarHeart,
-  "health-and-social-care": HeartHandshake,
-  "professional-services": BriefcaseBusiness,
-  "construction-and-building-products": BrickWall,
-  "hospitality-and-events-venue": UtensilsCrossed,
-  "home-improvement": PaintRoller,
-  "home-and-garden": Trees,
-  ecommerce: ShoppingBag,
-};
-
 const shell = "surface-card group relative overflow-hidden rounded-card border focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-amber";
+
+// The featured project's badges.
+const badge = "whitespace-nowrap rounded-full px-3.5 py-1.5 text-base font-semibold leading-tight max-sm:px-2.5 max-sm:text-sm shadow-[0_6px_18px_-6px_rgb(0_0_0/0.45)]";
 
 // The photos show a desk; the crop closes in on the client's site. They are 2:1, so a photo is drawn at twice its frame's height.
 function Photo({ study, className, sizes, position = "object-[85%_50%]" }: { study: HubStudy; className: string; sizes: string; position?: string }) {
   return (
-    <div className={`relative overflow-hidden ${className}`}>
-      <Image
-        src={`/images/case-studies/industry/${study.image}.webp`}
-        alt={study.alt}
-        fill
-        sizes={sizes}
-        className={`object-cover transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.035] ${position}`}
-      />
+    <div className={`relative ${className}`} style={{ "--tag-w": `${study.tag.length * 8.5 + 46}px` } as CSSProperties}>
+      <div className="cs-photo absolute inset-0 overflow-hidden">
+        <Image
+          src={`/images/case-studies/industry/${study.image}.webp`}
+          alt={study.alt}
+          fill
+          sizes={sizes}
+          className={`object-cover transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.035] ${position}`}
+        />
+      </div>
+      <span className="cs-tag ugc-notch ugc-notch--end">{study.tag}</span>
     </div>
   );
 }
 
 const Label = ({ children }: { children: ReactNode }) => <p className="text-body font-semibold">{children}</p>;
 
-/** The industry (it links the whole card), the challenge and the work. Type and icon tile as on the cards of /law-firm-ppc. */
+/** The industry (it links the whole card), where the client is, the challenge and the work. */
 function Words({ study, className, size = "text-h3", inverse = false }: { study: HubStudy; className: string; size?: string; inverse?: boolean }) {
-  const Icon = ICONS[study.slug];
   return (
     <div className={className}>
-      <div className="flex items-start gap-3">
-        <span className={`flex size-8 shrink-0 items-center justify-center rounded-[8px] ${inverse ? "bg-amber text-white" : "bg-soft text-amber-deep dark:bg-oninverse/10 dark:text-oninverse"}`} aria-hidden>
-          <Icon className="size-4" strokeWidth={1.75} />
-        </span>
-        <h3 className={`min-w-0 flex-1 text-balance font-sans font-semibold ${size}`}>
-          <Link href={`/case-studies/${study.slug}`} data-event="case_studies_card_click" className="outline-none after:absolute after:inset-0 after:z-10">
-            {study.industry}
-          </Link>
-        </h3>
-      </div>
-      <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-base font-semibold">
-        <span className={`rounded-full px-3 py-1 ${inverse ? "bg-oninverse/15" : "bg-soft dark:bg-oninverse/10"}`}>{study.tag}</span>
-        <span className="flex items-center gap-1.5">
-          <MapPin className={`size-4 ${inverse ? "" : "text-amber-deep dark:text-oninverse"}`} strokeWidth={1.75} aria-hidden />
-          {study.area}
-        </span>
-      </p>
-      <div className="mt-5"><Label>Challenge</Label></div>
-      <p className={`mt-1.5 text-pretty text-body leading-relaxed ${inverse ? "text-oninverse/90" : "text-ink/90"}`}>{study.challenge}</p>
-      <div className="mt-5"><Label>What we did</Label></div>
-      <CheckList items={study.did} inverse={inverse} className={`mt-1.5 ${inverse ? "[&_li]:text-oninverse/90" : "[&_li]:text-ink/90"}`} />
+      <h3 className={`max-w-none! text-balance font-sans font-semibold ${size}`}>
+        <Link href={`/case-studies/${study.slug}`} data-event="case_studies_card_click" className="outline-none after:absolute after:inset-0 after:z-10">
+          {study.industry}
+        </Link>
+      </h3>
+      <p className={`mt-1 text-body leading-snug ${inverse ? "text-oninverse/90" : "text-ink/80"}`}>{study.area}</p>
+      <div className="mt-4"><Label>Challenge</Label></div>
+      <p className={`mt-0.5 text-pretty text-body leading-normal ${inverse ? "text-oninverse/90" : "text-ink/90"}`}>{study.challenge}</p>
+      <div className="mt-4"><Label>What we did</Label></div>
+      <CheckList items={study.did} inverse={inverse} className={`mt-1 gap-1.5! [&_li]:leading-normal! ${inverse ? "[&_li]:text-oninverse/90" : "[&_li]:text-ink/90"}`} />
     </div>
   );
 }
 
 /** Looks like the site's button; the card's title is the real link. */
-const ReadMore = () => <span aria-hidden className="btn-secondary self-start whitespace-nowrap lg:max-xl:px-4!">Read the case study</span>;
+const ReadMore = () => <span aria-hidden className="btn-secondary self-start whitespace-nowrap max-[359px]:px-4! lg:max-xl:px-4!">Read the case study</span>;
 
 /** One project; the whole card is the link. Its photo, words and result line up with the cards beside it (subgrid), so the
     parent must be a grid. Also under "More case studies" on the project pages. */
 export function StudyCard({ study, className = "", style }: { study: HubStudy; className?: string; style?: CSSProperties }) {
+  const note = <p className="text-base text-ink/80">{study.note}</p>;
   return (
     <article style={style} className={`${shell} row-span-3 grid grid-rows-subgrid gap-y-0 border-line bg-surface ${className}`}>
-      <Photo study={study} className="aspect-[4/3]" sizes="(max-width: 768px) 150vw, 680px" />
-      <Words study={study} size="text-h4" className="p-card" />
-      <div className="flex flex-col bg-ink/[0.045] px-card pb-card pt-5 transition-colors duration-300 group-hover:bg-ink/[0.07]">
-        <Label>Result</Label>
+      <Photo study={study} className="aspect-[2/1]" sizes="(max-width: 768px) 100vw, 480px" />
+      {/* Sized so the longest industry name keeps to one line from 1280px. */}
+      <Words study={study} size="text-[clamp(1.125rem,1.5vw,1.375rem)] leading-[1.3]" className="px-card py-5" />
+      <div className="flex flex-col bg-ink/[0.045] px-card pb-5 pt-4 transition-colors duration-300 group-hover:bg-ink/[0.07]">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+          <Label>Result</Label>
+          {!study.stats && note}
+        </div>
         {study.stats ? (
           <dl className="mt-2 grid grid-cols-2 gap-4">
             {study.stats.map((s) => (
@@ -93,10 +81,10 @@ export function StudyCard({ study, className = "", style }: { study: HubStudy; c
             ))}
           </dl>
         ) : (
-          <p className="mt-1.5 text-pretty text-body font-semibold leading-relaxed">{study.result}</p>
+          <p className="mt-0.5 text-pretty text-body font-semibold leading-normal">{study.result}</p>
         )}
-        <p className="mb-5 mt-2.5 text-base text-ink/80">{study.note}</p>
-        <div className="mt-auto"><ReadMore /></div>
+        {study.stats && <div className="mt-1.5">{note}</div>}
+        <div className="mt-auto pt-4"><ReadMore /></div>
       </div>
     </article>
   );
@@ -117,11 +105,14 @@ const Change = ({ row, className }: { row: { before: string; after: string }; cl
 function FeaturedCard({ study, chart, className = "", style }: WithChart) {
   const { headline, compared } = hubFeatured;
   return (
-    <article style={style} className={`${shell} ugc-glow col-span-full row-span-3 grid border-oninverse/15 bg-inverse text-oninverse [--from-x:100%] lg:grid-cols-2 ${className}`}>
+    <article style={style} className={`${shell} ugc-glow col-span-full row-span-3 grid grid-cols-1 border-oninverse/15 bg-inverse text-oninverse [--from-x:100%] lg:grid-cols-2 ${className}`}>
       <div className="flex flex-col p-3 lg:pr-0">
         <div className="relative aspect-[2/1] overflow-hidden rounded-[10px]">
           <Image src={`/images/case-studies/industry/${study.image}.webp`} alt={study.alt} fill sizes="(max-width: 1024px) 100vw, 660px" className="object-cover transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.035]" />
-          <span className="absolute left-3 top-3 rounded-full bg-amber px-3 py-1 text-base font-semibold text-white">Featured case study</span>
+          <span className="absolute left-3 top-3 flex flex-wrap gap-2 max-sm:left-2 max-sm:top-2 max-sm:gap-1.5">
+            <span className={`${badge} bg-oninverse text-inverse`}>Featured case study</span>
+            <span className={`${badge} bg-amber text-white`}>{study.tag}</span>
+          </span>
         </div>
         <Words study={study} inverse className="px-[calc(var(--card-pad)-12px)] pb-4 pt-6" />
       </div>
@@ -157,8 +148,8 @@ function FeaturedCard({ study, chart, className = "", style }: WithChart) {
 function WideCard({ study, chart, flip, className = "", style }: WithChart & { flip: boolean }) {
   const [main, second] = study.stats!;
   return (
-    <article style={style} className={`${shell} col-span-full row-span-3 grid gap-x-[var(--gap-grid)] border-line bg-surface md:grid-cols-2 lg:grid-cols-3 ${className}`}>
-      <Photo study={study} className={`max-md:aspect-[4/3] md:min-h-96 ${flip ? "lg:order-3" : ""}`} sizes="(max-width: 768px) 150vw, 960px" />
+    <article style={style} className={`${shell} col-span-full row-span-3 grid grid-cols-1 gap-x-[var(--gap-grid)] border-line bg-surface md:grid-cols-2 lg:grid-cols-3 ${className}`}>
+      <Photo study={study} className={`max-md:aspect-[2/1] md:min-h-80 ${flip ? "lg:order-3" : ""}`} sizes="(max-width: 768px) 150vw, 960px" />
       <Words study={study} size="text-h3 lg:max-xl:text-h4" className={`self-center p-card md:max-lg:pl-2 lg:px-2 ${flip ? "lg:order-2" : ""}`} />
       <div className={`ugc-glow m-3 flex flex-col rounded-[12px] bg-inverse p-card text-oninverse [--from-x:100%] md:max-lg:col-span-2 ${flip ? "lg:order-1" : ""}`}>
         <Label>Result</Label>
@@ -166,12 +157,12 @@ function WideCard({ study, chart, flip, className = "", style }: WithChart & { f
           <span className="font-sans text-h1 font-semibold leading-none">{main.value}</span>
           <span className="pb-0.5 text-body text-oninverse/90">{main.label}</span>
         </p>
-        {chart && <TrafficChart chart={chart} label={study.chartLabel!} className="mt-6" height="h-36" />}
-        <p className="mt-6 flex items-center gap-3 rounded-[10px] bg-oninverse/[0.09] px-4 py-3">
+        {chart && <TrafficChart chart={chart} label={study.chartLabel!} className="mt-4" height="h-28" />}
+        <p className="mt-4 flex items-center gap-3 rounded-[10px] bg-oninverse/[0.09] px-4 py-3">
           <span className="font-sans text-h4 font-semibold leading-none">{second.value}</span>
           <span className="text-body leading-snug text-oninverse/90">{second.label}</span>
         </p>
-        <p className="mb-5 mt-4 text-base leading-snug text-oninverse/80">{study.note}</p>
+        <p className="mb-4 mt-3 text-base leading-snug text-oninverse/80">{study.note}</p>
         <div className="mt-auto"><ReadMore /></div>
       </div>
     </article>
@@ -239,7 +230,7 @@ export function CaseStudyProjects({ charts }: { charts: Record<string, TrafficCh
 
         {/* The cards rise in on a filter click only (service is null until then). */}
         <AiUgcGlow>
-          <div key={active} className={`mt-header grid gap-grid md:grid-cols-2 md:max-lg:grid-flow-dense ${small % 3 ? "" : "lg:grid-cols-3"}`}>
+          <div key={active} className={`mt-header grid grid-cols-1 gap-grid md:grid-cols-2 md:max-lg:grid-flow-dense ${small % 3 ? "" : "lg:grid-cols-3"}`}>
             {studies.map((study, i) => {
               const card = { study, chart: charts[study.slug], style: { "--i": i } as CSSProperties, className: service ? "price-card" : "" };
               if (study.slug === hubFeatured.slug) return <FeaturedCard key={study.slug} {...card} />;

@@ -1,205 +1,159 @@
 import type { ReactNode } from "react";
-import { Star } from "lucide-react";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { FinalCta } from "@/components/ui/FinalCta";
+import {
+  AppWindow, Blocks, Bot, Building2, CalendarDays, CalendarRange, ChartLine, Check, Download, FileChartColumn, FileSearch, Gauge, ImageOff, Images, Layers, LayoutGrid,
+  LayoutTemplate, Link2, MapPin, MessageSquareText, MousePointerClick, Network, PanelTop, PenLine, Quote, Route, ScanSearch, Search, ShoppingBag, SlidersHorizontal,
+  Star, Store, Tag, Target, TrendingUp, UtensilsCrossed, Wrench, X, type LucideIcon,
+} from "lucide-react";
 import { StudyCard } from "@/components/case-studies/CaseStudyProjects";
+import { TrafficChart } from "@/components/case-studies/TrafficChart";
+import { AiUgcGlow } from "@/components/services/AiUgcVideo";
+import { Reveal } from "@/components/Reveal";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { FinalCta } from "@/components/ui/FinalCta";
+import { Heading } from "@/components/ui/Heading";
+import { GoogleMark } from "@/components/ui/Proof";
+import Image from "@/components/ui/SiteImage";
 import { hubStudies } from "@/lib/content/case-studies-hub";
 import type { CaseStudyDetail as Detail, Evidence } from "@/lib/content/case-study-details";
-import { Heading } from "@/components/ui/Heading";
 
-// One anonymised case study, laid out as the client's sub-page briefs (2 Dec 2026) in the site's colours and type:
-// the dark overview card beside the title, a problem / solution / results timeline, the evidence panel (Semrush,
-// Google Ads or a drawn design concept, in site tokens instead of the tools' own colours), more studies, closing CTA.
+/* One anonymised case study (words: the client's sub-page briefs, 2 Dec 2026, unchanged). Laid out on 29 Dec 2026 after
+   the client's reference, qtec.agency/case-studies/babai: a black centred hero, the project's picture across its edge, the
+   overview beside the story, filled panels, a black strip of services. The page before it is at /case-studies-oldv1/[slug]. */
 
-const raised = "shadow-[0_24px_60px_-36px_rgb(0_0_0/0.4)]";
-const frame = `mt-8 overflow-hidden rounded-card border border-line bg-surface ${raised}`;
-const bar = "flex flex-wrap items-center justify-between gap-3 border-b border-line bg-soft/40 px-5 py-4";
-const chip = "rounded-md border border-line bg-surface px-2.5 py-1 text-sm text-ink/70";
+const OVERVIEW_ICONS = [Building2, Tag, CalendarRange, Layers];
+const SERVICE_ICONS: Record<string, LucideIcon> = {
+  SEO: Search,
+  "Technical SEO": ScanSearch,
+  "Local SEO": MapPin,
+  "Local Search": MapPin,
+  "AI Search": Bot,
+  "Google Ads": MousePointerClick,
+  "ChatGPT Ads": MessageSquareText,
+  Tracking: ChartLine,
+  Shopping: ShoppingBag,
+  "Landing Page": LayoutTemplate,
+  "Website Design": AppWindow,
+  WordPress: Blocks,
+};
+/** One icon for each point of a project's solution, in its order. */
+const SOLUTION_ICONS: Record<string, LucideIcon[]> = {
+  "hospitality-and-events": [Route, Link2, Target, MessageSquareText],
+  "health-and-social-care": [FileSearch, Link2, Bot, FileChartColumn],
+  "professional-services": [ScanSearch, Wrench, TrendingUp, LayoutTemplate],
+  "construction-and-building-products": [Network, LayoutGrid, Download, Target],
+  "hospitality-and-events-venue": [CalendarDays, UtensilsCrossed, Images, PanelTop],
+  "home-improvement": [Layers, MapPin, PenLine, SlidersHorizontal],
+  "home-and-garden": [Layers, MapPin, ChartLine, CalendarRange],
+  ecommerce: [ShoppingBag, ImageOff, Gauge, Store],
+};
+
+// On a phone it runs the full width of the panel, so its tables fit.
+const proof = "max-sm:-mx-[var(--card-pad-lg)] max-sm:rounded-none max-sm:border-x-0 mt-[var(--gap-grid)] overflow-hidden rounded-[12px] border border-oninverse/15 bg-oninverse/[0.06]";
+const bar = "flex flex-wrap items-center justify-between gap-3 border-b border-oninverse/15 px-card py-4";
+const chip = "rounded-full border border-oninverse/20 bg-oninverse/[0.07] px-3 py-1 text-sm font-semibold";
+const cell = "px-2 py-3.5 first:pl-card last:pr-card max-[359px]:px-1! sm:px-4";
+// Under 640px a campaign is its name on one line and its type, status and place on the next, so nothing scrolls sideways.
+const adCell = `${cell} max-sm:p-0!`;
 // Stands in for the hidden client domain or account name.
-const hidden = <span aria-label="hidden" className="ml-1 inline-block h-3 w-24 rounded-full bg-ink/15 align-middle blur-[1.5px]" />;
-const dot = (tone: string) => <span aria-hidden className={`mr-2 inline-block size-2 rounded-full ${tone}`} />;
-const tones = ["bg-ink/25", "bg-amber"];
-const strokes = ["stroke-ink/30", "stroke-amber"];
-const tileCols: Record<number, string> = { 2: "grid-cols-2", 3: "grid-cols-3", 4: "grid-cols-2 sm:grid-cols-4" };
+const hidden = <span aria-label="hidden" className="ml-2 inline-block h-3 w-24 rounded-full bg-current align-middle opacity-25 blur-[1.5px]" />;
+const tileCols: Record<number, string> = { 2: "grid-cols-2", 3: "sm:grid-cols-3", 4: "grid-cols-2 sm:grid-cols-4" };
 
-function Chart({ chart }: { chart: Extract<Evidence, { kind: "semrush" }>["chart"] }) {
-  // ponytail: straight segments between the brief's points; its curves are a Semrush styling detail.
-  const max = chart.y ? parseFloat(chart.y[chart.y.length - 1]) : Math.max(...chart.series.flat()) * 1.25;
-  const pts = (line: number[]) => line.map((v, i) => `${(i / (line.length - 1)) * 600},${195 - (v / max) * 185}`);
-  const last = chart.series.length - 1;
+function Semrush({ e, label }: { e: Extract<Evidence, { kind: "semrush" }>; label: string }) {
+  const { head } = e.chart;
   return (
-    <div className="p-5">
-      {chart.legend && (
-        <p className="flex gap-5 text-sm text-ink/70">
-          {chart.legend.map((label, i) => (
-            <span key={label}>
-              {dot(tones[i])}
-              {label}
-            </span>
-          ))}
-        </p>
-      )}
-      {chart.head && (
-        <p className="mt-2 flex flex-wrap items-baseline gap-x-3">
-          <span className="font-sans text-body font-semibold">{chart.head[0]}</span>
-          <span className="text-ink/70">{chart.head[1]}</span>
-          {chart.head[2] && <span className="rounded-md bg-amber/15 px-2 text-sm font-semibold text-amber-deep">{chart.head[2]}</span>}
-        </p>
-      )}
-      <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] gap-3" aria-hidden>
-        <svg viewBox="0 0 600 200" preserveAspectRatio="none" className="h-48 w-full">
-          {[50, 100, 150].map((y) => (
-            <line key={y} x1="0" x2="600" y1={y} y2={y} className="stroke-line" vectorEffect="non-scaling-stroke" />
-          ))}
-          <polygon points={`0,200 ${pts(chart.series[last]).join(" ")} 600,200`} className="fill-amber/10" />
-          {chart.series.map((line, i) => (
-            <polyline
-              key={i}
-              points={pts(line).join(" ")}
-              fill="none"
-              strokeWidth="2.5"
-              strokeLinejoin="round"
-              vectorEffect="non-scaling-stroke"
-              className={strokes[i === last ? 1 : 0]}
-            />
-          ))}
-        </svg>
-        {chart.y && (
-          <span className="flex h-48 flex-col-reverse justify-between text-sm text-muted">
-            {chart.y.map((label) => (
-              <span key={label}>{label}</span>
-            ))}
-          </span>
-        )}
-      </div>
-      <p className="mt-2 flex justify-between text-sm text-muted" aria-hidden>
-        {chart.x.map((label) => (
-          <span key={label}>{label}</span>
-        ))}
-      </p>
-    </div>
-  );
-}
-
-function Semrush({ e }: { e: Extract<Evidence, { kind: "semrush" }> }) {
-  return (
-    <figure className={frame}>
+    <figure className={proof}>
       <figcaption className={bar}>
-        <span className="font-sans text-body font-semibold">Domain Overview:{hidden}</span>
-        <span className="flex flex-wrap gap-2">
-          {e.chips.map((c) => (
-            <span key={c} className={chip}>
-              {c}
-            </span>
-          ))}
-        </span>
+        <span className="font-sans text-h4 font-semibold">Domain Overview:{hidden}</span>
+        <span className="flex flex-wrap gap-2">{e.chips.map((c) => <span key={c} className={chip}>{c}</span>)}</span>
       </figcaption>
       {e.tiles?.map((row, r) => (
-        <dl key={r} className={`grid border-b border-line ${tileCols[row.length]}`}>
+        <dl key={r} className={`grid gap-3 px-card pt-3 first-of-type:pt-6 ${tileCols[row.length]}`}>
           {row.map((t) => (
-            <div key={t.label} className="flex flex-col border-line px-5 py-4 not-first:border-l">
-              <dt className="text-sm text-ink/70">{t.label}</dt>
-              <dd className="font-sans text-h3 font-semibold text-amber-deep">{t.value}</dd>
-              {t.note && <dd className="text-sm text-ink/60">{t.note}</dd>}
+            <div key={t.label} className="flex flex-col rounded-[12px] bg-oninverse/[0.09] px-5 py-4">
+              <dt className="text-base text-oninverse/90">{t.label}</dt>
+              <dd className="mt-1 font-sans text-h3 font-semibold">{t.value}</dd>
+              {t.note && <dd className="text-base text-oninverse/80">{t.note}</dd>}
             </div>
           ))}
         </dl>
       ))}
       {e.table && (
-        <div className="overflow-x-auto border-b border-line">
-          <table className="w-full min-w-[30rem] text-sm">
+        <div className="border-b border-oninverse/15">
+          <table className="w-full text-body max-sm:text-base max-[359px]:text-sm">
             <thead>
-              <tr className="text-ink/60">
-                {e.table.head.map((h, i) => (
-                  <th key={h} scope="col" className={`px-5 py-3 font-semibold ${i ? "text-right" : "text-left"}`}>
-                    {h}
-                  </th>
-                ))}
+              <tr className="text-base text-oninverse/80 max-[359px]:text-sm">
+                {e.table.head.map((h, i) => <th key={h} scope="col" className={`${cell} font-semibold ${i ? "text-right" : "text-left"}`}>{h}</th>)}
               </tr>
             </thead>
             <tbody>
-              {e.table.rows.map((row, r) => {
-                const growth = r === e.table!.rows.length - 1;
-                return (
-                  <tr key={row[0]} className="border-t border-line">
-                    <th scope="row" className={`px-5 py-3 text-left ${growth ? "font-semibold" : "font-normal"}`}>
-                      {!growth && dot(tones[r])}
-                      {row[0]}
-                    </th>
-                    {row.slice(1).map((cell, i) => (
-                      <td key={i} className={`px-5 py-3 text-right ${growth ? "text-amber-deep" : ""}`}>
-                        {cell}
-                      </td>
-                    ))}
-                  </tr>
-                );
-              })}
+              {e.table.rows.map((row, r) => (
+                <tr key={row[0]} className={`border-t border-oninverse/15 ${r === e.table!.rows.length - 1 ? "bg-oninverse/[0.07] font-semibold" : ""}`}>
+                  <th scope="row" className={`${cell} text-left font-[inherit]`}>{row[0]}</th>
+                  {row.slice(1).map((value, i) => <td key={i} className={`${cell} text-right`}>{value}</td>)}
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
       )}
-      <Chart chart={e.chart} />
+      <div className="p-card">
+        {head && (
+          <p className="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="font-sans text-h4 font-semibold">{head[0]}</span>
+            <span className="text-body text-oninverse/90">{head[1]}</span>
+            {head[2] && <span className="rounded-full bg-amber px-3 py-0.5 text-base font-semibold text-white">{head[2]}</span>}
+          </p>
+        )}
+        <TrafficChart chart={e.chart} label={label} />
+      </div>
     </figure>
   );
 }
 
 function Ads({ e }: { e: Extract<Evidence, { kind: "ads" }> }) {
   return (
-    <figure className={frame}>
+    <figure className={proof}>
       <figcaption className={bar}>
-        <span className="font-sans text-body font-semibold">
-          Google Ads <span className="font-normal text-ink/50">/ Campaigns</span>
-        </span>
+        <span className="font-sans text-h4 font-semibold">Google Ads <span className="font-normal text-oninverse/75">/ Campaigns</span></span>
         <span className={chip}>Account:{hidden}</span>
       </figcaption>
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[34rem] text-sm">
-          <thead>
-            <tr className="text-left text-ink/60">
-              {["Campaign", "Type", "Status", "Location"].map((h) => (
-                <th key={h} scope="col" className="px-5 py-3 font-semibold">
-                  {h}
-                </th>
-              ))}
+      <div>
+        <table className="w-full text-body max-sm:block">
+          <thead className="max-sm:sr-only">
+            <tr className="text-left text-base text-oninverse/80">
+              {["Campaign", "Type", "Status", "Location"].map((h) => <th key={h} scope="col" className={`${cell} font-semibold`}>{h}</th>)}
             </tr>
           </thead>
-          <tbody>
+          <tbody className="max-sm:block">
             {e.rows.map(([campaign, type, location]) => (
-              <tr key={campaign} className="border-t border-line">
-                <th scope="row" className="px-5 py-3 text-left font-semibold text-amber-deep">
-                  {campaign}
-                </th>
-                <td className="px-5 py-3">{type}</td>
-                <td className="px-5 py-3">
-                  {dot("bg-amber")}
-                  Enabled
-                </td>
-                <td className="px-5 py-3">{location}</td>
+              <tr key={campaign} className="border-t border-oninverse/15 max-sm:flex max-sm:flex-wrap max-sm:gap-x-5 max-sm:gap-y-1 max-sm:px-card max-sm:py-4 max-sm:first:border-t-0">
+                <th scope="row" className={`${adCell} text-left font-semibold max-sm:w-full`}>{campaign}</th>
+                <td className={adCell}>{type}</td>
+                <td className={`${adCell} whitespace-nowrap`}><span aria-hidden className="mr-2 inline-block size-2 rounded-full bg-amber" />Enabled</td>
+                <td className={adCell}>{location}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
       {e.setting && (
-        <p className="flex items-center justify-between gap-4 border-t border-line bg-soft/40 px-5 py-4 text-sm">
-          <span>
-            {e.setting[0]}
-            <strong>{e.setting[1]}</strong>
-          </span>
-          <span className="rounded-md bg-inverse px-2.5 py-0.5 font-semibold text-oninverse">{e.setting[2]}</span>
+        <p className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-oninverse/15 px-card py-4 text-body">
+          <span>{e.setting[0]}<strong>{e.setting[1]}</strong></span>
+          <span className="rounded-full bg-oninverse px-3 py-0.5 text-base font-semibold text-inverse">{e.setting[2]}</span>
         </p>
       )}
       {e.ad && (
-        <div className="border-t border-line p-5">
-          <p className="eyebrow text-ink/70">Ad preview</p>
-          <div className="mt-3 rounded-card border border-line p-5">
-            <p className="text-sm font-semibold">Sponsored</p>
-            <p className="mt-2 flex items-center gap-2.5" aria-label="Client name and site hidden">
+        <div className="border-t border-oninverse/15 p-card">
+          <p className="text-body font-semibold">Ad preview</p>
+          <div className="mt-3 rounded-[12px] bg-surface p-card text-ink">
+            <p className="text-base font-semibold">Sponsored</p>
+            <p className="mt-2 flex items-center" aria-label="Client name and site hidden">
               <span className="size-7 rounded-full bg-ink/10" />
               {hidden}
             </p>
-            <p className="mt-3 font-sans text-body font-semibold text-amber-deep">{e.ad[0]}</p>
-            <p className="mt-1 text-sm text-ink/75">{e.ad[1]}</p>
+            <p className="mt-3 font-sans text-h4 font-semibold">{e.ad[0]}</p>
+            <p className="mt-1 text-body text-ink/90">{e.ad[1]}</p>
           </div>
         </div>
       )}
@@ -213,7 +167,7 @@ function Concept({ e }: { e: Extract<Evidence, { kind: "concept" }> }) {
       role="img"
       aria-label={`Illustration of the website design concept: ${e.title}`}
       data-mock
-      className={`mt-8 rounded-card bg-soft px-5 pt-5 sm:px-8 sm:pt-8 ${raised}`}
+      className="mt-[var(--gap-grid)] overflow-hidden rounded-[12px] bg-soft px-5 pt-5 text-ink sm:px-8 sm:pt-8"
     >
       <div aria-hidden className="overflow-hidden rounded-t-[10px] bg-surface">
         <div className="flex gap-1.5 bg-soft-dark/40 px-4 py-2.5">
@@ -267,108 +221,132 @@ function Concept({ e }: { e: Extract<Evidence, { kind: "concept" }> }) {
   );
 }
 
-function Step({ id, label, lead, points, children }: { id: string; label: string; lead: string; points: string[]; children?: ReactNode }) {
+const Panel = ({ label, className, children }: { label: string; className: string; children: ReactNode }) => (
+  <Reveal>
+    <section aria-label={label} className={`rounded-card p-card-lg ${className}`}>{children}</section>
+  </Reveal>
+);
+
+/** The points of a chapter as filled tiles. Three stand in one row, four in two, so no place is left empty. */
+function Points({ items, icon, tone, iconTone }: { items: readonly string[]; icon: (i: number) => LucideIcon; tone: string; iconTone: string }) {
   return (
-    <section
-      aria-labelledby={id}
-      className="relative grid gap-x-10 gap-y-4 border-t border-line py-10 pl-9 last:pb-0 md:grid-cols-[9rem_minmax(0,1fr)]"
-    >
-      <h2 id={id} className="flex items-center self-start font-sans text-body font-semibold">
-        <span aria-hidden className="absolute left-0 size-3.5 rounded-full bg-amber ring-4 ring-amber/20" />
-        {label}
-      </h2>
-      <div className="min-w-0">
-        <h3 className="font-sans text-h4 font-medium">{lead}</h3>
-        <ul className="mt-5 grid gap-3 text-body text-ink/75">
-          {points.map((p) => (
-            <li key={p} className="flex gap-3">
-              <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-amber" />
-              {p}
-            </li>
-          ))}
-        </ul>
-        {children}
-      </div>
-    </section>
+    <ul className={`mt-6 grid gap-3 ${items.length === 3 ? "xl:grid-cols-3" : "md:grid-cols-2"}`}>
+      {items.map((point, i) => {
+        const Icon = icon(i);
+        return (
+          <li key={point} className={`flex items-center gap-4 rounded-[12px] p-4 text-body font-semibold leading-snug sm:p-5 ${tone}`}>
+            <span className={`flex size-11 shrink-0 items-center justify-center rounded-[10px] ${iconTone}`} aria-hidden><Icon className="size-5" strokeWidth={1.75} /></span>
+            <span className="min-w-0">{point}</span>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
 export function CaseStudyDetail({ study }: { study: Detail }) {
   const e = study.evidence;
+  const card = hubStudies.find((s) => s.slug === study.slug)!;
   return (
     <article data-case-article={study.slug}>
-      <div className="border-b border-line bg-warm">
-        <Breadcrumbs
-          className="container-omh py-3"
-          items={[{ name: "Home", href: "/" }, { name: "Case Studies", href: "/case-studies" }, { name: study.category }]}
-        />
-      </div>
+      {/* .law-hero: the page's header turns see-through over it. The words sit one level inside .hero-in, as on /ai-ugc-video-ads. */}
+      <section className="law-hero relative isolate block! min-h-0! overflow-clip" suppressHydrationWarning>
+        <div className="law-hero__glow -z-10" aria-hidden />
+        <div className="container-omh text-center" style={{ paddingTop: "calc(var(--hero-pt) + 85px)", paddingBottom: "calc(min(400px, 34vw) + 48px)" }}>
+          <div className="hero-in"><div>
+            <Breadcrumbs center items={[{ name: "Home", href: "/" }, { name: "Case Studies", href: "/case-studies" }, { name: study.category }]} />
+            <Eyebrow light className="mt-8">About the project</Eyebrow>
+            <Heading as="h1" title={study.title.join(" ")} accent={study.title[1]} accentClassName="block text-amber-deep" />
+            <p className="mx-auto mt-6 max-w-3xl text-pretty text-lead leading-relaxed text-ink/90">{study.lede}</p>
+          </div></div>
+        </div>
+      </section>
 
-      {/* DOM order puts the title first on phones; from lg the overview card takes the left column. */}
-      <div className="container-omh section-md grid items-start gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
-        <header className="lg:col-start-2">
-          <Heading as="h1" label="About the project" title={`${study.title[0]} ${study.title[1]}`} accent={study.title[1]} accentClassName="block text-amber-deep" />
-          <p className="mt-6 text-body leading-relaxed text-ink/75">{study.lede}</p>
-          <ul className="mt-6 flex flex-wrap gap-2.5">
-            {study.pills.map((p) => (
-              <li key={p} className="rounded-full bg-teal/12 px-3.5 py-1 text-sm font-semibold text-amber-deep">
-                {p}
-              </li>
-            ))}
-          </ul>
-        </header>
+      <div className="bg-surface">
+        <div className="container-omh pb-[var(--section-y)]">
+          {/* The picture stands across the hero's edge, never wider than its own 1100px, so it stays sharp. */}
+          <div className="hero-in hero-in-2 relative z-10 mx-auto aspect-[1100/552] max-w-[1100px] overflow-hidden rounded-card shadow-[0_40px_80px_-40px_rgb(0_0_0/0.55)]" style={{ marginTop: "calc(max(-400px, -34vw))" }}>
+            <Image src={`/images/case-studies/industry/${card.image}.webp`} alt={card.alt} fill priority sizes="(max-width: 1180px) 100vw, 1100px" className="object-cover" />
+          </div>
 
-        <aside
-          aria-label="Overview"
-          className="rounded-card bg-inverse p-7 text-oninverse lg:sticky lg:top-28 lg:col-start-1 lg:row-span-2 lg:row-start-1"
-        >
-          <p className="eyebrow">Overview</p>
-          <dl className="mt-3 divide-y divide-oninverse/12">
-            {study.overview.map(([term, value]) => (
-              <div key={term} className="py-3.5 last:pb-0">
-                <dt className="eyebrow text-oninverse/60">{term}</dt>
-                <dd className="mt-1 text-body leading-snug">{value}</dd>
+          <AiUgcGlow>
+            <div className="mt-[calc(var(--section-y)*0.6)] grid grid-cols-1 items-start gap-grid lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)]">
+              <aside aria-label="Overview" className="rounded-card bg-ink/[0.045] p-card-lg lg:sticky lg:top-28">
+                <p className="font-sans text-h3 font-semibold">Overview</p>
+                <dl className="mt-3 grid sm:max-lg:grid-cols-2 sm:max-lg:gap-x-8">
+                  {study.overview.map(([term, value], i) => {
+                    const Icon = OVERVIEW_ICONS[i];
+                    return (
+                      <div key={term} className="grid grid-cols-[auto_minmax(0,1fr)] content-center gap-x-4 border-t border-ink/10 py-5 first:border-t-0 last:pb-0 sm:max-lg:nth-2:border-t-0">
+                        <dt className="col-start-2 text-base text-ink/80">{term}</dt>
+                        <dd className="col-start-2 text-body font-semibold leading-snug">{value}</dd>
+                        <dd className="col-start-1 row-span-2 row-start-1 flex size-12 items-center justify-center rounded-[12px] bg-amber text-white" aria-hidden><Icon className="size-5" strokeWidth={1.75} /></dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+              </aside>
+
+              <div className="grid min-w-0 grid-cols-1 gap-grid">
+                <Panel label="Problem" className="bg-ink/[0.045]">
+                  <Heading size="h3" label="Problem" title={study.problem[0]} className="max-w-none!" />
+                  <Points items={study.problem[1]} icon={() => X} tone="bg-surface" iconTone="bg-ink/[0.06] text-ink/80" />
+                </Panel>
+
+                <Panel label="Solution" className="border border-line bg-surface">
+                  <Heading size="h3" label="Solution" title={study.solution[0]} className="max-w-none!" />
+                  <Points items={study.solution[1]} icon={(i) => SOLUTION_ICONS[study.slug][i]} tone="bg-soft dark:bg-oninverse/[0.07]" iconTone="bg-amber text-white" />
+                  <ul aria-label="Services" className="ugc-glow mt-3 flex flex-wrap gap-3 rounded-[12px] bg-inverse p-4 text-oninverse max-sm:gap-2 max-sm:p-3">
+                    {study.pills.map((name) => {
+                      const Icon = SERVICE_ICONS[name];
+                      return (
+                        <li key={name} className="flex flex-1 items-center justify-center gap-3 whitespace-nowrap rounded-full bg-oninverse/10 py-2 pl-2 pr-5 text-body font-semibold max-sm:gap-2 max-sm:py-1.5 max-sm:pl-1.5 max-sm:pr-3 max-sm:text-base">
+                          <span className="flex size-10 items-center justify-center rounded-full bg-amber text-white max-sm:size-8" aria-hidden><Icon className="size-5" strokeWidth={1.75} /></span>
+                          {name}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </Panel>
+
+                <Panel label="Results" className="ugc-glow border border-oninverse/15 bg-inverse text-oninverse [--from-x:100%]">
+                  <Heading size="h3" label="Results" light title={study.results[0]} accentClassName="text-[color-mix(in_srgb,var(--accent),var(--color-oninverse)_38%)]" className="max-w-none!" />
+                  <Points items={study.results[1]} icon={() => Check} tone="bg-oninverse/[0.09]" iconTone="bg-amber text-white" />
+                  {e.kind === "semrush" && <Semrush e={e} label={card.chartLabel!} />}
+                  {e.kind === "ads" && <Ads e={e} />}
+                  {e.kind === "concept" && <Concept e={e} />}
+                  <p className="mt-4 text-base text-oninverse/80">{study.source}</p>
+                </Panel>
+
+                {study.review && (
+                  <Reveal>
+                    <figure className="rounded-card bg-soft p-card-lg dark:bg-oninverse/[0.07]">
+                      <div className="flex flex-wrap items-center justify-between gap-4">
+                        <Quote className="size-12 rotate-180 fill-amber text-amber" aria-hidden />
+                        <span className="flex flex-wrap items-center gap-x-4 gap-y-2 text-body font-semibold">
+                          <span className="flex items-center gap-2.5"><GoogleMark className="size-5" /> Google review</span>
+                          <span className="flex gap-0.5" role="img" aria-label="Five stars">
+                            {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="size-4 fill-amber text-amber" aria-hidden />)}
+                          </span>
+                        </span>
+                      </div>
+                      <blockquote className="mt-6 text-h4 font-normal leading-relaxed">&ldquo;{study.review.quote}&rdquo;</blockquote>
+                      <figcaption className="mt-5 text-body text-ink/90"><strong className="text-ink">{study.review.by[0]}</strong>, {study.review.by[1]}</figcaption>
+                    </figure>
+                  </Reveal>
+                )}
               </div>
-            ))}
-          </dl>
-        </aside>
-
-        <div className="relative lg:col-start-2">
-          <span aria-hidden className="absolute bottom-0 left-[6px] top-10 w-px bg-line" />
-          <Step id="problem" label="Problem" lead={study.problem[0]} points={study.problem[1]} />
-          <Step id="solution" label="Solution" lead={study.solution[0]} points={study.solution[1]} />
-          <Step id="results" label="Results" lead={study.results[0]} points={study.results[1]}>
-            {e.kind === "semrush" && <Semrush e={e} />}
-            {e.kind === "ads" && <Ads e={e} />}
-            {e.kind === "concept" && <Concept e={e} />}
-            <p className="mt-3 text-sm text-muted">{study.source}</p>
-            {study.review && (
-              <figure className="mt-8 rounded-card border border-line bg-surface p-7">
-                <p className="flex items-center gap-3">
-                  <span className="flex gap-0.5" role="img" aria-label="Five stars">
-                    {[0, 1, 2, 3, 4].map((i) => (
-                      <Star key={i} className="size-5 fill-amber text-amber" aria-hidden />
-                    ))}
-                  </span>
-                  <span className="text-sm text-muted">Google review</span>
-                </p>
-                <blockquote className="mt-4 font-sans text-h4 font-medium leading-snug">&ldquo;{study.review.quote}&rdquo;</blockquote>
-                <figcaption className="mt-4 text-body text-ink/75">
-                  <strong className="text-ink">{study.review.by[0]}</strong>, {study.review.by[1]}
-                </figcaption>
-              </figure>
-            )}
-          </Step>
+            </div>
+          </AiUgcGlow>
         </div>
       </div>
 
-      <section aria-labelledby="more-heading" className="container-omh section-md">
-        <Heading id="more-heading" title="More case studies" />
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {study.more.map((slug) => {
-            const card = hubStudies.find((s) => s.slug === slug);
-            return card && <StudyCard key={slug} study={card} />;
-          })}
+      <section aria-labelledby="more-heading" className="bg-surface">
+        <div className="container-omh section-md">
+          <Heading id="more-heading" title="More case studies" accent="case studies" />
+          <div className="mt-header grid gap-grid md:grid-cols-2 lg:grid-cols-3">
+            {study.more.map((slug, i) => <StudyCard key={slug} study={hubStudies.find((s) => s.slug === slug)!} className={i === 2 ? "md:max-lg:col-span-2" : ""} />)}
+          </div>
         </div>
       </section>
 
