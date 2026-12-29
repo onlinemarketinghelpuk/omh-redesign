@@ -19,7 +19,6 @@ import {
 } from "lucide-react";
 import { Pointer } from "@/components/Pointer";
 import { Reveal } from "@/components/Reveal";
-import { FinalCta } from "@/components/ui/FinalCta";
 import { MediaFrame } from "@/components/ServiceMedia";
 import { MediaCarousel, type MediaSlide } from "@/components/ui/MediaCarousel";
 import { SiteTestimonials } from "@/components/Testimonials";
@@ -73,7 +72,7 @@ export function LocalSeoHero() {
       stats={[
         ["Packages from", "£450"],
         ["Agreement term", "3 months"],
-        ["Monthly hours", "10 to 20 hours*"],
+        ["Monthly hours", "10 to 20 hours"],
       ]}
       statsStyle="divided"
       media={
@@ -170,9 +169,9 @@ export function LocalSeoFit() {
       <Reveal>
         <SectionHeader
           kicker="A useful starting point"
-          title="Local SEO services work best when the market and responsibilities are clear"
-          accent="market and responsibilities are clear"
-          body="Local SEO services are designed for small businesses serving real customers in defined locations. This is not a route to invented locations or guaranteed rankings."
+          title="Local SEO for small businesses: is it right for you?"
+          accent="is it right for you?"
+          body="Local SEO services are designed for small businesses serving real customers in defined locations. This is not a route to invented locations or guaranteed rankings. We are based in Hullbridge, Essex, and work with small businesses across the UK."
         />
         <div className="mt-header grid gap-grid md:grid-cols-2">
           <FitCard kind="good" title="A good fit" items={content.fit.good} />
@@ -234,10 +233,13 @@ export function LocalSeoCoverage() {
     <Band label="Local SEO coverage">
       <Reveal>
         <SectionHeader
-          title="What local SEO services can include"
-          accent="can include"
-          body="Your local SEO package and written proposal confirm which profile, website, directory, review and reporting tasks are included."
+          title="What our local SEO optimisation services include"
+          accent="local SEO optimisation services"
+          body="We provide local SEO in the UK for small and local businesses. Our local search engine optimisation services cover your Google Business Profile, website, directories and reviews, with ongoing support and management."
         />
+        <p className="mt-3 text-lead leading-relaxed text-ink/75">
+          Your local SEO package and written proposal confirm which profile, website, directory, review and reporting tasks are included.
+        </p>
         {/* Each card is five subgrid rows, so every checklist starts on the same line whatever the length of the
             text above it (client: the lists sat at four different heights). */}
         <CardGrid cols={4} className="mt-header">
@@ -344,11 +346,21 @@ export function LocalSeoFAQ() {
   );
 }
 
+/* Not the shared FinalCta: its demo form is for the AI voice agents (client brief, 29 Dec 2026). This page only. */
 export function LocalSeoFinalCTA() {
   return (
-    <FinalCta
-      title="Check where your local SEO needs work"
-      titleAccent="local SEO needs work"
-    />
+    <section className="dark-grid bg-inverse text-oninverse">
+      <div className="container-omh section-md flex items-center justify-between gap-x-16 gap-y-8 max-lg:flex-col max-lg:items-start">
+        <SectionHeader
+          inverse
+          title="Check where your local SEO needs work"
+          accent="local SEO needs work"
+          accentClassName="text-amber"
+          body="Tell us about your business and the areas you serve. We will look at your Google Business Profile, website and business details, then tell you what to fix first."
+          bodyClassName="max-w-3xl"
+        />
+        <Button href="/book-a-consultation" data-event="local_seo_final_cta_click" className="shrink-0">Check my local visibility</Button>
+      </div>
+    </section>
   );
 }

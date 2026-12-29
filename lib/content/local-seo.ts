@@ -93,13 +93,12 @@ export const localSeo = {
     },
   ],
   packageGroups: [
-    { label: "Programme", rows: [["Included hours*", "hours"], ["Contract length", "term"], ["Account manager", "manager"], ["Meetings", "meetings"], ["Onboarding", "onboarding"], ["Consultancy", "consultancy"]] },
+    { label: "Programme", rows: [["Included hours", "hours"], ["Contract length", "term"], ["Account manager", "manager"], ["Meetings", "meetings"], ["Onboarding", "onboarding"], ["Consultancy", "consultancy"]] },
     { label: "Local delivery", rows: [["NAP and website consistency", "nap"], ["Business Profile category updates", "categories"], ["Local keywords researched", "keywords"], ["Audit actions", "actions"], ["Directory submissions", "submissions"], ["Existing directory reviews", "directoryReviews"], ["Analytics set-up", "analytics"], ["Reporting", "reporting"], ["Keywords tracked", "tracking"]] },
   ] as const,
   notes: [
     "Published package fees are £450, £600 and £700 with a three-month contract shown for each tier.",
     "A rolling monthly agreement may also be available. Confirm the applicable term, notice period and cancellation terms in writing.",
-    "*Confirm whether included hours and prices are monthly, whether unused time carries forward and whether VAT is included before publication.",
     "Advertising spend is excluded. Location content, review management, local link work, schema, maps, mobile and voice-search work may also be outside the selected package; the proposal should state the exact scope.",
     "Local positions, calls, visits, enquiries, sales and financial returns cannot be guaranteed. Results also depend on proximity, relevance, prominence, competition, website quality and platform changes.",
   ],
@@ -110,6 +109,7 @@ export const localSeo = {
     ["Can you guarantee local rankings?", "No. Google controls its results, and local SEO visibility varies by location, device, time and search context. What we can agree is the scope of local SEO services delivered, the reporting standards and the communication schedule. A specific position, lead count or financial result cannot be guaranteed by any honest local SEO consultant."],
     ["How long does it take to appear first in local Google searches?", "There is no reliable fixed timeframe and no local SEO specialist can promise first place. Movement may sometimes be visible within a month and may take several months in more competitive markets. Proximity, relevance, prominence, competitors and the quality of the profile and website all affect local results. A local SEO audit at the start identifies the biggest opportunities first, so work is focused where it can make the most difference."],
     ["How do I choose a package?", `Choose your local SEO package against the number of locations, quality of the current profile and website, directory clean-up required, competitive market and speed of implementation. Your local SEO consultant will confirm every inclusion and exclusion in the written proposal.${CASE_STUDIES_LIVE ? " Our [recent local SEO case studies](/case-studies) show how the packages have been applied for small businesses in practice." : ""}`],
+    ["Can I outsource my local SEO to OMH?", "Yes. We agree the scope in writing, carry out the work in your package and report to you every month."],
     ["How does local SEO help customers near me find my business?", "Local SEO services improve how your business appears when nearby customers search for the services you provide. This includes optimising your Google Business Profile so it shows in map results, making sure your business details are consistent across directories, building useful local pages on your website and managing reviews. The goal is that someone searching for your service near your location sees accurate, complete information about your business and has a clear way to contact you. Local businesses benefit from consistent [social media marketing support](/social-media-marketing-services) and [Facebook marketing for small business](/facebook-marketing-agency) alongside local SEO, because active social profiles with reviews and location tags send trust signals that support local search visibility."],
   ],
 };

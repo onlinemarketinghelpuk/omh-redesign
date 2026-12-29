@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LawPpcLead } from "@/components/services/LawFirmPpcSections";
 import { type Runs, VoiceLanding, sectionsOf } from "@/components/voice-agents/VoiceLanding";
 import { LandingExtrasScript } from "@/components/voice-agents/LandingExtrasScript";
 import { lawExtrasMarkup } from "@/lib/content/voice-law/extras";
@@ -91,6 +92,7 @@ export function LawPage() {
       page={path}
       demoTitle="Book a 30-minute demo for your firm"
       demoAccent="for your firm"
+      insert={{ after: "what-is", node: <LawPpcLead event="voice_law" /> }}
     >
       <LandingExtrasScript />
     </VoiceLanding>
