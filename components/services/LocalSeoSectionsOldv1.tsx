@@ -49,7 +49,7 @@ export function LocalSeoHero() {
       stats={[
         ["Packages from", "£450"],
         ["Published term", "3 months"],
-        ["Published range", "10 to 20 hours*"],
+        ["Published range", "10 to 20 hours"],
       ]}
       statsStyle="divided"
       media={
@@ -268,8 +268,7 @@ export function LocalSeoPromise() {
           />
           <div>
             <p className="text-body leading-relaxed text-ink/72">
-              Rankings cannot be guaranteed, so no money-back claim is included here. Any future guarantee would need
-              clear, verified terms before publication.
+              Rankings cannot be guaranteed, so no money-back claim is included here.
             </p>
             <CheckList
               divided

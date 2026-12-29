@@ -93,13 +93,12 @@ export const localSeo = {
     },
   ],
   packageGroups: [
-    { label: "Programme", rows: [["Included hours*", "hours"], ["Contract length (months)", "term"], ["Profile and local SEO audit", "audit"], ["Account manager", "manager"], ["Meetings", "meetings"], ["Onboarding", "onboarding"], ["Consultancy", "consultancy"]] },
+    { label: "Programme", rows: [["Included hours", "hours"], ["Contract length (months)", "term"], ["Profile and local SEO audit", "audit"], ["Account manager", "manager"], ["Meetings", "meetings"], ["Onboarding", "onboarding"], ["Consultancy", "consultancy"]] },
     { label: "Local delivery", rows: [["NAP and website consistency", "nap"], ["Business Profile category updates", "categories"], ["Local keywords researched", "keywords"], ["Audit actions", "actions"], ["Directory submissions", "submissions"], ["Existing directory reviews", "directoryReviews"], ["Analytics set-up", "analytics"], ["Reporting", "reporting"], ["Keywords tracked", "tracking"]] },
   ] as const,
   notes: [
     "Published package fees are £450, £600 and £700 with a three-month contract shown for each tier.",
     "A rolling monthly agreement may also be available. Confirm the applicable term, notice period and cancellation terms in writing.",
-    "*Confirm whether included hours and prices are monthly, whether unused time carries forward and whether VAT is included before publication.",
     "Advertising spend is excluded. Location content, review management, local link work, schema, maps, mobile and voice-search work may also be outside the selected package; the proposal should state the exact scope.",
     "Local positions, calls, visits, enquiries, sales and financial returns cannot be guaranteed. Results also depend on proximity, relevance, prominence, competition, website quality and platform changes.",
   ],

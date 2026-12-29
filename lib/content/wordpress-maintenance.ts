@@ -153,7 +153,7 @@ export const wordpressMaintenance = {
     {
       label: "Time and account support",
       rows: [
-        ["Included hours*", "includedHours"],
+        ["Included hours", "includedHours"],
         ["Contract length (months)", "contractLength"],
         ["Account manager", "accountManager"],
         ["Meetings", "meetings"],
@@ -186,8 +186,7 @@ export const wordpressMaintenance = {
     "Current published maintenance package values are £300, £400 and £500.",
     "Each package includes one monthly consultation. Bespoke packages and ad-hoc access to an account manager are available subject to scope.",
     "An initial 30-minute consultation is used to recommend the most suitable package.",
-    "Both fixed contract lengths and a rolling monthly agreement are referenced. Confirm which term applies to each package before publication.",
-    "*Confirm whether included hours reset monthly, how unused time is treated, whether prices are monthly, and whether VAT is included. Advertising spend is excluded.",
+    "Advertising spend is excluded.",
   ],
   reasons: [
     ["Routine care is scheduled", "Updates, backups and checks have an agreed place instead of waiting for a fault to become urgent."],
@@ -199,7 +198,7 @@ export const wordpressMaintenance = {
   ],
   faqs: [
     ["What does WordPress maintenance include?", "Our WordPress website maintenance packages include an initial website audit, WordPress core, theme and plugin updates, weekly cloud backups, uptime monitoring, monthly reporting, a dedicated account manager and an agreed work allowance measured in hours. The Seed package includes 2 hours, Shoot includes 4 hours, and Sapling includes 6 hours. Every package comes with a monthly review call to discuss completed work and plan ahead."],
-    // ponytail: brief said "per month" / "no hidden charges"; dropped while pricingNotes still flag billing frequency and VAT as unconfirmed.
+    // ponytail: brief said "per month" / "no hidden charges"; dropped, the client has not confirmed billing frequency, VAT or the contract term.
     ["How much do your WordPress maintenance packages cost?", "Our WordPress website maintenance packages start from £300 for the Seed plan, which includes 2 hours of maintenance time, weekly backups, updates and monitoring. The Shoot package is £400 with 4 hours, and Sapling is £500 with 6 hours. All prices and included allowances are published on this page, so you can compare them before we talk."],
     ["Can you fix a WordPress site built by another developer?", "Yes. We regularly provide WordPress support services for sites built by other developers or agencies. The first step is an audit of the current setup, hosting, theme and plugins. Once we understand what is in place, we can confirm what falls within a WordPress maintenance package and what may need separate development work."],
     ["Can you investigate CSS, theme or plugin problems?", "Yes. Send the website URL and a clear description of the problem. The team can investigate whether the cause is CSS, a theme, a plugin or another part of the setup."],
@@ -207,6 +206,6 @@ export const wordpressMaintenance = {
     ["Are backups, security and monitoring included?", "Yes. All three WordPress maintenance packages include weekly cloud backups to a separate location, uptime monitoring with alerts, and routine WordPress core, theme and plugin updates. Monitoring runs continuously between maintenance windows, and backups continue on their weekly schedule. Any additional security, malware removal, recovery or response-time commitment is confirmed in the scope."],
     ["Can you also help with SEO or a new website?", "Yes. OMH provides [WordPress development](/wordpress-development), [search engine optimisation](/seo-services) and [Google Ads management](/google-adwords-ppc) as separate services. Many clients combine a WordPress maintenance package with ongoing SEO, which means the technical health of the site and the SEO work are managed by the same team. This avoids the common problem where a maintenance change breaks something the SEO team built. A well-maintained WordPress site is the foundation for effective [local SEO packages](/local-seo) that help nearby customers find your business. It is also the landing destination that [social media marketing](/social-media-marketing-services) drives traffic to, so page speed and uptime matter. Those services are scoped separately from the maintenance allowance."],
     ["Do you manage hosting and domain renewals?", "Hosting and domain management can be discussed as part of a WordPress maintenance and support arrangement. The scope and any additional charges depend on the hosting provider, the current setup and whether migration is involved. These details are confirmed during the initial consultation."],
-    ["Is there a warranty or money-back guarantee?", "Both a 30-day warranty and a money-back guarantee are referenced. The written coverage, exclusions and claim process must be confirmed before either promise is published as a package term."],
+    // No warranty or money-back FAQ until the client supplies the written terms (its answer was a note to us, removed 29 Dec 2026).
   ],
 };

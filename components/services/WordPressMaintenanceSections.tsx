@@ -141,7 +141,7 @@ export function MaintenancePricingPackages() {
           <SectionIntro
             title="WordPress website maintenance packages with clear published allowances"
             accent="published allowances"
-            body="Three packages across sixteen comparison points. Billing and contract terms still to be confirmed are marked."
+            body="Three packages across sixteen comparison points."
           />
           <p className="mt-5 text-body leading-relaxed text-ink/70">
             No package has been labelled as recommended. The right option

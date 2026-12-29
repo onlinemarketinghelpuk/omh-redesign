@@ -4,7 +4,7 @@
 // the FAQ, enquiry form, sticky bar and scroll reveal by their data-* hooks.
 // The services and FAQs are exported as data so page.tsx can build the
 // structured data from exactly what the page shows (brief §25).
-// [CONFIRM] chips mark copy the client still has to confirm.
+// `confirm` on an FAQ is a note to us and is never rendered.
 
 export type AiService = {
   id: string;
@@ -498,7 +498,6 @@ const faqItems = aiServicesFaqs
         </summary>
         <div class="px-5 pb-6 text-[17px] text-muted sm:pl-[4.25rem]">
           <p data-faq-answer>${esc(f.a)}</p>
-          ${f.confirm ? `<p class="mt-3"><span class="flag flag-wrap">[CONFIRM] ${esc(f.confirm)}</span></p>` : ""}
         </div>
       </details>`,
   )
@@ -777,7 +776,7 @@ ${whyTable}
           <div class="flex items-start justify-between gap-4">
             <div>
               <h3 class="!text-[26px]">Book your consultation</h3>
-              <p class="mt-1 text-[15.5px] text-muted">Takes a minute. We reply within one working day. <span class="flag">[CONFIRM]</span></p>
+              <p class="mt-1 text-[15.5px] text-muted">Takes a minute. We reply within one working day.</p>
             </div>
             <span class="hidden h-12 w-12 shrink-0 place-items-center rounded-full bg-gold/20 text-hl sm:grid" aria-hidden="true">${icon("i-calendar", "!h-6 !w-6")}</span>
           </div>

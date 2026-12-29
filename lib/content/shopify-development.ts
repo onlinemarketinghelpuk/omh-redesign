@@ -263,7 +263,6 @@ export const shopifyDevelopment = {
     "Your account manager will recommend a package after reviewing the content, functionality and commercial requirements during an initial 30-minute consultation.",
     "Includes a dedicated account manager and bi-weekly or monthly progress calls.",
     "*A rolling monthly agreement is available. Packages exclude advertising spend.",
-    "The current table labels pricing with ** but does not define that note. Confirm the missing pricing condition before publication.",
   ],
   reasons: [
     ["A goal-led workflow", "The store is planned around what customers need to do and what the business needs to manage."],

@@ -255,7 +255,7 @@ export function SocialGuaranteeAndReporting({
     typeof guarantee?.body === "string"
       ? [guarantee.body, "Start working with Online Marketing Help to move your business forward."]
       : (guarantee?.body ?? [
-          "Our experience gives us confidence in the work. [CONFIRM SERVICE DETAIL: exact guarantee terms] Deciding to work together easier.",
+          "Our experience gives us confidence in the work. Deciding to work together easier.",
           "Start working with Online Marketing Help to move your business forward.",
         ]);
   const reportingBody = reporting?.body ?? [
