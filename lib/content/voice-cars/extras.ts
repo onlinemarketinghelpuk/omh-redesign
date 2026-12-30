@@ -27,7 +27,6 @@ export const carsExtrasMarkup = videoPanels({ steps, h2: `Dealership calls, <spa
     ],
     axis: 30,
     aria: "Bar chart of calls by hour from 8am to 9pm, one Saturday. 238 calls, 86 missed, mostly when the workshop opens, when the showroom is full and after closing.",
-    unit: "dealership",
     moments: [
       ["08:00", "Workshop opens", "Drivers ring to book MOTs and services before work, while your service advisors check cars in."],
       ["11:00", "Showroom full", "Every sales executive is on a test drive or with a customer. Stock enquiries ring out."],

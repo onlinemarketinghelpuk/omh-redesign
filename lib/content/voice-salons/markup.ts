@@ -321,7 +321,7 @@ ${salonTypes.map(salonCard).join("\n")}
         <p class="mt-2 font-display text-[17px] font-semibold">If your bookings come in by phone, the agent can answer them.</p>
         <p class="mt-2 text-[16px] text-muted">We also set the agent up for barbers, lash and brow bars, spas and tanning salons. Tell us what your clients ask, and we'll show you how the agent would handle it on the demo.</p>
       </div>
-      <a href="#book-demo-form" class="text-link shrink-0" data-track="salons_ask">Ask about your salon${icon("arrow-right")}</a>
+      <a href="#book-demo-form" class="text-link shrink-0" data-track="salons_ask">Ask about another salon${icon("arrow-right")}</a>
     </div>
     <div class="fit-band mt-8 flex flex-col gap-4 rounded-[16px] bg-sand p-6 sm:flex-row sm:items-center sm:justify-between">
       <div>

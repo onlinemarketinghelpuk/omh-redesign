@@ -27,7 +27,6 @@ export const salonsExtrasMarkup = videoPanels({ steps, h2: `Salon calls, <span c
     ],
     axis: 28,
     aria: "Bar chart of calls by hour from 8am to 8pm on a Saturday. 205 calls, 85 missed, mostly at the first appointments, when every chair is full at lunchtime and after closing.",
-    unit: "salon",
     moments: [
       ["09:00", "First appointments", "Clients ring to book before work. Your team is already mid-colour."],
       ["13:00", "Every chair full", "Nobody is free to pick up, and the lunchtime callers are often your regulars."],

@@ -163,7 +163,7 @@ export function SocialGoals({
         <div className="mt-10 flex flex-wrap items-center justify-between gap-5 ">
           <p className="text-body leading-relaxed text-oninverse/62">{note}</p>
           <Button href="/book-a-consultation" variant="secondary">
-            Talk through your goals
+            Talk through goals
           </Button>
         </div>
       </Reveal>

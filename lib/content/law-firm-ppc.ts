@@ -318,7 +318,7 @@ export const lawFirmPpc = {
       "Monthly reports with clear next steps",
       "Dedicated UK strategist",
     ],
-    cta: "Request your tailored quote",
+    cta: "Request a tailored quote",
   },
 
   // First version from facts already on the site (About page, hero, pricing); the client will send the final copy.

@@ -27,7 +27,6 @@ export const dentalExtrasMarkup = videoPanels({ steps, h2: `Dental practice call
     ],
     axis: 36,
     aria: "Bar chart of calls by hour from 7am to 8pm. 232 calls, 79 missed, mostly in the 8am rush, at lunch and after closing.",
-    unit: "practice",
     moments: [
       ["08:00", "The morning rush", "Patients in pain ring at 8 on the dot. One receptionist, two lines and a queue at the desk."],
       ["12:30", "Lunch cover", "One person on the desk, or nobody. The phone rings out while they check a patient in."],

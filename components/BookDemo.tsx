@@ -473,7 +473,7 @@ export function BookDemo({ id, heading, copy = voiceCopy, thingsToTry = defaultT
                     }}
                     className={`${btnPrimary} mt-7 max-sm:w-full`}
                   >
-                    Next: your details
+                    Next: contact details
                   </button>
                 </fieldset>
 

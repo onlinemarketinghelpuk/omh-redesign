@@ -27,7 +27,6 @@ export const lawExtrasMarkup = videoPanels({ steps, h2: `Law firm calls, <span c
     ],
     axis: 36,
     aria: "Bar chart of calls by hour from 8am to 9pm. 211 calls, 82 missed, mostly as the office opens, at lunch and after closing.",
-    unit: "firm",
     moments: [
       ["09:00", "The morning rush", "New enquiries and clients after news ring as the office opens. Fee earners are already in meetings or on their way to court."],
       ["13:00", "Lunch cover", "One person on reception, or nobody. The phone rings out while they greet a client at the desk."],

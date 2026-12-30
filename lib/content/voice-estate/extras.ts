@@ -26,7 +26,6 @@ export const estateExtrasMarkup = videoPath({ steps, h2: `Estate agency calls, <
     ],
     axis: 30,
     aria: "Bar chart of calls by hour from 8am to 9pm. 221 calls, 89 missed, mostly during viewings, at lunch and after closing.",
-    unit: "branch",
     moments: [
       ["10:30", "Out on viewings", "Negotiators are at properties. The office phone rings to an empty desk."],
       ["12:30", "Lunchtime enquiries", "Buyers ring on their lunch break, just as the team grabs theirs."],

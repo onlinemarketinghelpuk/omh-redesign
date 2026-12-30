@@ -26,7 +26,6 @@ export const accountantsExtrasMarkup = videoPath({ steps, h2: `Accountancy firm 
     ],
     axis: 40,
     aria: "Bar chart of calls by hour from 8am to 9pm. 230 calls, 86 missed, mostly first thing, over lunch and after 5pm.",
-    unit: "firm",
     moments: [
       ["09:00", "Monday morning", "Clients ring with questions saved up over the weekend. Your team is already in meetings."],
       ["12:30", "Everyone with a client", "Reviews, year-end meetings and calls with HMRC. Nobody is free to pick up."],

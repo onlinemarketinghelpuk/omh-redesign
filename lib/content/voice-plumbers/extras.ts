@@ -26,7 +26,6 @@ export const plumbersExtrasMarkup = videoPanels({ steps, h2: `Plumbing calls, <s
     ],
     axis: 24,
     aria: "Bar chart of calls by hour from 7am to 8pm. 187 calls, 80 missed, mostly first thing, while the team is on jobs and after the office closes.",
-    unit: "business",
     moments: [
       ["07:30", "First thing", "Leaks found overnight get rung in before work. Your plumbers are already driving to the first job."],
       ["11:00", "Hands full", "Everyone is under a sink or up in a loft. The phone rings out in the van."],

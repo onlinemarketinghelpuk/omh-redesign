@@ -37,7 +37,7 @@ export const websiteDesigns = {
     heading: "WordPress Website Design for Your Industry",
     intro: "Every sector has its own customers, questions and reasons to get in touch. We plan the pages, content and enquiry routes around how people in your industry actually choose a provider.",
     tradesTitle: "Trades and local services",
-    tradesCta: "Don’t see yours? Ask us",
+    tradesCta: "Not listed? Ask us",
     sectors: [
       "Construction Websites",
       "Accountancy Websites",

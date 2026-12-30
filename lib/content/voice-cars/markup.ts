@@ -399,7 +399,7 @@ export const carsMarkup = String.raw`
         <h3 class="!text-[20px]">Another kind of motor business?</h3>
         <p class="mt-2 text-[16px] text-muted">We also set the agent up for van and commercial dealers, car supermarkets, tyre centres, body shops and driving schools. Tell us what your callers ask, and we'll show you how the agent would handle it on the demo.</p>
       </div>
-      <a href="#book-demo-form" class="text-link shrink-0" data-track="dealerships_ask">Ask about your business${icon("arrow-right")}</a>
+      <a href="#book-demo-form" class="text-link shrink-0" data-track="dealerships_ask">Ask about another business${icon("arrow-right")}</a>
     </div>
   </div>
 </section>

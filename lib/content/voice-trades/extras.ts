@@ -15,7 +15,6 @@ export const tradesExtrasMarkup = extrasMarkup({
     ],
     axis: 24,
     aria: "Bar chart of calls by hour from 7am to 8pm. 140 calls, 73 missed, mostly first thing, at lunchtime and after 5pm.",
-    unit: "business",
     moments: [
       ["07:30", "First thing", "Customers ring before work. You're already loading the van or driving to the first job."],
       ["12:00", "Hands full", "Everyone is mid-job, on a roof or behind a fuse board. The phone rings out in the van."],

@@ -1,5 +1,5 @@
 // Every built page: no heading ends in a full stop, and the label above an h1 or h2 is the shared chip (design rule 27c).
-// No button speaks as the visitor ("Check my ...") while the page says "your" (client, 30 Dec 2026).
+// No button says "my", "me" or "your": "Check local visibility", "Get a free SEO audit" (client, 30 Dec 2026).
 //   npm run build, start it (next start -p 3111), then: node scripts/check-headings.mjs [--base http://localhost:3111]
 // Exits 1 when it finds any. Frozen -old copies, the dashboard and pages that answer 404 are left out.
 // It reads the HTML the server sends, so it cannot see inside the embedded ROI calculators (public/roi-calculator, generated):
@@ -27,7 +27,7 @@ await Promise.all(Array.from({ length: 8 }, async () => {
     const html = (await res.text()).replace(/<(script|style|template)\b[\s\S]*?<\/\1>/g, "").replace(/<!--[\s\S]*?-->/g, "");
     // Titles in all but the tag: a paragraph or bold line at a heading size, or a step's own bold title line.
     for (const m of html.matchAll(/<(p|span|strong)\b[^>]*class="[^"]*(?:\bh[1-4]\b|text-h[1-4]|\bblock font-display)[^"]*"[^>]*>([^<]*[^<.]\.)<\/\1>/g)) add(stops, `${m[1]} ${text(m[2])}`, route);
-    for (const m of html.matchAll(/<(a|button)\b[^>]*class="[^"]*\bbtn\b[^>]*>([\s\S]*?)<\/\1>/g)) if (/\b(my|me)\b/i.test(text(m[2]))) add(mine, text(m[2]), route);
+    for (const m of html.matchAll(/<(a|button)\b[^>]*class="[^"]*\b(?:btn|text-link|link-tap)\b[^>]*>([\s\S]*?)<\/\1>/g)) if (/\b(my|me|yours?)\b/i.test(text(m[2]))) add(mine, text(m[2]), route);
     for (const m of html.matchAll(/<(h[1-6])\b[^>]*>([\s\S]*?)<\/\1>/g)) {
       headings++;
       const words = text(m[2]);
@@ -47,6 +47,6 @@ await Promise.all(Array.from({ length: 8 }, async () => {
 const show = (title, list) => { console.log(`\n${title}: ${Object.keys(list).length}`); for (const [k, v] of Object.entries(list).sort()) console.log(`  ${k}  | ${v.size > 2 ? `${v.size} pages, e.g. ${[...v][0]}` : [...v].join(" ")}`); };
 show("Headings ending in a full stop", stops);
 show("Labels that are not the chip", labels);
-show("Buttons that say my or me", mine);
+show("Buttons that say my, me or your", mine);
 console.log(`\n${pages} pages, ${headings} headings (${missing} addresses answer 404 and were skipped)`);
 process.exit([stops, labels, mine].some((list) => Object.keys(list).length) ? 1 : 0);

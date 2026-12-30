@@ -343,7 +343,7 @@ ${trades.map(tradeCard).join("\n")}
         <p class="mt-2 font-display text-[17.5px] font-semibold leading-snug">If your work comes in by phone, the agent can answer it.</p>
         <p class="mt-3 text-[16px] text-muted">We also set the agent up for handymen, painters and decorators, locksmiths, pest control and other trades. Tell us what your callers ask, and we'll show you how the agent would handle it on the demo.</p>
         <div class="mt-auto"></div>
-        <a href="#book-demo-form" class="text-link mt-5" data-track="trades_ask_demo">Ask about your trade${icon("arrow-right")}</a>
+        <a href="#book-demo-form" class="text-link mt-5" data-track="trades_ask_demo">Ask about another trade${icon("arrow-right")}</a>
       </article>
     </div>
 

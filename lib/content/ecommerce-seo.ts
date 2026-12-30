@@ -93,7 +93,7 @@ export const ecommerceSeo = {
     title: "SEO for Shopify, WooCommerce and Magento stores",
     titleAccent: "Shopify, WooCommerce and Magento",
     body: "Each platform handles URLs, collections and plugins differently, so our SEO services for ecommerce start with how your platform works.",
-    cta: "Tell us your platform",
+    cta: "Tell us which platform",
     items: [
       ["S", "Shopify SEO", "Collection structure, duplicate /products/ paths, app bloat, theme speed and Shopify's fixed URL rules."],
       ["W", "WooCommerce SEO", "Category and tag archives, plugin conflicts, hosting speed and schema output, drawing on our [WordPress development](/wordpress-development) experience."],

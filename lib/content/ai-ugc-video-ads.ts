@@ -75,7 +75,7 @@ export const aiUgcMedia = {
     title: "Your first AI UGC",
     titleAccent: "video is free",
     body: "Send us your product link. We'll write the script, match an AI avatar to your buyer and make one video, so you can judge us on the work.",
-    primary: { label: "Get your 1 free video", href: "#enquire" },
+    primary: { label: "Get 1 free video", href: "#enquire" },
     secondary: { label: "Ask a question first", href: "/contact-us" },
     images: [42323, 2963, 51183, 43270, 51252, 39813, 42306, 40028, 41290, 42308].map((id) => mixkit(id).poster!),
   },
@@ -203,7 +203,7 @@ export const aiUgcVideoAds = {
     title: "From product link to scroll-stopping UGC in 5 steps",
     titleAccent: "scroll-stopping UGC",
     body: "Five clear steps, with most batches delivered in 3–7 days. Nothing is rendered until you approve it.",
-    cta: "Book a call to start your brief",
+    cta: "Book a call to start a brief",
     hooks: ["POV: you finally found…", "Stop scrolling if you…", "Nobody told me that…"],
     // `panel`: the words in the step's picture.
     steps: [
@@ -229,7 +229,7 @@ export const aiUgcVideoAds = {
       ["We launch", "We load your videos into your Meta or TikTok account. You keep control of the account and the ad spend."],
       ["Winners shape the next batch", "We see which hooks and avatars bring in sales, and make more of those."],
     ] as [string, string][],
-    cta: { label: "Plan your first launch", href: "#enquire" },
+    cta: { label: "Plan a first launch", href: "#enquire" },
   },
 
   comparison: {

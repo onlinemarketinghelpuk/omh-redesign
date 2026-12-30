@@ -255,7 +255,7 @@ export const markup = String.raw`
         <p class="mt-6 text-body text-muted">It answers every patient call, books check-ups and fills cancellations, and leaves anything clinical to your team. Built and managed for your practice by OMH.</p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
           <a href="#book-demo" class="btn btn-primary" data-track="dental2_hero_book">Book a practice demo</a>
-          <a href="#amy" class="btn btn-secondary" data-track="dental2_hero_amy"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>Meet Amy, your AI receptionist</a>
+          <a href="#amy" class="btn btn-secondary" data-track="dental2_hero_amy"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>Meet Amy, the AI receptionist</a>
         </div>
       </div>
       <figure class="relative mx-auto w-full max-w-[560px]">
@@ -489,7 +489,7 @@ export const markup = String.raw`
         </details>
         <p class="mt-2 text-[13.5px] text-muted">Illustrative figures, not data from a real practice. Your phone provider's call log shows your own pattern.</p>
       </figure></div>
-    <p class="mt-6 text-center"><a href="#calculator" class="text-link" data-track="dental2_familiar_calc">Work out what it costs your practice<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></p>
+    <p class="mt-6 text-center"><a href="#calculator" class="text-link" data-track="dental2_familiar_calc">Work out what it costs<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></p>
   </div>
 </section>
 
@@ -820,7 +820,7 @@ export const markup = String.raw`
           <p class="mt-2 text-[15px]">a month, or <strong class="font-semibold tnum" data-cc-res="year">£0</strong> a year</p>
         </div>
         <p class="mt-5 text-[15px] leading-snug">Amy answers the calls, and reminder texts with an easy way to rebook help bring failed appointments down.</p>
-        <a href="#book-demo" class="btn btn-primary mt-6 w-full" data-track="dental2_calc_cta">Get a quote for your practice</a>
+        <a href="#book-demo" class="btn btn-primary mt-6 w-full" data-track="dental2_calc_cta">Get a quote</a>
         <p class="mt-3 text-[13px]">A rough guide, not a promise of results. Chair hours assume 30-minute appointments.</p>
       </div>
     </div>
@@ -1208,7 +1208,7 @@ export const markup = String.raw`
         <h3 class="!text-[24px]">What we'll ask you for</h3>
         <p class="mt-2 text-[16.5px] text-muted">Tick what you already have to hand. Anything missing, we'll help you pull together on the first call.</p>
         <div class="mt-5"><div class="h-2 overflow-hidden rounded-full bg-line"><span class="block h-full w-0 rounded-full bg-gold transition-[width] duration-300" data-ck-bar></span></div><p class="mt-2 text-[15px] font-semibold" aria-live="polite" data-ck-status>0 of 6 ready</p></div>
-        <a href="#book-demo" class="btn btn-primary mt-6" data-track="dental_checklist_book">Book your discovery call</a>
+        <a href="#book-demo" class="btn btn-primary mt-6" data-track="dental_checklist_book">Book a discovery call</a>
       </div>
       <ul class="grid gap-2.5 sm:grid-cols-2">
         <li class="flex"><label class="flex w-full min-h-[56px] items-center gap-3 rounded-[12px] border border-line bg-paper px-4 py-3 text-[16px] leading-snug has-[:checked]:border-gold has-[:checked]:bg-gold/10"><input type="checkbox" class="h-5 w-5 shrink-0 accent-[var(--color-teal-dark)]" data-ck-item data-track="dental_checklist_tick" data-track-name="Your price list and fees, NHS and private">Your price list and fees, NHS and private</label></li>
@@ -1567,7 +1567,7 @@ ${pricingSection("bg-surface")}
               <button type="button" role="radio" aria-checked="false" class="bk-slot min-h-[48px] rounded-[10px] border border-[var(--line-strong)] text-[15.5px] font-semibold tnum aria-checked:border-ink aria-checked:bg-ink aria-checked:text-paper" data-bk-time="09:30" data-track="booking_time" data-track-name="09:30">09:30</button><button type="button" role="radio" aria-checked="false" class="bk-slot min-h-[48px] rounded-[10px] border border-[var(--line-strong)] text-[15.5px] font-semibold tnum aria-checked:border-ink aria-checked:bg-ink aria-checked:text-paper" data-bk-time="10:30" data-track="booking_time" data-track-name="10:30">10:30</button><button type="button" role="radio" aria-checked="false" class="bk-slot min-h-[48px] rounded-[10px] border border-[var(--line-strong)] text-[15.5px] font-semibold tnum aria-checked:border-ink aria-checked:bg-ink aria-checked:text-paper" data-bk-time="11:30" data-track="booking_time" data-track-name="11:30">11:30</button><button type="button" role="radio" aria-checked="false" class="bk-slot min-h-[48px] rounded-[10px] border border-[var(--line-strong)] text-[15.5px] font-semibold tnum aria-checked:border-ink aria-checked:bg-ink aria-checked:text-paper" data-bk-time="14:00" data-track="booking_time" data-track-name="14:00">14:00</button><button type="button" role="radio" aria-checked="false" class="bk-slot min-h-[48px] rounded-[10px] border border-[var(--line-strong)] text-[15.5px] font-semibold tnum aria-checked:border-ink aria-checked:bg-ink aria-checked:text-paper" data-bk-time="15:00" data-track="booking_time" data-track-name="15:00">15:00</button><button type="button" role="radio" aria-checked="false" class="bk-slot min-h-[48px] rounded-[10px] border border-[var(--line-strong)] text-[15.5px] font-semibold tnum aria-checked:border-ink aria-checked:bg-ink aria-checked:text-paper" data-bk-time="16:00" data-track="booking_time" data-track-name="16:00">16:00</button>
             </div>
             <p class="mt-3 text-[14px] font-semibold text-miss" data-bk-slot-err hidden>Pick a day and a time to carry on.</p>
-            <button type="button" class="btn btn-primary mt-7 w-full sm:w-auto" data-bk-next data-track="booking_next">Next: your details<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></button>
+            <button type="button" class="btn btn-primary mt-7 w-full sm:w-auto" data-bk-next data-track="booking_next">Next: contact details<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></button>
           </fieldset>
 
           <fieldset class="mt-6" data-bk-step="2" hidden>

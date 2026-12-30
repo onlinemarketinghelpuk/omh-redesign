@@ -11,7 +11,6 @@ export type Hour = [string, number, number, boolean?];
 export type ExtrasCopy = {
   day: {
     eyebrow: string; h2: string; intro: string; hours: Hour[]; axis: number; aria: string;
-    unit: string; // "branch", "practice": used in "Work out what it costs your …"
     moments: [string, string, string][];
   };
 };
@@ -59,7 +58,7 @@ ${day.hours.map(col).join("\n")}
       </div>
       <ol class="grid gap-3">
 ${day.moments.map(moment).join("\n")}
-        <li><a href="#roi-calculator" class="text-link" data-track="industry_day_cost">Work out what it costs your ${day.unit}${icon("arrow-right")}</a></li>
+        <li><a href="#roi-calculator" class="text-link" data-track="industry_day_cost">Work out what it costs${icon("arrow-right")}</a></li>
       </ol>
     </div>
   </div>

@@ -235,7 +235,7 @@ export const buildersLandingMarkup = String.raw`
     </div>
     <div class="mt-10 flex flex-col items-center gap-3 text-center">
       <a href="#book-demo-form" class="btn btn-primary">Book a 30-minute demo</a>
-      <p class="t-small text-muted">Somewhere else? We set up builders in towns and cities across the UK. <a href="#book-demo-form" class="link link-tap text-[15px]">Ask us about your area</a></p>
+      <p class="t-small text-muted">Somewhere else? We set up builders in towns and cities across the UK. <a href="#book-demo-form" class="link link-tap text-[15px]">Ask us about another area</a></p>
     </div>
   </div>
 

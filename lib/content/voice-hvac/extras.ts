@@ -14,7 +14,6 @@ export const hvacExtrasMarkup = extrasMarkup({
     ],
     axis: 36,
     aria: "Bar chart of calls by hour from 7am to 8pm. 218 calls, 90 missed, mostly first thing, at lunch and after the office closes.",
-    unit: "firm",
     moments: [
       ["07:00", "No heat at breakfast", "Customers find the boiler has stopped when they get up. The office isn't open yet and the phone rings out."],
       ["12:30", "Lunch cover", "One person in the office, or nobody. The phone rings out while they chase a parts order."],

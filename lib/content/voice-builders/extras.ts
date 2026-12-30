@@ -26,7 +26,6 @@ export const buildersExtrasMarkup = videoPanels({ steps, h2: `Builder calls, <sp
     ],
     axis: 24,
     aria: "Bar chart of calls by hour from 7am to 8pm. 197 calls, 97 missed, mostly while the team is on site, at lunch and after the office closes.",
-    unit: "business",
     moments: [
       ["07:30", "On site early", "The team is on the tools by half seven. Suppliers and customers ring a phone in a van or a jacket pocket."],
       ["12:30", "Lunch on the job", "Homeowners ring on their lunch break, while you're up a ladder or on the way to the merchant."],
