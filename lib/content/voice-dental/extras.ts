@@ -1,20 +1,21 @@
 // Dental sections with no counterpart on /ai-voice-agents (21 Oct 2026), from the previous dental page (git tag
 // dental-oldv1): the call scenario videos and a practice's day of calls. They take the place of the main page's
 // comparison table and fit checker. Templates: lib/content/video-steps.ts, lib/content/voice-extras.ts.
-import { videoPath, type VideoStep } from "@/lib/content/video-steps";
+import { videoPanels, type VideoStep } from "@/lib/content/video-steps";
 import { extrasMarkup } from "@/lib/content/voice-extras";
 
-// Six portrait sample videos (YouTube Shorts, client 7 Dec 2026), in the client's order, as the path.
+// Six portrait sample videos (YouTube Shorts, client 7 Dec 2026), in the client's order, as the law firms page's
+// panels (client, 30 Dec 2026; they were the path). Icons come from this page's sprite (voice-dental/markup.ts).
 const steps: VideoStep[] = [
-  ["Emergency Dental Enquiry & Urgent Appointment Routing", 51, "dRv7Chp7Wm4"],
-  ["Dental Treatment Enquiry", 41, "b2Kc7XzKXzs"],
-  ["Missed Call Callback & New Lead Qualification", 48, "nqM2O-glNik"],
-  ["Post-Treatment Follow-up", 35, "rtzofs6IMQk"],
-  ["Dental Payment & Finance Information", 49, "QXBJGSWVa8w"],
-  ["Human Handover & Complex Patient Enquiry", 49, "RLNDxEmkAYY"],
+  ["Emergency Dental Enquiry & Urgent Appointment Routing", 51, "dRv7Chp7Wm4", "timer"],
+  ["Dental Treatment Enquiry", 41, "b2Kc7XzKXzs", "tooth"],
+  ["Missed Call Callback & New Lead Qualification", 48, "nqM2O-glNik", "phone-missed"],
+  ["Post-Treatment Follow-up", 35, "rtzofs6IMQk", "message"],
+  ["Dental Payment & Finance Information", 49, "QXBJGSWVa8w", "tag"],
+  ["Human Handover & Complex Patient Enquiry", 49, "RLNDxEmkAYY", "transfer"],
 ];
 
-export const dentalExtrasMarkup = videoPath({ steps, h2: `Dental practice calls, <span class="hl">step by step</span>`, track: "Dental" }) + extrasMarkup({
+export const dentalExtrasMarkup = videoPanels({ steps, h2: `Dental practice calls, <span class="hl">step by step</span>`, track: "Dental" }) + extrasMarkup({
   day: {
     eyebrow: "A day at your practice",
     h2: `Calls don't arrive evenly,<br class="max-sm:hidden"> <span class="hl">neither do the misses</span>`,

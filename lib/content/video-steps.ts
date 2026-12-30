@@ -1,8 +1,8 @@
 // Portrait video walkthroughs for the voice agent industry pages (client, 7 Dec 2026): six YouTube Shorts in order, as
 // one of two sections. Both are a [data-reel-flow] of [data-reel] buttons, so the shared popup
 // (components/voice-agents/ReelPlayer.tsx) opens a step, marks it watched (data-seen) and plays the next when one ends.
-//   videoPanels: tall dark panels, one open at a time (law firms page). Script: LandingExtrasScript.tsx.
-//   videoPath:   cards zig-zag down the page joined by lit elbows (dentists page). The elbows draw in as each card
+//   videoPanels: tall dark panels, one open at a time (law firms, dentists, builders, cars, plumbers, salons). Script: LandingExtrasScript.tsx.
+//   videoPath:   cards zig-zag down the page joined by lit elbows (estate agents, clinics, accountants). The elbows draw in as each card
 //                fades up (VoiceMotion.tsx adds .is-in to [data-reel-flow] > li).
 // Each section has id "reels"; add "reels" to the page's runs. An icon must be in that page's sprite (its markup.ts).
 export type VideoStep = [title: string, seconds: number, youtubeId: string, icon?: string];
@@ -45,11 +45,11 @@ const panel = (n: number, track: string) => (step: VideoStep, i: number) => {
   const t = amp(title);
   return `      <div data-panel${i === 0 ? " data-on" : ""} class="group/p relative h-[76px] overflow-hidden rounded-[20px] border border-band-line bg-band-surface transition-[height,flex-grow,border-color] duration-700 ease-[cubic-bezier(.16,1,.3,1)] data-on:h-[400px] data-on:border-band-hl/50 motion-reduce:transition-none lg:h-auto lg:min-w-0 lg:flex-1 lg:data-on:h-auto lg:data-on:flex-[4.6]">
         <button type="button" class="group absolute inset-0 block w-full text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-amber" ${reel(step, i, n, track)}>
-          <img src="${poster(id, 640)}" srcset="${srcset(id, [384, 640, 828])}" sizes="(min-width: 768px) 300px, 100vw" alt="" loading="lazy" decoding="async" draggable="false" class="absolute inset-0 h-full w-full object-cover opacity-30 transition-[opacity,filter,scale] duration-700 group-hover:opacity-45 group-data-on/p:opacity-100 md:group-data-on/p:scale-125 md:group-data-on/p:opacity-80 md:group-data-on/p:blur-3xl">
+          <img src="${poster(id, 640)}" srcset="${srcset(id, [384, 640, 828])}" sizes="(min-width: 768px) 300px, 100vw" alt="" loading="lazy" decoding="async" draggable="false" class="absolute inset-0 h-full w-full object-cover opacity-30 transition-[opacity,filter,scale] duration-700 group-hover:opacity-45 group-data-on/p:opacity-100 md:group-data-on/p:scale-125 md:group-data-on/p:opacity-80 md:group-data-on/p:blur-3xl!">
           <span class="absolute inset-0 bg-linear-to-t from-band-surface via-band-surface/60 to-band-surface/30 transition-opacity duration-700 md:group-data-on/p:opacity-50" aria-hidden="true"></span>
           <span class="absolute inset-0 flex items-center gap-4 px-5 transition-opacity duration-300 group-data-on/p:pointer-events-none group-data-on/p:opacity-0 lg:flex-col lg:gap-5 lg:px-0 lg:py-6" aria-hidden="true">
             <span class="text-[13px] font-semibold text-band-hl tnum">${two(i)}</span>
-            <span class="min-w-0 flex-1 truncate text-[15px] font-semibold text-band-ink lg:[writing-mode:vertical-rl]">${t}</span>
+            <span class="min-h-0 min-w-0 flex-1 text-[15px] leading-snug font-semibold text-balance text-band-ink lg:[writing-mode:vertical-rl]">${t}</span>
             <span class="text-band-muted group-data-seen:hidden">${svg(icon)}</span><span class="hidden text-band-hl group-data-seen:block">${svg("check")}</span>
           </span>
           <span class="absolute inset-0 flex gap-6 p-5 opacity-0 transition-opacity duration-300 group-data-on/p:opacity-100 group-data-on/p:delay-300 sm:p-7">

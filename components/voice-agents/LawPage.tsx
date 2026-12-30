@@ -92,7 +92,7 @@ export function LawPage() {
       page={path}
       demoTitle="Book a 30-minute demo for your firm"
       demoAccent="for your firm"
-      insert={{ after: "day", node: <LawPpcLead event="voice_law" /> }}
+      insert={{ after: "cities", node: <LawPpcLead event="voice_law" /> }}
     >
       <LandingExtrasScript />
     </VoiceLanding>
