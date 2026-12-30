@@ -30,6 +30,8 @@ function ownsCrumbs(path: string) {
     path === "/ai-ugc-video-ads" ||
     path === "/ai-voice-agents" ||
     path.startsWith("/ai-voice-agents/") ||
+    // In their dark heroes (components/solutions/SolutionPage.tsx).
+    segs[0] === "solutions" ||
     (segs[0] === "case-studies" && segs.length > 1) ||
     // The old /insights/<post> address shows the post itself (next.config.ts), which draws its own.
     (segs[0] === "insights" && segs.length > 1) ||

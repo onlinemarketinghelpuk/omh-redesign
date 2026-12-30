@@ -7,12 +7,12 @@ import Image from "@/components/ui/SiteImage";
 
 /* The two interactive sections of /about-us (client, 30 Dec 2026). */
 
-export type Frame = { src: string; alt: string; position: string; text: string };
+export type Frame = { src: string; alt: string; position: string; title?: string; text: string };
 
 /* "Our story" as a storyboard played by scrolling. From 1024px the screen stays in view beside the four parts, shows the
    picture of the part being read, and the line beside them fills up to it; a bar under the screen goes to its part. Below
    that every part carries its own picture. All of the text is always on the page. */
-export function StoryStage({ heading, frames }: { heading: ReactNode; frames: readonly Frame[] }) {
+export function StoryStage({ heading, frames }: { heading?: ReactNode; frames: readonly Frame[] }) {
   const [active, setActive] = useState(0);
   const list = useRef<HTMLOListElement>(null);
 
@@ -31,7 +31,7 @@ export function StoryStage({ heading, frames }: { heading: ReactNode; frames: re
     <div className="grid gap-x-16 gap-y-header lg:grid-cols-2">
       <div className="lg:sticky lg:top-24 lg:self-start">
         {heading}
-        <div className="mt-8 rounded-card bg-inverse p-3 shadow-[0_40px_80px_-48px_rgb(var(--accent-rgb)/0.9)] max-lg:hidden">
+        <div className={`${heading ? "mt-8 " : ""}rounded-card bg-inverse p-3 shadow-[0_40px_80px_-48px_rgb(var(--accent-rgb)/0.9)] max-lg:hidden`}>
           <div className="relative aspect-[3/2] overflow-hidden rounded-[10px]">
             {frames.map((frame, i) => (
               <Image
@@ -85,6 +85,7 @@ export function StoryStage({ heading, frames }: { heading: ReactNode; frames: re
             <div className="relative mb-5 aspect-[16/10] overflow-hidden rounded-card bg-soft lg:hidden">
               <Image src={frame.src} alt={frame.alt} fill sizes="(max-width: 1024px) 100vw, 1px" className={`object-cover ${frame.position}`} />
             </div>
+            {frame.title && <h3 className="mb-3 font-sans text-h4 font-semibold lg:pt-2">{frame.title}</h3>}
             <p className={`text-lead leading-relaxed transition-colors duration-500 max-lg:text-ink/80 ${i === active ? "text-ink" : "text-ink/65"}`}>{frame.text}</p>
           </li>
         ))}
