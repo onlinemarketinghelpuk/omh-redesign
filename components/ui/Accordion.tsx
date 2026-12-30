@@ -1,4 +1,9 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useState, type ReactNode } from "react";
+
+// The first 7 show; "See more" opens the rest (client, 30 Dec 2026). Every answer stays in the page HTML.
+const LIMIT = 7;
 
 // Native <details> accordion (FAQ pattern, brief §18). `group` name makes the
 // set exclusive — no JS. Future Elementor widget: "OMH Accordion".
@@ -13,10 +18,12 @@ export function Accordion({
   // Wrap each question in a real heading where the brief maps FAQs to H3s.
   heading?: "span" | "h3";
 }) {
+  const [all, setAll] = useState(false);
   return (
+    <>
     <div className="divide-y divide-line border-y border-line">
-      {items.map((item) => (
-        <details key={item.q} name={group} className="group py-1">
+      {items.map((item, i) => (
+        <details key={item.q} name={group} hidden={!all && i >= LIMIT} className="group py-1">
           <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 font-sans text-h4 font-semibold [&::-webkit-details-marker]:hidden">
             <Q>{item.q}</Q>
             <svg
@@ -35,5 +42,11 @@ export function Accordion({
         </details>
       ))}
     </div>
+    {items.length > LIMIT && (
+      <button type="button" aria-expanded={all} onClick={() => setAll(!all)} className="button-motion btn-secondary mt-6">
+        {all ? "See less" : "See more"}
+      </button>
+    )}
+    </>
   );
 }

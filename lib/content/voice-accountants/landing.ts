@@ -66,7 +66,7 @@ export const accountantsLandingMarkup = String.raw`
     <p class="t-small mt-4 text-muted">Live in as little as 3 working days · Keep your number · Billed monthly, 30 days' notice</p>
   </div>
 
-  <!-- Call-type strip: loops slowly, pauses on hover or focus. Each tile jumps to the firms we cover. -->
+  <!-- Call-type strip: loops slowly, pauses on hover or focus. -->
   <div class="mt-12 md:mt-14" id="industries-strip">
     <div class="container-omh flex items-center justify-center gap-3">
       <p class="t-small font-display font-semibold text-muted" id="strip-title">Built for every call your firm gets</p>
@@ -76,14 +76,14 @@ export const accountantsLandingMarkup = String.raw`
       <div class="marquee" id="strip" data-marquee style="--dur: 38s">
         <div class="marquee-track">
           <ul aria-labelledby="strip-title">
-          <li><a class="ind" href="#firms" data-ind="enquiries"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-user"/></svg></span><b>New Enquiries</b></a></li>
-          <li><a class="ind" href="#firms" data-ind="bookings"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-calendar"/></svg></span><b>Meeting Bookings</b></a></li>
-          <li><a class="ind" href="#firms" data-ind="selfassessment"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-clipboard"/></svg></span><b>Self-Assessment Season</b></a></li>
-          <li><a class="ind" href="#firms" data-ind="documents"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-inbox"/></svg></span><b>Document Chasers</b></a></li>
-          <li><a class="ind" href="#firms" data-ind="routing"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-transfer"/></svg></span><b>Adviser Routing</b></a></li>
-          <li><a class="ind" href="#firms" data-ind="messages"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-message"/></svg></span><b>Client Messages</b></a></li>
-          <li><a class="ind" href="#firms" data-ind="fees"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-tag"/></svg></span><b>Fees &amp; Services</b></a></li>
-          <li><a class="ind" href="#firms" data-ind="afterhours"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-moon"/></svg></span><b>After Hours</b></a></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-user"/></svg></span><b>New Enquiries</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-calendar"/></svg></span><b>Meeting Bookings</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-clipboard"/></svg></span><b>Self-Assessment Season</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-inbox"/></svg></span><b>Document Chasers</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-transfer"/></svg></span><b>Adviser Routing</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-message"/></svg></span><b>Client Messages</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-tag"/></svg></span><b>Fees &amp; Services</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-moon"/></svg></span><b>After Hours</b></span></li>
           </ul>
         </div>
       </div>

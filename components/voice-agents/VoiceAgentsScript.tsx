@@ -708,25 +708,15 @@ function init(page: HTMLElement, navigate: (href: string) => void) {
     if (!root) return;
     const biz = JSON.parse(root.dataset.brandBiz!) as Biz[];
     const state: Record<string, string> = { biz: biz[0].id, tone: "warm" };
-    let typing = 0,
-      clock = 0;
+    let clock = 0;
+    // The whole call is always on the phone (client, 30 Dec 2026): playing it only marks the line being spoken.
     // The call that follows the greeting: lines on the phone and the matching step beside it.
     const lines = $$("[data-brand-line], [data-brand-outcome]", root);
     const steps = $$("[data-brand-step]", root);
     let callTimers: number[] = [];
-    // After a call ends, the next business takes the next call, round and round while the phone is on screen.
-    let inView = false,
-      waiting = false;
-    const choosers: Record<string, (btn: HTMLElement, focus: boolean) => void> = {};
-    function loopNext() {
-      if (!inView) {
-        waiting = true;
-        return;
-      }
-      const opts = $$('[data-brand-group="biz"] [data-brand-opt]', root);
-      const i = opts.findIndex((o) => o.getAttribute("aria-checked") === "true");
-      choosers.biz?.(opts[(i + 1) % opts.length], false);
-    }
+    const greeting = $("[data-brand-greeting]", root);
+    const greetingBox = greeting.closest<HTMLElement>("div")!;
+    const mark = (el?: HTMLElement) => [greetingBox, ...lines].forEach((l) => l.classList.toggle("is-now", l === el));
     const lineStep: Record<string, number> = { caller: 1, agent: 3, summary: 4 };
     function light(n: number) {
       steps.forEach((el) => {
@@ -738,12 +728,8 @@ function init(page: HTMLElement, navigate: (href: string) => void) {
     function resetCall() {
       callTimers.forEach((id) => clearTimeout(id));
       callTimers = [];
-      lines.forEach((el) => el.classList.remove("is-shown"));
+      mark();
       light(0);
-    }
-    function showAll() {
-      lines.forEach((el) => el.classList.add("is-shown"));
-      light(5);
     }
     function playCall() {
       if (!lines.length) return;
@@ -753,7 +739,7 @@ function init(page: HTMLElement, navigate: (href: string) => void) {
         const key = el.dataset.brandLine || "outcome";
         if (key === "agent") queue(0, () => light(2)); // thinking
         queue(key === "agent" ? 1100 : key === "outcome" ? 700 : 400, () => {
-          el.classList.add("is-shown");
+          mark(el);
           if (lineStep[key]) light(lineStep[key]);
           root.classList.toggle("is-speaking", key === "agent");
         });
@@ -761,9 +747,9 @@ function init(page: HTMLElement, navigate: (href: string) => void) {
       });
       queue(1200, () => {
         clearInterval(clock);
+        mark();
         light(5);
       });
-      queue(3800, loopNext);
     }
     function greet(b: Biz, t: string) {
       if (t === "brisk") return b.name + ", " + b.agent + " speaking. I'm the " + b.kind + " AI assistant. What can I do for you?";
@@ -777,37 +763,28 @@ function init(page: HTMLElement, navigate: (href: string) => void) {
       if (el) el.textContent = text;
     };
     function speak(text: string) {
-      const out = $("[data-brand-greeting]", root);
-      clearInterval(typing);
       clearInterval(clock);
       set("[data-brand-live]", text);
       resetCall();
-      if (reduceMotion.matches) {
-        out.textContent = text;
-        root.classList.remove("is-speaking");
-        showAll();
-        return;
-      }
+      greeting.textContent = text;
+      if (reduceMotion.matches) return light(5);
       light(1);
-      let i = 0,
-        secs = 0;
-      out.textContent = "";
+      mark(greetingBox);
+      let secs = 0;
       set("[data-brand-timer]", "00:00");
       root.classList.add("is-speaking");
       clock = every(() => {
         secs += 1;
         set("[data-brand-timer]", "00:" + String(secs).padStart(2, "0"));
       }, 1000);
-      typing = every(() => {
-        i += 2;
-        out.textContent = text.slice(0, i);
-        if (i >= text.length) {
-          clearInterval(typing);
+      callTimers.push(
+        later(() => {
           root.classList.remove("is-speaking");
-          if (lines.length) playCall();
-          else clearInterval(clock);
-        }
-      }, 32);
+          if (lines.length) return playCall();
+          clearInterval(clock);
+          mark();
+        }, text.length * 16),
+      );
     }
     function render(animate: boolean) {
       const b = biz.find((x) => x.id === state.biz)!;
@@ -827,8 +804,8 @@ function init(page: HTMLElement, navigate: (href: string) => void) {
       const text = greet(b, state.tone);
       if (animate) speak(text);
       else {
-        set("[data-brand-greeting]", text);
-        showAll();
+        greeting.textContent = text;
+        light(5);
       }
     }
     $$("[data-brand-group]", root).forEach((group) => {
@@ -843,7 +820,6 @@ function init(page: HTMLElement, navigate: (href: string) => void) {
         if (focus) btn.focus();
         render(true);
       }
-      choosers[group.dataset.brandGroup!] = choose;
       opts.forEach((btn, i) => {
         on(btn, "click", () => choose(btn, false));
         on(btn, "keydown", (e) => {
@@ -860,14 +836,9 @@ function init(page: HTMLElement, navigate: (href: string) => void) {
       let first = true;
       observe(
         (entries) => {
-          inView = entries[0].isIntersecting;
-          if (inView && first) {
-            first = false;
-            render(true);
-          } else if (inView && waiting) {
-            waiting = false;
-            loopNext();
-          }
+          if (!entries[0].isIntersecting || !first) return;
+          first = false;
+          render(true);
         },
         { threshold: 0.35 },
       ).observe($(".brand-phone", root));
@@ -974,6 +945,19 @@ function init(page: HTMLElement, navigate: (href: string) => void) {
     const expand = $("[data-faq-expand]", root);
     let cat = "all";
     let timer = 0;
+    // The first 7 show; the button opens the rest (client, 30 Dec 2026). A search shows every match.
+    let all = false;
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "btn btn-secondary mt-6";
+    more.dataset.track = "faq_see_more";
+    on(more, "click", () => {
+      all = !all;
+      apply();
+      if (!all) more.scrollIntoView({ block: "center" });
+    });
+    $("[data-faq-list]", root).after(more);
+    cleanups.push(() => more.remove());
     filters.forEach((f) => {
       const k = f.dataset.faqFilter;
       $("[data-faq-count]", f).textContent = String(k === "all" ? items.length : items.filter((i) => i.dataset.cat === k).length);
@@ -987,13 +971,18 @@ function init(page: HTMLElement, navigate: (href: string) => void) {
     }
     function apply() {
       const q = search.value.trim().toLowerCase();
-      let shown = 0;
+      let shown = 0,
+        matched = 0;
       items.forEach((item) => {
         const match = (cat === "all" || item.dataset.cat === cat) && (!q || (item.textContent ?? "").toLowerCase().includes(q));
-        item.hidden = !match;
-        if (match) shown += 1;
+        if (match) matched += 1;
+        item.hidden = !match || (!all && !q && matched > 7);
+        if (!item.hidden) shown += 1;
         if (match && q) item.open = true;
       });
+      more.hidden = Boolean(q) || matched <= 7;
+      more.textContent = all ? "See less" : "See more";
+      more.setAttribute("aria-expanded", String(all));
       $("[data-faq-empty]", root).hidden = shown > 0;
       $("[data-faq-status]", root).textContent =
         shown === items.length ? "Showing all " + shown + " questions" : "Showing " + shown + " of " + items.length + " questions";
@@ -1002,6 +991,7 @@ function init(page: HTMLElement, navigate: (href: string) => void) {
     filters.forEach((f) => {
       on(f, "click", () => {
         cat = f.dataset.faqFilter!;
+        all = false;
         filters.forEach((b) => b.setAttribute("aria-pressed", String(b === f)));
         apply();
       });

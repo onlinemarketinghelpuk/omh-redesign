@@ -77,14 +77,14 @@ export const tradesLandingMarkup = String.raw`
       <div class="marquee" id="strip" data-marquee style="--dur: 38s">
         <div class="marquee-track">
           <ul aria-labelledby="strip-title">
-          <li><a class="ind" href="#trade-electricians" data-ind="electricians"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-sparkle"/></svg></span><b>Electricians</b></a></li>
-          <li><a class="ind" href="#trade-carpenters" data-ind="carpenters"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-wrench"/></svg></span><b>Carpenters &amp; Joiners</b></a></li>
-          <li><a class="ind" href="#trade-cleaning" data-ind="cleaning"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-key"/></svg></span><b>Cleaning Companies</b></a></li>
-          <li><a class="ind" href="#trade-roofing" data-ind="roofers"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-home"/></svg></span><b>Roofers</b></a></li>
-          <li><a class="ind" href="#trade-landscaping" data-ind="landscapers"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-globe"/></svg></span><b>Landscapers</b></a></li>
-          <li><a class="ind" href="/ai-voice-agents/plumbers" data-ind="plumbers"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-drop"/></svg></span><b>Plumbers</b></a></li>
-          <li><a class="ind" href="/ai-voice-agents/heating-hvac" data-ind="heating"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-flame"/></svg></span><b>Heating Engineers</b></a></li>
-          <li><a class="ind" href="/ai-voice-agents/builders-construction" data-ind="builders"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-hardhat"/></svg></span><b>Builders</b></a></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-sparkle"/></svg></span><b>Electricians</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-wrench"/></svg></span><b>Carpenters &amp; Joiners</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-key"/></svg></span><b>Cleaning Companies</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-home"/></svg></span><b>Roofers</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-globe"/></svg></span><b>Landscapers</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-drop"/></svg></span><b>Plumbers</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-flame"/></svg></span><b>Heating Engineers</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-hardhat"/></svg></span><b>Builders</b></span></li>
           </ul>
         </div>
       </div>

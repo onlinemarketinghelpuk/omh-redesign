@@ -98,8 +98,8 @@ export function EstatePage() {
       breadcrumb
       graph={graph}
       page={path}
-      demoTitle="Book a 30-minute demo for your agency"
-      demoAccent="for your agency"
+      demoTitle="Book a 30-minute demo for your estate or letting agency"
+      demoAccent="for your estate or letting agency"
     >
       <LandingExtrasScript />
       <LeadDemoScript />

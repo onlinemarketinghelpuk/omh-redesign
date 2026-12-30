@@ -861,6 +861,9 @@ body {
     -webkit-mask: var(--btn-arrow) center / contain no-repeat;
     mask: var(--btn-arrow) center / contain no-repeat;
   }
+  /* "See more / See less": the arrow points the way the list opens. */
+  .btn-secondary[aria-expanded]::after { rotate: 90deg; }
+  .btn-secondary[aria-expanded="true"]::after { rotate: -90deg; }
   @media (prefers-reduced-motion: no-preference) {
     :is(.btn-primary, .btn-secondary)::after {
       transition: translate 500ms cubic-bezier(0.2, 0.8, 0.2, 1);

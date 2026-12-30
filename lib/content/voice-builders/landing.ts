@@ -66,7 +66,7 @@ export const buildersLandingMarkup = String.raw`
     <p class="t-small mt-4 text-muted">Live in as little as 3 working days · Keep your number · Billed monthly, 30 days' notice</p>
   </div>
 
-  <!-- Call-type strip: loops slowly, pauses on hover or focus. Each tile jumps to the use cases. -->
+  <!-- Call-type strip: loops slowly, pauses on hover or focus. -->
   <div class="mt-12 md:mt-14" id="industries-strip">
     <div class="container-omh flex items-center justify-center gap-3">
       <p class="t-small font-display font-semibold text-muted" id="strip-title">Built for every call a building firm gets</p>
@@ -76,14 +76,14 @@ export const buildersLandingMarkup = String.raw`
       <div class="marquee" id="strip" data-marquee style="--dur: 38s">
         <div class="marquee-track">
           <ul aria-labelledby="strip-title">
-          <li><a class="ind" href="#use-cases" data-ind="quotes"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-home"/></svg></span><b>Extension &amp; Loft Quotes</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="surveys"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-calendar"/></svg></span><b>Site Surveys</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="qualify"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-filter"/></svg></span><b>Qualified Enquiries</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="progress"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-clipboard"/></svg></span><b>Job Updates</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="suppliers"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-truck"/></svg></span><b>Suppliers &amp; Deliveries</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="snagging"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-wrench"/></svg></span><b>Snagging &amp; Aftercare</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="onsite"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-hardhat"/></svg></span><b>On-site Cover</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="afterhours"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-moon"/></svg></span><b>After Hours</b></a></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-home"/></svg></span><b>Extension &amp; Loft Quotes</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-calendar"/></svg></span><b>Site Surveys</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-filter"/></svg></span><b>Qualified Enquiries</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-clipboard"/></svg></span><b>Job Updates</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-truck"/></svg></span><b>Suppliers &amp; Deliveries</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-wrench"/></svg></span><b>Snagging &amp; Aftercare</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-hardhat"/></svg></span><b>On-site Cover</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-moon"/></svg></span><b>After Hours</b></span></li>
           </ul>
         </div>
       </div>

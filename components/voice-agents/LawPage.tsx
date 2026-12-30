@@ -90,8 +90,8 @@ export function LawPage() {
       breadcrumb
       graph={graph}
       page={path}
-      demoTitle="Book a 30-minute demo for your firm"
-      demoAccent="for your firm"
+      demoTitle="Book a 30-minute demo for your law firm"
+      demoAccent="for your law firm"
       insert={{ after: "cities", node: <LawPpcLead event="voice_law" /> }}
     >
       <LandingExtrasScript />

@@ -65,7 +65,7 @@ export const clinicLandingMarkup = String.raw`
     <p class="t-small mt-4 text-muted">Live in as little as 3 working days · Keep your number · Billed monthly, 30 days' notice</p>
   </div>
 
-  <!-- Call-type strip: loops slowly, pauses on hover or focus. Each tile jumps to the use cases. -->
+  <!-- Call-type strip: loops slowly, pauses on hover or focus. -->
   <div class="mt-12 md:mt-14" id="industries-strip">
     <div class="container-omh flex items-center justify-center gap-3">
       <p class="t-small font-display font-semibold text-muted" id="strip-title">Built for every call your clinic gets</p>
@@ -75,14 +75,14 @@ export const clinicLandingMarkup = String.raw`
       <div class="marquee" id="strip" data-marquee style="--dur: 38s">
         <div class="marquee-track">
           <ul aria-labelledby="strip-title">
-          <li><a class="ind" href="#use-cases" data-ind="newpatients"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-user"/></svg></span><b>New Patients</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="appointments"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-calendar"/></svg></span><b>Appointments &amp; Bookings</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="physio"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-users"/></svg></span><b>Physio &amp; Therapies</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="urgent"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-medical"/></svg></span><b>Urgent Calls</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="cancellations"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-refresh"/></svg></span><b>Cancellations &amp; Waitlist</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="followups"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-clock"/></svg></span><b>Follow-up Reminders</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="services"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-sparkle"/></svg></span><b>Scans &amp; Skin Checks</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="insured"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-tag"/></svg></span><b>Insured &amp; Self-pay</b></a></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-user"/></svg></span><b>New Patients</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-calendar"/></svg></span><b>Appointments &amp; Bookings</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-users"/></svg></span><b>Physio &amp; Therapies</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-medical"/></svg></span><b>Urgent Calls</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-refresh"/></svg></span><b>Cancellations &amp; Waitlist</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-clock"/></svg></span><b>Follow-up Reminders</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-sparkle"/></svg></span><b>Scans &amp; Skin Checks</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-tag"/></svg></span><b>Insured &amp; Self-pay</b></span></li>
           </ul>
         </div>
       </div>

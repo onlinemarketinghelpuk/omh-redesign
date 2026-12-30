@@ -65,7 +65,7 @@ export const lawLandingMarkup = String.raw`
     <p class="t-small mt-4 text-muted">Live in as little as 3 working days · Keep your number · Billed monthly, 30 days' notice</p>
   </div>
 
-  <!-- Call-type strip: loops slowly, pauses on hover or focus. Each tile jumps to the use cases. -->
+  <!-- Call-type strip: loops slowly, pauses on hover or focus. -->
   <div class="mt-12 md:mt-14" id="industries-strip">
     <div class="container-omh flex items-center justify-center gap-3">
       <p class="t-small font-display font-semibold text-muted" id="strip-title">Built for every call your firm gets</p>
@@ -75,14 +75,14 @@ export const lawLandingMarkup = String.raw`
       <div class="marquee" id="strip" data-marquee style="--dur: 38s">
         <div class="marquee-track">
           <ul aria-labelledby="strip-title">
-          <li><a class="ind" href="#use-cases" data-ind="newclients"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-user"/></svg></span><b>New Clients</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="consultations"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-calendar"/></svg></span><b>Consultations &amp; Meetings</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="conveyancing"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-home"/></svg></span><b>Conveyancing Quotes</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="urgent"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-shield"/></svg></span><b>Urgent Matters</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="conflicts"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-clipboard"/></svg></span><b>Conflict Check Details</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="existing"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-message"/></svg></span><b>Existing Clients</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="probate"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-book"/></svg></span><b>Wills &amp; Probate</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="afterhours"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-moon"/></svg></span><b>After Hours</b></a></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-user"/></svg></span><b>New Clients</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-calendar"/></svg></span><b>Consultations &amp; Meetings</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-home"/></svg></span><b>Conveyancing Quotes</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-shield"/></svg></span><b>Urgent Matters</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-clipboard"/></svg></span><b>Conflict Check Details</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-message"/></svg></span><b>Existing Clients</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-book"/></svg></span><b>Wills &amp; Probate</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-moon"/></svg></span><b>After Hours</b></span></li>
           </ul>
         </div>
       </div>

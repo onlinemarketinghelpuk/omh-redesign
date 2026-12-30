@@ -65,7 +65,7 @@ export const hvacLandingMarkup = String.raw`
     <p class="t-small mt-4 text-muted">Live in as little as 3 working days · Keep your number · Billed monthly, 30 days' notice</p>
   </div>
 
-  <!-- Call-type strip: loops slowly, pauses on hover or focus. Each tile jumps to the use cases. -->
+  <!-- Call-type strip: loops slowly, pauses on hover or focus. -->
   <div class="mt-12 md:mt-14" id="industries-strip">
     <div class="container-omh flex items-center justify-center gap-3">
       <p class="t-small font-display font-semibold text-muted" id="strip-title">Built for every call your firm gets</p>
@@ -75,14 +75,14 @@ export const hvacLandingMarkup = String.raw`
       <div class="marquee" id="strip" data-marquee style="--dur: 38s">
         <div class="marquee-track">
           <ul aria-labelledby="strip-title">
-          <li><a class="ind" href="#use-cases" data-ind="breakdowns"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-flame"/></svg></span><b>Breakdowns No Heat or Hot Water</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="gas"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-shield"/></svg></span><b>Smell of Gas 0800 111 999</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="servicing"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-wrench"/></svg></span><b>Boiler Servicing</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="landlords"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-home"/></svg></span><b>Landlord Gas Certificates</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="quotes"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-clipboard"/></svg></span><b>Heat Pumps &amp; Air Con</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="winter"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-users"/></svg></span><b>Winter Rush</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="plans"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-tag"/></svg></span><b>Service Plans &amp; Warranties</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="afterhours"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-moon"/></svg></span><b>After Hours</b></a></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-flame"/></svg></span><b>Breakdowns No Heat or Hot Water</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-shield"/></svg></span><b>Smell of Gas 0800 111 999</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-wrench"/></svg></span><b>Boiler Servicing</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-home"/></svg></span><b>Landlord Gas Certificates</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-clipboard"/></svg></span><b>Heat Pumps &amp; Air Con</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-users"/></svg></span><b>Winter Rush</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-tag"/></svg></span><b>Service Plans &amp; Warranties</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-moon"/></svg></span><b>After Hours</b></span></li>
           </ul>
         </div>
       </div>

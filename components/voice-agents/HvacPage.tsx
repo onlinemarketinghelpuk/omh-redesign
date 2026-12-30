@@ -91,8 +91,8 @@ export function HvacPage() {
       breadcrumb
       graph={graph}
       page={path}
-      demoTitle="Book a 30-minute demo for your heating firm"
-      demoAccent="for your heating firm"
+      demoTitle="Book a 30-minute demo for your heating or HVAC firm"
+      demoAccent="for your heating or HVAC firm"
     >
       <LandingExtrasScript />
     </VoiceLanding>

@@ -66,7 +66,7 @@ export const salonsLandingMarkup = String.raw`
     <p class="t-small mt-4 text-muted">Live in as little as 3 working days · Keep your number · Billed monthly, 30 days' notice</p>
   </div>
 
-  <!-- Call-type strip: loops slowly, pauses on hover or focus. Each tile jumps to the salons we cover. -->
+  <!-- Call-type strip: loops slowly, pauses on hover or focus. -->
   <div class="mt-12 md:mt-14" id="industries-strip">
     <div class="container-omh flex items-center justify-center gap-3">
       <p class="t-small font-display font-semibold text-muted" id="strip-title">Built for every call your salon gets</p>
@@ -76,14 +76,14 @@ export const salonsLandingMarkup = String.raw`
       <div class="marquee" id="strip" data-marquee style="--dur: 38s">
         <div class="marquee-track">
           <ul aria-labelledby="strip-title">
-          <li><a class="ind" href="#salons" data-ind="newbookings"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-calendar"/></svg></span><b>New Bookings</b></a></li>
-          <li><a class="ind" href="#salons" data-ind="rebookings"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-refresh"/></svg></span><b>Rebookings</b></a></li>
-          <li><a class="ind" href="#salons" data-ind="cancellations"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-phone-missed"/></svg></span><b>Cancellations &amp; Waitlist</b></a></li>
-          <li><a class="ind" href="#salons" data-ind="prices"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-tag"/></svg></span><b>Prices &amp; Services</b></a></li>
-          <li><a class="ind" href="#salons" data-ind="colour"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-sparkle"/></svg></span><b>Colour Consultations</b></a></li>
-          <li><a class="ind" href="#salons" data-ind="patchtests"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-shield"/></svg></span><b>Patch Tests</b></a></li>
-          <li><a class="ind" href="#salons" data-ind="vouchers"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-gift"/></svg></span><b>Gift Vouchers</b></a></li>
-          <li><a class="ind" href="#salons" data-ind="afterhours"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-moon"/></svg></span><b>After Hours</b></a></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-calendar"/></svg></span><b>New Bookings</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-refresh"/></svg></span><b>Rebookings</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-phone-missed"/></svg></span><b>Cancellations &amp; Waitlist</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-tag"/></svg></span><b>Prices &amp; Services</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-sparkle"/></svg></span><b>Colour Consultations</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-shield"/></svg></span><b>Patch Tests</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-gift"/></svg></span><b>Gift Vouchers</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-moon"/></svg></span><b>After Hours</b></span></li>
           </ul>
         </div>
       </div>

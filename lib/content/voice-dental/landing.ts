@@ -65,7 +65,7 @@ export const dentalLandingMarkup = String.raw`
     <p class="t-small mt-4 text-muted">Live in as little as 3 working days · Keep your number · Billed monthly, 30 days' notice</p>
   </div>
 
-  <!-- Call-type strip: loops slowly, pauses on hover or focus. Each tile jumps to the use cases. -->
+  <!-- Call-type strip: loops slowly, pauses on hover or focus. -->
   <div class="mt-12 md:mt-14" id="industries-strip">
     <div class="container-omh flex items-center justify-center gap-3">
       <p class="t-small font-display font-semibold text-muted" id="strip-title">Built for every call your practice gets</p>
@@ -75,14 +75,14 @@ export const dentalLandingMarkup = String.raw`
       <div class="marquee" id="strip" data-marquee style="--dur: 38s">
         <div class="marquee-track">
           <ul aria-labelledby="strip-title">
-          <li><a class="ind" href="#use-cases" data-ind="newpatients"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-user"/></svg></span><b>New Patients</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="checkups"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-calendar"/></svg></span><b>Check-ups &amp; Bookings</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="hygiene"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-tooth"/></svg></span><b>Hygiene Visits</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="urgent"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-medical"/></svg></span><b>Urgent Calls</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="cancellations"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-refresh"/></svg></span><b>Cancellations &amp; Waitlist</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="recalls"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-clock"/></svg></span><b>Recall Reminders</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="treatments"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-sparkle"/></svg></span><b>Treatment Enquiries</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="fees"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-tag"/></svg></span><b>Fees &amp; Plans</b></a></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-user"/></svg></span><b>New Patients</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-calendar"/></svg></span><b>Check-ups &amp; Bookings</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-tooth"/></svg></span><b>Hygiene Visits</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-medical"/></svg></span><b>Urgent Calls</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-refresh"/></svg></span><b>Cancellations &amp; Waitlist</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-clock"/></svg></span><b>Recall Reminders</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-sparkle"/></svg></span><b>Treatment Enquiries</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-tag"/></svg></span><b>Fees &amp; Plans</b></span></li>
           </ul>
         </div>
       </div>

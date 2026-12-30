@@ -48,12 +48,6 @@ export function LandingV4Script() {
           mq.classList.toggle("is-paused", paused);
         });
     });
-    $$("[data-ind]").forEach((a) =>
-      on(a, "click", () => {
-        $$("[data-ind]").forEach((n) => n.setAttribute("aria-current", String(n.dataset.ind === a.dataset.ind)));
-        track("industry_select", { industry: a.dataset.ind });
-      }),
-    );
 
     // Hero video: the privacy-enhanced YouTube player loads only when someone presses play.
     $$("[data-video]").forEach((frame) => {

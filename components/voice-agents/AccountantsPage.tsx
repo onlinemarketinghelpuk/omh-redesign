@@ -91,8 +91,8 @@ export function AccountantsPage() {
       graph={graph}
       page={path}
       thingsToTry={["Ask for help with a tax return as a new client.", "Ask to speak to your adviser and hear how it routes you.", "Ask for advice and hear what it does."]}
-      demoTitle="Book a 30-minute demo for your firm"
-      demoAccent="for your firm"
+      demoTitle="Book a 30-minute demo for your accountancy or advice firm"
+      demoAccent="for your accountancy or advice firm"
     >
       <LandingExtrasScript />
     </VoiceLanding>

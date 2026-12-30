@@ -67,7 +67,7 @@ export const carsLandingMarkup = String.raw`
     <p class="t-small mt-4 text-muted">Live in as little as 3 working days · Keep your number · Billed monthly, 30 days' notice</p>
   </div>
 
-  <!-- Call-type strip: loops slowly, pauses on hover or focus. Each tile jumps to the use cases. -->
+  <!-- Call-type strip: loops slowly, pauses on hover or focus. -->
   <div class="mt-12 md:mt-14" id="industries-strip">
     <div class="container-omh flex items-center justify-center gap-3">
       <p class="t-small font-display font-semibold text-muted" id="strip-title">Built for every call your business gets</p>
@@ -77,14 +77,14 @@ export const carsLandingMarkup = String.raw`
       <div class="marquee" id="strip" data-marquee style="--dur: 38s">
         <div class="marquee-track">
           <ul aria-labelledby="strip-title">
-          <li><a class="ind" href="#use-cases" data-ind="stock"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-car"/></svg></span><b>Stock Enquiries</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="testdrives"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-key"/></svg></span><b>Test Drives</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="partex"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-clipboard"/></svg></span><b>Part-Exchange</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="service"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-calendar"/></svg></span><b>Service &amp; MOT</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="service"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-wrench"/></svg></span><b>Repairs</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="parts"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-package"/></svg></span><b>Parts</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="finance"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-pound"/></svg></span><b>Finance Calls</b></a></li>
-          <li><a class="ind" href="#use-cases" data-ind="afterhours"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-moon"/></svg></span><b>Saturdays &amp; Evenings</b></a></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-car"/></svg></span><b>Stock Enquiries</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-key"/></svg></span><b>Test Drives</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-clipboard"/></svg></span><b>Part-Exchange</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-calendar"/></svg></span><b>Service &amp; MOT</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-wrench"/></svg></span><b>Repairs</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-package"/></svg></span><b>Parts</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-pound"/></svg></span><b>Finance Calls</b></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-moon"/></svg></span><b>Saturdays &amp; Evenings</b></span></li>
           </ul>
         </div>
       </div>

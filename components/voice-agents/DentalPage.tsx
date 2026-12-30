@@ -91,8 +91,8 @@ export function DentalPage() {
       breadcrumb
       graph={graph}
       page={path}
-      demoTitle="Book a 30-minute demo for your practice"
-      demoAccent="for your practice"
+      demoTitle="Book a 30-minute demo for your dental practice"
+      demoAccent="for your dental practice"
     >
       <LandingExtrasScript />
     </VoiceLanding>

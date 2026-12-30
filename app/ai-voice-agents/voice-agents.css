@@ -275,7 +275,6 @@
   .brand-wave rect { fill: var(--color-teal); transform-box: fill-box; transform-origin: center; }
   [data-brand].is-speaking .brand-wave rect { animation: va-brand-wave .8s ease-in-out infinite alternate; animation-delay: var(--d); }
   .brand-caret { display: none; width: 2px; height: 1em; margin-left: 1px; vertical-align: -2px; background: var(--va-hl); }
-  [data-brand].is-speaking .brand-caret { display: inline-block; }
   .brand-phone { transition: transform .5s ease; }
   @media (min-width: 1024px) { .brand-phone:hover { transform: rotateY(-4deg) rotateX(2deg); } }
 
@@ -469,9 +468,8 @@
 
 /* "What is an AI voice agent?" call player and the "a day on your phones" toggle (20 Oct 2026). */
 .va-page {
-  /* Call lines appear one by one, like a chat, instead of reserving blank space on the phone. */
-  [data-brand] :is([data-brand-line], [data-brand-outcome]):not(.is-shown) { display: none; }
-  [data-brand] :is([data-brand-line], [data-brand-outcome]).is-shown { animation: va-modal-in .4s ease-out; }
+  /* The whole call shows from the start (client, 30 Dec 2026); a brown ring marks the line being spoken. */
+  .brand-phone .is-now { outline: 2px solid var(--color-teal); outline-offset: 2px; }
   [data-brand-step] { transition: background-color .25s ease, border-color .25s ease; }
   [data-brand-step].is-on { background: var(--va-band-surface); border-color: var(--va-band-hl); }
   [data-brand-step].is-on .step-num { background: var(--color-teal); color: #fff; }
@@ -483,9 +481,6 @@
   [data-day]:has(input[value="with"]:checked) .day-without, [data-day]:not(:has(input[value="with"]:checked)) .day-with { display: none; }
   .day-miss { display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .7rem; border-radius: 8px; background: color-mix(in srgb, var(--va-miss) 12%, var(--va-surface)); color: var(--va-miss); font-size: 14px; font-weight: 600; }
   .day-ok { display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .7rem; border-radius: 8px; background: color-mix(in srgb, var(--va-ok) 12%, var(--va-surface)); color: var(--va-ok); font-size: 14px; font-weight: 600; }
-  @media (prefers-reduced-motion: reduce) {
-    [data-brand] :is([data-brand-line], [data-brand-outcome]) { animation: none; }
-  }
 }
 
 /* Capability explorer (20 Oct 2026): the tab list beside its panel. */
@@ -606,7 +601,8 @@
 ) { color: #fff; }
 
 /* Industry strip (client, 22 Oct 2026): each label is one line ("Car Dealerships"), so the item sizes to its text. */
-#va-page .v4l .ind { width: auto; padding-inline: 1rem; white-space: nowrap; }
+/* Labels only, not links (client, 30 Dec 2026): no hover effect that looks clickable. */
+#va-page .v4l .ind { width: auto; padding-inline: 1rem; white-space: nowrap; pointer-events: none; }
 
 /* Hero (20 Oct 2026): a wider video and an intro that plays on load (VoiceMotion.tsx). */
 #va-page .hero4 .hero-video { width: min(100%, 1280px); max-width: none; }
@@ -1271,3 +1267,23 @@
    apart. The band rule above zeroed the video container's own top padding too, so the strip touched the video. */
 #va-page #top > .container-omh + div { margin-top: var(--gap-header); }
 #va-page #top > .container-omh ~ .container-omh { padding-top: var(--gap-header); }
+/* The call phone (client, 30 Dec 2026): it sat black on a black band. A lighter metal frame with a brown glow lifts it
+   off the band in both themes, and dark mode gets a real dark screen, because the theme's light green and tan text
+   could not be read on the white one. */
+#va-page .brand-phone {
+  background: color-mix(in srgb, var(--color-oninverse) 20%, var(--color-inverse));
+  border-color: color-mix(in srgb, var(--color-oninverse) 45%, transparent);
+  box-shadow: 0 0 110px -10px rgb(var(--accent-rgb) / .65);
+}
+[data-theme="dark"] #va-page .brand-phone > div { background: color-mix(in srgb, var(--color-oninverse) 6%, var(--color-inverse)); color: var(--color-oninverse); }
+[data-theme="dark"] #va-page .brand-phone i { background: var(--color-oninverse); }
+[data-theme="dark"] #va-page .brand-phone [class*="text-[rgb(0_0_0"] { color: var(--va-band-muted); }
+[data-theme="dark"] #va-page .brand-phone [class*="bg-white"] { background: color-mix(in srgb, var(--color-oninverse) 15%, var(--color-inverse)); box-shadow: none; }
+[data-theme="dark"] #va-page .brand-phone .ml-8 { background: var(--color-teal); color: #fff; }
+[data-theme="dark"] #va-page .brand-phone .ml-8 > :first-child { color: rgb(255 255 255 / .85); }
+[data-theme="dark"] #va-page .brand-phone .is-now { outline-color: var(--color-amber-deep); }
+[data-theme="dark"] #va-page .brand-phone [data-brand-replay] { background: color-mix(in srgb, var(--color-oninverse) 20%, var(--color-inverse)); }
+[data-theme="dark"] #va-page .brand-phone [class*="text-[var(--color-amber-deep)]"] { color: var(--va-band-muted); }
+[data-theme="dark"] #va-page .brand-phone .brand-wave rect { fill: var(--va-band-muted); }
+[data-theme="dark"] #va-page .brand-phone .bg-miss { color: var(--color-inverse); }
+#va-page .brand-phone p { min-height: 0; }

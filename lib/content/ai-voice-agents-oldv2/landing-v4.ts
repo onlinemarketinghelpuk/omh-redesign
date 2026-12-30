@@ -62,7 +62,7 @@ export const landingV4Markup = String.raw`
     <p class="t-small mt-4 text-muted">Live in as little as 3 working days · Keep your number · Billed monthly, 30 days' notice</p>
   </div>
 
-  <!-- Industry strip: loops slowly, pauses on hover or focus. Each tile jumps to its use-case card. -->
+  <!-- Industry strip: loops slowly, pauses on hover or focus. -->
   <div class="mt-12 md:mt-14" id="industries-strip">
     <div class="container-omh flex items-center justify-center gap-3">
       <p class="t-small font-display font-semibold text-muted" id="strip-title">Built for businesses that live on the phone</p>
@@ -72,14 +72,14 @@ export const landingV4Markup = String.raw`
       <div class="marquee" id="strip" data-marquee style="--dur: 38s">
         <div class="marquee-track">
           <ul aria-labelledby="strip-title">
-          <li><a class="ind" href="#uc-estate" data-ind="estate"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-home"/></svg></span><b>Estate &amp; Letting</b><small>Agents</small></a></li>
-          <li><a class="ind" href="#uc-dental" data-ind="dental"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-tooth"/></svg></span><b>Dental</b><small>Clinics</small></a></li>
-          <li><a class="ind" href="#uc-clinics" data-ind="clinics"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-medical"/></svg></span><b>Clinics &amp;</b><small>Healthcare</small></a></li>
-          <li><a class="ind" href="#uc-plumbers" data-ind="plumbers"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-drop"/></svg></span><b>Plumbers</b><small>&nbsp;</small></a></li>
-          <li><a class="ind" href="#uc-hvac" data-ind="hvac"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-flame"/></svg></span><b>Heating</b><small>&amp; HVAC</small></a></li>
-          <li><a class="ind" href="#uc-builders" data-ind="builders"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-hardhat"/></svg></span><b>Contractors</b><small>&amp; Builders</small></a></li>
-          <li><a class="ind" href="#uc-law" data-ind="law"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-scale"/></svg></span><b>Law</b><small>Firms</small></a></li>
-          <li><a class="ind" href="#uc-cars" data-ind="cars"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-car"/></svg></span><b>Car</b><small>Dealerships</small></a></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-home"/></svg></span><b>Estate &amp; Letting</b><small>Agents</small></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-tooth"/></svg></span><b>Dental</b><small>Clinics</small></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-medical"/></svg></span><b>Clinics &amp;</b><small>Healthcare</small></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-drop"/></svg></span><b>Plumbers</b><small>&nbsp;</small></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-flame"/></svg></span><b>Heating</b><small>&amp; HVAC</small></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-hardhat"/></svg></span><b>Contractors</b><small>&amp; Builders</small></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-scale"/></svg></span><b>Law</b><small>Firms</small></span></li>
+          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-car"/></svg></span><b>Car</b><small>Dealerships</small></span></li>
           </ul>
         </div>
       </div>
