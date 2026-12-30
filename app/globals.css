@@ -1681,6 +1681,37 @@ select:focus-visible {
     animation-direction: reverse;
   }
 }
+/* The sustainability drawings (AboutStoryboard.tsx): each shape appears after its own delay (--d) and the emails no longer
+   sent then empty out. */
+.pledge-art svg {
+  width: 100%;
+}
+.pledge-art__gone {
+  fill-opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pledge-art svg > * {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: pledge-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) calc(0.35s + var(--d)) both;
+  }
+  .pledge-art svg > .pledge-art__gone {
+    animation:
+      pledge-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) calc(0.35s + var(--d)) both,
+      pledge-out 0.6s ease 1.7s both;
+  }
+}
+@keyframes pledge-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@keyframes pledge-out {
+  from {
+    fill-opacity: 1;
+  }
+}
 @keyframes about-wall {
   to {
     transform: translateY(-50%);
