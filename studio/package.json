@@ -11,7 +11,10 @@
     "deploy-schema": "sanity schemas deploy"
   },
   "dependencies": {
+    "@sanity/icons": "^5.4.1",
+    "@sanity/ui": "^4.4.17",
     "@sanity/vision": "^6.11.0",
+    "fflate": "^0.8.4",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "sanity": "^6.11.0",

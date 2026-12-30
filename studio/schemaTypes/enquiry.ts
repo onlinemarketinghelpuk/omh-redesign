@@ -1,4 +1,6 @@
+import { createElement } from "react";
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { DownloadLead, LeadInput } from "../ExportLeads";
 
 // Every form on the site posts to app/api/enquiry, which stores one of these
 // before emailing. That makes the Studio the submissions dashboard, and means
@@ -8,6 +10,7 @@ export const enquiry = defineType({
   title: "Form submission",
   type: "document",
   readOnly: true,
+  components: { input: LeadInput },
   fields: [
     defineField({ name: "form", title: "Form", type: "string" }),
     // Set when the honeypot was filled. Kept rather than discarded: the trap
@@ -34,8 +37,9 @@ export const enquiry = defineType({
     }),
   ],
   preview: {
-    select: { title: "form", page: "page", email: "email", date: "submittedAt", spam: "spam" },
-    prepare: ({ title, page, email, date, spam }) => ({
+    select: { leadId: "_id", title: "form", page: "page", email: "email", date: "submittedAt", spam: "spam" },
+    prepare: ({ leadId, title, page, email, date, spam }) => ({
+      media: createElement(DownloadLead, { id: leadId }), // the icon in the list downloads the lead
       title: `${spam ? "⚠ Spam? · " : ""}${title || "Form submission"}`,
       // Page first: with 15 forms feeding one list, where it came from is the
       // fastest way to tell submissions apart.

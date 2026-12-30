@@ -2,6 +2,7 @@ import { visionTool } from "@sanity/vision";
 import { defineConfig } from "sanity";
 import { defineDocuments, defineLocations, presentationTool } from "sanity/presentation";
 import { structureTool } from "sanity/structure";
+import { exportLeadsTool } from "./ExportLeads";
 import { enquiry } from "./schemaTypes/enquiry";
 import { schemaTypes } from "./schemaTypes";
 import { structure } from "./structure";
@@ -56,6 +57,8 @@ export default defineConfig([
     projectId: "qr5jqq87",
     dataset: "enquiries",
     plugins: [structureTool()],
+    // The Export tab: all leads or a date range. A single lead has its own buttons (LeadInput, on the schema type).
+    tools: (tools) => [...tools, exportLeadsTool],
     schema: { types: [enquiry] },
   },
 ]);
