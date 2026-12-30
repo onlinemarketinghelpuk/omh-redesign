@@ -39,6 +39,9 @@ const paths = [
 const industries = ["Estate & Letting Agents", "Dental Clinics", "Clinics & Healthcare", "Plumbers", "Heating Engineers", "Builders & Contractors", "Law Firms", "Car Dealerships", "Another industry"];
 const cities = ["London", "Birmingham", "Manchester", "Leeds", "Liverpool", "Bristol", "Elsewhere in the UK"];
 const onTheCall = ["Ask who rings you and what gets missed", "Play you an agent set up for your type of business", "Follow up with a clear price in writing"];
+/** The form's words. AI pages that don't sell a phone agent (AI UGC) pass their own. */
+export type DemoCopy = { /** "demo" or "call" */ noun: string; industries: readonly string[]; onTheCall: readonly string[]; /** The "Ring our demo agent" tab; without it the form stands alone. */ ring: boolean };
+const voiceCopy: DemoCopy = { noun: "demo", industries, onTheCall, ring: true };
 const defaultThingsToTry = ["Book a boiler service for next week.", "Ask to speak to a person.", "Ask something it can't know, and hear how it handles it."];
 
 const messages: Record<string, string> = {
@@ -119,7 +122,7 @@ function useChecks() {
 }
 
 // Label, control and error. `name` is the label, so the enquiry email reads as the questions asked.
-function Control({ label, error, options, ...props }: { label: string; error?: string; options?: string[] } & ComponentProps<"input">) {
+function Control({ label, error, options, ...props }: { label: string; error?: string; options?: readonly string[] } & ComponentProps<"input">) {
   const id = useId();
   const shared = {
     id,
@@ -176,7 +179,7 @@ function Radio({ checked, first, index, onPick, className, children, taken = fal
 }
 
 /** `id`: an anchor for in-page "Book a demo" links (the AI voice agents page uses "book-demo-form"). `heading`: an h2 above the tabs, from FinalCta. */
-export function BookDemo({ id, heading, thingsToTry = defaultThingsToTry }: { id?: string; heading?: ReactNode; /** The "things to try" list; industry pages pass their own. */ thingsToTry?: readonly string[] } = {}) {
+export function BookDemo({ id, heading, copy = voiceCopy, thingsToTry = defaultThingsToTry }: { id?: string; copy?: DemoCopy; heading?: ReactNode; /** The "things to try" list; industry pages pass their own. */ thingsToTry?: readonly string[] } = {}) {
   const uid = useId();
   const [tab, setTab] = useState(0);
 
@@ -336,11 +339,11 @@ export function BookDemo({ id, heading, thingsToTry = defaultThingsToTry }: { id
     `grid size-7 place-items-center rounded-full ${on ? "bg-amber text-white" : "border-[1.5px] border-line"}`;
 
   return (
-    <section id={id} aria-label="Book a demo" className="scroll-mt-[85px] bg-inverse text-oninverse" suppressHydrationWarning>
+    <section id={id} aria-label={`Book a ${copy.noun}`} className="scroll-mt-[85px] bg-inverse text-oninverse" suppressHydrationWarning>
       <div className="container-omh">
         <div className="section-sm">
           {heading && <Heading title={heading} className="mb-10" />}
-          <div role="tablist" aria-label="How would you like to start?" className="grid gap-3 md:grid-cols-2">
+          {copy.ring && <div role="tablist" aria-label="How would you like to start?" className="grid gap-3 md:grid-cols-2">
             {paths.map((p, i) => (
               <button
                 key={p.id}
@@ -372,14 +375,14 @@ export function BookDemo({ id, heading, thingsToTry = defaultThingsToTry }: { id
                 </span>
               </button>
             ))}
-          </div>
+          </div>}
 
           <div className="mt-5">
             {/* Book a demo */}
             <div
-              role="tabpanel"
+              role={copy.ring ? "tabpanel" : undefined}
               id={`${uid}-panel-call`}
-              aria-labelledby={`${uid}-tab-call`}
+              aria-labelledby={copy.ring ? `${uid}-tab-call` : undefined}
               hidden={tab !== 0}
               className={`${panelCls} grid overflow-hidden shadow-[0_40px_90px_-40px_rgb(0_0_0/0.7)] lg:grid-cols-[minmax(0,1.3fr)_minmax(0,.7fr)]`}
             >
@@ -479,7 +482,7 @@ export function BookDemo({ id, heading, thingsToTry = defaultThingsToTry }: { id
                   <div className="mt-5 grid gap-4 sm:grid-cols-2">
                     <Control label="Your name" autoComplete="name" error={booking.errors["Your name"]} />
                     <Control label="Business name" autoComplete="organization" error={booking.errors["Business name"]} />
-                    <Control label="Industry" options={industries} error={booking.errors.Industry} />
+                    <Control label="Industry" options={copy.industries} error={booking.errors.Industry} />
                     <Control label="Where you're based" options={cities} error={booking.errors["Where you're based"]} />
                     <Control label="Phone" type="tel" inputMode="tel" autoComplete="tel" error={booking.errors.Phone} />
                     <Control label="Email" type="email" autoComplete="email" error={booking.errors.Email} />
@@ -496,7 +499,7 @@ export function BookDemo({ id, heading, thingsToTry = defaultThingsToTry }: { id
                       className="mt-1 size-5 shrink-0 accent-[var(--color-teal-dark)]"
                     />
                     <span>
-                      I&apos;m happy for OMH to contact me about this demo. See our{" "}
+                      I&apos;m happy for OMH to contact me about this {copy.noun}. See our{" "}
                       <Link href="/privacy" className="font-semibold text-ink underline decoration-amber decoration-2 underline-offset-2">
                         privacy policy
                       </Link>
@@ -505,7 +508,7 @@ export function BookDemo({ id, heading, thingsToTry = defaultThingsToTry }: { id
                   </label>
                   {booking.errors.Consent && (
                     <p id={`${uid}-consent-err`} className="mt-1 text-bsm font-semibold text-error">
-                      {booking.errors.Consent}
+                      {booking.errors.Consent.replace("demo", copy.noun)}
                     </p>
                   )}
                   {/* What the enquiry email shows as the requested slot. */}
@@ -532,7 +535,7 @@ export function BookDemo({ id, heading, thingsToTry = defaultThingsToTry }: { id
                       Back
                     </button>
                     <button type="submit" disabled={sending || checking} data-event="book_demo_submit" className={`${btnPrimary} sm:flex-1`}>
-                      {sending ? "Sending…" : checking ? "Checking the diary…" : "Request this demo"}
+                      {sending ? "Sending…" : checking ? "Checking the diary…" : `Request this ${copy.noun}`}
                     </button>
                   </div>
                 </fieldset>
@@ -550,8 +553,8 @@ export function BookDemo({ id, heading, thingsToTry = defaultThingsToTry }: { id
                 )}
               </form>
 
-              <aside aria-label="Your demo" className="border-t border-line bg-warm p-6 sm:p-8 lg:border-l lg:border-t-0">
-                <p className="font-sans text-[20px] font-semibold">Your demo</p>
+              <aside aria-label={`Your ${copy.noun}`} className="border-t border-line bg-warm p-6 sm:p-8 lg:border-l lg:border-t-0">
+                <p className="font-sans text-[20px] font-semibold">Your {copy.noun}</p>
                 <div aria-live="polite" className="mt-4 rounded-[14px] border border-line bg-surface p-4">
                   <p className="flex items-center gap-2 text-body font-semibold">
                     <Calendar aria-hidden className="size-5 shrink-0 text-amber-deep" />
@@ -568,7 +571,7 @@ export function BookDemo({ id, heading, thingsToTry = defaultThingsToTry }: { id
                 </div>
                 <p className="mt-6 font-sans text-[18px] font-semibold">On the call we</p>
                 <ul className="mt-2 space-y-2 text-body leading-snug">
-                  {onTheCall.map((item) => (
+                  {copy.onTheCall.map((item) => (
                     <li key={item} className="flex gap-2.5">
                       <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-amber-deep" />
                       <span>{item}</span>
@@ -579,7 +582,7 @@ export function BookDemo({ id, heading, thingsToTry = defaultThingsToTry }: { id
             </div>
 
             {/* Ring the demo agent */}
-            <div role="tabpanel" id={`${uid}-panel-ring`} aria-labelledby={`${uid}-tab-ring`} hidden={tab !== 1} className={`${panelCls} p-6 sm:p-10`}>
+            {copy.ring && <div role="tabpanel" id={`${uid}-panel-ring`} aria-labelledby={`${uid}-tab-ring`} hidden={tab !== 1} className={`${panelCls} p-6 sm:p-10`}>
               <div className="grid items-center gap-8 md:grid-cols-2">
                 <div>
                   <h3 className="font-sans text-h3 font-semibold">Ring it from any phone</h3>
@@ -617,7 +620,7 @@ export function BookDemo({ id, heading, thingsToTry = defaultThingsToTry }: { id
                   </ol>
                 </div>
               </div>
-            </div>
+            </div>}
 
           </div>
         </div>

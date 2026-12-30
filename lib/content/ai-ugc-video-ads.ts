@@ -329,7 +329,17 @@ export const aiUgcVideoAds = {
   },
 
   // The booking form that closes the page (client, 29 Dec 2026); every booking button above jumps to it (#enquire).
-  final: { title: "Let's make the AI UGC ads your brand actually needs", titleAccent: "your brand actually needs" },
+  final: {
+    title: "Let's make the AI UGC ads your brand actually needs",
+    titleAccent: "your brand actually needs",
+    // The form's own words (client, 30 Dec 2026: it spoke of phone agents). Everything here is said elsewhere on the page.
+    form: {
+      noun: "call",
+      ring: false,
+      industries: ["Beauty & skincare", "Fashion & apparel", "Electronics & gadgets", "Fitness & sports", "Jewellery & accessories", "SaaS & apps", "Another industry"],
+      onTheCall: ["Ask what you sell and who you want to reach", "Suggest the videos to make first", "Confirm your price, based on videos, formats and languages"],
+    },
+  },
 
   related: {
     title: "Services that pair with AI UGC",

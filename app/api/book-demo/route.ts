@@ -151,7 +151,7 @@ export async function POST(request: Request) {
         secret,
         date,
         time,
-        title: `Demo request: ${name}${business ? `, ${business}` : ""}`,
+        title: `${text("page").includes("/ai-ugc-video-ads") ? "AI UGC call" : "Demo"} request: ${name}${business ? `, ${business}` : ""}`,
         description,
         /* So the slot is in their own diary with a reminder on it, rather
            than only in OMH's. The script only adds a guest when this is
