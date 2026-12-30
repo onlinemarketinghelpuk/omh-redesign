@@ -354,7 +354,7 @@ export function LocalSeoFinalCTA() {
       title="Check where your local SEO needs work"
       titleAccent="local SEO needs work"
       body="Tell us about your business and the areas you serve. We will look at your Google Business Profile, website and business details, then tell you what to fix first."
-      submitLabel="Check my local visibility"
+      submitLabel="Check local visibility"
     />
   );
 }

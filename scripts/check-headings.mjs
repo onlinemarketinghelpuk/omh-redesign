@@ -1,4 +1,5 @@
 // Every built page: no heading ends in a full stop, and the label above an h1 or h2 is the shared chip (design rule 27c).
+// No button speaks as the visitor ("Check my ...") while the page says "your" (client, 30 Dec 2026).
 //   npm run build, start it (next start -p 3111), then: node scripts/check-headings.mjs [--base http://localhost:3111]
 // Exits 1 when it finds any. Frozen -old copies, the dashboard and pages that answer 404 are left out.
 // It reads the HTML the server sends, so it cannot see inside the embedded ROI calculators (public/roi-calculator, generated):
@@ -13,7 +14,7 @@ const routes = [...new Set([
 ])].filter((p) => !/\[|^\/_|\/api\/|\.\w+$|-image|studio|dashboard|^\/(content|enquiries)|-old|home-2|design-system/.test(p));
 
 const text = (html) => html.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]+>/g, "").replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
-const stops = {}, labels = {}; let pages = 0, missing = 0, headings = 0;
+const stops = {}, labels = {}, mine = {}; let pages = 0, missing = 0, headings = 0;
 const add = (list, key, page) => (list[key] ??= new Set()).add(page);
 
 const queue = [...routes];
@@ -26,6 +27,7 @@ await Promise.all(Array.from({ length: 8 }, async () => {
     const html = (await res.text()).replace(/<(script|style|template)\b[\s\S]*?<\/\1>/g, "").replace(/<!--[\s\S]*?-->/g, "");
     // Titles in all but the tag: a paragraph or bold line at a heading size, or a step's own bold title line.
     for (const m of html.matchAll(/<(p|span|strong)\b[^>]*class="[^"]*(?:\bh[1-4]\b|text-h[1-4]|\bblock font-display)[^"]*"[^>]*>([^<]*[^<.]\.)<\/\1>/g)) add(stops, `${m[1]} ${text(m[2])}`, route);
+    for (const m of html.matchAll(/<(a|button)\b[^>]*class="[^"]*\bbtn\b[^>]*>([\s\S]*?)<\/\1>/g)) if (/\b(my|me)\b/i.test(text(m[2]))) add(mine, text(m[2]), route);
     for (const m of html.matchAll(/<(h[1-6])\b[^>]*>([\s\S]*?)<\/\1>/g)) {
       headings++;
       const words = text(m[2]);
@@ -45,5 +47,6 @@ await Promise.all(Array.from({ length: 8 }, async () => {
 const show = (title, list) => { console.log(`\n${title}: ${Object.keys(list).length}`); for (const [k, v] of Object.entries(list).sort()) console.log(`  ${k}  | ${v.size > 2 ? `${v.size} pages, e.g. ${[...v][0]}` : [...v].join(" ")}`); };
 show("Headings ending in a full stop", stops);
 show("Labels that are not the chip", labels);
+show("Buttons that say my or me", mine);
 console.log(`\n${pages} pages, ${headings} headings (${missing} addresses answer 404 and were skipped)`);
-process.exit(Object.keys(stops).length || Object.keys(labels).length ? 1 : 0);
+process.exit([stops, labels, mine].some((list) => Object.keys(list).length) ? 1 : 0);

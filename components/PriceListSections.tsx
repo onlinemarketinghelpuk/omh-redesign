@@ -88,7 +88,7 @@ export function PriceListHero() {
             <p className="mt-5 text-lead leading-relaxed text-ink/70">Choose a service below to see its packages, prices and what’s included. Compare only what you need.</p>
           </div>
           <div className="flex shrink-0 flex-col gap-3 max-lg:mt-6 md:max-lg:flex-row md:max-lg:flex-wrap md:max-lg:items-center md:max-lg:gap-x-5 md:max-lg:*:whitespace-nowrap lg:items-end">
-            <Button href="/book-a-consultation" data-event="pricing_hero_cta_click">Help me choose</Button>
+            <Button href="/book-a-consultation" data-event="pricing_hero_cta_click">Get help choosing</Button>
             <p className="text-body text-muted">Free 30-minute consultation</p>
             <div className="max-md:order-first"><ReviewPill /></div>
           </div>

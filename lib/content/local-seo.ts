@@ -3,7 +3,7 @@ export const localSeo = {
   hero: {
     eyebrow: "Local SEO services for UK businesses",
     body: "Local SEO services for small businesses that need to be found by people nearby. We connect your Google Business Profile, website, business details, local landing pages, directories, reviews and measurement into one practical local SEO programme.",
-    primary: { label: "Check my local visibility", href: "/book-a-consultation" },
+    primary: { label: "Check local visibility", href: "/book-a-consultation" },
     secondary: { label: "Discuss local SEO services", href: "/contact-us" },
   },
   signals: [
