@@ -1,0 +1,352 @@
+import Image from "@/components/ui/SiteImage";
+import { Leaf, HandHeart, Users, Trees } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
+import { AboutTabs } from "@/components/about/AboutTabs";
+import { Button } from "@/components/ui/Button";
+import { FinalCta } from "@/components/ui/FinalCta";
+import { ShowMore } from "@/components/ui/ShowMore";
+import { Split } from "@/components/ui/Split";
+import { about, type TeamMember } from "@/lib/content/about";
+import { Heading } from "@/components/ui/Heading";
+
+/*
+  oldv1: backup of the /about-us sections as they were on 30 Dec 2026, before the storyboard redesign. Do not edit.
+  About page. Copy is verbatim from the live site; the structure alternates
+  reading columns with real team photography so the page has something to look
+  at between the long-form sections. Every media block is either a real photo
+  from public/images/about or an existing approved home-page image.
+*/
+
+const faces = about.team.members;
+
+export function AboutHeroOldv1() {
+  const [lead] = about.hero.story;
+
+  return (
+    <section className="hero-grid relative overflow-hidden bg-warm">
+      <div className="container-omh section-md">
+        <Reveal>
+          <Split ratio="7/5" align="center">
+            <div>
+              <Heading as="h1" size="display" label={about.hero.eyebrow} title={`${about.hero.titleLead} ${about.hero.titleRest}`} accent={about.hero.titleLead} />
+              {/* Tied to the headline with a rule — on its own it read as a
+                  stray serif line floating between the h1 and the copy. */}
+              <p className="mt-6 flex items-center gap-4 font-body text-h3 text-ink/75">
+                <span aria-hidden className="h-px w-10 shrink-0 bg-amber" />
+                {about.hero.subtitle}
+              </p>
+              <p className="mt-8 text-lead leading-relaxed text-ink/75">{lead}</p>
+              <div className="mt-10 flex flex-wrap gap-3.5 max-sm:flex-col max-sm:items-stretch">
+                <Button href="/contact-us" data-event="about_hero_cta_click">
+                  Talk to the team
+                </Button>
+                <Button href="/case-studies" variant="secondary" data-event="about_hero_work_click">
+                  See Our Work
+                </Button>
+              </div>
+            </div>
+
+            {/* The people are the point of this page, so they open it. */}
+            <div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-media border border-line bg-soft">
+                  <Image
+                    src="/images/home/agency-collaboration.webp"
+                    alt="The Online Marketing Help team working together on a client campaign"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover"
+                  />
+                </div>
+                {faces.slice(0, 2).map((member) => (
+                  <div
+                    key={member.name}
+                    className="relative aspect-square overflow-hidden rounded-media border border-line bg-soft"
+                  >
+                    <Image
+                      src={member.photo}
+                      alt={`${member.name}, ${member.role} at Online Marketing Help`}
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 20vw"
+                      className="object-cover"
+                    />
+                    {/* Deep gradient stop: these labels sit over photography, so
+                        the ground has to carry them on light images too. */}
+                    <span className="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent,rgb(0_0_0/0.92))] px-5 pb-5 pt-12">
+                      <span className="block font-sans text-body font-semibold text-white">
+                        {member.name}
+                      </span>
+                      <span className="mt-0.5 block text-label leading-snug text-white/85">
+                        {member.role}
+                      </span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Split>
+
+          <div className="mt-14 grid gap-x-10 gap-y-8 sm:grid-cols-3">
+            {[
+              [Users, `${faces.length} specialists`, "Marketing, development, creative and support in one team"],
+              [Trees, "2,000+ trees", "Planted through the One Tree Planted initiative"],
+              [Leaf, "Paperless since 2021", "Online-only working, with no office printers"],
+            ].map(([Icon, value, label]) => {
+              const Glyph = Icon as typeof Users;
+              return (
+                <div key={value as string} className="flex gap-4">
+                  <Glyph className="mt-0.5 size-6 shrink-0 text-amber-deep" strokeWidth={1.8} aria-hidden />
+                  <div>
+                    <p className="font-sans text-h4 font-semibold">{value as string}</p>
+                    <p className="mt-1.5 text-body leading-snug text-ink/70">{label as string}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function AboutStoryOldv1() {
+  const rest = about.hero.story.slice(1);
+
+  return (
+    <section className="bg-surface">
+      <div className="container-omh section-md">
+        <Reveal>
+          <Split ratio="5/6" align="start">
+            <div>
+              <div className="relative aspect-[4/5] overflow-hidden rounded-media border border-line bg-soft max-lg:aspect-[16/10]">
+                <Image
+                  src="/images/Solutions/2.webp"
+                  alt="Two of the team mapping channels and priorities against a marketing plan on a whiteboard"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+
+            <div>
+              <Heading label="Our story" title="Built after struggling to find a transparent agency" />
+              <div className="mt-7 grid gap-5">
+                {rest.map((paragraph) => (
+                  <p key={paragraph} className="text-body leading-relaxed text-ink/75">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </Split>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function AboutAwardsOldv1() {
+  return (
+    <section className="dark-grid bg-inverse text-oninverse">
+      <div className="container-omh section-md">
+        <Reveal>
+          <Split ratio="6/5" align="center">
+            <div>
+              <Heading label={about.awards.label} light title={`${about.awards.titleLead} ${about.awards.titleRest}`} accent={about.awards.titleLead} accentClassName="text-amber" />
+              <div className="mt-7 grid gap-5">
+                {about.awards.body.map((paragraph) => (
+                  <p
+                    key={paragraph}
+                    className="text-body leading-relaxed text-oninverse/70"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            </div>
+
+            {/* Four portraits: two-up while stacked would run 1,400px tall on tablets, so four-up there. */}
+            <div>
+              <div className="grid grid-cols-2 gap-4 md:max-lg:grid-cols-4">
+                {faces.slice(2, 6).map((member) => (
+                  <div
+                    key={member.name}
+                    className="relative aspect-[4/5] overflow-hidden rounded-media border border-oninverse/12 bg-inverse"
+                  >
+                    <Image
+                      src={member.photo}
+                      alt={`${member.name}, ${member.role} at Online Marketing Help`}
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 20vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Split>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function AboutSustainabilityOldv1() {
+  return (
+    <section className="bg-warm">
+      <div className="container-omh section-md">
+        <Reveal>
+          {/* items-start, not items-end: bottom-aligning the heading left a tall
+              empty column beside the copy. */}
+          <Split ratio="5/6" align="start">
+            <div>
+              <Heading label={about.sustainability.label} title={about.sustainability.title} />
+            </div>
+            <div>
+              <div className="grid gap-5">
+                {about.sustainability.body.map((paragraph) => (
+                  <p key={paragraph} className="text-body leading-relaxed text-ink/72">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </Split>
+        </Reveal>
+
+        <Reveal className="mt-16">
+          <AboutTabs items={about.sustainability.initiatives} />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function AboutCharityOldv1() {
+  const [lead, ...rest] = about.charity.body;
+
+  return (
+    <section className="bg-surface">
+      <div className="container-omh section-md">
+        <Reveal>
+          <Split ratio="6/6" from="lg" align="start">
+            <div>
+              <Heading label={about.charity.label} title={`${about.charity.titleLead} ${about.charity.titleRest}`} accent={about.charity.titleLead} />
+              <p className="mt-7 text-lead leading-relaxed text-ink/75">{lead}</p>
+
+              <ul className="mt-10 grid gap-4">
+                {about.charity.causes.map((cause) => (
+                  <li
+                    key={cause.name}
+                    className="flex gap-4 rounded-card border border-line bg-surface p-card"
+                  >
+                    <HandHeart
+                      className="mt-0.5 size-6 shrink-0 text-amber-deep"
+                      strokeWidth={1.8}
+                      aria-hidden
+                    />
+                    <div>
+                      <p className="font-sans text-h4 font-semibold">{cause.name}</p>
+                      <p className="mt-2 text-body leading-relaxed text-ink/70">{cause.note}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <div className="grid gap-5">
+                {rest.map((paragraph) => (
+                  <p key={paragraph} className="text-body leading-relaxed text-ink/72">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+              <div className="mt-9">
+                <Button href="/contact-us" variant="secondary" data-event="about_charity_cta_click">
+                  Tell us about a charity
+                </Button>
+              </div>
+            </div>
+          </Split>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function AboutTeamOldv1() {
+  return (
+    <section id="team" className="scroll-mt-20 bg-surface">
+      <div className="container-omh section-md">
+        <Reveal>
+          <Split ratio="5/6" align="start">
+            <div>
+              <Heading label={about.team.label} title={`${about.team.titleLead} ${about.team.titleRest}`} accent={about.team.titleLead} />
+            </div>
+            <div>
+              {about.team.body.map((paragraph) => (
+                <p
+                  key={paragraph}
+                  className="mt-5 text-body leading-relaxed text-ink/70 first:mt-0"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          </Split>
+        </Reveal>
+
+        <Reveal>
+          {/* Phones show two rows of two and a button for the rest (24 portraits). */}
+          <ShowMore as="ul" limit={4} noun="team members" className="mt-14 grid grid-cols-4 gap-5 max-xl:grid-cols-3 max-md:grid-cols-2 max-sm:gap-3">
+            {about.team.members.map((member) => (
+              <li key={member.name}>
+                <TeamCard member={member} />
+              </li>
+            ))}
+          </ShowMore>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/*
+  Name and role sit under the photo, not over it, so they stay readable on every photo and in both themes.
+  Motion lives in globals.css (.team-card): on a mouse the hovered card lifts slightly, its photo zooms a
+  touch and an accent rule is drawn across the caption. Photos stay in colour; reduced motion drops the movement.
+*/
+function TeamCard({ member }: { member: TeamMember }) {
+  return (
+    <figure className="team-card">
+      <div className="team-card__photo relative aspect-[4/5] overflow-hidden bg-soft">
+        <Image
+          src={member.photo}
+          alt={`${member.name}, ${member.role} at Online Marketing Help`}
+          fill
+          sizes="(max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
+          className="object-cover object-top"
+        />
+      </div>
+      <figcaption className="team-card__caption">
+        <p className="font-sans text-h4 font-semibold text-ink">{member.name}</p>
+        <p className="mt-1 text-base leading-snug text-muted">{member.role}</p>
+      </figcaption>
+    </figure>
+  );
+}
+
+export function AboutFinalCTAOldv1() {
+  return (
+    <>
+      <FinalCta
+        title="Bring the right specialists into your next stage of growth"
+        titleAccent="next stage of growth."
+      />
+    </>
+  );
+}
