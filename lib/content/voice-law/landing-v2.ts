@@ -150,13 +150,13 @@ ${CALLS.map(([name, label], i) => `        <li style="--i:${i}"><span>${icon(nam
 
   <div class="container-omh pt-10 md:pt-12">
     <div class="hero-video ugc-grow" id="hero-video">
-      <div class="video-frame" data-video data-youtube-id="NB9WWD0TBR8" data-video-title="Stop missing calls with the OMH AI Receptionist">
-        <a class="video-poster on-band has-thumb" draggable="false" href="https://www.youtube.com/watch?v=NB9WWD0TBR8" target="_blank" rel="noopener" data-video-play aria-label="Watch the demo: Stop missing calls with the OMH AI Receptionist (1:09)">
-          <img class="vp-thumb" src="/images/voice-agents/ai-receptionist-video-poster.webp" alt="Video: the OMH AI Receptionist answering calls 24/7" width="1280" height="720" decoding="async" draggable="false">
+      <div class="video-frame" data-video data-youtube-id="7FqTZQfB5Hs" data-video-title="The OMH voice agent and CRM for law firms">
+        <a class="video-poster on-band has-thumb is-light" draggable="false" href="https://www.youtube.com/watch?v=7FqTZQfB5Hs" target="_blank" rel="noopener" data-video-play aria-label="Watch the demo: The OMH voice agent and CRM for law firms (3:22)">
+          <img class="vp-thumb" src="/images/voice-agents/law-firm-voice-agent-crm-poster.webp" alt="The OMH law firm dashboard: calls answered, new enquiries and meetings booked" width="1920" height="1080" decoding="async" draggable="false">
           <span class="vp-play" aria-hidden="true"><span class="vp-play-core"><svg class="vp-play-ico" viewBox="0 0 24 24" focusable="false"><path d="M8 5.6v12.8l10.4-6.4z"/></svg></span><svg class="law2-orbit" viewBox="0 0 200 200" focusable="false"><path id="law2-orbit" d="M100 25a75 75 0 1 1-.01 0"/><text><textPath href="#law2-orbit" textLength="464">Watch the demo • Watch the demo •</textPath></text></svg></span>
           <span class="vp-bottom" aria-hidden="true">
-            <span class="vp-cap"><span class="vp-kicker"><span class="voice-mark"><i></i><i></i><i></i></span>Online Marketing Help</span><span class="vp-title">Stop missing calls with the OMH AI Receptionist</span></span>
-            <span class="vp-time tnum">1:09</span>
+            <span class="vp-cap"><span class="vp-kicker"><span class="voice-mark"><i></i><i></i><i></i></span>Online Marketing Help</span><span class="vp-title">The OMH voice agent and CRM for law firms</span></span>
+            <span class="vp-time tnum">3:22</span>
           </span>
         </a>
       </div>

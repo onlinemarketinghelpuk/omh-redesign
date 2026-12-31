@@ -999,6 +999,10 @@
     radial-gradient(120% 95% at 50% 42%, rgb(8 12 22 / 0) 38%, rgb(8 12 22 / .55) 100%),
     linear-gradient(rgb(8 12 22 / .28), rgb(8 12 22 / 0) 26%, rgb(8 12 22 / 0) 52%, rgb(8 12 22 / .88));
 }
+/* A bright frame (the law firm dashboard): no vignette to grey it, a darker pill so its words read. */
+.v4l .video-poster.has-thumb.is-light .vp-thumb { filter: none; }
+.v4l .video-poster.has-thumb.is-light::before { background: linear-gradient(rgb(8 12 22 / 0) 60%, rgb(8 12 22 / .72) 86%, rgb(8 12 22 / .9)); }
+.v4l .video-poster.has-thumb.is-light .vp-play { background: rgb(0 0 0 / .74); }
 /* Light sweep across the frame on hover. */
 .v4l .video-poster.has-thumb::after {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
