@@ -41,7 +41,6 @@ export default function ShopifyDevelopmentPage() {
       <SiteTestimonials eventPrefix="shopify" />
       <AboutTeam event="shopify" />
       <ShopifyFAQAccordion />
-      <ShopifyFinalCTA />
       <RelatedServices
         eventPrefix="shopify"
         title="Connect store development with acquisition and support"
@@ -64,6 +63,7 @@ export default function ShopifyDevelopmentPage() {
           },
         ]}
       />
+      <ShopifyFinalCTA />
     </div>
   );
 }

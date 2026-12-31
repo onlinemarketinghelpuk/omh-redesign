@@ -976,6 +976,27 @@ ${roiCalculator("dental", "bg-paper border-t border-line")}
 </section>
 
 
+<!-- ===== COMPONENT: LondonRelated ===== -->
+<section id="more" data-component="LondonRelated" class="bg-paper">
+  <div class="container-omh py-14 lg:py-16">
+    <div class="grid gap-4 md:grid-cols-3">
+      <a href="/ai-voice-agents/dentists" class="group flex items-start gap-4 rounded-[18px] border border-line bg-surface p-5 hover:border-gold" data-track="london_dental_related" data-track-name="industry">
+        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] bg-gold/20 text-hl"><svg class="icon !h-6 !w-6" aria-hidden="true" focusable="false"><use href="#i-tooth"/></svg></span>
+        <span><span class="block font-display text-[18px] font-semibold">AI voice agents for dental clinics</span><span class="mt-1 block text-[15px] text-muted">Everything it does for NHS and private practices, anywhere in the UK.</span></span>
+      </a>
+      <a href="/ai-voice-agents/dentists#areas" class="group flex items-start gap-4 rounded-[18px] border border-line bg-surface p-5 hover:border-gold" data-track="london_dental_related" data-track-name="other cities">
+        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] bg-gold/20 text-hl"><svg class="icon !h-6 !w-6" aria-hidden="true" focusable="false"><use href="#i-map-pin"/></svg></span>
+        <span><span class="block font-display text-[18px] font-semibold">Other UK cities</span><span class="mt-1 block text-[15px] text-muted">Birmingham, Manchester, Leeds, Liverpool, Bristol and more.</span></span>
+      </a>
+      <a href="/ai-voice-agents/estate-letting-agents/london" class="group flex items-start gap-4 rounded-[18px] border border-line bg-surface p-5 hover:border-gold" data-track="london_dental_related" data-track-name="estate london">
+        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] bg-gold/20 text-hl"><svg class="icon !h-6 !w-6" aria-hidden="true" focusable="false"><use href="#i-home"/></svg></span>
+        <span><span class="block font-display text-[18px] font-semibold">Estate agents in London</span><span class="mt-1 block text-[15px] text-muted">The same agent, set up for London sales and lettings.</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
 <!-- ===== COMPONENT: FinalCTA ===== -->
 <section id="book-demo" data-component="FinalCTA" class="on-band relative overflow-hidden bg-band text-band-ink">
   <div class="pointer-events-none absolute left-1/2 top-0 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-gold/15 blur-3xl" aria-hidden="true"></div>
@@ -1160,27 +1181,6 @@ ${roiCalculator("dental", "bg-paper border-t border-line")}
     </div>
 
     <p class="mt-8 text-center text-[15px] text-band-muted">Prefer to write it down? <a href="/contact-us?type=brief&amp;service=ai-voice-agents" class="font-semibold text-band-ink underline decoration-gold decoration-2 underline-offset-4" data-track="final_send_brief">Send a project brief</a>. UK team based in Hullbridge, Essex.</p>
-  </div>
-</section>
-
-
-<!-- ===== COMPONENT: LondonRelated ===== -->
-<section id="more" data-component="LondonRelated" class="bg-paper">
-  <div class="container-omh py-14 lg:py-16">
-    <div class="grid gap-4 md:grid-cols-3">
-      <a href="/ai-voice-agents/dentists" class="group flex items-start gap-4 rounded-[18px] border border-line bg-surface p-5 hover:border-gold" data-track="london_dental_related" data-track-name="industry">
-        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] bg-gold/20 text-hl"><svg class="icon !h-6 !w-6" aria-hidden="true" focusable="false"><use href="#i-tooth"/></svg></span>
-        <span><span class="block font-display text-[18px] font-semibold">AI voice agents for dental clinics</span><span class="mt-1 block text-[15px] text-muted">Everything it does for NHS and private practices, anywhere in the UK.</span></span>
-      </a>
-      <a href="/ai-voice-agents/dentists#areas" class="group flex items-start gap-4 rounded-[18px] border border-line bg-surface p-5 hover:border-gold" data-track="london_dental_related" data-track-name="other cities">
-        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] bg-gold/20 text-hl"><svg class="icon !h-6 !w-6" aria-hidden="true" focusable="false"><use href="#i-map-pin"/></svg></span>
-        <span><span class="block font-display text-[18px] font-semibold">Other UK cities</span><span class="mt-1 block text-[15px] text-muted">Birmingham, Manchester, Leeds, Liverpool, Bristol and more.</span></span>
-      </a>
-      <a href="/ai-voice-agents/estate-letting-agents/london" class="group flex items-start gap-4 rounded-[18px] border border-line bg-surface p-5 hover:border-gold" data-track="london_dental_related" data-track-name="estate london">
-        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] bg-gold/20 text-hl"><svg class="icon !h-6 !w-6" aria-hidden="true" focusable="false"><use href="#i-home"/></svg></span>
-        <span><span class="block font-display text-[18px] font-semibold">Estate agents in London</span><span class="mt-1 block text-[15px] text-muted">The same agent, set up for London sales and lettings.</span></span>
-      </a>
-    </div>
   </div>
 </section>
 

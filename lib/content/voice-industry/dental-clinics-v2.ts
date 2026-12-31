@@ -1510,6 +1510,25 @@ ${pricingSection("bg-surface")}
 </section>
 
 
+<!-- ===== COMPONENT: OtherIndustries ===== -->
+<section id="more-industries" data-component="OtherIndustries" class="bg-paper">
+  <div class="container-omh py-14 lg:py-16">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <h2 class="!text-[clamp(1.5rem,1.3rem+.8vw,2rem)]">AI voice agents for other industries</h2>
+      <a href="/ai-voice-agents" class="text-link" data-track="dental_all_industries">All AI voice agents<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
+    </div>
+    <ul class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+      <li><a href="/ai-voice-agents/healthcare" class="flex h-full min-h-[64px] items-center gap-3 rounded-[14px] border border-line bg-surface px-4 py-3 font-display text-[15.5px] font-semibold leading-snug hover:border-gold" data-track="dental_other_industry" data-track-name="Clinics & Healthcare"><svg class="icon text-hl" aria-hidden="true" focusable="false"><use href="#i-stethoscope"/></svg>Clinics &amp; Healthcare</a></li>
+      <li><a href="/ai-voice-agents/law-firms" class="flex h-full min-h-[64px] items-center gap-3 rounded-[14px] border border-line bg-surface px-4 py-3 font-display text-[15.5px] font-semibold leading-snug hover:border-gold" data-track="dental_other_industry" data-track-name="Law Firms"><svg class="icon text-hl" aria-hidden="true" focusable="false"><use href="#i-scale"/></svg>Law Firms</a></li>
+      <li><a href="/ai-voice-agents/estate-letting-agents" class="flex h-full min-h-[64px] items-center gap-3 rounded-[14px] border border-line bg-surface px-4 py-3 font-display text-[15.5px] font-semibold leading-snug hover:border-gold" data-track="dental_other_industry" data-track-name="Real Estate & Letting Agents"><svg class="icon text-hl" aria-hidden="true" focusable="false"><use href="#i-home"/></svg>Real Estate &amp; Letting Agents</a></li>
+      <li><a href="/ai-voice-agents/plumbers" class="flex h-full min-h-[64px] items-center gap-3 rounded-[14px] border border-line bg-surface px-4 py-3 font-display text-[15.5px] font-semibold leading-snug hover:border-gold" data-track="dental_other_industry" data-track-name="Plumbers"><svg class="icon text-hl" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg>Plumbers</a></li>
+      <li><a href="/ai-voice-agents/heating-hvac" class="flex h-full min-h-[64px] items-center gap-3 rounded-[14px] border border-line bg-surface px-4 py-3 font-display text-[15.5px] font-semibold leading-snug hover:border-gold" data-track="dental_other_industry" data-track-name="Heating & HVAC"><svg class="icon text-hl" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg>Heating &amp; HVAC</a></li>
+      <li><a href="/ai-voice-agents/car-dealerships" class="flex h-full min-h-[64px] items-center gap-3 rounded-[14px] border border-line bg-surface px-4 py-3 font-display text-[15.5px] font-semibold leading-snug hover:border-gold" data-track="dental_other_industry" data-track-name="Car Dealerships"><svg class="icon text-hl" aria-hidden="true" focusable="false"><use href="#i-car"/></svg>Car Dealerships</a></li>
+    </ul>
+  </div>
+</section>
+
+
 <!-- ===== COMPONENT: FinalCTA ===== -->
 <section id="book-demo" data-component="FinalCTA" class="on-band relative overflow-hidden bg-band text-band-ink">
   <div class="pointer-events-none absolute left-1/2 top-0 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-gold/15 blur-3xl" aria-hidden="true"></div>
@@ -1694,25 +1713,6 @@ ${pricingSection("bg-surface")}
     </div>
 
     <p class="mt-8 text-center text-[15px] text-band-muted">Prefer to write it down? <a href="/contact-us?type=brief&amp;service=ai-voice-agents" class="font-semibold text-band-ink underline decoration-gold decoration-2 underline-offset-4" data-track="final_send_brief">Send a project brief</a>. UK team based in Hullbridge, Essex.</p>
-  </div>
-</section>
-
-
-<!-- ===== COMPONENT: OtherIndustries ===== -->
-<section id="more-industries" data-component="OtherIndustries" class="bg-paper">
-  <div class="container-omh py-14 lg:py-16">
-    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-      <h2 class="!text-[clamp(1.5rem,1.3rem+.8vw,2rem)]">AI voice agents for other industries</h2>
-      <a href="/ai-voice-agents" class="text-link" data-track="dental_all_industries">All AI voice agents<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
-    </div>
-    <ul class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
-      <li><a href="/ai-voice-agents/healthcare" class="flex h-full min-h-[64px] items-center gap-3 rounded-[14px] border border-line bg-surface px-4 py-3 font-display text-[15.5px] font-semibold leading-snug hover:border-gold" data-track="dental_other_industry" data-track-name="Clinics & Healthcare"><svg class="icon text-hl" aria-hidden="true" focusable="false"><use href="#i-stethoscope"/></svg>Clinics &amp; Healthcare</a></li>
-      <li><a href="/ai-voice-agents/law-firms" class="flex h-full min-h-[64px] items-center gap-3 rounded-[14px] border border-line bg-surface px-4 py-3 font-display text-[15.5px] font-semibold leading-snug hover:border-gold" data-track="dental_other_industry" data-track-name="Law Firms"><svg class="icon text-hl" aria-hidden="true" focusable="false"><use href="#i-scale"/></svg>Law Firms</a></li>
-      <li><a href="/ai-voice-agents/estate-letting-agents" class="flex h-full min-h-[64px] items-center gap-3 rounded-[14px] border border-line bg-surface px-4 py-3 font-display text-[15.5px] font-semibold leading-snug hover:border-gold" data-track="dental_other_industry" data-track-name="Real Estate & Letting Agents"><svg class="icon text-hl" aria-hidden="true" focusable="false"><use href="#i-home"/></svg>Real Estate &amp; Letting Agents</a></li>
-      <li><a href="/ai-voice-agents/plumbers" class="flex h-full min-h-[64px] items-center gap-3 rounded-[14px] border border-line bg-surface px-4 py-3 font-display text-[15.5px] font-semibold leading-snug hover:border-gold" data-track="dental_other_industry" data-track-name="Plumbers"><svg class="icon text-hl" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg>Plumbers</a></li>
-      <li><a href="/ai-voice-agents/heating-hvac" class="flex h-full min-h-[64px] items-center gap-3 rounded-[14px] border border-line bg-surface px-4 py-3 font-display text-[15.5px] font-semibold leading-snug hover:border-gold" data-track="dental_other_industry" data-track-name="Heating & HVAC"><svg class="icon text-hl" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg>Heating &amp; HVAC</a></li>
-      <li><a href="/ai-voice-agents/car-dealerships" class="flex h-full min-h-[64px] items-center gap-3 rounded-[14px] border border-line bg-surface px-4 py-3 font-display text-[15.5px] font-semibold leading-snug hover:border-gold" data-track="dental_other_industry" data-track-name="Car Dealerships"><svg class="icon text-hl" aria-hidden="true" focusable="false"><use href="#i-car"/></svg>Car Dealerships</a></li>
-    </ul>
   </div>
 </section>
 

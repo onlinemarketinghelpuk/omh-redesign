@@ -42,7 +42,6 @@ export default function SeoServicesPage() {
       <SeoTestimonials />
       <AboutTeam event="best_seo" />
       <SeoFAQ />
-      <SeoFinalCTA />
       <RelatedServices
         eventPrefix="best_seo"
         title="Connect SEO with the website and campaigns it supports"
@@ -56,6 +55,7 @@ export default function SeoServicesPage() {
           { title: "Facebook Marketing", href: "/facebook-marketing-agency", body: "Facebook campaigns that re-engage your organic visitors and reach new audiences who match your best customers." },
         ]}
       />
+      <SeoFinalCTA />
     </div>
   );
 }

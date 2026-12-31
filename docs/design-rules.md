@@ -166,8 +166,8 @@ Agreed with the user when planning the responsive rebuild; the full plan and its
     a component: card outlines, table rows, accordion and FAQ rows, rows of one ruled list, tab bars,
     form fields. One small-caps label per section.
 
-30. **Related services come last** (client, 31 Dec 2026). `RelatedServices` is the last section before the footer: FAQ, then the
-    enquiry form, then related. Its photo cards take their picture from `serviceLooks` in `components/solutions/looks.ts`; the build
+30. **FAQ, related services, enquiry form, footer** (client, 31 Dec 2026). `RelatedServices` comes straight after the FAQ and the
+    enquiry form closes the page. Its photo cards take their picture from `serviceLooks` in `components/solutions/looks.ts`; the build
     stops if a linked service has none. The solution pages use the same section ("You may also be trying to").
 
 *Check:* `node scripts/responsive-audit.mjs rhythm` (section gaps, borders and lines at 1440 and 390px); `npm run audit:responsive` (budgets in `docs/responsive-plan.md` section 5) at 320-1280px,

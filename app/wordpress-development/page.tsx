@@ -49,7 +49,6 @@ export default function WordPressDevelopmentPage() {
       <SiteTestimonials eventPrefix="wordpress" />
       <AboutTeam event="wordpress" />
       <FAQAccordion />
-      <FinalCTA />
       <RelatedServices
         eventPrefix="wordpress"
         title="Support the website after it launches"
@@ -72,6 +71,7 @@ export default function WordPressDevelopmentPage() {
           },
         ]}
       />
+      <FinalCTA />
     </div>
   );
 }

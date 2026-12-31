@@ -228,16 +228,16 @@ export function SocialLandingPage({ variant, event }: V) {
         items={page.faq.items}
         group={`${event}_faq`}
       />
-      <SocialFinalCTA
-        title={page.consultation.title}
-        titleAccent={page.consultation.accent}
-      />
       <RelatedServices
         eventPrefix={event}
         label={page.solutions.label}
         title={page.solutions.title}
         body={"subtitle" in page.solutions ? page.solutions.subtitle : undefined}
         links={related.map((link) => ({ title: link.label, href: link.href, body: "body" in link ? link.body : undefined }))}
+      />
+      <SocialFinalCTA
+        title={page.consultation.title}
+        titleAccent={page.consultation.accent}
       />
     </div>
   );

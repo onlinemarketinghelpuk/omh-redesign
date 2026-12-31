@@ -558,7 +558,7 @@ function Faq({ content }: Props) {
   );
 }
 
-/** Two of the other solutions, in the site's related section; the page puts it last, below the form. */
+/** Two of the other solutions, in the site's related section; the page puts it between the FAQ and the form. */
 export function RelatedSolutions({ slug }: { slug: string }) {
   const currentIndex = solutionOrder.indexOf(slug as (typeof solutionOrder)[number]);
   const next = solutionOrder.filter((other) => other !== slug).slice(currentIndex % 2, currentIndex % 2 + 2);

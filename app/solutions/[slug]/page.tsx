@@ -86,8 +86,8 @@ export default async function Page({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
       />
       <SolutionPage content={content} />
-      <FinalCta id="enquire" title={content.final.title} titleAccent={content.final.accent} />
       <RelatedSolutions slug={slug} />
+      <FinalCta id="enquire" title={content.final.title} titleAccent={content.final.accent} />
     </>
   );
 }

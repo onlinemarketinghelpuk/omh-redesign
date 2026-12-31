@@ -41,7 +41,6 @@ export default function SocialMediaPaidAdvertisingPage() {
       <SocialReviews />
       <AboutTeam event="paid-social" />
       <SocialFAQ {...content.faq} items={content.faqs} />
-      <SocialFinalCTA {...content.finalCta} />
       <RelatedServices
         eventPrefix="paid-social"
         title="Connect paid-social campaigns with content, search and landing pages"
@@ -52,6 +51,7 @@ export default function SocialMediaPaidAdvertisingPage() {
           { title: "WordPress Development", href: "/wordpress-development", body: "Build or improve the landing pages that turn paid-social clicks into enquiries." },
         ]}
       />
+      <SocialFinalCTA {...content.finalCta} />
     </div>
   );
 }

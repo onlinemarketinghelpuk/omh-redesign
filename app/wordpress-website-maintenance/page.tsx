@@ -41,7 +41,6 @@ export default function WordPressWebsiteMaintenancePage() {
       <SiteTestimonials eventPrefix="maintenance" />
       <AboutTeam event="maintenance" />
       <MaintenanceFAQAccordion />
-      <MaintenanceFinalCTA />
       <RelatedServices
         eventPrefix="maintenance"
         title="Move from routine WordPress maintenance to the right wider service"
@@ -64,6 +63,7 @@ export default function WordPressWebsiteMaintenancePage() {
           },
         ]}
       />
+      <MaintenanceFinalCTA />
     </div>
   );
 }

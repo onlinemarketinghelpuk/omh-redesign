@@ -38,7 +38,6 @@ export default function AmazonPpcAdvertisingAgencyUkPage() {
       <SiteTestimonials eventPrefix="amazon" accent="bg-amber" />
       <AboutTeam event="amazon" />
       <AmazonFAQ />
-      <AmazonFinalCTA />
       <RelatedServices
         eventPrefix="amazon"
         title="Connect marketplace advertising with wider ecommerce growth"
@@ -61,6 +60,7 @@ export default function AmazonPpcAdvertisingAgencyUkPage() {
           },
         ]}
       />
+      <AmazonFinalCTA />
     </div>
   );
 }

@@ -3,7 +3,7 @@ import { RelatedCarousel } from "@/components/RelatedCarousel";
 import { serviceLooks } from "@/components/solutions/looks";
 import { Heading } from "@/components/ui/Heading";
 
-// The last section before the footer, below the FAQ and the enquiry form, on every page that has one (client, 31 Dec 2026).
+// Straight after the FAQ, with the enquiry form last, on every page that has one (client, 31 Dec 2026).
 // Photo cards like the blog and "Connected services" cards; more than three links make a slider (RelatedCarousel).
 
 export type RelatedServiceLink = {
