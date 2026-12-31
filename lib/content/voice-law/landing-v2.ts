@@ -140,7 +140,7 @@ export const lawLandingV2Markup = String.raw`
     </div>
     <div class="law2-stage">
       <svg class="law2-band-ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><linearGradient id="law2-gold" x2="0" y2="1"><stop/><stop offset=".34"/><stop offset=".62"/><stop offset=".92"/></linearGradient></defs><circle cx="50" cy="50" r="50" fill="none" stroke="url(#law2-gold)"/></svg>
-      <img class="law2-man" src="/images/voice-agents/law-hero-barrister.webp" alt="A barrister in a black gown taking a phone call" width="800" height="1550" fetchpriority="high" decoding="async" draggable="false">
+      <img class="law2-man" src="/images/voice-agents/law-hero-barrister-v2.webp" alt="A barrister in a black gown taking a phone call" width="800" height="1550" fetchpriority="high" decoding="async" draggable="false">
       <ul class="law2-ring" aria-label="Built for every call your firm gets">
 ${CALLS.map(([name, label], i) => `        <li style="--i:${i}"><span>${icon(name)}<b>${label}</b></span></li>`).join("\n")}
       </ul>
