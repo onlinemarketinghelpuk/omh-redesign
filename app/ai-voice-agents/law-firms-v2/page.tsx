@@ -3,7 +3,7 @@ import { AboutTeam } from "@/components/AboutTeam";
 import { LandingExtrasScript } from "@/components/voice-agents/LandingExtrasScript";
 import { type Runs, VoiceLanding, sectionsOf } from "@/components/voice-agents/VoiceLanding";
 import { lawExtrasMarkup } from "@/lib/content/voice-law/extras";
-import { lawLandingV2Markup } from "@/lib/content/voice-law/landing-v2";
+import { lawAppsStrip, lawLandingV2Markup } from "@/lib/content/voice-law/landing-v2";
 import { lawLegacyMarkup } from "@/lib/content/voice-law/legacy";
 import { lawMarkup } from "@/lib/content/voice-law/markup";
 import { SITE } from "@/lib/schema";
@@ -27,6 +27,8 @@ const fresh = sectionsOf(lawMarkup, "va-page");
 const legacy = sectionsOf(lawLegacyMarkup, "va-page");
 const v4 = sectionsOf(lawLandingV2Markup, "v4l");
 const extras = sectionsOf(lawExtrasMarkup, "va-page");
+// The software names in "Works alongside your case management" become moving logos; the live page keeps its pills.
+fresh.byKey.set("features", fresh.byKey.get("features")!.replace(/<ul [^>]*aria-label="Software law firms use">[\s\S]*?<\/ul>/, lawAppsStrip));
 legacy.byKey.delete("feedback"); // no Sample calls on this copy (client, 31 Dec 2026)
 
 // The live page's order (LawPage.tsx), without Sample calls and Local cover.

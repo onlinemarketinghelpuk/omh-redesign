@@ -1,81 +1,88 @@
 /* /ai-voice-agents/law-firms-v2 only. Plain rules, no Tailwind tokens, so it can live outside globals.css. Everything is
    scoped to .law2 (hero) or .hw-* (How it works), which no other page uses. */
 
-/* ---------- Hero from 768px: the /law-firm-ppc hero (photo under a dark scrim, light words on the left, header see-through
-   over it). The call types circle clockwise round the barrister in the photo without a stop (client, 31 Dec 2026). Phones
-   keep the plain centred hero and the moving strip.
-   .law2-frame is the photo's own box; --f is its width. The cutout, the ring and the discs are placed in parts of --f, so
-   they stay on the man at every size: he stands at 65% across, and the ring's middle is at 65%, 56%. */
-/* globals.css spaces the hero's direct children; the band stands between, so its rules are repeated here. */
-#va-page .law2-top { padding-block: 0; }
-#va-page .law2 > #industries-strip { margin-top: var(--gap-header); }
-#va-page .law2 > .container-omh { padding-top: var(--gap-header); }
-@media (max-width: 767.98px) {
-  .law2-scene { display: none; }
+/* ---------- Hero: the /law-firm-ppc hero (photo under a dark scrim, light words on the left, header see-through over it).
+   The call types circle clockwise round the barrister without a stop (client, 31 Dec 2026), on phones too, where he stands
+   under the words. Everything on .law2-stage is sized in parts of its width (cqw), so --s alone sets how big he and the
+   ring are.
+   globals.css spaces the hero's direct children; the band stands between, so its rules are repeated here. */
+#va-page .law2 > .container-omh { padding-top: 3rem; }
+#va-page .law2.hero4 { margin-top: -85px; padding-top: 0; } /* the header's height */
+.law2-band {
+  --ink: #f6f2eb; --muted: rgb(246 242 235 / .8); --law2-gold: color-mix(in srgb, var(--accent), #ffd9a0 58%);
+  position: relative; overflow: clip; background: #0c0b09; color: var(--ink);
 }
+.law2-photo { position: absolute; inset: 0; }
+:is(:root, :root[data-theme]) .law2-photo img { width: 100%; height: 100%; object-fit: cover; filter: none; }
+/* The scrim: dark behind the words, and the street fades to the base colour at the bottom. */
+.law2-band::before {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(0deg, #0c0b09 3%, rgb(12 11 9 / .82) 20%, transparent 58%), linear-gradient(180deg, rgb(12 11 9 / .75), transparent 26%), var(--law2-side, linear-gradient(180deg, rgb(12 11 9 / .9) 36%, rgb(12 11 9 / var(--law2-low, .4)) 62%));
+}
+
+/* In front of the stage, behind the words: his lower half, the ring and the badges sink into the dark together. */
+.law2-band::after { content: ""; position: absolute; inset: auto 0 0; z-index: 3; height: min(34%, 50vw); pointer-events: none; background: linear-gradient(0deg, #0c0b09, rgb(12 11 9 / .86) 22%, rgb(12 11 9 / .36) 58%, transparent); }
+
+/* --pad: the ring's own line, in from the stage's edge. Phones: the stage runs the full width and the badges, which need
+   their size for the words, just clear the screen's edge. */
+.law2-stage { --s: min(100vw, 480px); --disc: clamp(82px, 23.5cqw, 90px); --pad: calc(var(--disc) / 2 + 4px); position: relative; z-index: 2; width: var(--s); aspect-ratio: 1; margin-inline: calc(50% - var(--s) / 2); container-type: inline-size; }
+/* A soft light behind him, then the ring: gold at the top, fading to a faint track at the bottom. The masks end over a
+   pixel, which keeps the edges smooth. */
+.law2-stage::before {
+  content: ""; position: absolute; inset: var(--pad); border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 217 160 / .34), rgb(var(--accent-rgb) / .16) 62%, transparent);
+}
+.law2-stage::after {
+  content: ""; position: absolute; inset: calc(var(--pad) - 2.6cqw); border-radius: 50%;
+  background: linear-gradient(180deg, #ecc58c, color-mix(in srgb, var(--accent), #ffd9a0 30%) 34%, rgb(var(--accent-rgb) / .55) 62%, rgb(var(--accent-rgb) / .16) 92%);
+  -webkit-mask: radial-gradient(closest-side, #0000 calc(100% - 5.2cqw - 1px), #000 calc(100% - 5.2cqw), #000 calc(100% - 1px), #0000);
+  mask: radial-gradient(closest-side, #0000 calc(100% - 5.2cqw - 1px), #000 calc(100% - 5.2cqw), #000 calc(100% - 1px), #0000);
+}
+/* In front of the ring, so the badges pass behind his gown at the bottom; his head stays just under the words of the top one. */
+:is(:root, :root[data-theme]) .law2-man { position: absolute; z-index: 3; left: 50%; top: var(--man, 20cqw); width: 48cqw; max-width: none; height: auto; translate: -50% 0; filter: drop-shadow(0 .8cqw 2.4cqw rgb(0 0 0 / .6)); }
+.law2-ring { position: absolute; inset: var(--pad); z-index: 2; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.law2-ring li { position: absolute; inset: 0; rotate: calc(var(--i) * 45deg); }
+.law2-ring span {
+  position: absolute; left: calc(50% - var(--disc) / 2); top: calc(var(--disc) / -2); width: var(--disc); height: var(--disc); rotate: calc(var(--i) * -45deg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3em; border-radius: 50%; font-size: clamp(11px, 3.2cqw, 12px); overflow-wrap: normal;
+  border: 1px solid rgb(255 217 160 / .45); background: linear-gradient(160deg, #2b241b, #12100c 70%) padding-box; box-shadow: 0 12px 28px -8px rgb(0 0 0 / .65); color: var(--ink); text-align: center;
+}
+.law2-ring .icon { width: 1.75em; height: 1.75em; color: var(--law2-gold); }
+.law2-ring b { max-width: max(82px, 84%); font-family: var(--font-display); font-weight: 600; line-height: 1.15; }
+
+#va-page .law2-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-block: calc(85px + 1.5rem) 0; text-align: left; }
+#va-page .law2-copy { position: relative; z-index: 4; }
+#va-page .law2-copy .h1-c { margin-inline: 0; }
+#va-page .law2-copy .h1-c .hl { color: var(--accent); }
+#va-page .law2-copy .eyebrow { margin-inline: 0; color: var(--law2-gold); }
+#va-page .law2-copy .lead { margin-inline: 0; }
+#va-page .law2-copy #hero-form { justify-content: flex-start; }
+
+:root:has(.law2-band) header:not([data-scrolled]):not(:has(#mobile-menu)) { background-color: transparent; border-color: transparent; }
+:root:has(.law2-band) header:not([data-scrolled]):not(:has(#mobile-menu)) :is(.nav-item, button.nav-item > svg) { color: #fff; }
+:root:has(.law2-band) header:not([data-scrolled]):not(:has(#mobile-menu)) > div > div > button,
+:root:has(.law2-band) header:not([data-scrolled]):not(:has(#mobile-menu)) > div > button { color: #fff; border-color: rgb(255 255 255 / .28); background-color: rgb(255 255 255 / .06); }
+:root:has(.law2-band) header:not([data-scrolled]):not(:has(#mobile-menu)) img[src*="logo-dark"] { display: none; }
+:root:has(.law2-band) header:not([data-scrolled]):not(:has(#mobile-menu)) img[src*="logo-white"] { display: block; }
 @media (min-width: 768px) {
-  #va-page #industries-strip { display: none; }
   #va-page .law2 > .container-omh { padding-top: 4.5rem; }
-  #va-page .law2.hero4 { margin-top: -85px; padding-top: 0; } /* the header's height */
-  .law2-band {
-    --ink: #f6f2eb; --muted: rgb(246 242 235 / .8); --law2-gold: color-mix(in srgb, var(--accent), #ffd9a0 58%);
-    position: relative; overflow: clip; background: #0c0b09; color: var(--ink);
-  }
-  .law2-scene { position: absolute; inset: 0; isolation: isolate; container-type: size; }
-  .law2-frame {
-    --f: 176cqw; --disc: max(var(--f) * .0675, 96px);
-    position: absolute; bottom: 0; left: calc(50cqw - var(--f) * .65); width: var(--f); aspect-ratio: 2000 / 1117;
-  }
-  :is(:root, :root[data-theme]) .law2-frame img { position: absolute; max-width: none; filter: none; }
-  .law2-photo { inset: 0; width: 100%; height: 100%; }
-  .law2-man { z-index: 3; left: 57.25%; top: 30.08%; width: 15.6%; height: auto; }
-  /* The scrim: under 1024px the words sit above the photo, so it fades in from the top. */
-  .law2-frame::before { content: ""; position: absolute; inset: -2px 0 0; z-index: 1; background: linear-gradient(180deg, #0c0b09 4px, rgb(12 11 9 / .55) 30%, rgb(12 11 9 / .4)); }
-  .law2-frame::after {
-    content: ""; position: absolute; z-index: 2; left: 65%; top: 56%; width: calc(var(--f) * .392); aspect-ratio: 1; border-radius: 50%; translate: -50% -50%;
-    background: linear-gradient(160deg, #ffd9a0, var(--accent) 48%, color-mix(in srgb, var(--accent) 65%, #000));
-    -webkit-mask: radial-gradient(closest-side, #0000 81.6%, #000 82%); mask: radial-gradient(closest-side, #0000 81.6%, #000 82%);
-  }
-  .law2-ring { position: absolute; z-index: 4; left: 65%; top: 56%; width: calc(var(--f) * .356); aspect-ratio: 1; margin: 0; padding: 0; list-style: none; translate: -50% -50%; pointer-events: none; }
-  .law2-ring li { position: absolute; inset: 0; rotate: calc(var(--i) * 45deg); }
-  .law2-ring span {
-    position: absolute; left: calc(50% - var(--disc) / 2); top: calc(var(--disc) / -2); width: var(--disc); height: var(--disc); rotate: calc(var(--i) * -45deg);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3em; border-radius: 50%; font-size: clamp(12px, var(--f) * .0079, 17px);
-    background: #15120e; box-shadow: inset 0 0 0 1.5px var(--law2-gold), 0 10px 26px -8px rgb(0 0 0 / .7); color: var(--ink); text-align: center;
-  }
-  .law2-ring .icon { width: 1.9em; height: 1.9em; color: var(--law2-gold); }
-  .law2-ring b { max-width: 85%; font-family: var(--font-display); font-weight: 600; line-height: 1.15; }
-
-  #va-page .law2-top { position: relative; padding-block: calc(85px + 3rem) 82vw; text-align: left; }
-  #va-page .law2-copy .h1-c { margin-inline: 0; font-size: 3rem; }
-  #va-page .law2-copy .h1-c .hl { color: var(--accent); }
-  #va-page .law2-copy .eyebrow { margin-inline: 0; color: var(--law2-gold); }
-  #va-page .law2-copy .lead { margin-inline: 0; }
-  #va-page .law2-copy #hero-form { justify-content: flex-start; }
-
-  :root:has(.law2-band) header:not([data-scrolled]):not(:has(#mobile-menu)) { background-color: transparent; border-color: transparent; }
-  :root:has(.law2-band) header:not([data-scrolled]):not(:has(#mobile-menu)) :is(.nav-item, button.nav-item > svg) { color: #fff; }
-  :root:has(.law2-band) header:not([data-scrolled]):not(:has(#mobile-menu)) > div > div > button,
-  :root:has(.law2-band) header:not([data-scrolled]):not(:has(#mobile-menu)) > div > button { color: #fff; border-color: rgb(255 255 255 / .28); background-color: rgb(255 255 255 / .06); }
-  :root:has(.law2-band) header:not([data-scrolled]):not(:has(#mobile-menu)) img[src*="logo-dark"] { display: none; }
-  :root:has(.law2-band) header:not([data-scrolled]):not(:has(#mobile-menu)) img[src*="logo-white"] { display: block; }
+  #va-page .law2-top { padding-top: calc(85px + 3rem); }
+  #va-page .law2-copy .h1-c { font-size: 3rem; }
+  .law2-stage { --s: min(100%, 600px); --disc: max(17cqw, 90px); --pad: 10cqw; --man: 15.5cqw; margin-inline: auto; }
+  .law2-band { --law2-low: .55; }
 }
 @media (min-width: 1024px) {
-  /* One screen tall, but never so short that the ring is cut or so tall that the photo is blown up. */
-  #va-page .law2-top { display: flex; align-items: center; min-height: max(min(100svh, 62.5vw), 46vw + 95px); padding-block: calc(85px + 1.5rem) 2.5rem; }
-  #va-page .law2-copy { width: 42vw; max-width: 660px; }
-  #va-page .law2-copy .h1-c { font-size: min(4vw, 3.75rem); } /* the /law-firm-ppc size; wider lines would reach the ring */
-  /* A little wider than the screen, which puts him further right; the ring's top disc stays clear of the header. */
-  .law2-frame { --f: max(110cqw, 179.1cqh); left: 0; bottom: auto; top: max(100cqh - var(--f) * .5585, 95px - var(--f) * .1048); }
-  .law2-frame::before {
-    background: linear-gradient(180deg, rgb(12 11 9 / .75), transparent 26%), radial-gradient(45% 50% at 5% 100%, rgb(var(--accent-rgb) / .22), transparent 70%),
-      linear-gradient(90deg, rgb(12 11 9 / .95), rgb(12 11 9 / .92) 28%, rgb(12 11 9 / .8) 40%, rgb(12 11 9 / .52) 52%, rgb(12 11 9 / .4) 70%, rgb(12 11 9 / .5));
-  }
+  #va-page .law2-top { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem; min-height: min(100svh, 1000px); padding-block: calc(85px + 1rem) 0; }
+  #va-page .law2-copy { max-width: 660px; }
+  #va-page .law2-copy .h1-c { font-size: min(4vw, 3.75rem); } /* the /law-firm-ppc size */
+  /* Stands on the hero's bottom edge, clear of the header. */
+  .law2-stage { --s: clamp(430px, min(44vw, 100svh - 85px - 2rem), 780px); align-self: end; }
+  .law2-band { --law2-side: linear-gradient(90deg, rgb(12 11 9 / .95), rgb(12 11 9 / .92) 30%, rgb(12 11 9 / .78) 44%, rgb(12 11 9 / .5) 60%, rgb(12 11 9 / .42) 85%, rgb(12 11 9 / .6)); }
 }
 @media (min-width: 1024px) and (max-width: 1151.98px) {
   #va-page .law2-copy #hero-form .btn { padding-inline: 1.1rem; }
 }
-@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   /* The ring turns one way and each disc the other, so the words stay upright. */
   .law2-ring { animation: law2-turn 48s linear infinite; }
   .law2-ring span { animation: law2-upright 48s linear infinite; }
@@ -126,9 +133,29 @@
 /* ---------- Cities: the call-type strip with skylines for icons. CityStrip.tsx moves it and lets it be dragged. */
 #city-strip { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 #city-strip.is-dragging { cursor: grabbing; }
-#va-page .law2-cities { padding-block: 3rem var(--section-y); }
+/* The hero adds the same space below, so the strip sits evenly between the video and the next band. */
+#va-page #top.law2 > .law2-cities { margin-top: 0; padding-block: var(--section-y) 0; }
 #va-page .law2-cities .ind-ico { width: 6.5rem; height: 4.25rem; }
 #va-page .law2-cities .ind-ico svg { width: 100%; height: 100%; }
+
+/* ---------- Software logos: the city strip's look inside the case management card. Only CSS moves it, right to left. */
+#va-page #features div:has(> .law2-apps) { display: block; padding-bottom: 2rem; text-align: center; }
+.law2-apps { margin-top: 1.75rem; overflow: hidden; -webkit-mask: linear-gradient(90deg, #0000, #000 10%, #000 90%, #0000); mask: linear-gradient(90deg, #0000, #000 10%, #000 90%, #0000); }
+.law2-apps-track { display: flex; width: max-content; }
+.law2-apps ul { display: flex; flex-shrink: 0; align-items: center; margin: 0; padding: 0; list-style: none; }
+.law2-apps li { display: flex; flex-shrink: 0; align-items: center; gap: .7rem; margin-inline: clamp(1.25rem, 2.6vw, 2.5rem); white-space: nowrap; }
+:is(:root, :root[data-theme]) .law2-apps img { width: auto; height: 38px; max-width: none; filter: none; }
+:is(:root, :root[data-theme]) .law2-apps li:has(b) img { height: 34px; }
+:is(:root, :root[data-theme]) .law2-apps img[src*="osprey"] { height: 48px; }
+.law2-apps b { font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--ink); }
+:root[data-theme="dark"] .law2-apps img.is-mono { filter: invert(1); }
+@media (prefers-reduced-motion: no-preference) { .law2-apps-track { animation: law2-apps 60s linear infinite; } }
+@media (prefers-reduced-motion: reduce) {
+  .law2-apps-track { width: auto; }
+  .law2-apps ul { flex-wrap: wrap; flex-shrink: 1; justify-content: center; row-gap: 1.25rem; margin-inline: auto; }
+  .law2-apps ul[aria-hidden] { display: none; }
+}
+@keyframes law2-apps { to { translate: -50% 0; } }
 
 /* ---------- How it works: tall tinted panels, each with its own small drawing, joined by lines (reference: smith.ai). */
 #how {

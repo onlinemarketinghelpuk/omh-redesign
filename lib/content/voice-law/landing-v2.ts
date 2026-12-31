@@ -41,7 +41,7 @@ const OUTCOMES = [
 const outcome = ([name, title, text, more]: string[], i: number) =>
   `          <li>${wire(`s${i + 1}`, "hw-branch")}${card(`b${i + 1}`, name, title, text, more, ' tabindex="0"')}${wire(`m${i + 1}`, "hw-merge")}</li>`;
 
-// The call types: the strip on phones, the ring round the barrister from 768px.
+// The call types in the ring round the barrister.
 const CALLS = [
   ["user", "New Clients"],
   ["calendar", "Consultations &amp; Meetings"],
@@ -52,6 +52,21 @@ const CALLS = [
   ["book", "Wills &amp; Probate"],
   ["moon", "After Hours"],
 ];
+
+// "Works alongside your case management": the software logos (each company's own, 31 Dec 2026) in an endless strip.
+// law-v2.css moves it by half its length, so the six stand in it four times. No pause, drag or hover stop (client).
+// [file, name, width, height, name written beside it, one-colour logo that turns white in the dark theme]
+const APPS: [string, string, number, number, boolean, boolean][] = [
+  ["clio.svg", "Clio", 116, 40, false, true],
+  ["leap.svg", "LEAP", 577, 170, false, false],
+  ["actionstep.svg", "Actionstep", 173, 37, false, true],
+  ["osprey.webp", "Osprey Approach", 604, 166, false, false],
+  ["google-calendar.svg", "Google Calendar", 192, 192, true, false],
+  ["microsoft.svg", "Microsoft 365", 23, 23, true, false],
+];
+const apps = APPS.map(([file, name, w, h, named, mono]) =>
+  `<li><img src="/images/voice-agents/apps/${file}" alt="${named ? "" : name}" width="${w}" height="${h}" loading="lazy" decoding="async"${mono ? ' class="is-mono"' : ""}>${named ? `<b>${name}</b>` : ""}</li>`).join("");
+export const lawAppsStrip = `<div class="law2-apps"><div class="law2-apps-track">${[0, 1, 2, 3].map((i) => `<ul ${i ? 'aria-hidden="true"' : 'aria-label="Software law firms use"'}>${apps}</ul>`).join("")}</div></div>`;
 
 export const lawLandingV2Markup = String.raw`
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -108,14 +123,7 @@ export const lawLandingV2Markup = String.raw`
 
 <section id="top" class="law2 hero4 hero-grid" aria-labelledby="hero-title">
   <div class="law2-band">
-  <!-- The photo, and over it the same man cut out (public/images/voice-agents/law-hero-barrister.webp), so the ring passes behind him. -->
-  <div class="law2-scene"><div class="law2-frame">
-    <picture><source media="(min-width: 768px)" srcset="/images/voice-agents/law-hero-bg-1200.webp 1200w, /images/voice-agents/law-hero-bg-1920.webp 1920w" sizes="112vw"><img class="law2-photo" src="data:," alt="" fetchpriority="high" decoding="async"></picture>
-    <picture><source media="(min-width: 768px)" srcset="/images/voice-agents/law-hero-barrister.webp"><img class="law2-man" src="data:," alt="A barrister in a black gown taking a phone call" width="312" height="727" decoding="async"></picture>
-    <ul class="law2-ring" aria-label="Built for every call your firm gets">
-${CALLS.map(([name, label], i) => `      <li style="--i:${i}"><span>${icon(name)}<b>${label}</b></span></li>`).join("\n")}
-    </ul>
-  </div></div>
+  <picture class="law2-photo"><source media="(max-width: 767.98px)" srcset="/images/voice-agents/law-hero-bg-phone.webp"><img src="/images/voice-agents/law-hero-bg-1920.webp" srcset="/images/voice-agents/law-hero-bg-1200.webp 1200w, /images/voice-agents/law-hero-bg-1920.webp 1920w" sizes="100vw" alt="" fetchpriority="high" decoding="async"></picture>
   <div class="law2-top container-omh pt-12 text-center md:pt-16 lg:pt-20">
     <div class="law2-copy">
     <p class="eyebrow justify-center">AI voice agents · Law firms &amp; solicitors</p>
@@ -126,24 +134,13 @@ ${CALLS.map(([name, label], i) => `      <li style="--i:${i}"><span>${icon(name)
       <a href="#hero-video" class="btn btn-secondary w-full sm:w-auto" data-track="hero_watch_demo">Watch the demo</a>
     </div>
     </div>
-  </div>
-  </div>
-
-  <!-- Phones only: the call-type strip. Wider screens have the ring. -->
-  <div class="mt-12" id="industries-strip">
-    <div class="container-omh flex items-center justify-center gap-3">
-      <p class="t-small font-display font-semibold text-muted" id="strip-title">Built for every call your firm gets</p>
-      <button type="button" class="mq-pause" data-marquee-toggle="strip" data-what="call type list" aria-pressed="false" aria-label="Pause the moving list of call types"><svg class="icon icon-fill i-pause size-3.5" aria-hidden="true"><use href="#v4-i-pause"/></svg><svg class="icon icon-fill i-play size-3.5" aria-hidden="true"><use href="#v4-i-play"/></svg></button>
+    <div class="law2-stage">
+      <img class="law2-man" src="/images/voice-agents/law-hero-barrister.webp" alt="A barrister in a black gown taking a phone call" width="640" height="1470" decoding="async">
+      <ul class="law2-ring" aria-label="Built for every call your firm gets">
+${CALLS.map(([name, label], i) => `        <li style="--i:${i}"><span>${icon(name)}<b>${label}</b></span></li>`).join("\n")}
+      </ul>
     </div>
-    <div class="mx-auto mt-4 max-w-[1440px]">
-      <div class="marquee" id="strip" data-marquee style="--dur: 38s">
-        <div class="marquee-track">
-          <ul aria-labelledby="strip-title">
-${CALLS.map(([name, label]) => `          <li><span class="ind"><span class="ind-ico" aria-hidden="true"><svg class="icon"><use href="#v4-i-${name}"/></svg></span><b>${label}</b></span></li>`).join("\n")}
-          </ul>
-        </div>
-      </div>
-    </div>
+  </div>
   </div>
 
   <div class="container-omh pt-10 md:pt-12">
