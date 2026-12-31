@@ -62,7 +62,7 @@ export const lawFirmPpc = {
     facts: [
       ["Est. 2019", "UK agency, based in Essex"],
       ["36 specialists", "One in-house team"],
-      ["13 services", "Under one roof"],
+      ["14+ services", "Under one roof"],
     ],
     // Review line: portraits, text and platform logos supplied by the client (20 Dec 2026). The portraits are
     // decorative (empty alt) and are not presented as named reviewers.
