@@ -171,18 +171,19 @@ function WideCard({ study, chart, flip, className = "", style }: WithChart & { f
 
 function ClosingCard({ className }: { className: string }) {
   return (
-    <div className={`row-span-3 flex flex-col overflow-hidden rounded-card bg-amber text-white ${className}`}>
-      {/* Takes whatever height the words leave; the crop keeps her face and tablet in view at every width. */}
-      <div className="relative aspect-[4/3] shrink-0 grow sm:aspect-[2/1]">
+    <div className={`relative isolate row-span-3 flex min-h-[35rem] flex-col justify-end overflow-hidden rounded-card bg-inverse text-white ${className}`}>
+      {/* Taller than the card and held at the bottom: that crops the ceiling away and keeps her face and tablet above the words. */}
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-[167%]">
         <Image
           src="/images/case-studies/hub/free-review.webp"
           alt="Woman in a brown blazer and glasses reading a tablet in a glass-walled office"
           fill
-          sizes="(max-width: 1024px) 100vw, 720px"
-          className="object-cover object-[50%_66%]"
+          sizes="760px"
+          className="object-cover object-[37%_50%]"
         />
-        <span className={`${badge} absolute left-3 top-3 bg-amber text-white`}>Your business next?</span>
       </div>
+      <div className="absolute inset-0 -z-10 bg-linear-to-t from-inverse via-inverse/80 via-50% to-transparent to-75%" aria-hidden />
+      <span className={`${badge} absolute left-3 top-3 bg-amber text-white`}>Your business next?</span>
       <div className="p-card-lg">
         <h3 className="text-balance font-sans text-h2 font-semibold">Want results like these for your business?</h3>
         <p className="mt-4 text-body leading-relaxed">We&apos;ll review your website, SEO or Google Ads and show you the quickest wins.</p>
