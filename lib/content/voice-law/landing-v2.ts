@@ -65,8 +65,12 @@ const APPS: [string, string, number, number, boolean, boolean][] = [
   ["microsoft.svg", "Microsoft 365", 23, 23, true, false],
 ];
 const apps = APPS.map(([file, name, w, h, named, mono]) =>
-  `<li><img src="/images/voice-agents/apps/${file}" alt="${named ? "" : name}" width="${w}" height="${h}" loading="lazy" decoding="async"${mono ? ' class="is-mono"' : ""}>${named ? `<b>${name}</b>` : ""}</li>`).join("");
+  `<li><img src="/images/voice-agents/apps/${file}" alt="${named ? "" : name}" width="${w}" height="${h}" loading="lazy" decoding="async" draggable="false"${mono ? ' class="is-mono"' : ""}>${named ? `<b>${name}</b>` : ""}</li>`).join("");
 export const lawAppsStrip = `<div class="law2-apps"><div class="law2-apps-track">${[0, 1, 2, 3].map((i) => `<ul ${i ? 'aria-hidden="true"' : 'aria-label="Software law firms use"'}>${apps}</ul>`).join("")}</div></div>`;
+
+// The headline's words, each in its own mask, so law-v2.css can bring them in from the first paint. data-split on the h1
+// tells VoiceMotion, which would do the same only once its script has loaded, to leave it alone.
+const words = (text: string, from: number) => text.split(" ").map((w, i) => `<span class="law2-w"><span style="--i:${from + i}">${w}</span></span>`).join(" ");
 
 export const lawLandingV2Markup = String.raw`
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -123,11 +127,11 @@ export const lawLandingV2Markup = String.raw`
 
 <section id="top" class="law2 hero4 hero-grid" aria-labelledby="hero-title">
   <div class="law2-band">
-  <picture class="law2-photo"><source media="(max-width: 767.98px)" srcset="/images/voice-agents/law-hero-bg-phone.webp"><img src="/images/voice-agents/law-hero-bg-1920.webp" srcset="/images/voice-agents/law-hero-bg-1200.webp 1200w, /images/voice-agents/law-hero-bg-1920.webp 1920w" sizes="100vw" alt="" fetchpriority="high" decoding="async"></picture>
+  <picture class="law2-photo"><source media="(max-width: 767.98px)" srcset="/images/voice-agents/law-hero-bg-phone.webp"><img src="/images/voice-agents/law-hero-bg-1920.webp" srcset="/images/voice-agents/law-hero-bg-1200.webp 1200w, /images/voice-agents/law-hero-bg-1920.webp 1920w" sizes="100vw" alt="" fetchpriority="high" decoding="async" draggable="false"></picture>
   <div class="law2-top container-omh pt-12 text-center md:pt-16 lg:pt-20">
     <div class="law2-copy">
     <p class="eyebrow justify-center">AI voice agents · Law firms &amp; solicitors</p>
-    <h1 class="h1-c mx-auto mt-6" id="hero-title">AI Receptionist for Law Firms &amp; Solicitors<span class="sr-only">:</span> <br class="max-md:hidden"><span class="hl">Every Client Call Answered</span></h1>
+    <h1 class="h1-c mx-auto mt-6" id="hero-title" data-split="1">${words("AI Receptionist for Law Firms &amp; Solicitors", 0)}<span class="sr-only">:</span> <br class="max-md:hidden"><span class="hl">${words("Every Client Call Answered", 7)}</span></h1>
     <p class="lead mx-auto mt-6">In court or with a client? Our AI receptionist for law firms and solicitors answers on the first ring and books the consultation. It never gives legal advice.</p>
     <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" id="hero-form">
       <a href="#book-demo-form" class="btn btn-primary w-full sm:w-auto" data-track="hero_book_demo">Book a 30-minute demo</a>
@@ -135,7 +139,8 @@ export const lawLandingV2Markup = String.raw`
     </div>
     </div>
     <div class="law2-stage">
-      <img class="law2-man" src="/images/voice-agents/law-hero-barrister.webp" alt="A barrister in a black gown taking a phone call" width="640" height="1470" decoding="async">
+      <svg class="law2-band-ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><linearGradient id="law2-gold" x2="0" y2="1"><stop/><stop offset=".34"/><stop offset=".62"/><stop offset=".92"/></linearGradient></defs><circle cx="50" cy="50" r="50" fill="none" stroke="url(#law2-gold)"/></svg>
+      <img class="law2-man" src="/images/voice-agents/law-hero-barrister.webp" alt="A barrister in a black gown taking a phone call" width="800" height="1550" fetchpriority="high" decoding="async" draggable="false">
       <ul class="law2-ring" aria-label="Built for every call your firm gets">
 ${CALLS.map(([name, label], i) => `        <li style="--i:${i}"><span>${icon(name)}<b>${label}</b></span></li>`).join("\n")}
       </ul>
@@ -146,8 +151,8 @@ ${CALLS.map(([name, label], i) => `        <li style="--i:${i}"><span>${icon(nam
   <div class="container-omh pt-10 md:pt-12">
     <div class="hero-video ugc-grow" id="hero-video">
       <div class="video-frame" data-video data-youtube-id="NB9WWD0TBR8" data-video-title="Stop missing calls with the OMH AI Receptionist">
-        <a class="video-poster on-band has-thumb" href="https://www.youtube.com/watch?v=NB9WWD0TBR8" target="_blank" rel="noopener" data-video-play aria-label="Watch the demo: Stop missing calls with the OMH AI Receptionist (1:09)">
-          <img class="vp-thumb" src="/images/voice-agents/ai-receptionist-video-poster.webp" alt="Video: the OMH AI Receptionist answering calls 24/7" width="1280" height="720" fetchpriority="high" decoding="async">
+        <a class="video-poster on-band has-thumb" draggable="false" href="https://www.youtube.com/watch?v=NB9WWD0TBR8" target="_blank" rel="noopener" data-video-play aria-label="Watch the demo: Stop missing calls with the OMH AI Receptionist (1:09)">
+          <img class="vp-thumb" src="/images/voice-agents/ai-receptionist-video-poster.webp" alt="Video: the OMH AI Receptionist answering calls 24/7" width="1280" height="720" decoding="async" draggable="false">
           <span class="vp-play" aria-hidden="true"><span class="vp-play-core"><svg class="vp-play-ico" viewBox="0 0 24 24" focusable="false"><path d="M8 5.6v12.8l10.4-6.4z"/></svg></span><svg class="law2-orbit" viewBox="0 0 200 200" focusable="false"><path id="law2-orbit" d="M100 25a75 75 0 1 1-.01 0"/><text><textPath href="#law2-orbit" textLength="464">Watch the demo • Watch the demo •</textPath></text></svg></span>
           <span class="vp-bottom" aria-hidden="true">
             <span class="vp-cap"><span class="vp-kicker"><span class="voice-mark"><i></i><i></i><i></i></span>Online Marketing Help</span><span class="vp-title">Stop missing calls with the OMH AI Receptionist</span></span>

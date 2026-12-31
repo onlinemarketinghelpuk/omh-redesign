@@ -12,6 +12,8 @@
   --ink: #f6f2eb; --muted: rgb(246 242 235 / .8); --law2-gold: color-mix(in srgb, var(--accent), #ffd9a0 58%);
   position: relative; overflow: clip; background: #0c0b09; color: var(--ink);
 }
+/* No ghost picture when the mouse is dragged over the hero (client). */
+.law2-photo, .law2-stage, .law2-apps { pointer-events: none; -webkit-user-select: none; user-select: none; }
 .law2-photo { position: absolute; inset: 0; }
 :is(:root, :root[data-theme]) .law2-photo img { width: 100%; height: 100%; object-fit: cover; filter: none; }
 /* The scrim: dark behind the words, and the street fades to the base colour at the bottom. */
@@ -26,20 +28,19 @@
 /* --pad: the ring's own line, in from the stage's edge. Phones: the stage runs the full width and the badges, which need
    their size for the words, just clear the screen's edge. */
 .law2-stage { --s: min(100vw, 480px); --disc: clamp(82px, 23.5cqw, 90px); --pad: calc(var(--disc) / 2 + 4px); position: relative; z-index: 2; width: var(--s); aspect-ratio: 1; margin-inline: calc(50% - var(--s) / 2); container-type: inline-size; }
-/* A soft light behind him, then the ring: gold at the top, fading to a faint track at the bottom. The masks end over a
-   pixel, which keeps the edges smooth. */
+/* A soft light behind him, then the ring: gold at the top, fading to a faint track at the bottom. */
 .law2-stage::before {
   content: ""; position: absolute; inset: var(--pad); border-radius: 50%;
   background: radial-gradient(closest-side, rgb(255 217 160 / .34), rgb(var(--accent-rgb) / .16) 62%, transparent);
 }
-.law2-stage::after {
-  content: ""; position: absolute; inset: calc(var(--pad) - 2.6cqw); border-radius: 50%;
-  background: linear-gradient(180deg, #ecc58c, color-mix(in srgb, var(--accent), #ffd9a0 30%) 34%, rgb(var(--accent-rgb) / .55) 62%, rgb(var(--accent-rgb) / .16) 92%);
-  -webkit-mask: radial-gradient(closest-side, #0000 calc(100% - 5.2cqw - 1px), #000 calc(100% - 5.2cqw), #000 calc(100% - 1px), #0000);
-  mask: radial-gradient(closest-side, #0000 calc(100% - 5.2cqw - 1px), #000 calc(100% - 5.2cqw), #000 calc(100% - 1px), #0000);
-}
-/* In front of the ring, so the badges pass behind his gown at the bottom; his head stays just under the words of the top one. */
-:is(:root, :root[data-theme]) .law2-man { position: absolute; z-index: 3; left: 50%; top: var(--man, 20cqw); width: 48cqw; max-width: none; height: auto; translate: -50% 0; filter: drop-shadow(0 .8cqw 2.4cqw rgb(0 0 0 / .6)); }
+.law2-band-ring { position: absolute; inset: var(--pad); width: calc(100% - 2 * var(--pad)); height: calc(100% - 2 * var(--pad)); overflow: visible; }
+.law2-band-ring circle { stroke-width: 5.2cqw; vector-effect: non-scaling-stroke; }
+.law2-band-ring stop { stop-color: #ecc58c; }
+.law2-band-ring stop:nth-child(2) { stop-color: color-mix(in srgb, var(--accent), #ffd9a0 30%); }
+.law2-band-ring stop:nth-child(n+3) { stop-color: var(--accent); stop-opacity: .55; }
+.law2-band-ring stop:nth-child(4) { stop-opacity: .16; }
+/* In front of the ring, so the badges pass behind his gown at the bottom (his soft shadow is in the picture, with 6cqw of room for it); his head stays just under the words of the top one. */
+:is(:root, :root[data-theme]) .law2-man { position: absolute; z-index: 3; left: 50%; top: calc(var(--man, 20cqw) - 6cqw); width: 60cqw; max-width: none; height: auto; translate: -50% 0; filter: none; }
 .law2-ring { position: absolute; inset: var(--pad); z-index: 2; margin: 0; padding: 0; list-style: none; pointer-events: none; }
 .law2-ring li { position: absolute; inset: 0; rotate: calc(var(--i) * 45deg); }
 .law2-ring span {
@@ -82,11 +83,34 @@
 @media (min-width: 1024px) and (max-width: 1151.98px) {
   #va-page .law2-copy #hero-form .btn { padding-inline: 1.1rem; }
 }
+.law2-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.law2-w > span { display: inline-block; }
+/* The hero's way in, in CSS alone so that it starts with the first paint: words first, then the ring swings in, he rises
+   and the badges pop up in turn. Only opacity, translate, rotate and scale move, and never two animations on the same one,
+   so the graphics card does all of it: masks, shadows and filters here made it stutter (client, 31 Dec 2026). VoiceMotion holds hero words back until its script has loaded, which showed the pictures
+   before the words (client, 31 Dec 2026); the !important rules take the band's words out of its hands. */
 @media (prefers-reduced-motion: no-preference) {
+  #va-page #top .law2-copy > * { transform: none !important; filter: none !important; transition: none !important; animation: law2-in .7s cubic-bezier(.16, 1, .3, 1) var(--in, 0ms) both !important; }
+  #va-page #top .law2-copy h1 { animation: law2-stay 1ms both !important; }
+  .law2-w > span { animation: law2-word .8s cubic-bezier(.16, 1, .3, 1) calc(40ms + var(--i) * 35ms) both; }
+  .law2-copy .lead { --in: 260ms; }
+  .law2-copy #hero-form { --in: 360ms; }
+  .law2-photo img { animation: law2-photo 1.6s cubic-bezier(.16, 1, .3, 1) both; }
+  .law2-stage::before { animation: law2-fade 1.2s ease-out .4s backwards; }
+  .law2-band-ring { animation: law2-sweep 1.5s cubic-bezier(.22, .8, .3, 1) .3s backwards; }
+  .law2-man { animation: law2-rise 1.2s cubic-bezier(.22, .8, .3, 1) .4s backwards; }
   /* The ring turns one way and each disc the other, so the words stay upright. */
   .law2-ring { animation: law2-turn 48s linear infinite; }
-  .law2-ring span { animation: law2-upright 48s linear infinite; }
+  .law2-ring span { animation: law2-upright 48s linear infinite, law2-pop .7s cubic-bezier(.34, 1.4, .64, 1) calc(.6s + var(--i) * 110ms) backwards; }
 }
+@keyframes law2-in { from { opacity: .01; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+@keyframes law2-stay { from, to { opacity: 1; } }
+@keyframes law2-word { from { translate: 0 110%; } }
+@keyframes law2-fade { from { opacity: 0; } }
+@keyframes law2-photo { from { opacity: 0; scale: 1.07; } }
+@keyframes law2-sweep { from { opacity: 0; rotate: -120deg; scale: .88; } }
+@keyframes law2-rise { from { opacity: 0; translate: -50% 7%; } }
+@keyframes law2-pop { from { opacity: 0; scale: .4; } }
 @keyframes law2-turn { to { rotate: 360deg; } }
 @keyframes law2-upright { to { rotate: calc(var(--i) * -45deg - 360deg); } }
 
@@ -113,10 +137,10 @@
   .law2-orbit { animation: law2-orbit 18s linear infinite; }
   .video-poster:is(:hover, :focus-visible) .law2-orbit { animation-play-state: paused; }
   #va-page .law2 .video-poster .vp-play { animation: none; }
-  #va-page .law2 .video-poster .vp-play::before { animation: law2-pulse 2.8s ease-out infinite; }
+  #va-page .law2 .video-poster .vp-play::before { box-shadow: 0 0 0 3px rgb(255 255 255 / .5); animation: law2-pulse 2.8s ease-out infinite; }
 }
 @keyframes law2-orbit { to { rotate: 360deg; } }
-@keyframes law2-pulse { from { box-shadow: 0 0 0 0 rgb(255 255 255 / .4); } 70%, to { box-shadow: 0 0 0 16px rgb(255 255 255 / 0); } }
+@keyframes law2-pulse { from { opacity: .8; scale: 1; } 70%, to { opacity: 0; scale: 1.22; } }
 
 /* Phones: no clear spot is big enough, so the button and caption sit in a bar under the picture. */
 @media (max-width: 767.98px) {
