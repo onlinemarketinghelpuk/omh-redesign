@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AboutTeam } from "@/components/AboutTeam";
 import { ServiceJsonLd, defaultOgImages } from "@/lib/schema";
 import { RelatedServices } from "@/components/RelatedServices";
 import {
@@ -36,6 +37,7 @@ export default function LocalSeoPage() {
       <LocalSeoProcess />
       <LocalSeoPricing />
       <LocalSeoReviews />
+      <AboutTeam event="local_seo" />
       <LocalSeoFAQ />
       <RelatedServices
         eventPrefix="local_seo"

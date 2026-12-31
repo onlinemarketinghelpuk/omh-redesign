@@ -4,12 +4,12 @@ import {
   LawPpcBlog,
   LawPpcHero,
   LawPpcJourney,
-  LawPpcLead,
   LawPpcPractice,
   LawPpcPricing,
   LawPpcProblem,
   LawPpcServices,
 } from "@/components/services/LawFirmPpcSections";
+import { AboutTeam } from "@/components/AboutTeam";
 import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
 import { SiteTestimonials } from "@/components/Testimonials";
 import { lawFirmPpc as c } from "@/lib/content/law-firm-ppc";
@@ -37,7 +37,7 @@ export default function LawFirmPpcPage() {
       <LawPpcPractice />
       <LawPpcPricing />
       <SiteTestimonials eventPrefix="law_ppc" labelStyle="dot" />
-      <LawPpcLead />
+      <AboutTeam event="law_ppc" law />
       <ServiceFaqSection title={c.faqTitle} titleAccent="managing partners" items={c.faqs} group="law-ppc-faq" labelStyle="dot" />
       <LawPpcBlog />
     </div>

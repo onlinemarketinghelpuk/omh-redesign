@@ -23,6 +23,7 @@ import { PortfolioGallery, PortfolioIndustryLink } from "@/components/PortfolioG
 import { RelatedServices } from "@/components/RelatedServices";
 import { SiteTestimonials } from "@/components/Testimonials";
 import { ServiceBand } from "@/components/services/ServiceBand";
+import { AboutTeam } from "@/components/AboutTeam";
 import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
 import { Pointer } from "@/components/Pointer";
 import { PageHero } from "@/components/ui/PageHero";
@@ -405,6 +406,8 @@ export function WebsiteDesignsPage() {
         body="A website design project usually sits alongside development, ongoing care and the search work that brings customers to it."
         links={page.related}
       />
+
+      <AboutTeam event="website_designs" />
 
       <ServiceFaqSection
         title="Questions before you brief a website design project"

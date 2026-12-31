@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AboutTeam } from "@/components/AboutTeam";
 import { ServiceJsonLd, defaultOgImages } from "@/lib/schema";
 import {
   PpcCapabilityGrid,
@@ -69,6 +70,7 @@ export default function GoogleAdwordsPpcPage() {
         body="Google Ads works alongside the pages, product data, forms and technical setup visitors reach after a click. These services cover the most relevant next steps."
         links={relatedServices}
       />
+      <AboutTeam event="ppc" />
       <PpcFAQAccordion />
       <PpcFinalCTA />
     </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AboutTeam } from "@/components/AboutTeam";
 import { ServiceJsonLd } from "@/lib/schema";
 import {
   ShopifyCapabilityGrid,
@@ -60,6 +61,7 @@ export default function ShopifyDevelopmentPage() {
           },
         ]}
       />
+      <AboutTeam event="shopify" />
       <ShopifyFAQAccordion />
       <ShopifyFinalCTA />
     </div>

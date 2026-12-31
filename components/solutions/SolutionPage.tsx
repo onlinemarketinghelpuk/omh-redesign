@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight, Check, CircleAlert, type LucideIcon } from "lucide-react";
+import { AboutTeam } from "@/components/AboutTeam";
 import { Reveal } from "@/components/Reveal";
 import { StoryStage } from "@/components/about/AboutStoryboard";
 import { AiUgcGlow } from "@/components/services/AiUgcVideo";
@@ -594,6 +595,7 @@ export function SolutionPage({ content }: { content: SolutionPageContent }) {
       <Services {...props} />
       <Fit {...props} />
       <Proof {...props} />
+      <AboutTeam event={content.slug} />
       <FaqAndNext {...props} />
     </>
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AboutTeam } from "@/components/AboutTeam";
 import { ServiceJsonLd } from "@/lib/schema";
 import {
   CaseStudyFeature,
@@ -68,6 +69,7 @@ export default function WordPressDevelopmentPage() {
           },
         ]}
       />
+      <AboutTeam event="wordpress" />
       <FAQAccordion />
       <FinalCTA />
     </div>

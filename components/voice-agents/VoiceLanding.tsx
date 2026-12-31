@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from "react";
+import { AboutTeam } from "@/components/AboutTeam";
 import { FinalCta } from "@/components/ui/FinalCta";
 import { LandingV4Script } from "@/components/voice-agents/LandingV4Script";
 import { VoiceAgentsScript } from "@/components/voice-agents/VoiceAgentsScript";
@@ -56,7 +57,7 @@ function breadcrumbHtml(graph: object | undefined, page: string) {
 }
 
 /** `breadcrumb`: show the graph's BreadcrumbList above the hero label (industry pages, per the October briefs). */
-export function VoiceLanding({ runs, graph, page, demoTitle, demoAccent, thingsToTry, breadcrumb, insert, children }: { runs: Runs; graph?: object; page: string; demoTitle: string; demoAccent: string; thingsToTry?: readonly string[]; breadcrumb?: boolean; /** A React section after the run that ends with section `after`, e.g. the team on the law firms page. */ insert?: { after: string; node: ReactNode }; children?: ReactNode }) {
+export function VoiceLanding({ runs, graph, page, demoTitle, demoAccent, thingsToTry, breadcrumb, about = <AboutTeam event="voice" />, children }: { runs: Runs; graph?: object; page: string; demoTitle: string; demoAccent: string; thingsToTry?: readonly string[]; breadcrumb?: boolean; /** The About us section above the FAQ; null leaves it out (the frozen -oldv3 copy). */ about?: ReactNode; children?: ReactNode }) {
   const placed = runs.flatMap(([, keys]) => keys);
   for (const src of new Set(runs.map(([s]) => s)))
     for (const key of src.byKey.keys()) if (!placed.includes(key)) throw new Error(`${page}: section "${key}" has no place in runs`);
@@ -82,8 +83,8 @@ export function VoiceLanding({ runs, graph, page, demoTitle, demoAccent, thingsT
       <div id="va-page">
         {runs.map(([src], i) => (
           <Fragment key={i}>
+            {runs[i][1][0] === "faq" && about}
             <div className={src.className} dangerouslySetInnerHTML={{ __html: runHtml[i] }} />
-            {insert && runs[i][1].at(-1) === insert.after && insert.node}
           </Fragment>
         ))}
       </div>

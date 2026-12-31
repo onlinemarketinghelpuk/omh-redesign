@@ -23,6 +23,7 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
+import { AboutTeam } from "@/components/AboutTeam";
 import { InstagramFeed } from "@/components/InstagramFeed";
 import { Reveal } from "@/components/Reveal";
 import { ReviewRotator } from "@/components/ReviewRotator";
@@ -491,6 +492,8 @@ export default async function Home() {
           </Reveal>
         </div>
       </section>
+
+      <AboutTeam event="home" />
 
       {/* FAQ: answers sit in the page HTML (closed <details>), and the same array
           is published as FAQPage schema. */}

@@ -3,7 +3,7 @@ import { AppWindow, ArrowDown, ArrowRight, CalendarRange, Database, Info, Magnet
 import { CaseStudyProjects } from "@/components/case-studies/CaseStudyProjects";
 import { Reveal } from "@/components/Reveal";
 import { AiUgcGlow } from "@/components/services/AiUgcVideo";
-import { LawPpcLead } from "@/components/services/LawFirmPpcSections";
+import { AboutTeam } from "@/components/AboutTeam";
 import { ServiceBand } from "@/components/services/ServiceBand";
 import { Button } from "@/components/ui/Button";
 import { DeckSlider } from "@/components/ui/DeckSlider";
@@ -225,7 +225,7 @@ export function CaseStudyArchive() {
       <CaseStudyProjects charts={charts} />
       <Goals />
       <Review />
-      <LawPpcLead event="case_studies" />
+      <AboutTeam event="case_studies" />
       <ReportingPromise />
       <FinalCta title="Have a similar growth challenge?" titleAccent="growth challenge?" />
     </div>

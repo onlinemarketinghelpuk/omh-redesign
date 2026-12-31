@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AboutTeam } from "@/components/AboutTeam";
 import { VoiceAgentsScript } from "@/components/voice-agents/VoiceAgentsScript";
 import { aiServices, aiServicesFaqs, aiServicesMarkup } from "@/lib/content/ai-services-markup";
 import { JsonLd, SITE, faqSchema } from "@/lib/schema";
@@ -46,11 +47,19 @@ const service = {
   },
 };
 
+// The About us section is a React component, so the markup is cut in two at the FAQ.
+const faqAt = aiServicesMarkup.indexOf('<section id="faq"');
+if (faqAt < 0) throw new Error(`${path}: no FAQ section to put About us above`);
+
 export default function AiServicesPage() {
   return (
     <>
       <JsonLd data={[service, faqSchema(aiServicesFaqs)]} />
-      <div id="va-page" className="va-page" dangerouslySetInnerHTML={{ __html: aiServicesMarkup }} />
+      <div id="va-page">
+        <div className="va-page" dangerouslySetInnerHTML={{ __html: aiServicesMarkup.slice(0, faqAt) }} />
+        <AboutTeam event="ai_services" />
+        <div className="va-page" dangerouslySetInnerHTML={{ __html: aiServicesMarkup.slice(faqAt) }} />
+      </div>
       <VoiceAgentsScript />
     </>
   );

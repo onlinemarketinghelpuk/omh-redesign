@@ -333,6 +333,9 @@ export const lawFirmPpc = {
       "Online Marketing Help is a UK digital marketing agency based in Essex, led by our CEO, Melissa. We set out to be the agency that was hard to find: open about the work, and plain about what is working and what isn't.",
       "Our in-house team covers Google Ads, landing pages and tracking, so your firm deals with one agency instead of separate suppliers. You approve every ad before it runs, and your Google Ads account stays in your firm's name.",
     ],
+    // Second paragraph everywhere but the two law firm pages (client, 31 Dec 2026).
+    general:
+      "Our in-house team covers websites, SEO, paid ads and AI, so you deal with one agency instead of separate suppliers. You approve the work before it goes live, and your accounts stay in your business's name.",
     teamTitle: "Meet our team",
   },
 

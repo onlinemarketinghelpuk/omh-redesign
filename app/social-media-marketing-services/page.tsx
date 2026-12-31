@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AboutTeam } from "@/components/AboutTeam";
 import { ServiceJsonLd } from "@/lib/schema";
 import { socialMediaMarketing as content } from "@/lib/content/social-media-marketing";
 import { ServiceCaseStudies } from "@/components/CaseStudies";
@@ -37,6 +38,7 @@ export default function SocialMediaMarketingPage() {
       />
       <SocialGuaranteeAndReporting guarantee={content.guarantee} reporting={content.reporting} />
       <SocialReviews />
+      <AboutTeam event="social" />
       <SocialFAQ {...content.faq} />
       <RelatedServices
         eventPrefix="social"

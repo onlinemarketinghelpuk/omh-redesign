@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AboutTeam } from "@/components/AboutTeam";
 import { ServiceJsonLd } from "@/lib/schema";
 import {
   MaintenanceCapabilityGrid,
@@ -60,6 +61,7 @@ export default function WordPressWebsiteMaintenancePage() {
           },
         ]}
       />
+      <AboutTeam event="maintenance" />
       <MaintenanceFAQAccordion />
       <MaintenanceFinalCTA />
     </div>

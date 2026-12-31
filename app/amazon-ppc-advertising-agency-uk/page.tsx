@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AboutTeam } from "@/components/AboutTeam";
 import { ServiceJsonLd } from "@/lib/schema";
 import {
   AmazonAccountDiagnosis,
@@ -57,6 +58,7 @@ export default function AmazonPpcAdvertisingAgencyUkPage() {
           },
         ]}
       />
+      <AboutTeam event="amazon" />
       <AmazonFAQ />
       <AmazonFinalCTA />
     </div>

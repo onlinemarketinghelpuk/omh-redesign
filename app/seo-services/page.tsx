@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AboutTeam } from "@/components/AboutTeam";
 import { ServiceJsonLd } from "@/lib/schema";
 import { RelatedServices } from "@/components/RelatedServices";
 import {
@@ -39,6 +40,7 @@ export default function SeoServicesPage() {
       <SeoAffordable />
       <SeoPackages />
       <SeoTestimonials />
+      <AboutTeam event="best_seo" />
       <SeoFAQ />
       <RelatedServices
         eventPrefix="best_seo"

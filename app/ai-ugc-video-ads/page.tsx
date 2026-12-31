@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AboutTeam } from "@/components/AboutTeam";
 import {
   AiUgcComparison,
   AiUgcFAQ,
@@ -52,6 +53,7 @@ export default function AiUgcVideoAdsPage() {
       <AiUgcFreeVideo />
       <AiUgcComparison />
       <AiUgcTestimonials />
+      <AboutTeam event="ai_ugc" />
       <AiUgcFAQ />
       <AiUgcFinalCTA />
     </div>

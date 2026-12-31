@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/Reveal";
+import { AboutTeam } from "@/components/AboutTeam";
 import { ServiceCaseStudies } from "@/components/CaseStudies";
 import { MediaFrame } from "@/components/ServiceMedia";
 import { RelatedServices } from "@/components/RelatedServices";
@@ -219,6 +220,7 @@ export function SocialLandingPage({ variant, event }: V) {
         reporting={{ label: page.resources.label, eyebrow: undefined, title: page.resources.title, intro: page.resources.subtitle, items: page.resources.items }}
       />
       <SocialReviews eventPrefix={event} />
+      <AboutTeam event={event} />
       <SocialFAQ
         label={page.faq.label}
         title={page.faq.title}

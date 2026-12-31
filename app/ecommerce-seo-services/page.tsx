@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AboutTeam } from "@/components/AboutTeam";
 import { RelatedServices } from "@/components/RelatedServices";
 import {
   EcommerceSeoFAQ,
@@ -48,6 +49,7 @@ export default function EcommerceSeoServicesPage() {
       <EcommerceSeoPackages />
       <EcommerceSeoWhyOmh />
       <EcommerceSeoTestimonials />
+      <AboutTeam event="ecommerce_seo" />
       <EcommerceSeoFAQ />
       <RelatedServices eventPrefix="ecommerce_seo" title={page.related.title} titleAccent="connected to ecommerce SEO" links={page.related.links} />
       <EcommerceSeoFinalCTA />
