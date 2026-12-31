@@ -171,13 +171,25 @@ function WideCard({ study, chart, flip, className = "", style }: WithChart & { f
 
 function ClosingCard({ className }: { className: string }) {
   return (
-    <div className={`row-span-3 flex flex-col rounded-card bg-amber p-card-lg text-white ${className}`}>
-      <span className="self-start rounded-full bg-white/[0.16] px-3 py-1 text-sm font-semibold">Your business next?</span>
-      <h3 className="mt-auto text-balance pt-10 font-sans text-h2 font-semibold">Want results like these for your business?</h3>
-      <p className="mt-4 text-body leading-relaxed">We&apos;ll review your website, SEO or Google Ads and show you the quickest wins.</p>
-      <Button href="/book-a-consultation" variant="secondary" className="mt-7 self-start" data-event="case_studies_card_cta_click">
-        Get a free review
-      </Button>
+    <div className={`row-span-3 flex flex-col overflow-hidden rounded-card bg-amber text-white ${className}`}>
+      {/* Takes whatever height the words leave; the crop keeps her face and tablet in view at every width. */}
+      <div className="relative aspect-[4/3] shrink-0 grow sm:aspect-[2/1]">
+        <Image
+          src="/images/case-studies/hub/free-review.webp"
+          alt="Woman in a brown blazer and glasses reading a tablet in a glass-walled office"
+          fill
+          sizes="(max-width: 1024px) 100vw, 720px"
+          className="object-cover object-[50%_66%]"
+        />
+        <span className={`${badge} absolute left-3 top-3 bg-amber text-white`}>Your business next?</span>
+      </div>
+      <div className="p-card-lg">
+        <h3 className="text-balance font-sans text-h2 font-semibold">Want results like these for your business?</h3>
+        <p className="mt-4 text-body leading-relaxed">We&apos;ll review your website, SEO or Google Ads and show you the quickest wins.</p>
+        <Button href="/book-a-consultation" variant="secondary" className="mt-7 self-start" data-event="case_studies_card_cta_click">
+          Get a free review
+        </Button>
+      </div>
     </div>
   );
 }
