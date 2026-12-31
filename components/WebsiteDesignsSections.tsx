@@ -400,13 +400,6 @@ export function WebsiteDesignsPage() {
 
       <SiteTestimonials eventPrefix="website_designs" labelStyle={LABEL} />
 
-      <RelatedServices
-        eventPrefix="website_designs"
-        title="Build it, keep it running and bring the right visitors"
-        body="A website design project usually sits alongside development, ongoing care and the search work that brings customers to it."
-        links={page.related}
-      />
-
       <AboutTeam event="website_designs" />
 
       <ServiceFaqSection
@@ -421,6 +414,12 @@ export function WebsiteDesignsPage() {
       <FinalCta
         title={page.finalCta.title}
         titleAccent="your business actually needs."
+      />
+      <RelatedServices
+        eventPrefix="website_designs"
+        title="Build it, keep it running and bring the right visitors"
+        body="A website design project usually sits alongside development, ongoing care and the search work that brings customers to it."
+        links={page.related}
       />
     </main>
   );

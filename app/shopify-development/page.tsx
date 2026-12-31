@@ -39,6 +39,9 @@ export default function ShopifyDevelopmentPage() {
       <ShopifyWhyChooseSection />
       {/* Related case studies removed (client audit, 26 Oct 2026): this is a service page. */}
       <SiteTestimonials eventPrefix="shopify" />
+      <AboutTeam event="shopify" />
+      <ShopifyFAQAccordion />
+      <ShopifyFinalCTA />
       <RelatedServices
         eventPrefix="shopify"
         title="Connect store development with acquisition and support"
@@ -61,9 +64,6 @@ export default function ShopifyDevelopmentPage() {
           },
         ]}
       />
-      <AboutTeam event="shopify" />
-      <ShopifyFAQAccordion />
-      <ShopifyFinalCTA />
     </div>
   );
 }

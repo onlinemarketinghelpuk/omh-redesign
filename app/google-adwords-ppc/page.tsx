@@ -64,15 +64,15 @@ export default function GoogleAdwordsPpcPage() {
         body="Paid media rarely works in isolation. These projects show where campaign work sat alongside website and organic search delivery."
       />
       <SiteTestimonials eventPrefix="ppc" />
+      <AboutTeam event="ppc" />
+      <PpcFAQAccordion />
+      <PpcFinalCTA />
       <RelatedServices
         eventPrefix="ppc"
         title="Connect paid traffic with the website it depends on"
         body="Google Ads works alongside the pages, product data, forms and technical setup visitors reach after a click. These services cover the most relevant next steps."
         links={relatedServices}
       />
-      <AboutTeam event="ppc" />
-      <PpcFAQAccordion />
-      <PpcFinalCTA />
     </div>
   );
 }

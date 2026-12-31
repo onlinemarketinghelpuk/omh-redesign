@@ -39,6 +39,7 @@ export default function LocalSeoPage() {
       <LocalSeoReviews />
       <AboutTeam event="local_seo" />
       <LocalSeoFAQ />
+      <LocalSeoFinalCTA />
       <RelatedServices
         eventPrefix="local_seo"
         title="Useful services connected to local SEO"
@@ -50,7 +51,6 @@ export default function LocalSeoPage() {
           { title: "Website Design", href: "/website-designs", body: "Give local landing pages and service pages a structure customers can actually act on." },
         ]}
       />
-      <LocalSeoFinalCTA />
     </div>
   );
 }

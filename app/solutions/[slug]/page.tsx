@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { FinalCta } from "@/components/ui/FinalCta";
 import { defaultOgImages } from "@/lib/schema";
 import { notFound } from "next/navigation";
-import { SolutionPage } from "@/components/solutions/SolutionPage";
+import { RelatedSolutions, SolutionPage } from "@/components/solutions/SolutionPage";
 import { solutionOrder, solutions } from "@/lib/content/solutions";
 
 // `seoTitle` replaces the "| Online Marketing Help" template where a brief sets the full title.
@@ -87,6 +87,7 @@ export default async function Page({ params }: Props) {
       />
       <SolutionPage content={content} />
       <FinalCta id="enquire" title={content.final.title} titleAccent={content.final.accent} />
+      <RelatedSolutions slug={slug} />
     </>
   );
 }

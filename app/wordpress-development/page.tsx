@@ -47,6 +47,9 @@ export default function WordPressDevelopmentPage() {
         body="Website launches, information architecture, technical improvements and the acquisition work that followed them."
       />
       <SiteTestimonials eventPrefix="wordpress" />
+      <AboutTeam event="wordpress" />
+      <FAQAccordion />
+      <FinalCTA />
       <RelatedServices
         eventPrefix="wordpress"
         title="Support the website after it launches"
@@ -69,9 +72,6 @@ export default function WordPressDevelopmentPage() {
           },
         ]}
       />
-      <AboutTeam event="wordpress" />
-      <FAQAccordion />
-      <FinalCTA />
     </div>
   );
 }

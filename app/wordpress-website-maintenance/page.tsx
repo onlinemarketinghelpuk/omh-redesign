@@ -39,6 +39,9 @@ export default function WordPressWebsiteMaintenancePage() {
       <MaintenanceWhyChooseSection />
       {/* Related case studies removed (client audit, 26 Oct 2026): this is a service page. */}
       <SiteTestimonials eventPrefix="maintenance" />
+      <AboutTeam event="maintenance" />
+      <MaintenanceFAQAccordion />
+      <MaintenanceFinalCTA />
       <RelatedServices
         eventPrefix="maintenance"
         title="Move from routine WordPress maintenance to the right wider service"
@@ -61,9 +64,6 @@ export default function WordPressWebsiteMaintenancePage() {
           },
         ]}
       />
-      <AboutTeam event="maintenance" />
-      <MaintenanceFAQAccordion />
-      <MaintenanceFinalCTA />
     </div>
   );
 }

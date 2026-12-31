@@ -94,6 +94,7 @@ export const factorIcons: Icons = [Target, Navigation, Trophy];
 export const optionIcons: Icons = [Building2, Users];
 export const verdictIcon = Handshake;
 
+/** One picture per service, also on the "Related services" cards (components/RelatedServices.tsx). */
 export const serviceLooks: Record<string, { icon: LucideIcon; photo: string }> = {
   "/local-seo": { icon: MapPin, photo: `${S}/local-seo-hero.webp` },
   "/seo-services": { icon: Search, photo: `${S}/seo-services-hero.webp` },
@@ -104,4 +105,7 @@ export const serviceLooks: Record<string, { icon: LucideIcon; photo: string }> =
   "/shopify-development": { icon: Store, photo: `${S}/shopify-development-hero.webp` },
   "/amazon-ppc-advertising-agency-uk": { icon: PackageCheck, photo: `${S}/amazon-ppc-hero.webp` },
   "/wordpress-website-maintenance": { icon: ShieldCheck, photo: `${S}/website-maintenance-hero.webp` },
+  "/website-designs": { icon: PanelsTopLeft, photo: `${S}/website-designs-hero.webp` },
+  "/ecommerce-seo-services": { icon: ShoppingCart, photo: `${S}/ecommerce-seo-hero.webp` },
+  "/facebook-marketing-agency": { icon: Users, photo: `${S}/facebook-marketing-hero.webp` },
 };

@@ -40,6 +40,7 @@ export default function SocialMediaMarketingPage() {
       <SocialReviews />
       <AboutTeam event="social" />
       <SocialFAQ {...content.faq} />
+      <SocialFinalCTA {...content.finalCta} />
       <RelatedServices
         eventPrefix="social"
         label="Services that work alongside social media marketing"
@@ -51,7 +52,6 @@ export default function SocialMediaMarketingPage() {
           { title: "WordPress Development", href: "/wordpress-development", body: "Improve the pages and conversion journeys visitors reach from social content." },
         ]}
       />
-      <SocialFinalCTA {...content.finalCta} />
     </div>
   );
 }

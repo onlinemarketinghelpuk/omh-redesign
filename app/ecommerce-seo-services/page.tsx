@@ -51,8 +51,8 @@ export default function EcommerceSeoServicesPage() {
       <EcommerceSeoTestimonials />
       <AboutTeam event="ecommerce_seo" />
       <EcommerceSeoFAQ />
-      <RelatedServices eventPrefix="ecommerce_seo" title={page.related.title} titleAccent="connected to ecommerce SEO" links={page.related.links} />
       <EcommerceSeoFinalCTA />
+      <RelatedServices eventPrefix="ecommerce_seo" title={page.related.title} titleAccent="connected to ecommerce SEO" links={page.related.links} />
     </div>
   );
 }

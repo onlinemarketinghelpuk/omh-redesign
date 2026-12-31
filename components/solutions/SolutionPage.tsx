@@ -1,7 +1,7 @@
-import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight, Check, CircleAlert, type LucideIcon } from "lucide-react";
 import { AboutTeam } from "@/components/AboutTeam";
+import { RelatedServices } from "@/components/RelatedServices";
 import { Reveal } from "@/components/Reveal";
 import { StoryStage } from "@/components/about/AboutStoryboard";
 import { AiUgcGlow } from "@/components/services/AiUgcVideo";
@@ -542,9 +542,7 @@ function Proof({ content }: Props) {
   );
 }
 
-function FaqAndNext({ content }: Props) {
-  const currentIndex = solutionOrder.indexOf(content.slug as (typeof solutionOrder)[number]);
-  const nextSlugs = solutionOrder.filter((slug) => slug !== content.slug).slice(currentIndex % 2, currentIndex % 2 + 2);
+function Faq({ content }: Props) {
   return (
     <Band>
       <Reveal>
@@ -556,28 +554,27 @@ function FaqAndNext({ content }: Props) {
           <Accordion items={content.faq} group={`${content.slug}-faq`} />
         </Split>
       </Reveal>
-      <Reveal className="mt-[var(--section-y)]">
-        <p className="font-sans text-h3 font-semibold">You may also be trying to</p>
-        <div className="mt-6 grid gap-grid md:grid-cols-2">
-          {nextSlugs.map((slug) => {
-            const item = solutions[slug];
-            return (
-              <Link key={slug} href={`/solutions/${slug}`} className="group relative isolate flex min-h-64 items-end justify-between gap-6 overflow-hidden rounded-card bg-inverse p-card-lg text-white">
-                <span className="absolute inset-0 -z-10">
-                  <Fill photo={{ ...looks[slug].hero, alt: "" }} sizes="(max-width: 768px) 100vw, 50vw" className="transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none" />
-                  <span className="absolute inset-0 bg-linear-to-t from-black/90 via-black/65 to-black/25" />
-                </span>
-                <span>
-                  <span className="block text-body font-medium text-white/85">{navLabels[`/solutions/${slug}`]}</span>
-                  <span className="mt-1.5 block font-sans text-h4 font-semibold leading-snug">{`${item.title} ${item.titleAccent}`}</span>
-                </span>
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-amber text-white transition-transform duration-300 group-hover:translate-x-1" aria-hidden><ArrowRight className="size-5" /></span>
-              </Link>
-            );
-          })}
-        </div>
-      </Reveal>
     </Band>
+  );
+}
+
+/** Two of the other solutions, in the site's related section; the page puts it last, below the form. */
+export function RelatedSolutions({ slug }: { slug: string }) {
+  const currentIndex = solutionOrder.indexOf(slug as (typeof solutionOrder)[number]);
+  const next = solutionOrder.filter((other) => other !== slug).slice(currentIndex % 2, currentIndex % 2 + 2);
+  return (
+    <RelatedServices
+      eventPrefix={slug}
+      label="Related solutions"
+      title="You may also be trying to"
+      titleAccent="trying to"
+      links={next.map((other) => ({
+        href: `/solutions/${other}`,
+        kicker: navLabels[`/solutions/${other}`],
+        title: `${solutions[other].title} ${solutions[other].titleAccent}`,
+        photo: { src: looks[other].hero.src, position: looks[other].hero.position }, // the look also holds icons, which cannot go to a client component
+      }))}
+    />
   );
 }
 
@@ -596,7 +593,7 @@ export function SolutionPage({ content }: { content: SolutionPageContent }) {
       <Fit {...props} />
       <Proof {...props} />
       <AboutTeam event={content.slug} />
-      <FaqAndNext {...props} />
+      <Faq {...props} />
     </>
   );
 }
